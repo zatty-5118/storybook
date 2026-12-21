@@ -1,1 +1,18 @@
 <link rel="stylesheet" href="./styles/custom-theme.css">
+<style>
+  /* Sidebar readability: never black text on the dark manager background,
+     even if a stale custom-theme.css is cached. */
+  .sidebar-item,
+  .sidebar-item a,
+  .sidebar-item button,
+  .sidebar-subheading {
+    color: #f3ecef !important;
+  }
+  .sidebar-item[data-selected="true"] {
+    color: #1b171c !important;
+  }
+  .sidebar-item[data-selected="true"] a,
+  .sidebar-item[data-selected="true"] button {
+    color: #1b171c !important;
+  }
+</style>
