@@ -97,3 +97,12 @@
         animation: none;
     }
 }
+
+.dialog {
+    border: 1px solid color-mix(in srgb, var(--zds-color-border) 70%, transparent);
+    background: linear-gradient(160deg, var(--zds-color-surface-raised), color-mix(in srgb, var(--zds-color-surface-raised) 88%, var(--zds-color-accent-soft)));
+
+    &::backdrop {
+        backdrop-filter: blur(4px) saturate(1.15);
+    }
+}

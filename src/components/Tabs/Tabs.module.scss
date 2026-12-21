@@ -93,3 +93,17 @@
         transition: none;
     }
 }
+
+.line .tab.selected {
+    border-bottom: 3px solid transparent;
+    border-image: var(--zds-gradient-primary) 1;
+}
+
+.pill {
+    box-shadow: inset 0 1px 3px rgb(20 20 20 / 0.08);
+
+    .tab.selected {
+        background: var(--zds-gradient-primary);
+        box-shadow: var(--zds-shadow-card), inset 0 1px 0 rgb(255 255 255 / 0.28);
+    }
+}

@@ -88,3 +88,17 @@
         animation-duration: 2.8s;
     }
 }
+
+.track {
+    box-shadow: inset 0 1px 3px rgb(20 20 20 / 0.14);
+}
+
+.bar {
+    position: relative;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
+}
+
+.accent { background: var(--zds-gradient-primary); }
+.danger { background: var(--zds-gradient-danger); }
+.success { background: linear-gradient(90deg, var(--zds-color-success), color-mix(in srgb, var(--zds-color-success) 70%, var(--zds-color-accent))); }
+.warning { background: linear-gradient(90deg, var(--zds-color-warning), color-mix(in srgb, var(--zds-color-warning) 70%, var(--zds-color-danger))); }

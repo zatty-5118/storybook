@@ -106,3 +106,7 @@
         animation: none;
     }
 }
+
+.toast {
+    background: linear-gradient(140deg, var(--zds-color-surface-raised), color-mix(in srgb, var(--zds-color-surface-raised) 88%, var(--zds-color-accent-soft)));
+}

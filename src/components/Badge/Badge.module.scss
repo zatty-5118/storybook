@@ -71,3 +71,16 @@
 .info.solid {
     background: var(--zds-color-info);
 }
+
+.badge {
+    border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
+}
+
+.accent.solid {
+    background: var(--zds-gradient-primary);
+}
+
+.danger.solid {
+    background: var(--zds-gradient-danger);
+}

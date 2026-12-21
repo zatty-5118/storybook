@@ -33,3 +33,14 @@
     letter-spacing: 0.06em;
     white-space: nowrap;
 }
+
+.horizontal,
+.line {
+    background: linear-gradient(90deg, transparent, var(--zds-color-border-strong), transparent);
+    border-top: none;
+    height: 1px;
+}
+
+.vertical {
+    background: linear-gradient(180deg, transparent, var(--zds-color-border-strong), transparent);
+}

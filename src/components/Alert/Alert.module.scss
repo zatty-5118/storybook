@@ -105,3 +105,18 @@
         }
     }
 }
+
+.alert {
+    box-shadow: var(--zds-shadow-card), inset 4px 0 0 currentColor;
+}
+
+.info { box-shadow: var(--zds-shadow-card), inset 4px 0 0 var(--zds-color-info); background: linear-gradient(120deg, var(--zds-color-info-soft), color-mix(in srgb, var(--zds-color-info-soft) 45%, var(--zds-color-surface))); }
+.success { box-shadow: var(--zds-shadow-card), inset 4px 0 0 var(--zds-color-success); background: linear-gradient(120deg, var(--zds-color-success-soft), color-mix(in srgb, var(--zds-color-success-soft) 45%, var(--zds-color-surface))); }
+.warning { box-shadow: var(--zds-shadow-card), inset 4px 0 0 var(--zds-color-warning); background: linear-gradient(120deg, var(--zds-color-warning-soft), color-mix(in srgb, var(--zds-color-warning-soft) 45%, var(--zds-color-surface))); }
+.danger { box-shadow: var(--zds-shadow-card), inset 4px 0 0 var(--zds-color-danger); background: linear-gradient(120deg, var(--zds-color-danger-soft), color-mix(in srgb, var(--zds-color-danger-soft) 45%, var(--zds-color-surface))); }
+
+.icon {
+    padding: 6px;
+    border-radius: 50%;
+    background: color-mix(in srgb, currentColor 10%, var(--zds-color-surface));
+}

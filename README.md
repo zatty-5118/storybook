@@ -78,6 +78,7 @@ Storybookは Introduction / Foundations / Components / Patterns の4層です。
 
 - 色・角丸・影・フォントはテーマが決める。部品側に色の分岐を書かない
 - サイズは sm 36px / md 44px / lg 52px（mdがタップ領域の基準）
+- フォーム部品（Input / Textarea / Select / Checkbox）の角丸は全テーマ共通で4px（`--zds-radius-field`）。伸縮しても形が崩れないため
 - `disabled` と `loading` は実際に効かせる。見た目だけの状態を作らない
 - focus-visibleの輪郭、キーボード操作、`prefers-reduced-motion` 対応を必須とする
 - アイコンだけの部品は読み上げ名（`label`）を必須とする

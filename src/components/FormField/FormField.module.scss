@@ -31,3 +31,18 @@
     font-weight: var(--zds-font-weight-medium);
     line-height: var(--zds-line-height-normal);
 }
+
+.error {
+    display: flex;
+    align-items: center;
+    gap: var(--zds-space-1);
+
+    &::before {
+        content: "";
+        flex-shrink: 0;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--zds-color-danger);
+    }
+}

@@ -17,7 +17,7 @@
     height: 20px;
     margin: 1px 0 0;
     border: 1.5px solid var(--zds-color-border-strong);
-    border-radius: 6px;
+    border-radius: var(--zds-radius-field);
     background: var(--zds-color-surface);
     appearance: none;
     cursor: inherit;
@@ -32,14 +32,22 @@
     &:indeterminate {
         border-color: var(--zds-color-action-primary);
         background-color: var(--zds-color-action-primary);
+        background-image: var(--zds-gradient-primary);
+        box-shadow: var(--zds-shadow-card), inset 0 1px 0 rgb(255 255 255 / 0.25);
     }
 
     &:checked {
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E");
+        background-image:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E"),
+            var(--zds-gradient-primary);
+        background-size: 14px, cover;
     }
 
     &:indeterminate {
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E");
+        background-image:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E"),
+            var(--zds-gradient-primary);
+        background-size: 14px, cover;
     }
 
     &:focus-visible {

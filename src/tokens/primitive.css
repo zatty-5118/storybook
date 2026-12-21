@@ -141,6 +141,7 @@
 
   /* radius */
   --zds-radius-none: 0;
+  --zds-radius-xs: 4px;
   --zds-radius-sm: 6px;
   --zds-radius-md: 10px;
   --zds-radius-lg: 16px;

@@ -60,3 +60,29 @@
         height: 0.9em;
     }
 }
+
+.default,
+.subtle,
+.nav {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 2px;
+    transition:
+        color var(--zds-duration-fast) var(--zds-easing-standard),
+        background-size var(--zds-duration-base) var(--zds-easing-standard);
+
+    @media (hover: hover) {
+        &:hover {
+            background-size: 100% 2px;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .default,
+    .subtle,
+    .nav {
+        transition: none;
+    }
+}

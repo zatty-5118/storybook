@@ -103,3 +103,29 @@
         animation: none;
     }
 }
+
+.menu {
+    background: linear-gradient(160deg, var(--zds-color-surface-raised), color-mix(in srgb, var(--zds-color-surface-raised) 90%, var(--zds-color-accent-soft)));
+}
+
+.item {
+    transition:
+        background-color var(--zds-duration-fast) var(--zds-easing-standard),
+        transform var(--zds-duration-fast) var(--zds-easing-standard);
+
+    @media (hover: hover) {
+        &:hover:not(:disabled) {
+            transform: translateX(2px);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .item {
+        transition: none;
+
+        &:hover:not(:disabled) {
+            transform: none;
+        }
+    }
+}

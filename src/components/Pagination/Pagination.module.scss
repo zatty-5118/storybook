@@ -63,3 +63,33 @@
         transition: none;
     }
 }
+
+.button {
+    transition:
+        background-color var(--zds-duration-fast) var(--zds-easing-standard),
+        color var(--zds-duration-fast) var(--zds-easing-standard),
+        transform var(--zds-duration-fast) var(--zds-easing-standard),
+        box-shadow var(--zds-duration-fast) var(--zds-easing-standard);
+
+    @media (hover: hover) {
+        &:hover:not(:disabled):not(.current) {
+            transform: translateY(-1px);
+            box-shadow: var(--zds-shadow-card);
+        }
+    }
+}
+
+.current {
+    background: var(--zds-gradient-primary);
+    box-shadow: var(--zds-shadow-card), inset 0 1px 0 rgb(255 255 255 / 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button {
+        transition: none;
+
+        &:hover:not(:disabled):not(.current) {
+            transform: none;
+        }
+    }
+}

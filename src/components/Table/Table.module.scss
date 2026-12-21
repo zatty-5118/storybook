@@ -68,3 +68,24 @@
     color: var(--zds-color-text-secondary);
     text-align: center;
 }
+
+.wrapper {
+    box-shadow: var(--zds-shadow-card);
+}
+
+.table {
+    thead th {
+        background: linear-gradient(180deg, var(--zds-color-surface-soft), var(--zds-color-accent-soft));
+        border-bottom: 2px solid color-mix(in srgb, var(--zds-color-accent) 35%, var(--zds-color-border));
+    }
+
+    tbody td {
+        transition: background-color var(--zds-duration-fast) var(--zds-easing-standard);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .table tbody td {
+        transition: none;
+    }
+}

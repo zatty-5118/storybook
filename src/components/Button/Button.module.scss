@@ -69,20 +69,23 @@
 }
 
 .primary {
-    background: var(--zds-color-action-primary);
+    background: var(--zds-gradient-primary);
     color: var(--zds-color-on-action-primary);
-    box-shadow: var(--zds-shadow-card);
+    box-shadow: var(--zds-shadow-card), inset 0 1px 0 rgb(255 255 255 / 0.28);
 
     @media (hover: hover) {
         &:hover:not(:disabled):not([aria-disabled="true"]) {
-            background: var(--zds-color-action-primary-hover);
+            filter: brightness(1.06);
+            transform: translateY(-1px);
             box-shadow: var(--zds-shadow-raised);
         }
     }
 }
 
 .secondary {
-    background: var(--zds-color-surface-soft);
+    background: linear-gradient(180deg, var(--zds-color-surface), var(--zds-color-surface-soft));
+    border-color: var(--zds-color-border);
+    box-shadow: var(--zds-shadow-card);
     color: var(--zds-color-text-primary);
 
     @media (hover: hover) {
@@ -117,7 +120,7 @@
 }
 
 .danger {
-    background: var(--zds-color-action-danger);
+    background: var(--zds-gradient-danger);
     color: var(--zds-color-on-action-danger);
     box-shadow: var(--zds-shadow-card);
 
@@ -171,5 +174,25 @@
 
     .spinner {
         animation-duration: 1.6s;
+    }
+}
+
+.button {
+    letter-spacing: 0.01em;
+
+    .icon {
+        transition: transform var(--zds-duration-base) var(--zds-easing-standard);
+    }
+
+    @media (hover: hover) {
+        &:hover:not(:disabled):not([aria-disabled="true"]) .icon {
+            transform: translateX(1px);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button .icon {
+        transition: none;
     }
 }

@@ -137,3 +137,18 @@
         animation-duration: 1.6s;
     }
 }
+
+.iconButton {
+    @media (hover: hover) {
+        &:hover:not(:disabled):not([aria-disabled="true"]) {
+            transform: translateY(-1px);
+            box-shadow: var(--zds-shadow-card);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .iconButton:hover {
+        transform: none;
+    }
+}

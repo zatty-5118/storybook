@@ -4,7 +4,7 @@
     gap: var(--zds-space-2);
     width: 100%;
     border: 1px solid var(--zds-color-border-strong);
-    border-radius: var(--zds-radius-control);
+    border-radius: var(--zds-radius-field);
     background: var(--zds-color-surface);
     color: var(--zds-color-text-primary);
     font-family: var(--zds-font-family-base);
@@ -14,7 +14,7 @@
 
     &:focus-within {
         border-color: var(--zds-color-focus);
-        box-shadow: 0 0 0 3px var(--zds-color-accent-soft);
+        box-shadow: var(--zds-shadow-focus), inset 0 1px 2px rgb(20 20 20 / 0.04);
     }
 }
 
@@ -41,7 +41,7 @@
 
     &:focus-within {
         border-color: var(--zds-color-danger);
-        box-shadow: 0 0 0 3px var(--zds-color-danger-soft);
+        box-shadow: var(--zds-shadow-focus-danger);
     }
 }
 
@@ -83,5 +83,19 @@
 @media (prefers-reduced-motion: reduce) {
     .wrapper {
         transition: none;
+    }
+}
+
+.wrapper {
+    box-shadow: inset 0 1px 2px rgb(20 20 20 / 0.04);
+
+    @media (hover: hover) {
+        &:hover:not(.disabled):not(.invalid) {
+            border-color: color-mix(in srgb, var(--zds-color-accent) 55%, var(--zds-color-border-strong));
+        }
+    }
+
+    &:focus-within .icon {
+        color: var(--zds-color-accent);
     }
 }

@@ -38,9 +38,14 @@
   --zds-font-family-base: var(--zds-font-sans);
   --zds-font-family-display: var(--zds-font-display);
   --zds-radius-control: var(--zds-radius-md);
+  --zds-radius-field: var(--zds-radius-xs);
   --zds-radius-card: var(--zds-radius-lg);
   --zds-shadow-card: var(--zds-shadow-sm);
   --zds-shadow-raised: var(--zds-shadow-md);
+  --zds-gradient-primary: linear-gradient(135deg, var(--zds-color-action-primary) 0%, color-mix(in srgb, var(--zds-color-action-primary) 72%, var(--zds-color-accent)) 100%);
+  --zds-gradient-danger: linear-gradient(135deg, var(--zds-color-action-danger) 0%, color-mix(in srgb, var(--zds-color-action-danger) 74%, var(--zds-color-warning)) 100%);
+  --zds-shadow-focus: 0 0 0 4px color-mix(in srgb, var(--zds-color-focus) 18%, transparent);
+  --zds-shadow-focus-danger: 0 0 0 4px color-mix(in srgb, var(--zds-color-danger) 18%, transparent);
 }
 
 :root[data-mode="dark"] {

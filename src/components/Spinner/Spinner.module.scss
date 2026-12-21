@@ -34,3 +34,8 @@
         animation-duration: 1.8s;
     }
 }
+
+.spinner {
+    border-right-color: color-mix(in srgb, var(--zds-color-accent) 45%, transparent);
+    filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--zds-color-accent) 35%, transparent));
+}
