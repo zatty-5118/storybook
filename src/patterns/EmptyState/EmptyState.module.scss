@@ -1,0 +1,35 @@
+.empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--zds-space-3);
+    padding: var(--zds-space-12) var(--zds-space-6);
+    border: 1px dashed var(--zds-color-border-strong);
+    border-radius: var(--zds-radius-card);
+    text-align: center;
+    font-family: var(--zds-font-family-base);
+}
+
+.icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--zds-color-accent-soft);
+    color: var(--zds-color-accent);
+
+    svg {
+        width: 26px;
+        height: 26px;
+    }
+}
+
+.description {
+    max-width: 420px;
+}
+
+.action {
+    margin-top: var(--zds-space-2);
+}

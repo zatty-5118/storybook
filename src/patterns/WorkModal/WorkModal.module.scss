@@ -1,0 +1,19 @@
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zds-space-4);
+}
+
+.image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--zds-radius-card);
+    background: var(--zds-color-accent-soft);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--zds-space-2);
+}

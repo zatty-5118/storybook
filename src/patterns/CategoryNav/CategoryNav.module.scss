@@ -1,0 +1,12 @@
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--zds-space-2);
+    font-family: var(--zds-font-family-base);
+}
+
+.count {
+    margin-left: var(--zds-space-1);
+    opacity: 0.72;
+    font-variant-numeric: tabular-nums;
+}

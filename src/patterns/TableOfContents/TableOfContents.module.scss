@@ -1,0 +1,66 @@
+.toc {
+    padding: var(--zds-space-4);
+    border: 1px solid var(--zds-color-border);
+    border-radius: var(--zds-radius-card);
+    background: var(--zds-color-surface-soft);
+    font-family: var(--zds-font-family-base);
+}
+
+.title {
+    margin: 0 0 var(--zds-space-3);
+    color: var(--zds-color-text-primary);
+    font-size: var(--zds-font-size-caption);
+    font-weight: var(--zds-font-weight-bold);
+    letter-spacing: 0.06em;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zds-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.level3 {
+    padding-left: var(--zds-space-4);
+}
+
+.link {
+    display: block;
+    padding: var(--zds-space-1) var(--zds-space-2);
+    border-left: 2px solid transparent;
+    border-radius: 0 var(--zds-radius-sm) var(--zds-radius-sm) 0;
+    color: var(--zds-color-text-secondary);
+    font-size: var(--zds-font-size-body-sm);
+    line-height: var(--zds-line-height-normal);
+    text-decoration: none;
+    transition:
+        color var(--zds-duration-fast) var(--zds-easing-standard),
+        background-color var(--zds-duration-fast) var(--zds-easing-standard);
+
+    &:focus-visible {
+        outline: 2px solid var(--zds-color-focus);
+        outline-offset: 1px;
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            color: var(--zds-color-accent);
+            background: var(--zds-color-accent-soft);
+        }
+    }
+}
+
+.active {
+    border-left-color: var(--zds-color-accent);
+    color: var(--zds-color-accent);
+    font-weight: var(--zds-font-weight-bold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .link {
+        transition: none;
+    }
+}
