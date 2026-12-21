@@ -1,0 +1,35 @@
+.horizontal {
+    width: 100%;
+    margin: 0;
+    border: none;
+    border-top: 1px solid var(--zds-color-border);
+}
+
+.vertical {
+    display: inline-block;
+    align-self: stretch;
+    width: 1px;
+    min-height: 1em;
+    background: var(--zds-color-border);
+}
+
+.withLabel {
+    display: flex;
+    align-items: center;
+    gap: var(--zds-space-4);
+    font-family: var(--zds-font-family-base);
+}
+
+.line {
+    flex: 1;
+    height: 1px;
+    background: var(--zds-color-border);
+}
+
+.label {
+    color: var(--zds-color-text-secondary);
+    font-size: var(--zds-font-size-caption);
+    font-weight: var(--zds-font-weight-bold);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+}
