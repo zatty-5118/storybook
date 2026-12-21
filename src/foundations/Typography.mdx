@@ -1,0 +1,20 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { TypeScale, TokenList } from "./Foundations.jsx";
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+フォントはテーマで切り替えます。既定はNoto Sans JP、portfolioはZen Kaku Gothic Newと英字見出しのArchivoです。
+
+本文の行間は1.8、見出しは1.3を標準とします。ウェイトは400・500・700・900の4段階です。
+
+<TypeScale />
+
+<TokenList items={[
+  { token: "--zds-font-family-base", note: "本文フォント（テーマで切替）" },
+  { token: "--zds-font-family-display", note: "見出しフォント（テーマで切替）" },
+  { token: "--zds-line-height-tight", note: "見出し" },
+  { token: "--zds-line-height-normal", note: "UI・短文" },
+  { token: "--zds-line-height-relaxed", note: "本文" },
+]} />

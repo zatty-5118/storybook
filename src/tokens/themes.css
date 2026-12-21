@@ -1,0 +1,75 @@
+/* zatty Design System — themes.
+   A theme remaps semantic tokens only. Appearance may change completely;
+   component names, states and behaviour stay the same. */
+
+/* portfolio: soft base, strong lead, pill controls, gentle shadow */
+:root[data-theme="portfolio"] {
+  --zds-font-family-base: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+  --zds-radius-control: var(--zds-radius-full);
+  --zds-radius-card: var(--zds-radius-xl);
+  --zds-shadow-card: var(--zds-shadow-md);
+  --zds-shadow-raised: var(--zds-shadow-lg);
+}
+
+/* portfolio page accents (data-accent) */
+:root[data-theme="portfolio"][data-accent="works"] {
+  --zds-color-accent: var(--zds-sky-600);
+  --zds-color-accent-soft: var(--zds-sky-50);
+  --zds-color-action-primary: var(--zds-sky-800);
+  --zds-color-action-primary-hover: var(--zds-sky-900);
+  --zds-color-focus: var(--zds-sky-800);
+}
+:root[data-theme="portfolio"][data-accent="profile"] {
+  --zds-color-accent: var(--zds-green-600);
+  --zds-color-accent-soft: var(--zds-green-50);
+  --zds-color-action-primary: var(--zds-green-900);
+  --zds-color-action-primary-hover: var(--zds-green-950);
+  --zds-color-focus: var(--zds-green-900);
+}
+:root[data-theme="portfolio"][data-accent="skills"] {
+  --zds-color-accent: var(--zds-violet-600);
+  --zds-color-accent-soft: var(--zds-violet-50);
+  --zds-color-action-primary: var(--zds-violet-700);
+  --zds-color-action-primary-hover: var(--zds-violet-800);
+  --zds-color-focus: var(--zds-violet-700);
+}
+:root[data-theme="portfolio"][data-accent="numbers"] {
+  --zds-color-accent: var(--zds-amber-600);
+  --zds-color-accent-soft: var(--zds-amber-50);
+  --zds-color-action-primary: var(--zds-amber-900);
+  --zds-color-action-primary-hover: var(--zds-amber-950);
+  --zds-color-focus: var(--zds-amber-900);
+}
+:root[data-theme="portfolio"][data-accent="news"] {
+  --zds-color-accent: var(--zds-pink-600);
+  --zds-color-accent-soft: var(--zds-pink-50);
+  --zds-color-action-primary: var(--zds-pink-700);
+  --zds-color-action-primary-hover: var(--zds-pink-800);
+  --zds-color-focus: var(--zds-pink-700);
+}
+
+/* blog: sage, flat, small radius, no card shadow */
+:root[data-theme="blog"] {
+  --zds-font-family-base: var(--zds-font-sans);
+  --zds-font-family-display: var(--zds-font-sans);
+  --zds-radius-control: var(--zds-radius-md);
+  --zds-radius-card: var(--zds-radius-lg);
+  --zds-shadow-card: var(--zds-shadow-none);
+  --zds-shadow-raised: var(--zds-shadow-sm);
+  --zds-color-accent: var(--zds-sage-600);
+  --zds-color-accent-soft: var(--zds-sage-50);
+  --zds-color-action-primary: var(--zds-sage-800);
+  --zds-color-action-primary-hover: var(--zds-sage-900);
+  --zds-color-action-primary-active: var(--zds-sage-950);
+  --zds-color-focus: var(--zds-sage-800);
+}
+
+:root[data-theme="blog"][data-mode="dark"] {
+  --zds-color-accent: var(--zds-sage-400);
+  --zds-color-accent-soft: var(--zds-sage-950);
+  --zds-color-action-primary: var(--zds-sage-400);
+  --zds-color-action-primary-hover: var(--zds-sage-300);
+  --zds-color-action-primary-active: var(--zds-sage-200);
+  --zds-color-on-action-primary: var(--zds-neutral-950);
+  --zds-color-focus: var(--zds-sage-300);
+}

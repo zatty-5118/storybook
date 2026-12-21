@@ -1,0 +1,18 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { TokenList } from "./Foundations.jsx";
+
+<Meta title="Foundations/Breakpoints" />
+
+# Breakpoints
+
+既存サイトの値を維持します。CSSのメディアクエリはカスタムプロパティを読めないため、トークンは参照値として持ち、SCSS側の変数と値を揃えます。
+
+<TokenList items={[
+  { token: "--zds-breakpoint-md", note: "タブレット以上" },
+  { token: "--zds-breakpoint-lg" },
+  { token: "--zds-breakpoint-xl" },
+  { token: "--zds-breakpoint-xxl" },
+  { token: "--zds-container-prose", note: "本文の最大幅" },
+  { token: "--zds-container-content", note: "コンテンツの最大幅" },
+  { token: "--zds-container-wide", note: "広いレイアウトの最大幅" },
+]} />

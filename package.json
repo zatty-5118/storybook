@@ -1,7 +1,7 @@
 {
-  "name": "react-storybook",
+  "name": "zatty-design-system",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -42,5 +42,10 @@
   },
   "overrides": {
     "rollup": "4.44.0"
+  },
+  "description": "zatty Design System — design tokens, foundations and components for zatty sites.",
+  "exports": {
+    ".": "./src/index.js",
+    "./tokens.css": "./src/tokens/index.css"
   }
 }

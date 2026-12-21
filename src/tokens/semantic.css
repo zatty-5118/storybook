@@ -1,0 +1,74 @@
+/* zatty Design System — semantic tokens.
+   Components reference only this layer. Themes remap these values. */
+:root {
+  color-scheme: light;
+
+  --zds-color-bg: var(--zds-neutral-50);
+  --zds-color-surface: var(--zds-white);
+  --zds-color-surface-soft: var(--zds-neutral-100);
+  --zds-color-surface-raised: var(--zds-white);
+  --zds-color-text-primary: var(--zds-neutral-950);
+  --zds-color-text-secondary: var(--zds-neutral-700);
+  --zds-color-text-disabled: var(--zds-neutral-500);
+  --zds-color-text-inverse: var(--zds-white);
+  --zds-color-border: var(--zds-neutral-200);
+  --zds-color-border-strong: var(--zds-neutral-300);
+
+  --zds-color-action-primary: var(--zds-blue-700);
+  --zds-color-action-primary-hover: var(--zds-blue-800);
+  --zds-color-action-primary-active: var(--zds-blue-900);
+  --zds-color-on-action-primary: var(--zds-white);
+  --zds-color-accent: var(--zds-blue-600);
+  --zds-color-accent-soft: var(--zds-blue-50);
+  --zds-color-focus: var(--zds-blue-700);
+
+  --zds-color-success: var(--zds-green-900);
+  --zds-color-success-soft: var(--zds-green-50);
+  --zds-color-warning: var(--zds-amber-900);
+  --zds-color-warning-soft: var(--zds-amber-50);
+  --zds-color-danger: var(--zds-red-700);
+  --zds-color-danger-soft: var(--zds-red-50);
+  --zds-color-info: var(--zds-blue-700);
+  --zds-color-info-soft: var(--zds-blue-50);
+  --zds-color-overlay: rgb(20 20 20 / 0.56);
+
+  --zds-font-family-base: var(--zds-font-sans);
+  --zds-font-family-display: var(--zds-font-display);
+  --zds-radius-control: var(--zds-radius-md);
+  --zds-radius-card: var(--zds-radius-lg);
+  --zds-shadow-card: var(--zds-shadow-sm);
+  --zds-shadow-raised: var(--zds-shadow-md);
+}
+
+:root[data-mode="dark"] {
+  color-scheme: dark;
+
+  --zds-color-bg: var(--zds-neutral-950);
+  --zds-color-surface: var(--zds-neutral-900);
+  --zds-color-surface-soft: var(--zds-neutral-800);
+  --zds-color-surface-raised: var(--zds-neutral-800);
+  --zds-color-text-primary: var(--zds-neutral-50);
+  --zds-color-text-secondary: var(--zds-neutral-300);
+  --zds-color-text-disabled: var(--zds-neutral-500);
+  --zds-color-text-inverse: var(--zds-neutral-950);
+  --zds-color-border: var(--zds-neutral-800);
+  --zds-color-border-strong: var(--zds-neutral-700);
+
+  --zds-color-action-primary: var(--zds-blue-400);
+  --zds-color-action-primary-hover: var(--zds-blue-300);
+  --zds-color-action-primary-active: var(--zds-blue-200);
+  --zds-color-on-action-primary: var(--zds-neutral-950);
+  --zds-color-accent: var(--zds-blue-400);
+  --zds-color-accent-soft: var(--zds-blue-950);
+  --zds-color-focus: var(--zds-blue-300);
+
+  --zds-color-success: var(--zds-green-300);
+  --zds-color-success-soft: var(--zds-green-950);
+  --zds-color-warning: var(--zds-amber-300);
+  --zds-color-warning-soft: var(--zds-amber-950);
+  --zds-color-danger: var(--zds-red-300);
+  --zds-color-danger-soft: var(--zds-red-950);
+  --zds-color-info: var(--zds-blue-300);
+  --zds-color-info-soft: var(--zds-blue-950);
+  --zds-color-overlay: rgb(0 0 0 / 0.68);
+}

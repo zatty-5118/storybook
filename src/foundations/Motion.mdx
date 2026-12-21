@@ -1,0 +1,19 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { MotionDemo, TokenList } from "./Foundations.jsx";
+
+<Meta title="Foundations/Motion" />
+
+# Motion
+
+動きは主役級の場面に集中させます。ページ遷移、モーダルの開閉、選択の移動が対象です。ホバーは触れる場所だけに付け、`prefers-reduced-motion` では止めます。
+
+<MotionDemo />
+
+<TokenList items={[
+  { token: "--zds-duration-fast", note: "ホバー等の小さな反応" },
+  { token: "--zds-duration-base", note: "開閉・選択の移動" },
+  { token: "--zds-duration-slow", note: "モーダル等の大きな変化" },
+  { token: "--zds-duration-page", note: "ページ遷移" },
+  { token: "--zds-easing-standard", note: "標準" },
+  { token: "--zds-easing-emphasized", note: "場面転換" },
+]} />

@@ -1,0 +1,14 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { TokenList } from "./Foundations.jsx";
+
+<Meta title="Foundations/Icon" />
+
+# Icon
+
+アイコンは線画（stroke 2px、丸い端）を標準とし、色は文字色を引き継ぎます。意味を持つアイコンには `aria-label`、装飾のアイコンには `aria-hidden="true"` を付けます。
+
+<TokenList type="icon" items={[
+  { token: "--zds-icon-sm", note: "本文・ボタン内" },
+  { token: "--zds-icon-md", note: "標準" },
+  { token: "--zds-icon-lg", note: "見出し・大きな操作" },
+]} />

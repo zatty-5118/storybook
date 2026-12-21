@@ -1,0 +1,33 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ColorRamp, SemanticColors, ContrastPairs } from "./Foundations.jsx";
+
+<Meta title="Foundations/Color" />
+
+# Color
+
+色は原始値（色相ごとの50〜900の階段）と、役割を表す意味の色に分かれます。部品は意味の色だけを使います。
+
+鮮やかな段は装飾と大きな要素に、文字を載せる面にはコントラスト比4.5:1以上になる濃い段を使います。
+
+## 意味の色
+
+現在のテーマとモードでの値です。ツールバーで切り替えると追従します。
+
+<SemanticColors />
+
+## コントラスト
+
+<ContrastPairs />
+
+## 原始値
+
+<ColorRamp family="neutral" label="Neutral" />
+<ColorRamp family="blue" label="Blue（portfolio）" />
+<ColorRamp family="sage" label="Sage（blog）" />
+<ColorRamp family="mauve" label="Mauve（storybook）" />
+<ColorRamp family="sky" label="Sky（works）" />
+<ColorRamp family="green" label="Green（profile / success）" />
+<ColorRamp family="violet" label="Violet（skills）" />
+<ColorRamp family="amber" label="Amber（numbers / warning）" />
+<ColorRamp family="pink" label="Pink（news）" />
+<ColorRamp family="red" label="Red（danger）" />
