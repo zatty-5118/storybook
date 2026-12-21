@@ -1,5 +1,6 @@
 /** @type { import('@storybook/react-vite').Preview } */
 import docsTheme from "./theme-docs";
+import { ComponentDocs } from "../src/design/ComponentDocs.jsx";
 import "../src/tokens/index.css";
 import "../src/styles/global.scss";
 
@@ -69,6 +70,7 @@ const preview = {
     },
     docs: {
       theme: docsTheme,
+      page: ComponentDocs,
     },
     options: {
       storySort: {
