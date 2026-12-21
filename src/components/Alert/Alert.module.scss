@@ -1,0 +1,107 @@
+.alert {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--zds-space-3);
+    padding: var(--zds-space-4);
+    border: 1px solid transparent;
+    border-radius: var(--zds-radius-card);
+    font-family: var(--zds-font-family-base);
+}
+
+.info {
+    background: var(--zds-color-info-soft);
+    color: var(--zds-color-text-primary);
+
+    .icon {
+        color: var(--zds-color-info);
+    }
+}
+
+.success {
+    background: var(--zds-color-success-soft);
+    color: var(--zds-color-text-primary);
+
+    .icon {
+        color: var(--zds-color-success);
+    }
+}
+
+.warning {
+    background: var(--zds-color-warning-soft);
+    color: var(--zds-color-text-primary);
+
+    .icon {
+        color: var(--zds-color-warning);
+    }
+}
+
+.danger {
+    background: var(--zds-color-danger-soft);
+    color: var(--zds-color-text-primary);
+
+    .icon {
+        color: var(--zds-color-danger);
+    }
+}
+
+.icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    margin-top: 1px;
+
+    svg {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+.texts {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.title {
+    margin: 0;
+    font-size: var(--zds-font-size-body-sm);
+    font-weight: var(--zds-font-weight-bold);
+    line-height: var(--zds-line-height-normal);
+}
+
+.body {
+    font-size: var(--zds-font-size-body-sm);
+    line-height: var(--zds-line-height-relaxed);
+}
+
+.close {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--zds-color-text-secondary);
+    cursor: pointer;
+
+    svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--zds-color-focus);
+        outline-offset: 1px;
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            color: var(--zds-color-text-primary);
+        }
+    }
+}
