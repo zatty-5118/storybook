@@ -18,7 +18,7 @@ const config = {
   },
   // staticDirs: ['public'], // 必要に応じてフォルダ名を変更／不要なものは外す
 
-  viteFinal: async (storybookConfig, { configType }) => {
+  viteFinal: async (storybookConfig) => {
     return mergeConfig(storybookConfig, {
       // アセットをすべて相対パスにする
       // base: '/storybook/',
@@ -38,4 +38,4 @@ const config = {
   },
 };
 
-module.exports = config;
+export default config;
