@@ -1,299 +1,57 @@
-import Text from "../components/Text/Text";
-import {convert_classWeight, convert_classSize, convert_classTextColor, convert_classWhiteSpace} from "../components/Text/convertClass.js"
+import React from "react";
+import { Text } from "../components/Text/Text.jsx";
 
-const meta = {
-  title: "Components/Text",
+const col = { display: "flex", flexDirection: "column", gap: "16px", maxWidth: 640 };
+
+export default {
+  title: "Components/Typography/Text",
   component: Text,
-  parameters: {
-    docs: {
-      source: { type: "dynamic" }
-    }
-  },
   tags: ["autodocs"],
-  argTypes: {
-    sentence: {
-      control: "text",
-      description: "テキスト",
-      type: { summary: "string" },
-    },
-    weight: {
-      control: { type: 'select' },
-      options: ['100', '200', '300', '400', '500', "600", "700", "800", "900"],
-      description: "フォントの太さ",
-    },
-    size: {
-      control: "radio",
-      options: ["XS","S","M","L","XL"],
-      description: "フォントの大きさ",
-    },
-    color: {
-      control: "radio",
-      options: ["black","white","gray"],
-      description: "フォントの色",
-    },
-    tag: {
-      control: { type: 'select' },
-      options: ['p', 'h1', 'h2', 'h3', 'h4'],
-      description: "テキストのHTMLタグ",
-    },
-    whiteSpace: {
-      control: "radio",
-      options: ["normal","nowrap","pre-line","pre","pre-wrap"],
-      description: "改行やスペース、タブの扱いを指定する",
-    },
-  },
-}
-export default meta;
-
-const Template = (args) => <Text {...args}/>
-export const Primary = Template.bind({});
-Primary.args = {
-  sentence: "つまりは私どもも天の川の水のなかから四方を見ると、そこらいちめんに、夢のように川上へのぼるらしいのでした。",
-  weight: "400",
-  size:"M",
-  color:"black",
-  tag:"p",
-  whiteSpace:"normal"
-}
-Primary.parameters = {
-  docs: {
-    source: {
-      language: "html",
-      type: "dynamic", 
-      transform: (_src, ctx) => {
-        const {sentence,weight,size,color,tag,whiteSpace} = ctx.args;
-        const classWeight = convert_classWeight(weight);
-        const classSize = convert_classSize(size);
-        const classTextColor = convert_classTextColor(color);
-        const classWhiteSpace = convert_classWhiteSpace(whiteSpace);
-
-        const HTML = 
-          tag === "p" ? `<p class="${classWeight} ${classSize} ${classTextColor} ${classWhiteSpace}">${sentence}</p>` :
-          tag === "h1" ? `<h1 class="${classWeight} ${classSize} ${classTextColor} ${classWhiteSpace}">${sentence}</h1>` :
-          tag === "h2" ? `<h2 class="${classWeight} ${classSize} ${classTextColor} ${classWhiteSpace}">${sentence}</h2>` :
-          tag === "h3" ? `<h3 class="${classWeight} ${classSize} ${classTextColor} ${classWhiteSpace}">${sentence}</h3>` :
-          `<h4 class="${classWeight} ${classSize} ${classTextColor} ${classWhiteSpace}">${sentence}</h4>`; 
-
-        return `${HTML}`
-      },
-    },
-  },
-}
-
-export const Weight = {
-  render: (args) => (
-    <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-      <Text {...args} />
-      <Text sentence={args.sentence} weight="200" size="M" color="black" tag="p" whiteSpace="normal"/>
-      <Text sentence={args.sentence} weight="300" size="M" color="black" tag="p" whiteSpace="normal"/>
-      <Text sentence={args.sentence} weight="400" size="M" color="black" tag="p" whiteSpace="normal"/>
-      <Text sentence={args.sentence} weight="500" size="M" color="black" tag="p" whiteSpace="normal"/>
-      <Text sentence={args.sentence} weight="600" size="M" color="black" tag="p" whiteSpace="normal"/>
-      <Text sentence={args.sentence} weight="700" size="M" color="black" tag="p" whiteSpace="normal"/>
-      <Text sentence={args.sentence} weight="800" size="M" color="black" tag="p" whiteSpace="normal"/>
-      <Text sentence={args.sentence} weight="900" size="M" color="black" tag="p" whiteSpace="normal"/>
-
-    </div>
-  ),
-  args: {
-    sentence: "つまりは私どもも天の川の水のなかから四方を見ると、そこらいちめんに、夢のように川上へのぼるらしいのでした。",
-    size: "M",
-    color: "black",
-    tag: "p",
-    whiteSpace:"normal"
-  },
+  args: { children: "柔らかい土台に、はっきりした主役。" },
   parameters: {
     docs: {
-      source: {
-        language: "html",
-        type: "dynamic",
-        transform: (_src, ctx) => {
-          const { sentence,size,color,whiteSpace,weight } = ctx.args;
-          const classWeight = convert_classWeight(weight);
-          const classSize = convert_classSize(size);
-          const classTextColor = convert_classTextColor(color);
-          const classWhiteSpace = convert_classWhiteSpace(whiteSpace);
-
-          return `
-            <p class="weight_100 ${classSize} ${classTextColor} ${classWhiteSpace}">${sentence}</p>
-            <p class="weight_200 ${classSize} ${classTextColor} ${classWhiteSpace}">${sentence}</p>
-            <p class="weight_300 ${classSize} ${classTextColor} ${classWhiteSpace}">${sentence}</p>
-            <p class="weight_400 ${classSize} ${classTextColor} ${classWhiteSpace}">${sentence}</p>
-            <p class="weight_500 ${classSize} ${classTextColor} ${classWhiteSpace}">${sentence}</p>
-            <p class="weight_600 ${classSize} ${classTextColor} ${classWhiteSpace}">${sentence}</p>
-            <p class="weight_700 ${classSize} ${classTextColor} ${classWhiteSpace}">${sentence}</p>
-            <p class="weight_800 ${classSize} ${classTextColor} ${classWhiteSpace}">${sentence}</p>
-            <p class="weight_900 ${classSize} ${classTextColor} ${classWhiteSpace}">${sentence}</p>
-          `.trim();
-        },
+      description: {
+        component:
+          "すべての文字はこの部品を通します。variant が大きさと太さを決め、as がHTMLタグを決めるので、見た目と見出し順序を別々に保てます。",
       },
     },
   },
-}
+};
 
-export const Size = {
-  render: (args) => (
-    <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-      <Text {...args} />
-      <Text sentence={args.sentence} weight="400" size="S" color="black" tag="p" whiteSpace="normal"/>
-      <Text sentence={args.sentence} weight="400" size="M" color="black" tag="p" whiteSpace="normal"/>
-      <Text sentence={args.sentence} weight="400" size="L" color="black" tag="p" whiteSpace="normal"/>
-      <Text sentence={args.sentence} weight="400" size="XL" color="black" tag="p" whiteSpace="normal"/>
+export const Variants = {
+  render: () => (
+    <div style={col}>
+      <Text variant="display">Display</Text>
+      <Text variant="heading1">Heading 1</Text>
+      <Text variant="heading2">Heading 2</Text>
+      <Text variant="heading3">Heading 3</Text>
+      <Text variant="body">Body。本文は行間1.8で、長文でも読みやすくします。</Text>
+      <Text variant="body-sm">Body small。補足や一覧の説明に使います。</Text>
+      <Text variant="label">LABEL</Text>
+      <Text variant="caption">Caption。日付や注釈に使います。</Text>
     </div>
   ),
-  args: {
-    sentence: "つまりは私どもも天の川の水のなかから四方を見ると、そこらいちめんに、夢のように川上へのぼるらしいのでした。",
-    weight: "400",
-    size: "XS",
-    color: "black",
-    tag: "p",
-    whiteSpace:"normal"
-  },
-  parameters: {
-    docs: {
-      source: {
-        language: "html",
-        type: "dynamic",
-        transform: (_src, ctx) => {
-          const { sentence,weight,size,color,whiteSpace } = ctx.args;
-          const classWeight = convert_classWeight(weight);
-          const classSize = convert_classSize(size);
-          const classTextColor = convert_classTextColor(color);
-          const classWhiteSpace = convert_classWhiteSpace(whiteSpace);
-
-          return `
-            <p class="${classWeight} ${classSize} ${classTextColor} ${classWhiteSpace}">${sentence}</p>
-            <p class="${classWeight} size_s ${classTextColor} ${classWhiteSpace}">${sentence}</p>
-            <p class="${classWeight} size_m ${classTextColor} ${classWhiteSpace}">${sentence}</p>
-            <p class="${classWeight} size_l ${classTextColor} ${classWhiteSpace}">${sentence}</p>
-            <p class="${classWeight} size_xl ${classTextColor} ${classWhiteSpace}">${sentence}</p>
-          `.trim();
-        },
-      },
-    },
-  },
-}
-
-export const Color = {
-  render: (args) => (
-    <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-      <Text {...args} />
-      <Text sentence={args.sentence} weight="400" size="M" color="gray" tag="p" whiteSpace="normal"/>
-      <Text sentence={args.sentence} weight="400" size="M" color="white" tag="p" whiteSpace="normal"/>
+};
+export const Tones = {
+  render: () => (
+    <div style={col}>
+      <Text tone="primary">primary</Text>
+      <Text tone="secondary">secondary</Text>
+      <Text tone="accent">accent</Text>
+      <Text tone="danger">danger</Text>
     </div>
   ),
-  args: {
-    sentence: "つまりは私どもも天の川の水のなかから四方を見ると、そこらいちめんに、夢のように川上へのぼるらしいのでした。",
-    weight: "400",
-    size: "M",
-    tag: "p",
-    whiteSpace:"normal"
-  },
-  parameters: {
-    docs: {
-      source: {
-        language: "html",
-        type: "dynamic",
-        transform: (_src, ctx) => {
-          const { sentence,weight,size,color,whiteSpace } = ctx.args;
-          const classWeight = convert_classWeight(weight);
-          const classSize = convert_classSize(size);
-          const classTextColor = convert_classTextColor(color);
-          const classWhiteSpace = convert_classWhiteSpace(whiteSpace);
-
-          return `
-            <p class="${classWeight} ${classSize} ${classTextColor}${classWhiteSpace}">${sentence}</p>
-            <p class="${classWeight} ${classSize} textColor_gray ${classWhiteSpace}">${sentence}</p>
-            <p class="${classWeight} ${classSize} textColor_white ${classWhiteSpace}">${sentence}</p>
-          `.trim();
-        },
-      },
-    },
-  },
-}
-
-export const Tag = {
-  render: (args) => (
-    <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-      <Text {...args} />
-      <Text sentence={args.sentence} weight="400" size="M" color="black" tag="h2" whiteSpace="normal"/>
-      <Text sentence={args.sentence} weight="400" size="M" color="black" tag="h3" whiteSpace="normal"/>
-      <Text sentence={args.sentence} weight="400" size="M" color="black" tag="h4" whiteSpace="normal"/>
-      <Text sentence={args.sentence} weight="400" size="M" color="black" tag="p" whiteSpace="normal"/>
+};
+export const Article = {
+  render: () => (
+    <div style={col}>
+      <Text variant="label" tone="accent">FRONTEND</Text>
+      <Text variant="heading1">デザインシステムを作り直す</Text>
+      <Text variant="caption" tone="secondary">2026年12月21日</Text>
+      <Text variant="body">
+        トークンを原始値・意味・テーマの3層に分け、部品は意味の層だけを参照します。
+        テーマを切り替えても、部品の使い方は変わりません。
+      </Text>
     </div>
   ),
-  args: {
-    sentence: "つまりは私どもも天の川の水のなかから四方を見ると、そこらいちめんに、夢のように川上へのぼるらしいのでした。",
-    weight: "400",
-    size: "M",
-    color: "black",
-    whiteSpace:"normal",
-    tag: "h1"
-  },
-  parameters: {
-    docs: {
-      source: {
-        language: "html",
-        type: "dynamic",
-        transform: (_src, ctx) => {
-          const { sentence,weight,size,color,whiteSpace } = ctx.args;
-          const classWeight = convert_classWeight(weight);
-          const classSize = convert_classSize(size);
-          const classTextColor = convert_classTextColor(color);
-          const classWhiteSpace = convert_classWhiteSpace(whiteSpace);
-
-          return `
-            <h1 class="${classWeight} ${classSize} ${classTextColor} ${classWhiteSpace}">${sentence}</h1>
-            <h2 class="${classWeight} ${classSize} ${classTextColor} ${classWhiteSpace}">${sentence}</h2>
-            <h3 class="${classWeight} ${classSize} ${classTextColor} ${classWhiteSpace}">${sentence}</h3>
-            <h4 class="${classWeight} ${classSize} ${classTextColor} ${classWhiteSpace}">${sentence}</h4>
-            <p class="${classWeight} ${classSize} ${classTextColor} ${classWhiteSpace}">${sentence}</p>
-          `.trim();
-        },
-      },
-    },
-  },
-}
-
-export const WhiteSpace = {
-  render: (args) => (
-    <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-      <Text {...args} />
-      <Text sentence={args.sentence} weight="400" size="M" color="black" tag="p" whiteSpace="nowrap"/>
-      <Text sentence={args.sentence} weight="400" size="M" color="black" tag="p" whiteSpace="pre-line"/>
-      <Text sentence={args.sentence} weight="400" size="M" color="black" tag="p" whiteSpace="pre"/>
-      <Text sentence={args.sentence} weight="400" size="M" color="black" tag="p" whiteSpace="pre-wrap"/>
-    </div>
-  ),
-  args: {
-    sentence: "つまりは私どもも天の川の水のなかから四方を見ると、そこらいちめんに、夢のように川上へのぼるらしいのでした。",
-    weight: "400",
-    size: "M",
-    color: "black",
-    whiteSpace:"normal",
-    tag: "p"
-  },
-  parameters: {
-    docs: {
-      source: {
-        language: "html",
-        type: "dynamic",
-        transform: (_src, ctx) => {
-          const { sentence,weight,size,color,whiteSpace } = ctx.args;
-          const classWeight = convert_classWeight(weight);
-          const classSize = convert_classSize(size);
-          const classTextColor = convert_classTextColor(color);
-          const classWhiteSpace = convert_classWhiteSpace(whiteSpace);
-
-          return `
-            <p class="${classWeight} ${classSize} ${classTextColor} ${classWhiteSpace}">${sentence}</p>
-            <p class="${classWeight} ${classSize} ${classTextColor} whiteSpace_nowrap">${sentence}</p>
-            <p class="${classWeight} ${classSize} ${classTextColor} whiteSpace_preLine">${sentence}</p>
-            <p class="${classWeight} ${classSize} ${classTextColor} whiteSpace_pre">${sentence}</p>
-            <p class="${classWeight} ${classSize} ${classTextColor} whiteSpace_preWrap">${sentence}</p>
-          `.trim();
-        },
-      },
-    },
-  },
-}
+};

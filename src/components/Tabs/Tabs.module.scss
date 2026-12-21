@@ -1,0 +1,95 @@
+.tabs {
+    font-family: var(--zds-font-family-base);
+}
+
+.tablist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--zds-space-1);
+}
+
+.tab {
+    border: none;
+    background: transparent;
+    color: var(--zds-color-text-secondary);
+    font-family: inherit;
+    font-size: var(--zds-font-size-body-sm);
+    font-weight: var(--zds-font-weight-bold);
+    line-height: var(--zds-line-height-tight);
+    cursor: pointer;
+    transition:
+        color var(--zds-duration-fast) var(--zds-easing-standard),
+        background-color var(--zds-duration-fast) var(--zds-easing-standard),
+        border-color var(--zds-duration-fast) var(--zds-easing-standard);
+
+    &:focus-visible {
+        outline: 2px solid var(--zds-color-focus);
+        outline-offset: 2px;
+    }
+
+    &:disabled {
+        color: var(--zds-color-text-disabled);
+        cursor: not-allowed;
+    }
+}
+
+.line {
+    border-bottom: 1px solid var(--zds-color-border);
+
+    .tab {
+        padding: var(--zds-space-3) var(--zds-space-4);
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+        border-radius: var(--zds-radius-sm) var(--zds-radius-sm) 0 0;
+
+        @media (hover: hover) {
+            &:hover:not(:disabled) {
+                color: var(--zds-color-text-primary);
+                background: var(--zds-color-surface-soft);
+            }
+        }
+
+        &.selected {
+            color: var(--zds-color-accent);
+            border-bottom-color: var(--zds-color-accent);
+        }
+    }
+}
+
+.pill {
+    padding: var(--zds-space-1);
+    border-radius: var(--zds-radius-full);
+    background: var(--zds-color-surface-soft);
+    width: fit-content;
+    max-width: 100%;
+
+    .tab {
+        padding: var(--zds-space-2) var(--zds-space-4);
+        border-radius: var(--zds-radius-full);
+
+        @media (hover: hover) {
+            &:hover:not(:disabled) {
+                color: var(--zds-color-text-primary);
+            }
+        }
+
+        &.selected {
+            background: var(--zds-color-action-primary);
+            color: var(--zds-color-on-action-primary);
+            box-shadow: var(--zds-shadow-card);
+        }
+    }
+}
+
+.panel {
+    padding: var(--zds-space-4) 0;
+    color: var(--zds-color-text-primary);
+    font-size: var(--zds-font-size-body);
+    line-height: var(--zds-line-height-relaxed);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tab {
+        transition: none;
+    }
+}
