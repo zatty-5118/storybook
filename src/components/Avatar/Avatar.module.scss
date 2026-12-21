@@ -1,0 +1,74 @@
+.wrapper {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    font-family: var(--zds-font-family-base);
+}
+
+.avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    object-fit: cover;
+    background: var(--zds-color-accent-soft);
+    color: var(--zds-color-accent);
+    font-weight: var(--zds-font-weight-bold);
+    line-height: 1;
+    user-select: none;
+}
+
+.sm {
+    width: 32px;
+    height: 32px;
+    font-size: var(--zds-font-size-caption);
+}
+
+.md {
+    width: 44px;
+    height: 44px;
+    font-size: var(--zds-font-size-body-sm);
+}
+
+.lg {
+    width: 64px;
+    height: 64px;
+    font-size: var(--zds-font-size-heading-sm);
+}
+
+.xl {
+    width: 96px;
+    height: 96px;
+    font-size: var(--zds-font-size-heading-md);
+}
+
+.circle {
+    border-radius: 50%;
+}
+
+.rounded {
+    border-radius: var(--zds-radius-card);
+}
+
+.status {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 25%;
+    height: 25%;
+    min-width: 10px;
+    min-height: 10px;
+    border: 2px solid var(--zds-color-surface);
+    border-radius: 50%;
+}
+
+.online {
+    background: var(--zds-color-success);
+}
+
+.away {
+    background: var(--zds-color-warning);
+}
+
+.offline {
+    background: var(--zds-color-text-disabled);
+}

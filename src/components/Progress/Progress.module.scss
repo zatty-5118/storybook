@@ -1,0 +1,90 @@
+.root {
+    display: flex;
+    flex-direction: column;
+    gap: var(--zds-space-2);
+    font-family: var(--zds-font-family-base);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--zds-space-4);
+}
+
+.label {
+    color: var(--zds-color-text-primary);
+    font-size: var(--zds-font-size-body-sm);
+    font-weight: var(--zds-font-weight-medium);
+}
+
+.value {
+    color: var(--zds-color-text-secondary);
+    font-size: var(--zds-font-size-body-sm);
+    font-variant-numeric: tabular-nums;
+}
+
+.track {
+    overflow: hidden;
+    border-radius: var(--zds-radius-full);
+    background: var(--zds-color-surface-soft);
+}
+
+.sm {
+    height: 6px;
+}
+
+.md {
+    height: 10px;
+}
+
+.lg {
+    height: 16px;
+}
+
+.bar {
+    height: 100%;
+    border-radius: inherit;
+    transition: width var(--zds-duration-slow) var(--zds-easing-standard);
+}
+
+.accent {
+    background: var(--zds-color-action-primary);
+}
+
+.success {
+    background: var(--zds-color-success);
+}
+
+.warning {
+    background: var(--zds-color-warning);
+}
+
+.danger {
+    background: var(--zds-color-action-danger);
+}
+
+.indeterminate {
+    width: 40%;
+    animation: zds-progress-slide 1.4s ease-in-out infinite;
+}
+
+@keyframes zds-progress-slide {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(250%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bar {
+        transition: none;
+    }
+
+    .indeterminate {
+        animation-duration: 2.8s;
+    }
+}
