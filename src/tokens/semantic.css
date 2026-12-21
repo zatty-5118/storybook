@@ -27,6 +27,9 @@
   --zds-color-warning: var(--zds-amber-900);
   --zds-color-warning-soft: var(--zds-amber-50);
   --zds-color-danger: var(--zds-red-700);
+  --zds-color-action-danger: var(--zds-red-700);
+  --zds-color-action-danger-hover: var(--zds-red-800);
+  --zds-color-on-action-danger: var(--zds-white);
   --zds-color-danger-soft: var(--zds-red-50);
   --zds-color-info: var(--zds-blue-700);
   --zds-color-info-soft: var(--zds-blue-50);
@@ -67,6 +70,9 @@
   --zds-color-warning: var(--zds-amber-300);
   --zds-color-warning-soft: var(--zds-amber-950);
   --zds-color-danger: var(--zds-red-300);
+  --zds-color-action-danger: var(--zds-red-400);
+  --zds-color-action-danger-hover: var(--zds-red-300);
+  --zds-color-on-action-danger: var(--zds-neutral-950);
   --zds-color-danger-soft: var(--zds-red-950);
   --zds-color-info: var(--zds-blue-300);
   --zds-color-info-soft: var(--zds-blue-950);

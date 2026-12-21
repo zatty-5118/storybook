@@ -1,203 +1,144 @@
-import React from "react"
-import { Button } from "../components/Button/Button"
-import {convert_classVariant, convert_classIcon, convert_classBoxShadow} from "../components/Button/convertClass.js";
+import React from "react";
+import { expect, fn, userEvent, within } from "storybook/test";
+import { Button } from "../components/Button/Button.jsx";
+
+const ArrowIcon = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M5 12h14" />
+    <path d="m13 6 6 6-6 6" />
+  </svg>
+);
+
+const ExternalIcon = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M14 4h6v6" />
+    <path d="M20 4 11 13" />
+    <path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5" />
+  </svg>
+);
+
+const row = { display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "center" };
 
 const meta = {
-  title: "Components/Button",
+  title: "Components/Actions/Button",
   component: Button,
-  parameters: {
-    docs: {
-      source: { type: "dynamic" }
-    }
-  },
   tags: ["autodocs"],
+  args: {
+    children: "詳しくはこちら",
+    variant: "primary",
+    size: "md",
+    loading: false,
+    disabled: false,
+    fullWidth: false,
+    onClick: fn(),
+  },
   argTypes: {
-    label: {
-      control: "text",
-      description: "ボタンに表示されるテキスト",
-      type: { summary: "string" },
-    },
     variant: {
       control: "radio",
-      options: ["portfolio","blog","storybook"],
-      description: "ボタンのスタイル",
-      type: { summary: "string" },
+      options: ["primary", "secondary", "outline", "ghost", "danger"],
+      description: "強調の強さ。色そのものはテーマが決めます。",
     },
-    icon: {
-      control: "boolean",
-      description: "アイコンの有無",
-      type: { summary: "boolean" },
-      defaultValue: false,
+    size: {
+      control: "radio",
+      options: ["sm", "md", "lg"],
+      description: "sm 36px / md 44px / lg 52px。mdがタップ領域の基準です。",
     },
-    boxShadow: {
-      control: "boolean",
-      description: "box-shadowの有無",
-      type: { summary: "boolean" },
-      defaultValue: false,
-    },
-    disabled: {
-      control: "boolean",
-      description: "ボタンの活性 / 非活性",
-      type: { summary: "boolean" },
-      defaultValue: false,
+    leftIcon: { control: false, description: "左側のアイコン" },
+    rightIcon: { control: false, description: "右側のアイコン" },
+    loading: { control: "boolean", description: "スピナーを出して操作を止めます。幅は変わりません。" },
+    disabled: { control: "boolean", description: "無効化します。" },
+    fullWidth: { control: "boolean", description: "横いっぱいに広げます。" },
+    href: { control: "text", description: "指定するとリンクとして描画します。" },
+  },
+  parameters: {
+    docs: {
+      description: {
+        component: [
+          "その場で最も重要な行動に `primary` を1つだけ使います。",
+          "補助的な行動は `secondary` / `outline`、控えめな行動は `ghost`、取り消せない操作は `danger` です。",
+          "色・角丸・影・フォントはテーマが決めるため、ツールバーのテーマ切替で見た目が変わります。",
+          "Do: 動詞で書く（例: 保存する）。Don't: 同じ画面に primary を並べない、ラベルを長くしすぎない。",
+        ].join("\n\n"),
+      },
     },
   },
-}
+};
+
 export default meta;
 
-const Template = (args) => <Button {...args}/>
-
-export const Primary = Template.bind({})
-Primary.args = {
-  label: "詳しくはこちら",
-  variant: "portfolio",
-  icon: true,
-  boxShadow: true,
-  disabled: false,
-}
-Primary.parameters = {
-  docs: {
-    source: {
-      language: "html",
-      type: "dynamic", 
-      transform: (_src, ctx) => {
-        const {label, variant, icon, boxShadow, disabled} = ctx.args
-        const classVariant = convert_classVariant(disabled,variant);
-        const classIcon = convert_classIcon(icon)
-        const classBoxShadow = convert_classBoxShadow(boxShadow)
-        return `<button class="${classVariant} ${classIcon} ${classBoxShadow}">${label}</button>`
-      },
-    },
+export const Primary = {
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "詳しくはこちら" }));
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
   },
-}
+};
 
-export const Variant = {
+export const Variants = {
   render: (args) => (
-    <div style={{ display: "flex", gap: "1rem" }}>
-      <Button {...args} label={args.label} />
-      <Button label={args.label} variant="blog" icon="true" boxShadow="true" />
-      <Button label={args.label} variant="storybook" icon="true" boxShadow="true" />
+    <div style={row}>
+      <Button {...args} variant="primary">primary</Button>
+      <Button {...args} variant="secondary">secondary</Button>
+      <Button {...args} variant="outline">outline</Button>
+      <Button {...args} variant="ghost">ghost</Button>
+      <Button {...args} variant="danger">danger</Button>
     </div>
   ),
-  args: {
-    label: "詳細はこちら",
-    variant: "portfolio",
-    icon: true,
-    boxShadow: true,
-    disabled: false,
-  },
-  parameters: {
-    docs: {
-      source: {
-        language: "html",
-        type: "dynamic",
-        transform: (_src, ctx) => {
-          const {label, icon, boxShadow,variant} = ctx.args
-          const classIcon = convert_classIcon(icon)
-          const classBoxShadow = convert_classBoxShadow(boxShadow)
-          return `
-            <button class="portfolio ${classIcon} ${classBoxShadow}">${label}</button>
-            <button class="blog ${classIcon} ${classBoxShadow}">${label}</button>
-            <button class="stroybook ${classIcon} ${classBoxShadow}">${label}</button>
-          `.trim();
-        },
-      },
-    },
-  },
-}
+};
 
-export const Icon = {
+export const Sizes = {
   render: (args) => (
-    <div style={{ display: "flex", gap: "1rem" }}>
-      <Button {...args} label={args.label} />
+    <div style={row}>
+      <Button {...args} size="sm">small</Button>
+      <Button {...args} size="md">medium</Button>
+      <Button {...args} size="lg">large</Button>
     </div>
   ),
-  args: {
-    label: "詳細はこちら",
-    variant: "portfolio",
-    icon: false,
-    boxShadow: true,
-    disabled: false,
-  },
-  parameters: {
-    docs: {
-      source: {
-        language: "html",
-        type: "dynamic",
-        transform: (_src, ctx) => {
-          const {label, variant, icon, boxShadow, disabled} = ctx.args
-          const classVariant = convert_classVariant(disabled,variant);
-          const classIcon = convert_classIcon(icon)
-          const classBoxShadow = convert_classBoxShadow(boxShadow)
-          return `
-            <button class="${classVariant} ${classIcon} ${classBoxShadow}">${label}</button>
-          `.trim();
-        },
-      },
-    },
-  },
-}
+};
 
-export const BoxShadow = {
+export const WithIcon = {
   render: (args) => (
-    <div style={{ display: "flex", gap: "1rem" }}>
-      <Button {...args} label={args.label} />
+    <div style={row}>
+      <Button {...args} rightIcon={ArrowIcon}>次へ進む</Button>
+      <Button {...args} variant="outline" leftIcon={ExternalIcon}>外部サイト</Button>
     </div>
   ),
-  args: {
-    label: "詳細はこちら",
-    variant: "portfolio",
-    icon: true,
-    boxShadow: false,
-    disabled: false,
-  },
-  parameters: {
-    docs: {
-      source: {
-        language: "html",
-        type: "dynamic",
-        transform: (_src, ctx) => {
-          const {label, variant, icon, boxShadow, disabled} = ctx.args
-          const classVariant = convert_classVariant(disabled,variant);
-          const classIcon = convert_classIcon(icon)
-          const classBoxShadow = convert_classBoxShadow(boxShadow)
-          return `
-            <button class="${classVariant} ${classIcon} ${classBoxShadow}">${label}</button>
-          `.trim();
-        },
-      },
-    },
-  },
-}
+};
+
+export const Loading = {
+  args: { loading: true, children: "送信中" },
+};
 
 export const Disabled = {
   render: (args) => (
-    <div style={{ display: "flex", gap: "1rem" }}>
-      <Button {...args} label={args.label} />
+    <div style={row}>
+      <Button {...args} disabled>primary</Button>
+      <Button {...args} variant="outline" disabled>outline</Button>
+      <Button {...args} variant="ghost" disabled>ghost</Button>
     </div>
   ),
-  args: {
-    label: "詳細はこちら",
-    variant: "portfolio",
-    icon: true,
-    boxShadow: true,
-    disabled: true,
-  },
-  parameters: {
-    docs: {
-      source: {
-        language: "html",
-        type: "dynamic",
-        transform: (_src, ctx) => {
-          const {label, variant, icon, boxShadow, disabled} = ctx.args
-          const classVariant = convert_classVariant(disabled,variant);
-          const classIcon = convert_classIcon(icon)
-          const classBoxShadow = convert_classBoxShadow(boxShadow)
-          return `
-            <button class="${classVariant} ${classIcon} ${classBoxShadow}">${label}</button>
-          `.trim();
-        },
-      },
-    },
-  },
-}
+};
+
+export const AsLink = {
+  render: (args) => (
+    <div style={row}>
+      <Button {...args} href="https://zatty-5118.github.io/portfolio/" rightIcon={ExternalIcon}>
+        ポートフォリオへ
+      </Button>
+      <Button {...args} variant="outline" href="https://zatty-5118.github.io/blog/">
+        ブログへ
+      </Button>
+    </div>
+  ),
+};
+
+export const LongLabel = {
+  args: { children: "とても長いラベルが入った場合の表示確認用ボタンです" },
+};
+
+export const FullWidth = {
+  args: { fullWidth: true },
+  decorators: [
+    (storyFn) => <div style={{ maxWidth: 420 }}>{storyFn()}</div>,
+  ],
+};
