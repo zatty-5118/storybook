@@ -11,14 +11,17 @@ zatty Design Systemは、Figmaとコードで同じ名前・同じトークン�
 
 ## 管理の仕組み
 
-| Figma | コード | 役割 |
-| --- | --- | --- |
-| Variables `color/action-primary` | `--zds-color-action-primary` | 意味の色。部品はこの層だけ参照 |
-| Variables `radius/field` = 4 | `--zds-radius-field: 4px` | フォーム部品の角丸（全テーマ共通） |
-| Text Styles `ZDS/Heading MD` | `--zds-font-size-heading-md` | 文字の階段 |
-| Effect Styles `ZDS/Shadow Raised` | `--zds-shadow-raised` | 影の段階 |
-| Component / Variant Set | Reactコンポーネント + props | variant・size・stateの対応 |
-| コンポーネント説明文 | Storybookドキュメント | 用途とリンクの相互参照 |
+<table style={{ borderCollapse: "collapse", width: "100%", fontSize: 14 }}>
+<thead><tr><th style={{ padding: "8px 12px", textAlign: "left" }}>Figma</th><th style={{ padding: "8px 12px", textAlign: "left" }}>コード</th><th style={{ padding: "8px 12px", textAlign: "left" }}>役割</th></tr></thead>
+<tbody>
+<tr><td style={{ padding: "8px 12px" }}>Variables `color/action-primary`</td><td style={{ padding: "8px 12px" }}>`--zds-color-action-primary`</td><td style={{ padding: "8px 12px" }}>意味の色。部品はこの層だけ参照</td></tr>
+<tr><td style={{ padding: "8px 12px" }}>Variables `radius/field` = 4</td><td style={{ padding: "8px 12px" }}>`--zds-radius-field: 4px`</td><td style={{ padding: "8px 12px" }}>フォーム部品の角丸（全テーマ共通）</td></tr>
+<tr><td style={{ padding: "8px 12px" }}>Text Styles `ZDS/Heading MD`</td><td style={{ padding: "8px 12px" }}>`--zds-font-size-heading-md`</td><td style={{ padding: "8px 12px" }}>文字の階段</td></tr>
+<tr><td style={{ padding: "8px 12px" }}>Effect Styles `ZDS/Shadow Raised`</td><td style={{ padding: "8px 12px" }}>`--zds-shadow-raised`</td><td style={{ padding: "8px 12px" }}>影の段階</td></tr>
+<tr><td style={{ padding: "8px 12px" }}>Component / Variant Set</td><td style={{ padding: "8px 12px" }}>Reactコンポーネント + props</td><td style={{ padding: "8px 12px" }}>variant・size・stateの対応</td></tr>
+<tr><td style={{ padding: "8px 12px" }}>コンポーネント説明文</td><td style={{ padding: "8px 12px" }}>Storybookドキュメント</td><td style={{ padding: "8px 12px" }}>用途とリンクの相互参照</td></tr>
+</tbody>
+</table>
 
 変更の流れは **Figmaで決める → トークンへ反映 → 部品へ反映 → Storybookで確認** です。
 逆にコード側で決めた仕様（例：フォーム角丸4px）は、Figmaの変数へ戻して揃えます。
