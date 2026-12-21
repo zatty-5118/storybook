@@ -7,7 +7,7 @@ export default {
   tags: ["autodocs"],
   args: { placeholder: "内容を入力してください", "aria-label": "メッセージ" },
   parameters: {
-    docs: { description: { component: "複数行の入力欄です。縦方向だけリサイズできます。" } },
+    docs: { description: { component: "複数行の入力欄です。縦方向だけリサイズできます。 [Figmaで見る](https://www.figma.com/design/RDrc5ZhgHVl8TnO6Q6fnXs/zatty-Design-System?node-id=2-257)" } },
   },
 };
 

@@ -14,7 +14,7 @@ export default {
     docs: {
       description: {
         component:
-          "ラベル・説明・エラーと入力欄を1組にします。idとaria-describedby、aria-invalidは子へ自動で渡ります。",
+          "ラベル・説明・エラーと入力欄を1組にします。idとaria-describedby、aria-invalidは子へ自動で渡ります。 [Figmaで見る](https://www.figma.com/design/RDrc5ZhgHVl8TnO6Q6fnXs/zatty-Design-System?node-id=2-227)",
       },
     },
   },

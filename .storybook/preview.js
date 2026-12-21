@@ -72,7 +72,7 @@ const preview = {
     },
     options: {
       storySort: {
-        order: ["Introduction", "Foundations", "Components", "Patterns"],
+        order: ["Introduction", "Design", "Foundations", "Components", "Patterns"],
       },
     },
     a11y: {

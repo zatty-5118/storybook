@@ -15,7 +15,7 @@ export default {
   tags: ["autodocs"],
   args: { options, placeholder: "カテゴリを選択", "aria-label": "カテゴリ", defaultValue: "" },
   parameters: {
-    docs: { description: { component: "ネイティブのselectを使います。選択肢が5つ以下ならRadioも検討してください。" } },
+    docs: { description: { component: "ネイティブのselectを使います。選択肢が5つ以下ならRadioも検討してください。 [Figmaで見る](https://www.figma.com/design/RDrc5ZhgHVl8TnO6Q6fnXs/zatty-Design-System?node-id=2-268)" } },
   },
 };
 

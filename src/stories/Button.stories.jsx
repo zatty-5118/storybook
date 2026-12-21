@@ -58,6 +58,7 @@ const meta = {
           "補助的な行動は `secondary` / `outline`、控えめな行動は `ghost`、取り消せない操作は `danger` です。",
           "色・角丸・影・フォントはテーマが決めるため、ツールバーのテーマ切替で見た目が変わります。",
           "Do: 動詞で書く（例: 保存する）。Don't: 同じ画面に primary を並べない、ラベルを長くしすぎない。",
+        "[Figmaで見る](https://www.figma.com/design/RDrc5ZhgHVl8TnO6Q6fnXs/zatty-Design-System?node-id=2-165)",
         ].join("\n\n"),
       },
     },

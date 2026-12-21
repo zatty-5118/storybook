@@ -12,7 +12,7 @@ export default {
     docs: {
       description: {
         component:
-          "文中や一覧の移動に使います。画面で最も重要な行動は Button を使ってください。external で新しいタブ＋アイコンになります。",
+          "文中や一覧の移動に使います。画面で最も重要な行動は Button を使ってください。external で新しいタブ＋アイコンになります。 [Figmaで見る](https://www.figma.com/design/RDrc5ZhgHVl8TnO6Q6fnXs/zatty-Design-System?node-id=2-199)",
       },
     },
   },

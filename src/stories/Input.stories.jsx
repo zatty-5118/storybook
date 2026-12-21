@@ -15,7 +15,7 @@ export default {
   tags: ["autodocs"],
   args: { placeholder: "入力してください", "aria-label": "入力" },
   parameters: {
-    docs: { description: { component: "1行の入力欄です。ラベルとエラーはFormFieldと組み合わせます。" } },
+    docs: { description: { component: "1行の入力欄です。ラベルとエラーはFormFieldと組み合わせます。 [Figmaで見る](https://www.figma.com/design/RDrc5ZhgHVl8TnO6Q6fnXs/zatty-Design-System?node-id=2-241)" } },
   },
 };
 

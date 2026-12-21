@@ -12,7 +12,7 @@ export default {
     docs: {
       description: {
         component:
-          "すべての文字はこの部品を通します。variant が大きさと太さを決め、as がHTMLタグを決めるので、見た目と見出し順序を別々に保てます。",
+          "すべての文字はこの部品を通します。variant が大きさと太さを決め、as がHTMLタグを決めるので、見た目と見出し順序を別々に保てます。 [Figmaで見る](https://www.figma.com/design/RDrc5ZhgHVl8TnO6Q6fnXs/zatty-Design-System?node-id=2-209)",
       },
     },
   },

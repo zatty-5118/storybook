@@ -8,7 +8,7 @@ export default {
   component: Radio,
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "1つだけ選ぶ選択肢です。同じnameを付けてグループにします。" } },
+    docs: { description: { component: "1つだけ選ぶ選択肢です。同じnameを付けてグループにします。 [Figmaで見る](https://www.figma.com/design/RDrc5ZhgHVl8TnO6Q6fnXs/zatty-Design-System?node-id=2-301)" } },
   },
 };
 

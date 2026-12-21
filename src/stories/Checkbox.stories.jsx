@@ -9,7 +9,7 @@ export default {
   component: Checkbox,
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "複数選択や同意に使います。送信して確定する選択はこちら、即時反映はSwitchです。" } },
+    docs: { description: { component: "複数選択や同意に使います。送信して確定する選択はこちら、即時反映はSwitchです。 [Figmaで見る](https://www.figma.com/design/RDrc5ZhgHVl8TnO6Q6fnXs/zatty-Design-System?node-id=2-280)" } },
   },
 };
 

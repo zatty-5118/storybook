@@ -9,7 +9,7 @@ export default {
   component: Switch,
   tags: ["autodocs"],
   parameters: {
-    docs: { description: { component: "即時に反映されるON/OFF設定に使います。送信して確定するものはCheckboxです。" } },
+    docs: { description: { component: "即時に反映されるON/OFF設定に使います。送信して確定するものはCheckboxです。 [Figmaで見る](https://www.figma.com/design/RDrc5ZhgHVl8TnO6Q6fnXs/zatty-Design-System?node-id=2-317)" } },
   },
 };
 

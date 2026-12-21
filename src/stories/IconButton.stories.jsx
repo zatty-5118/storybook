@@ -24,7 +24,7 @@ export default {
     docs: {
       description: {
         component:
-          "アイコンだけのボタンです。label が読み上げ名になるため必須です。意味が伝わりにくいアイコンには Tooltip を併用してください。",
+          "アイコンだけのボタンです。label が読み上げ名になるため必須です。意味が伝わりにくいアイコンには Tooltip を併用してください。 [Figmaで見る](https://www.figma.com/design/RDrc5ZhgHVl8TnO6Q6fnXs/zatty-Design-System?node-id=2-183)",
       },
     },
   },
