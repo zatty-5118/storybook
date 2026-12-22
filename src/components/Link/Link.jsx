@@ -1,14 +1,7 @@
 import React, { forwardRef } from "react";
 import PropTypes from "prop-types";
+import { Icon } from "../Icon/Icon.jsx";
 import styles from "./Link.module.scss";
-
-const ExternalIcon = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M14 4h6v6" />
-    <path d="M20 4 11 13" />
-    <path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5" />
-  </svg>
-);
 
 /**
  * zatty Design System — Link
@@ -29,7 +22,11 @@ const Link = forwardRef(function Link(
       {...rest}
     >
       <span>{children}</span>
-      {external ? <span className={styles.icon}>{ExternalIcon}</span> : null}
+      {external ? (
+        <span className={styles.icon}>
+          <Icon name="external" size={16} />
+        </span>
+      ) : null}
     </a>
   );
 });

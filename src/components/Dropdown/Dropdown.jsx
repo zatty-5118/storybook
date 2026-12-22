@@ -1,20 +1,15 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { Button } from "../Button/Button.jsx";
+import { Icon } from "../Icon/Icon.jsx";
 import styles from "./Dropdown.module.scss";
-
-const ChevronIcon = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="m6 9 6 6 6-6" />
-  </svg>
-);
 
 /**
  * zatty Design System — Dropdown
  * items: [{ id, label, icon, disabled, danger }] or { separator: true }
  * Closes on outside click and Esc. Arrow keys move through items.
  */
-function Dropdown({ label, items, onSelect, align = "left", variant = "outline" }) {
+function Dropdown({ label, items, onSelect, align = "left", variant = "secondary" }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
   const itemRefs = useRef([]);
@@ -59,7 +54,7 @@ function Dropdown({ label, items, onSelect, align = "left", variant = "outline" 
     <span ref={rootRef} className={styles.root}>
       <Button
         variant={variant}
-        rightIcon={ChevronIcon}
+        rightIcon={<Icon name="chevron-down" size={18} />}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={menuId}
@@ -117,7 +112,7 @@ Dropdown.propTypes = {
   ).isRequired,
   onSelect: PropTypes.func,
   align: PropTypes.oneOf(["left", "right"]),
-  variant: PropTypes.oneOf(["primary", "secondary", "outline", "ghost"]),
+  variant: PropTypes.oneOf(["primary", "secondary", "ghost"]),
 };
 
 export { Dropdown };

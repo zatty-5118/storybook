@@ -25,7 +25,7 @@ function WorkModal({ open, onClose, image, imageAlt = "", category, title, descr
               <Button
                 key={link.href}
                 href={link.href}
-                variant={link.primary ? "primary" : "outline"}
+                variant={link.primary ? "primary" : "secondary"}
                 target="_blank"
                 rel="noopener noreferrer"
               >

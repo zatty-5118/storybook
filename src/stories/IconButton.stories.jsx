@@ -42,7 +42,7 @@ export const Variants = {
     <div style={row}>
       <IconButton {...args} variant="primary" />
       <IconButton {...args} variant="secondary" />
-      <IconButton {...args} variant="outline" />
+      <IconButton {...args} variant="secondary" />
       <IconButton {...args} variant="ghost" />
     </div>
   ),

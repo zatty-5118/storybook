@@ -1,5 +1,6 @@
 import React, { useId, useState } from "react";
 import PropTypes from "prop-types";
+import { Icon } from "../Icon/Icon.jsx";
 import styles from "./Accordion.module.scss";
 
 /**
@@ -36,9 +37,7 @@ function Accordion({ items, allowMultiple = false, defaultOpen = [] }) {
               >
                 <span>{item.title}</span>
                 <span className={`${styles.chevron} ${open ? styles.open : ""}`} aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="m6 9 6 6 6-6" />
-                  </svg>
+                  <Icon name="chevron-down" size={20} />
                 </span>
               </button>
             </h3>

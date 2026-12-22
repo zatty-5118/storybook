@@ -1,21 +1,10 @@
 import React from "react";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { Button } from "../components/Button/Button.jsx";
+import { Icon } from "../components/Icon/Icon.jsx";
 
-const ArrowIcon = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M5 12h14" />
-    <path d="m13 6 6 6-6 6" />
-  </svg>
-);
-
-const ExternalIcon = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M14 4h6v6" />
-    <path d="M20 4 11 13" />
-    <path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5" />
-  </svg>
-);
+const ArrowIcon = <Icon name="arrow-right" size={18} />;
+const ExternalIcon = <Icon name="external" size={18} />;
 
 const row = { display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "center" };
 

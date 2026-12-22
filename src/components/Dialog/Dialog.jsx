@@ -1,13 +1,8 @@
 import React, { useEffect, useId, useRef } from "react";
 import PropTypes from "prop-types";
+import { Icon } from "../Icon/Icon.jsx";
 import { IconButton } from "../IconButton/IconButton.jsx";
 import styles from "./Dialog.module.scss";
-
-const CloseIcon = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-    <path d="M6 6l12 12M18 6L6 18" />
-  </svg>
-);
 
 /**
  * zatty Design System — Dialog
@@ -76,7 +71,7 @@ function Dialog({
             ) : null}
           </div>
           <IconButton label="閉じる" size="sm" onClick={() => onClose?.()}>
-            {CloseIcon}
+            <Icon name="close" size={16} />
           </IconButton>
         </div>
         <div className={styles.body}>{children}</div>

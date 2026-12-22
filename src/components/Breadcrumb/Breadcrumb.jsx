@@ -1,5 +1,6 @@
 import React from "react";
 import PropTypes from "prop-types";
+import { Icon } from "../Icon/Icon.jsx";
 import styles from "./Breadcrumb.module.scss";
 
 /**
@@ -16,9 +17,7 @@ function Breadcrumb({ items, ariaLabel = "パンくずリスト" }) {
             <li key={`${item.label}-${index}`} className={styles.item}>
               {index > 0 ? (
                 <span className={styles.separator} aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="m10 6 6 6-6 6" />
-                  </svg>
+                  <Icon name="chevron-right" size={14} />
                 </span>
               ) : null}
               {isLast || !item.href ? (

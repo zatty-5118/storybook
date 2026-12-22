@@ -52,10 +52,6 @@
     color: var(--zds-color-text-secondary);
     transition: transform var(--zds-duration-base) var(--zds-easing-standard);
 
-    svg {
-        width: 20px;
-        height: 20px;
-    }
 }
 
 .open {

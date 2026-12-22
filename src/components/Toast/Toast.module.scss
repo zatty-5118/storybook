@@ -72,10 +72,6 @@
     color: var(--zds-color-text-secondary);
     cursor: pointer;
 
-    svg {
-        width: 14px;
-        height: 14px;
-    }
 
     &:focus-visible {
         outline: 2px solid var(--zds-color-focus);
