@@ -16,6 +16,7 @@ export const FIGMA_COMPONENTS = [
   { name: "Checkbox", category: "Inputs", story: "components-inputs-checkbox--docs", nodeId: "2-280" },
   { name: "Radio", category: "Inputs", story: "components-inputs-radio--docs", nodeId: "2-301" },
   { name: "Switch", category: "Inputs", story: "components-inputs-switch--docs", nodeId: "2-317" },
+  { name: "Icon", category: "Display", story: "components-display-icon--docs", nodeId: null },
   { name: "Chip", category: "Display", story: "components-display-chip--docs", nodeId: null },
   { name: "Badge", category: "Display", story: "components-display-badge--docs", nodeId: null },
   { name: "Card", category: "Display", story: "components-display-card--docs", nodeId: null },

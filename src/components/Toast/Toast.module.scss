@@ -72,10 +72,6 @@
     color: var(--zds-color-text-secondary);
     cursor: pointer;
 
-    svg {
-        width: 14px;
-        height: 14px;
-    }
 
     &:focus-visible {
         outline: 2px solid var(--zds-color-focus);
@@ -109,4 +105,55 @@
 
 .toast {
     background: linear-gradient(140deg, var(--zds-color-surface-raised), color-mix(in srgb, var(--zds-color-surface-raised) 88%, var(--zds-color-accent-soft)));
+}
+
+/* App-notification style: always drops in from the top center of the screen.
+   Rendered in a portal to document.body so transformed ancestors
+   (e.g. Storybook docs canvas) cannot shift the fixed position. */
+.viewport {
+    position: fixed;
+    top: calc(var(--zds-space-4) + env(safe-area-inset-top, 0px));
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    align-items: center;
+    pointer-events: none;
+}
+
+.toast {
+    pointer-events: auto;
+}
+
+.toast {
+    width: 100%;
+    border: none;
+    border-left: none;
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--zds-color-surface-raised) 92%, transparent);
+    backdrop-filter: blur(12px) saturate(1.2);
+    box-shadow: 0 16px 40px rgb(0 0 0 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.5);
+    animation: zds-toast-pop 0.45s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+@keyframes zds-toast-pop {
+    from {
+        opacity: 0;
+        transform: translateY(-24px) scale(0.96);
+    }
+    60% {
+        opacity: 1;
+        transform: translateY(3px) scale(1.005);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toast {
+        animation: none;
+    }
 }

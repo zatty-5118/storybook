@@ -1,0 +1,89 @@
+/* Blog search: caps label, pill field, 16px input to avoid iOS zoom. */
+.searchBox {
+    font-family: var(--zds-font-family-base);
+}
+
+.label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.24em;
+    color: var(--zds-color-text-secondary);
+}
+
+.field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 18px;
+    border: 1.5px solid var(--zds-color-border);
+    border-radius: 999px;
+    background: var(--zds-color-surface);
+    transition: border-color 0.3s var(--zds-easing-standard);
+
+    &:focus-within {
+        border-color: var(--zds-color-action-primary);
+    }
+}
+
+.icon {
+    flex: none;
+    color: var(--zds-color-text-secondary);
+}
+
+.input {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    border: 0;
+    outline: none;
+    background: none;
+    color: var(--zds-color-text-primary);
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+
+    &::placeholder {
+        color: var(--zds-color-text-secondary);
+        opacity: 0.75;
+        font-size: 16px;
+    }
+
+    &::-webkit-search-cancel-button {
+        display: none;
+    }
+}
+
+.clear {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--zds-color-text-secondary);
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 2px solid var(--zds-color-focus);
+        outline-offset: 1px;
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            background: var(--zds-color-accent-soft);
+            color: var(--zds-color-text-primary);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .field {
+        transition: none;
+    }
+}

@@ -11,6 +11,7 @@ export const USAGE_GUIDE = {
   Checkbox: { use: "複数選択、または送信して確定するON/OFF。", dont: "切り替えた瞬間に反映される設定はSwitch。単一選択はRadio。", related: "Switch / Radio" },
   Radio: { use: "2〜4個の選択肢から1つ選ぶ。全部見えた状態で比べられる。", dont: "選択肢が多い場合はSelect。複数選択にはCheckbox。", related: "Select / Checkbox" },
   Switch: { use: "切り替えた瞬間に反映される設定（テーマ・通知など）。", dont: "送信ボタンで確定するフォーム項目にはCheckboxを使う。", related: "Checkbox" },
+  Icon: { use: "意味や操作を補助する線アイコン。システムで使うものはここに集約する。", dont: "アイコンだけで意味を伝えきらない。装飾にlabelを付けない。", related: "IconButton / Button" },
   Chip: { use: "タグ・絞り込み条件など、小さな選択や分類。selectedでトグルできる。", dont: "主役の行動にはButton。状態表示だけならBadge。", related: "Badge / Button" },
   Badge: { use: "状態・件数・分類の小さな表示。押せないのが原則。", dont: "押せる要素に見せない。行動にはChipかButton。", related: "Chip" },
   Card: { use: "関連する情報を1つのまとまりとして見せる。hrefで全体リンクにできる。", dont: "中身が1行だけなら素のTextで足りる。カードの中にカードを入れない。", related: "Patterns/WorkCard / ArticleCard" },

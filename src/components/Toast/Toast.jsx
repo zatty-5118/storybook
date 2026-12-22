@@ -1,5 +1,7 @@
 import React, { useCallback, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import PropTypes from "prop-types";
+import { Icon } from "../Icon/Icon.jsx";
 import { ToastContext } from "./ToastContext.js";
 import styles from "./Toast.module.scss";
 
@@ -32,7 +34,8 @@ function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={{ push, dismiss }}>
       {children}
-      <div className={styles.viewport} aria-live="polite">
+      {createPortal(
+        <div className={styles.viewport} aria-live="polite">
         {toasts.map((toast) => (
           <div key={toast.id} className={`${styles.toast} ${styles[toast.variant]}`} role="status">
             <div className={styles.texts}>
@@ -45,13 +48,13 @@ function ToastProvider({ children }) {
               aria-label="閉じる"
               onClick={() => dismiss(toast.id)}
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                <path d="M6 6l12 12M18 6L6 18" />
-              </svg>
+              <Icon name="close" size={14} />
             </button>
           </div>
         ))}
-      </div>
+        </div>,
+        document.body,
+      )}
     </ToastContext.Provider>
   );
 }

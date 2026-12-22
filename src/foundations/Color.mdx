@@ -1,33 +1,76 @@
 import { Meta } from "@storybook/addon-docs/blocks";
-import { ColorRamp, SemanticColors, ContrastPairs } from "./Foundations.jsx";
+import { ColorRamp, KeyColors, SemanticColors, SemanticGroups, ContrastPairs } from "./Foundations.jsx";
 
 <Meta title="Foundations/Color" />
 
-# Color
+# カラー
 
-色は原始値（色相ごとの50〜900の階段）と、役割を表す意味の色に分かれます。部品は意味の色だけを使います。
+zatty Design Systemで定義されているカラーパレットです。
+色は **キーカラー**、**プリミティブカラー**、**セマンティックカラー** の3つに分かれます。
+部品はセマンティックカラーだけを使い、プリミティブカラーを直接参照しません。
 
-鮮やかな段は装飾と大きな要素に、文字を載せる面にはコントラスト比4.5:1以上になる濃い段を使います。
+## キーカラー
 
-## 意味の色
+portfolioとblogの顔になる色です。鮮やかな段は装飾と大きな要素に使い、文字を載せる面にはコントラスト比4.5:1以上になる濃い段を使います。
 
-現在のテーマとモードでの値です。ツールバーで切り替えると追従します。
+<KeyColors />
+
+## プリミティブカラー
+
+色相ごとの50〜950の階段です。テーマとセマンティックカラーの材料であり、部品から直接使いません。
+
+### Neutral
+
+<ColorRamp family="neutral" label="Neutral" />
+
+### Blue
+
+<ColorRamp family="blue" label="Blue" />
+
+### Sky
+
+<ColorRamp family="sky" label="Sky（works）" />
+
+### Sage
+
+<ColorRamp family="sage" label="Sage（blog）" />
+
+### Green
+
+<ColorRamp family="green" label="Green（profile）" />
+
+### Violet
+
+<ColorRamp family="violet" label="Violet（skills）" />
+
+### Amber
+
+<ColorRamp family="amber" label="Amber（numbers）" />
+
+### Pink
+
+<ColorRamp family="pink" label="Pink（news）" />
+
+### Red
+
+<ColorRamp family="red" label="Red" />
+
+### Mauve
+
+<ColorRamp family="mauve" label="Mauve" />
+
+## セマンティックカラー
+
+役割を表す色です。現在のテーマとモードでの値で、ツールバーで切り替えると追従します。
+
+### Success / Error / Warning / Info
+
+<SemanticGroups />
+
+### 役割の色
 
 <SemanticColors />
 
-## コントラスト
+### コントラスト
 
 <ContrastPairs />
-
-## 原始値
-
-<ColorRamp family="neutral" label="Neutral" />
-<ColorRamp family="blue" label="Blue（portfolio）" />
-<ColorRamp family="sage" label="Sage（blog）" />
-<ColorRamp family="mauve" label="Mauve（storybook）" />
-<ColorRamp family="sky" label="Sky（works）" />
-<ColorRamp family="green" label="Green（profile / success）" />
-<ColorRamp family="violet" label="Violet（skills）" />
-<ColorRamp family="amber" label="Amber（numbers / warning）" />
-<ColorRamp family="pink" label="Pink（news）" />
-<ColorRamp family="red" label="Red（danger）" />

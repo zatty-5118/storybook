@@ -7,8 +7,8 @@
   --zds-color-surface: var(--zds-white);
   --zds-color-surface-soft: var(--zds-neutral-100);
   --zds-color-surface-raised: var(--zds-white);
-  --zds-color-text-primary: var(--zds-neutral-950);
-  --zds-color-text-secondary: var(--zds-neutral-700);
+  --zds-color-text-primary: #333333;
+  --zds-color-text-secondary: var(--zds-neutral-800);
   --zds-color-text-disabled: var(--zds-neutral-500);
   --zds-color-text-inverse: var(--zds-white);
   --zds-color-border: var(--zds-neutral-200);
@@ -31,7 +31,7 @@
   --zds-color-action-danger-hover: var(--zds-red-800);
   --zds-color-on-action-danger: var(--zds-white);
   --zds-color-danger-soft: var(--zds-red-50);
-  --zds-color-info: var(--zds-blue-700);
+  --zds-color-info: var(--zds-blue-800);
   --zds-color-info-soft: var(--zds-blue-50);
   --zds-color-overlay: rgb(20 20 20 / 0.56);
 
@@ -82,4 +82,12 @@
   --zds-color-info: var(--zds-blue-300);
   --zds-color-info-soft: var(--zds-blue-950);
   --zds-color-overlay: rgb(0 0 0 / 0.68);
+}
+
+/* Body text: PC 16px / SP 14px. Caption stays 12px, minimum text size 10px. */
+@media (max-width: 767px) {
+  :root {
+    --zds-font-size-body: 14px;
+    --zds-font-size-body-lg: 16px;
+  }
 }

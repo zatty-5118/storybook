@@ -70,7 +70,7 @@ const IconButton = forwardRef(function IconButton(
 IconButton.propTypes = {
   /** Accessible name. Required because there is no visible text. */
   label: PropTypes.string.isRequired,
-  variant: PropTypes.oneOf(["primary", "secondary", "outline", "ghost"]),
+  variant: PropTypes.oneOf(["primary", "secondary", "ghost"]),
   size: PropTypes.oneOf(["sm", "md", "lg"]),
   loading: PropTypes.bool,
   disabled: PropTypes.bool,

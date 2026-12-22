@@ -1,5 +1,6 @@
 import React, { forwardRef } from "react";
 import PropTypes from "prop-types";
+import { Icon } from "../Icon/Icon.jsx";
 import styles from "./Chip.module.scss";
 
 /**
@@ -55,9 +56,7 @@ const Chip = forwardRef(function Chip(
         onRemove(event);
       }}
     >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-        <path d="M6 6l12 12M18 6L6 18" />
-      </svg>
+      <Icon name="close" size={12} />
     </button>
   ) : null;
 

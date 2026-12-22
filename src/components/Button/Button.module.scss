@@ -3,7 +3,7 @@
     align-items: center;
     justify-content: center;
     gap: var(--zds-space-2);
-    border: 1px solid transparent;
+    border: none;
     border-radius: var(--zds-radius-control);
     font-family: var(--zds-font-family-base);
     font-weight: var(--zds-font-weight-bold);
@@ -82,28 +82,17 @@
     }
 }
 
+/* secondary is the outline button: colored border and text, no fill. */
 .secondary {
-    background: linear-gradient(180deg, var(--zds-color-surface), var(--zds-color-surface-soft));
-    border-color: var(--zds-color-border);
-    box-shadow: var(--zds-shadow-card);
-    color: var(--zds-color-text-primary);
-
-    @media (hover: hover) {
-        &:hover:not(:disabled):not([aria-disabled="true"]) {
-            background: var(--zds-color-accent-soft);
-        }
-    }
-}
-
-.outline {
     background: transparent;
-    border-color: var(--zds-color-border-strong);
-    color: var(--zds-color-text-primary);
+    box-shadow: inset 0 0 0 1.5px var(--zds-color-action-primary);
+    color: var(--zds-color-action-primary);
 
     @media (hover: hover) {
         &:hover:not(:disabled):not([aria-disabled="true"]) {
-            border-color: var(--zds-color-accent);
-            background: var(--zds-color-accent-soft);
+            box-shadow: inset 0 0 0 1.5px var(--zds-color-action-primary-hover);
+            color: var(--zds-color-action-primary-hover);
+            background: transparent;
         }
     }
 }

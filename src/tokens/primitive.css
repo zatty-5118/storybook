@@ -121,7 +121,7 @@
   --zds-sky-900: #165e8d;
   --zds-sky-950: #134667;
   --zds-white: #ffffff;
-  --zds-black: #141414;
+  --zds-black: #333333;
 
   /* spacing (4px base) */
   --zds-space-0: 0px;
@@ -149,9 +149,10 @@
   --zds-radius-full: 999px;
 
   /* typography */
-  --zds-font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
-  --zds-font-display: "Archivo", "Noto Sans JP", sans-serif;
+  --zds-font-sans: "Zen Kaku Gothic New", "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  --zds-font-display: "Archivo", "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
   --zds-font-code: ui-monospace, "SF Mono", Menlo, monospace;
+  --zds-font-size-min: 10px;
   --zds-font-size-caption: 12px;
   --zds-font-size-body-sm: 14px;
   --zds-font-size-body: 16px;

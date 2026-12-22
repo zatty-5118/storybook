@@ -89,7 +89,7 @@ const Button = forwardRef(function Button(
 
 Button.propTypes = {
   /** Visual emphasis. Colour itself comes from the theme. */
-  variant: PropTypes.oneOf(["primary", "secondary", "outline", "ghost", "danger"]),
+  variant: PropTypes.oneOf(["primary", "secondary", "ghost", "danger"]),
   size: PropTypes.oneOf(["sm", "md", "lg"]),
   leftIcon: PropTypes.node,
   rightIcon: PropTypes.node,
