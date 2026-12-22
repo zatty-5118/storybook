@@ -8,6 +8,7 @@ export const COMPONENT_EXAMPLES = {
   Button: `<Button variant="primary" size="md" onClick={handleClick}>\n  詳しくはこちら\n</Button>`,
   Card: `<Card href="/works/1">\n  <Text variant="heading3">作品タイトル</Text>\n  <Text>説明文</Text>\n</Card>`,
   Checkbox: `<Checkbox label="通知を受け取る" checked={value} onChange={setValue} />`,
+  Icon: `<Icon name="check" size={24} />\n<Icon name="external" label="外部リンク" />`,
   Chip: `<Chip selected={active} onClick={toggle}>フロントエンド</Chip>`,
   Container: `<Container size="lg">\n  <Text variant="heading1">見出し</Text>\n</Container>`,
   Dialog: `<Dialog open={open} onClose={close} title="確認">\n  本当に削除しますか？\n</Dialog>`,

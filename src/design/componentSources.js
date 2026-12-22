@@ -29,6 +29,8 @@ import DropdownJsx from "../components/Dropdown/Dropdown.jsx?raw";
 import DropdownCss from "../components/Dropdown/Dropdown.module.scss?raw";
 import FormFieldJsx from "../components/FormField/FormField.jsx?raw";
 import FormFieldCss from "../components/FormField/FormField.module.scss?raw";
+import IconJsx from "../components/Icon/Icon.jsx?raw";
+import IconCss from "../components/Icon/Icon.module.scss?raw";
 import IconButtonJsx from "../components/IconButton/IconButton.jsx?raw";
 import IconButtonCss from "../components/IconButton/IconButton.module.scss?raw";
 import InputJsx from "../components/Input/Input.jsx?raw";
@@ -77,6 +79,7 @@ export const COMPONENT_SOURCES = {
   Divider: { jsx: DividerJsx, css: DividerCss, jsxPath: "src/components/Divider/Divider.jsx", cssPath: "src/components/Divider/Divider.module.scss" },
   Dropdown: { jsx: DropdownJsx, css: DropdownCss, jsxPath: "src/components/Dropdown/Dropdown.jsx", cssPath: "src/components/Dropdown/Dropdown.module.scss" },
   FormField: { jsx: FormFieldJsx, css: FormFieldCss, jsxPath: "src/components/FormField/FormField.jsx", cssPath: "src/components/FormField/FormField.module.scss" },
+  Icon: { jsx: IconJsx, css: IconCss, jsxPath: "src/components/Icon/Icon.jsx", cssPath: "src/components/Icon/Icon.module.scss" },
   IconButton: { jsx: IconButtonJsx, css: IconButtonCss, jsxPath: "src/components/IconButton/IconButton.jsx", cssPath: "src/components/IconButton/IconButton.module.scss" },
   Input: { jsx: InputJsx, css: InputCss, jsxPath: "src/components/Input/Input.jsx", cssPath: "src/components/Input/Input.module.scss" },
   Link: { jsx: LinkJsx, css: LinkCss, jsxPath: "src/components/Link/Link.jsx", cssPath: "src/components/Link/Link.module.scss" },

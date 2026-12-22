@@ -141,8 +141,8 @@ export function ComponentDocs() {
       <Description />
       <Primary />
       <Controls />
-      <FigmaPreview />
       <Stories />
+      <FigmaPreview />
     </>
   );
 }

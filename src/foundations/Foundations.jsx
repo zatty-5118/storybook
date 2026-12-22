@@ -250,3 +250,64 @@ export function MotionDemo() {
     </div>
   );
 }
+
+const keyColors = [
+  ["Portfolio Blue", "#1d9bf0", "works"],
+  ["Portfolio Violet", "#7050f0", "skills"],
+  ["Portfolio Green", "#10a070", "profile"],
+  ["Portfolio Pink", "#ff4785", "news"],
+  ["Portfolio Amber", "#f5a623", "numbers"],
+  ["Blog Deep", "#2c5a47", "blog 主色"],
+  ["Blog Sage", "#8ab19e", "blog 装飾専用"],
+  ["Blog Mint", "#dcebe0", "blog 淡い面"],
+  ["Text Black", "#333333", "黒のテキスト"],
+];
+
+export function KeyColors() {
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: "var(--zds-space-3)" }}>
+      {keyColors.map(([name, hex, note]) => (
+        <div key={name} style={{ border: "1px solid var(--zds-color-border)", borderRadius: "var(--zds-radius-md)", overflow: "hidden" }}>
+          <div style={{ height: 64, background: hex }} />
+          <div style={{ padding: "var(--zds-space-2)", background: "var(--zds-color-surface)" }}>
+            <div style={{ fontSize: 13, fontWeight: 700 }}>{name}</div>
+            <div style={code}>{hex}</div>
+            <div style={code}>{note}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const semanticGroups = [
+  ["Success", ["success", "success-soft"]],
+  ["Error", ["danger", "danger-soft"]],
+  ["Warning", ["warning", "warning-soft"]],
+  ["Info", ["info", "info-soft"]],
+];
+
+export function SemanticGroups() {
+  const names = semanticGroups.flatMap(([, items]) => items.map((name) => `--zds-color-${name}`));
+  const values = useResolvedVars(names);
+  return (
+    <div>
+      {semanticGroups.map(([label, items]) => (
+        <div key={label} style={{ marginBottom: "var(--zds-space-6)" }}>
+          <div style={{ fontWeight: 700, marginBottom: "var(--zds-space-2)" }}>{label}</div>
+          <div style={{ display: "flex", borderRadius: "var(--zds-radius-md)", overflow: "hidden", border: "1px solid var(--zds-color-border)" }}>
+            {items.map((name, index) => (
+              <div key={name} style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ height: 56, background: `var(--zds-color-${name})` }} />
+                <div style={{ padding: "6px 4px", background: "var(--zds-color-surface)" }}>
+                  <div style={{ fontSize: 12, fontWeight: 700 }}>{index + 1} / {name}</div>
+                  <div style={{ ...code, fontSize: 10 }}>{values[`--zds-color-${name}`] || ""}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
