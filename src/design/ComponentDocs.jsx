@@ -143,16 +143,7 @@ export function ComponentDocs() {
       <Description />
       <Primary />
       <Controls />
-      <div className="zds-stories-table">
-        <style>{`
-          .zds-stories-table { display: grid; grid-template-columns: 200px minmax(0, 1fr); border: 1px solid var(--zds-color-border); border-radius: 12px; overflow: hidden; margin: 16px 0 24px; }
-          .zds-stories-table > h3 { grid-column: 1; margin: 0; padding: 16px; font-size: 14px; line-height: 1.6; background: var(--zds-color-surface-soft); border-top: 1px solid var(--zds-color-border); overflow-wrap: anywhere; }
-          .zds-stories-table > .sbdocs-preview, .zds-stories-table > div:not(.sbdocs-preview) { grid-column: 2; margin: 0; border: none; border-top: 1px solid var(--zds-color-border); border-left: 1px solid var(--zds-color-border); border-radius: 0; box-shadow: none; }
-          .zds-stories-table > h3:first-of-type, .zds-stories-table > h3:first-of-type + div { border-top: none; }
-          @media (max-width: 720px) { .zds-stories-table { grid-template-columns: 120px minmax(0, 1fr); } }
-        `}</style>
-        <Stories />
-      </div>
+      <Stories />
       <FigmaPreview />
     </>
   );
