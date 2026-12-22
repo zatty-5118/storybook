@@ -1,4 +1,5 @@
 import React, { useCallback, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import PropTypes from "prop-types";
 import { ToastContext } from "./ToastContext.js";
 import styles from "./Toast.module.scss";
@@ -32,7 +33,8 @@ function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={{ push, dismiss }}>
       {children}
-      <div className={styles.viewport} aria-live="polite">
+      {createPortal(
+        <div className={styles.viewport} aria-live="polite">
         {toasts.map((toast) => (
           <div key={toast.id} className={`${styles.toast} ${styles[toast.variant]}`} role="status">
             <div className={styles.texts}>
@@ -51,7 +53,9 @@ function ToastProvider({ children }) {
             </button>
           </div>
         ))}
-      </div>
+        </div>,
+        document.body,
+      )}
     </ToastContext.Provider>
   );
 }

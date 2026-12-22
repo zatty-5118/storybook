@@ -111,14 +111,23 @@
     background: linear-gradient(140deg, var(--zds-color-surface-raised), color-mix(in srgb, var(--zds-color-surface-raised) 88%, var(--zds-color-accent-soft)));
 }
 
-/* App-notification style: drops in from the top center. */
+/* App-notification style: always drops in from the top center of the screen.
+   Rendered in a portal to document.body so transformed ancestors
+   (e.g. Storybook docs canvas) cannot shift the fixed position. */
 .viewport {
-    top: var(--zds-space-4);
+    position: fixed;
+    top: calc(var(--zds-space-4) + env(safe-area-inset-top, 0px));
     right: auto;
     bottom: auto;
     left: 50%;
     transform: translateX(-50%);
+    z-index: 9999;
     align-items: center;
+    pointer-events: none;
+}
+
+.toast {
+    pointer-events: auto;
 }
 
 .toast {
