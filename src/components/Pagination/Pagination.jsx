@@ -33,9 +33,7 @@ function Pagination({ page, totalPages, onPageChange, siblingCount = 1, ariaLabe
         disabled={page <= 1}
         onClick={() => onPageChange?.(page - 1)}
       >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="m14 6-6 6 6 6" />
-        </svg>
+‹ 前へ
       </button>
       {items.map((item) =>
         typeof item === "string" ? (
@@ -46,7 +44,7 @@ function Pagination({ page, totalPages, onPageChange, siblingCount = 1, ariaLabe
           <button
             key={item}
             type="button"
-            className={`${styles.button} ${item === page ? styles.current : ""}`}
+            className={`${styles.button} ${styles.pageNum} ${item === page ? styles.current : ""}`}
             aria-current={item === page ? "page" : undefined}
             aria-label={`${item}ページ目`}
             onClick={() => onPageChange?.(item)}
@@ -62,9 +60,7 @@ function Pagination({ page, totalPages, onPageChange, siblingCount = 1, ariaLabe
         disabled={page >= totalPages}
         onClick={() => onPageChange?.(page + 1)}
       >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="m10 6 6 6-6 6" />
-        </svg>
+次へ ›
       </button>
     </nav>
   );

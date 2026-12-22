@@ -11,6 +11,32 @@ function embedUrl(nodeId) {
 }
 
 
+
+function ItemTable({ entry }) {
+  const guide = USAGE_GUIDE[entry.name];
+  if (!guide) return null;
+  const rows = [
+    ["カテゴリ", entry.category],
+    ["役割", guide.use],
+    ["使う場面", guide.use],
+    ["使わない場面", guide.dont],
+    ["近い部品", guide.related],
+    ["Figma", entry.nodeId ? "作成済み" : "追加予定"],
+  ];
+  return (
+    <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, lineHeight: 1.7, margin: "16px 0 24px" }}>
+      <tbody>
+        {rows.map(([label, value]) => (
+          <tr key={label}>
+            <th style={{ textAlign: "left", verticalAlign: "top", whiteSpace: "nowrap", padding: "8px 12px", border: "1px solid var(--zds-color-border)", background: "var(--zds-color-surface-soft)", width: 140 }}>{label}</th>
+            <td style={{ padding: "8px 12px", border: "1px solid var(--zds-color-border)" }}>{value}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 function UsageGuide({ entry }) {
   const guide = entry && USAGE_GUIDE[entry.name];
   if (!guide) return null;
@@ -102,6 +128,7 @@ function FigmaPreview() {
 
   return (
     <>
+    <ItemTable entry={entry} />
     <UsageGuide entry={entry} />
     <ComponentDetail entry={entry} />
     <section style={{ margin: "32px 0" }}>

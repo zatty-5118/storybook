@@ -1,4 +1,8 @@
 .dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    height: fit-content;
     width: calc(100vw - 32px);
     max-height: calc(100dvh - 48px);
     padding: 0;
