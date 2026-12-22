@@ -35,7 +35,7 @@ const meta = {
   argTypes: {
     variant: {
       control: "radio",
-      options: ["primary", "secondary", "outline", "ghost", "danger"],
+      options: ["primary", "secondary", "ghost", "danger"],
       description: "強調の強さ。色そのものはテーマが決めます。",
     },
     size: {
@@ -55,7 +55,7 @@ const meta = {
       description: {
         component: [
           "その場で最も重要な行動に `primary` を1つだけ使います。",
-          "補助的な行動は `secondary` / `outline`、控えめな行動は `ghost`、取り消せない操作は `danger` です。",
+          "補助的な行動は `secondary`（色付き枠線）、控えめな行動は `ghost`、取り消せない操作は `danger` です。",
           "色・角丸・影・フォントはテーマが決めるため、ツールバーのテーマ切替で見た目が変わります。",
           "Do: 動詞で書く（例: 保存する）。Don't: 同じ画面に primary を並べない、ラベルを長くしすぎない。",
         "[Figmaで見る](https://www.figma.com/design/RDrc5ZhgHVl8TnO6Q6fnXs/zatty-Design-System?node-id=2-165)",
@@ -80,7 +80,6 @@ export const Variants = {
     <div style={row}>
       <Button {...args} variant="primary">primary</Button>
       <Button {...args} variant="secondary">secondary</Button>
-      <Button {...args} variant="outline">outline</Button>
       <Button {...args} variant="ghost">ghost</Button>
       <Button {...args} variant="danger">danger</Button>
     </div>
@@ -101,7 +100,7 @@ export const WithIcon = {
   render: (args) => (
     <div style={row}>
       <Button {...args} rightIcon={ArrowIcon}>次へ進む</Button>
-      <Button {...args} variant="outline" leftIcon={ExternalIcon}>外部サイト</Button>
+      <Button {...args} variant="secondary" leftIcon={ExternalIcon}>外部サイト</Button>
     </div>
   ),
 };
@@ -114,7 +113,7 @@ export const Disabled = {
   render: (args) => (
     <div style={row}>
       <Button {...args} disabled>primary</Button>
-      <Button {...args} variant="outline" disabled>outline</Button>
+      <Button {...args} variant="secondary" disabled>secondary</Button>
       <Button {...args} variant="ghost" disabled>ghost</Button>
     </div>
   ),
@@ -126,7 +125,7 @@ export const AsLink = {
       <Button {...args} href="https://zatty-5118.github.io/portfolio/" rightIcon={ExternalIcon}>
         ポートフォリオへ
       </Button>
-      <Button {...args} variant="outline" href="https://zatty-5118.github.io/blog/">
+      <Button {...args} variant="secondary" href="https://zatty-5118.github.io/blog/">
         ブログへ
       </Button>
     </div>

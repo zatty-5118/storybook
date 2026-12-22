@@ -82,9 +82,8 @@
     }
 }
 
-/* secondary is the outline button: colored border and text, no fill. outline is an alias. */
-.secondary,
-.outline {
+/* secondary is the outline button: colored border and text, no fill. */
+.secondary {
     background: transparent;
     box-shadow: inset 0 0 0 1.5px var(--zds-color-action-primary);
     color: var(--zds-color-action-primary);
