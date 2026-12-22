@@ -12,30 +12,6 @@ function embedUrl(nodeId) {
 
 
 
-function ItemTable({ entry }) {
-  const guide = USAGE_GUIDE[entry.name];
-  if (!guide) return null;
-  const rows = [
-    ["カテゴリ", entry.category],
-    ["役割", guide.use],
-    ["使う場面", guide.use],
-    ["使わない場面", guide.dont],
-    ["近い部品", guide.related],
-    ["Figma", entry.nodeId ? "作成済み" : "追加予定"],
-  ];
-  return (
-    <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, lineHeight: 1.7, margin: "16px 0 24px" }}>
-      <tbody>
-        {rows.map(([label, value]) => (
-          <tr key={label}>
-            <th style={{ textAlign: "left", verticalAlign: "top", whiteSpace: "nowrap", padding: "8px 12px", border: "1px solid var(--zds-color-border)", background: "var(--zds-color-surface-soft)", width: 140 }}>{label}</th>
-            <td style={{ padding: "8px 12px", border: "1px solid var(--zds-color-border)" }}>{value}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
 
 function UsageGuide({ entry }) {
   const guide = entry && USAGE_GUIDE[entry.name];
@@ -128,7 +104,6 @@ function FigmaPreview() {
 
   return (
     <>
-    <ItemTable entry={entry} />
     <UsageGuide entry={entry} />
     <ComponentDetail entry={entry} />
     <section style={{ margin: "32px 0" }}>
@@ -168,7 +143,16 @@ export function ComponentDocs() {
       <Description />
       <Primary />
       <Controls />
-      <Stories />
+      <div className="zds-stories-table">
+        <style>{`
+          .zds-stories-table { display: grid; grid-template-columns: 200px minmax(0, 1fr); border: 1px solid var(--zds-color-border); border-radius: 12px; overflow: hidden; margin: 16px 0 24px; }
+          .zds-stories-table > h3 { grid-column: 1; margin: 0; padding: 16px; font-size: 14px; line-height: 1.6; background: var(--zds-color-surface-soft); border-top: 1px solid var(--zds-color-border); overflow-wrap: anywhere; }
+          .zds-stories-table > .sbdocs-preview, .zds-stories-table > div:not(.sbdocs-preview) { grid-column: 2; margin: 0; border: none; border-top: 1px solid var(--zds-color-border); border-left: 1px solid var(--zds-color-border); border-radius: 0; box-shadow: none; }
+          .zds-stories-table > h3:first-of-type, .zds-stories-table > h3:first-of-type + div { border-top: none; }
+          @media (max-width: 720px) { .zds-stories-table { grid-template-columns: 120px minmax(0, 1fr); } }
+        `}</style>
+        <Stories />
+      </div>
       <FigmaPreview />
     </>
   );
