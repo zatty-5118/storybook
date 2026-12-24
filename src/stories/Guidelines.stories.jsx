@@ -2,7 +2,7 @@ import React from "react";
 import { typesByCategory } from "../catalog/types.js";
 import { EntryCard } from "../catalog/Previews.jsx";
 
-export default { title: "Guidelines/一覧" };
+export default { title: "Guidelines/概要" };
 export const Guidelines = {
   render: () => (
     <div style={{ fontFamily: "'Zen Kaku Gothic New','Noto Sans JP',sans-serif", color: "#1a1a1a" }}>
