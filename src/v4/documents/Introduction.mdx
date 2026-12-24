@@ -1,0 +1,132 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Documents/はじめに" />
+
+# zatty Design System
+
+zatty Design Systemは、AIにサイトのデザインを依頼する際に使うカタログ兼ガイドラインです。あわせて、制作者自身がデザインを行う際のガイドラインとしても使用します。さらに、各部品の実装例を掲載するコードスニペット集としての役割も担います。
+
+AIに依頼する場合は、型を選択して組み合わせた結果を1枚のDESIGN.mdとして書き出し、設計指示として渡します。制作者がデザインする場合は、同じ内容をガイドラインとして参照します。読み手がAIでも人間でも、判断の根拠は同じ場所にあります。
+
+## 土台の層構造
+
+このシステムは、役割の異なる6つの層を重ねて構成されています。上から順に「どう記録するか」「どう考えるか」「どこまで守るか」「何を参考にするか」「どう見せるか」「どう作るか」を決めます。層ごとに決める範囲が分かれているため、見た目を大きく振っても、品質の下限は崩れません。
+
+<div style={{ maxWidth: "760px", margin: "24px 0", border: "1px solid #c9d1d9", borderRadius: "8px", overflow: "hidden", fontSize: "14px", lineHeight: 1.6, color: "#1f2328", backgroundColor: "#ffffff" }}>
+  {[
+    ["1. 形式", "Google DESIGN.md", "設計を1枚に記録する器", "#eef4ff"],
+    ["2. 原則", "Gemini frontend design", "デザインの進め方と考え方", "#e6f0e6"],
+    ["3. 制約の下限", "デジタル庁＋WCAG 2.2 AA", "型がどう振れても守る最低基準", "#fdecec"],
+    ["4. 参考とする指針", "Apple HIG / Material 3 / GOV.UK", "階層・色と状態・文章の作法", "#fff4e0"],
+    ["5. 見た目", "Catalogの型", "Direction・Layout・Colorなどの組み合わせ", "#f3eaff"],
+    ["6. 実装", "Codingガイドライン＋コードスニペット", "HTML・CSS・JSの書き方と実装例", "#eef0f2"],
+  ].map(([layer, source, role, bg]) => (
+    <div key={layer} style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", alignItems: "baseline", padding: "12px 16px", backgroundColor: bg, borderBottom: "1px solid #d8dee4" }}>
+      <strong style={{ minWidth: "150px" }}>{layer}</strong>
+      <span style={{ minWidth: "220px", fontWeight: 600 }}>{source}</span>
+      <span>{role}</span>
+    </div>
+  ))}
+</div>
+
+各層が決めることと、決めないことは次のとおりです。「決めないこと」は、別の層が担当します。
+
+<div style={{ overflowX: "auto", margin: "24px 0" }}>
+  <table style={{ borderCollapse: "collapse", width: "100%", minWidth: "640px", fontSize: "14px", lineHeight: 1.6, color: "#1f2328", backgroundColor: "#ffffff" }}>
+    <thead>
+      <tr>
+        {["層", "土台・出典", "決めること", "決めないこと"].map((h) => (
+          <th key={h} style={{ textAlign: "left", padding: "10px 12px", border: "1px solid #c9d1d9", backgroundColor: "#f6f8fa" }}>{h}</th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {[
+        ["形式", "Google DESIGN.md", "設計の記録方法。人間向けの文章と、機械可読なYAMLトークン（色・文字・余白・角丸・動き・部品）を1ファイルに持つ", "具体的な色や寸法などの値そのもの"],
+        ["原則", "Gemini frontend design", "進め方。方向性を決めて貫く、題材の素材・環境・読者から色とレイアウトを引く、定型に逃げない、文字・比率・色・画像・動きで体験を作る、実描画で確認する", "数値の下限や部品の仕様"],
+        ["制約の下限", "デジタル庁デザインシステム＋WCAG 2.2 AA", "最低基準。日本語の組み方、フォームとエラー文の作法、コントラスト、タッチ領域、フォーカス表示", "見た目の方向性や個性"],
+        ["参考とする指針", "Apple HIG、Material 3、GOV.UK", "判断の手がかり。階層と余白の美学、色と状態の仕組み、文章とフォームの平易さ", "そのままの見た目の模倣。あくまで参考であり、型の方向性を上書きしない"],
+        ["見た目", "Catalogの型", "Direction、Layout、Color、Typography、Motionなどの型の組み合わせによる見た目", "下限を下回る表現。下限に触れる場合は下限側で補正する"],
+        ["実装", "Codingガイドライン＋コードスニペット", "HTML、CSS、JavaScriptの書き方、検証の作法、各部品の実装例", "デザインの方向性そのもの"],
+      ].map(([layer, source, decides, notDecides]) => (
+        <tr key={layer}>
+          <td style={{ padding: "10px 12px", border: "1px solid #c9d1d9", fontWeight: 600, whiteSpace: "nowrap" }}>{layer}</td>
+          <td style={{ padding: "10px 12px", border: "1px solid #c9d1d9" }}>{source}</td>
+          <td style={{ padding: "10px 12px", border: "1px solid #c9d1d9" }}>{decides}</td>
+          <td style={{ padding: "10px 12px", border: "1px solid #c9d1d9" }}>{notDecides}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+形式と原則はGoogleの2つが土台であり、値や下限は決めません。下限はデジタル庁とWCAGが決め、見た目は型が決めます。参考とする指針は判断の手がかりであり、どの層の決定も上書きしません。
+
+## 衝突時の優先順位
+
+層の間で判断が衝突した場合は、次の順序で優先します。この順序は、AIに依頼する場合も、制作者がデザインする場合も共通です。
+
+1. **制約の下限**（デジタル庁デザインシステム＋WCAG 2.2 AA）
+2. **原則**（Gemini frontend design）
+3. **型の見た目**（Catalogの型の組み合わせ）
+4. **個別の好み**（その場の判断や好み）
+
+参考とする指針（Apple HIG、Material 3、GOV.UK）は、この順序の外にあります。判断に迷った際の手がかりとして参照しますが、下限・原則・型のいずれも上書きしません。
+
+具体例は次のとおりです。
+
+- 型の色が背景に対してコントラスト不足になる場合は、型の色味を保ちながら明度を調整し、下限を満たす値に補正します。見た目の方向性は維持しつつ、下限を優先します。
+- ボタンやリンクのタッチ領域が型の寸法では小さすぎる場合は、見た目の大きさを変えずに当たり判定を広げるなどして、下限のタッチ領域を確保します。
+- 型の動きが大きくても、`prefers-reduced-motion` が有効な環境では動きを抑えます。動きの演出より、利用者の設定と下限を優先します。
+
+## 使い方
+
+### AIに依頼する場合
+
+Catalogから型を選択し、組み合わせをDESIGN.mdとして書き出します。書き出した1枚をAIに渡すことで、方向性、色、文字、余白、動き、禁止事項まで含んだ設計指示になります。セッションが変わっても、同じDESIGN.mdを渡せば同じ方向性で制作できます。
+
+### 制作者がデザインする場合
+
+Guidelinesをガイドラインとして参照します。Designは見た目と作法の判断基準、Codingは実装の判断基準になります。迷った場合は、土台の層のどこで決まる話かを確認します。下限の話であればデジタル庁とWCAG、見た目の話であれば型、進め方の話であれば原則に立ち返ります。部品の実装では、掲載されたコードスニペットをそのまま、または調整して使用できます。
+
+## 対象と対象外
+
+### 対象
+
+- Webサイト（パソコンおよびスマートフォンのブラウザで表示するもの）
+
+対象ブラウザは次のとおりです。
+
+- デスクトップ：Chrome、Edge、Firefox、Safariの最新2バージョン
+- モバイル：iOS Safariの直近2世代、Android Chromeの最新版
+
+使用するWeb標準機能は、Baselineの「Widely available（広く利用可能）」に含まれるものを基準とします。それより新しい機能を用いる場合は、対応していないブラウザでも表示や操作が崩れない形で追加します（プログレッシブエンハンスメント）。
+
+### 対象外
+
+- ネイティブアプリ（iOS／Androidアプリなど）
+- 印刷物
+- スライドなどのプレゼンテーション資料
+- 更新が終了したブラウザ（Internet Explorerなど）
+
+## 用語の定義
+
+- **型**：見た目や構成の選択肢をまとめた単位です。Direction、Layout、Color、Typography、Motionなどの分類ごとに用意され、組み合わせて使います。
+- **下限**：型の組み合わせにかかわらず守る最低基準です。コントラスト、タッチ領域、フォーカス表示などが該当し、デジタル庁デザインシステムとWCAG 2.2 AAに基づきます。
+- **トークン**：色・文字・余白・角丸・動き・部品などの設計値を、名前付きの値として定義したものです。DESIGN.mdではYAML形式で記述します。
+- **DESIGN.md**：Googleが提唱する設計文書の形式です。人間向けの文章と機械可読なトークンを1ファイルに持ち、AIへの設計指示として渡すことができます。
+- **Catalog**：型を選択・組み合わせるための一覧と、それらをDESIGN.mdとして書き出す仕組みです。
+- **Guidelines**：デザインと実装の判断基準をまとめた指針です。Design（見た目と作法）とCoding（実装）に分かれます。
+- **コードスニペット**：部品やパターンの実装例として掲載する、再利用可能なコードの断片です。そのまま、または調整して使用できます。
+
+## 出典と公式リンク
+
+このシステムの各層は、次の公式資料に基づいています。
+
+- Google DESIGN.md（形式）：[github.com/google-labs-code/design.md](https://github.com/google-labs-code/design.md)
+- Gemini frontend design（原則）：[github.com/google-gemini/demolab](https://github.com/google-gemini/demolab/blob/main/skills/gemini-frontend-design/SKILL.md)
+- デジタル庁デザインシステム（制約の下限）：[design.digital.go.jp/dads](https://design.digital.go.jp/dads/)
+- WCAG 2.2（制約の下限）：[w3.org/TR/WCAG22](https://www.w3.org/TR/WCAG22/)
+- Apple Human Interface Guidelines（参考とする指針）：[developer.apple.com/design/human-interface-guidelines](https://developer.apple.com/design/human-interface-guidelines)
+- Material Design 3（参考とする指針）：[m3.material.io](https://m3.material.io/)
+- GOV.UK Design System（参考とする指針）：[design-system.service.gov.uk](https://design-system.service.gov.uk/)
