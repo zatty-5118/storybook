@@ -40,7 +40,10 @@ export const TYPES = [
         "accent": "#2563eb",
         "background": "#ffffff",
         "surface": "#f7f7f7",
-        "text": "#111111"
+        "text": "#111111",
+        "border": "#e2e2e2",
+        "primaryHover": "#000000",
+        "primaryActive": "#262626"
       },
       "rounded": {
         "card": "8px",
@@ -85,7 +88,10 @@ export const TYPES = [
         "accent": "#b33a2b",
         "background": "#fbf9f4",
         "surface": "#ffffff",
-        "text": "#1a1a1a"
+        "text": "#1a1a1a",
+        "border": "#e3ddcf",
+        "primaryHover": "#000000",
+        "primaryActive": "#262626"
       },
       "rounded": {
         "card": "2px",
@@ -130,7 +136,10 @@ export const TYPES = [
         "accent": "#a78bfa",
         "background": "#0b1220",
         "surface": "rgba(255,255,255,0.08)",
-        "text": "#f4f7fb"
+        "text": "#f4f7fb",
+        "border": "rgba(255,255,255,0.18)",
+        "primaryHover": "#38bdf8",
+        "primaryActive": "#0284c7"
       },
       "rounded": {
         "card": "20px",
@@ -176,7 +185,10 @@ export const TYPES = [
         "accent": "#ff4d00",
         "background": "#ffffff",
         "surface": "#ffe600",
-        "text": "#000000"
+        "text": "#000000",
+        "border": "#000000",
+        "primaryHover": "#262626",
+        "primaryActive": "#404040"
       },
       "rounded": {
         "card": "0px",
@@ -221,7 +233,10 @@ export const TYPES = [
         "accent": "#c73e2c",
         "background": "#f7f3ea",
         "surface": "#ffffff",
-        "text": "#222222"
+        "text": "#222222",
+        "border": "#e3ddcf",
+        "primaryHover": "#16293f",
+        "primaryActive": "#101f31"
       },
       "rounded": {
         "card": "4px",
@@ -266,7 +281,10 @@ export const TYPES = [
         "accent": "#a3e635",
         "background": "#070b12",
         "surface": "#0e1622",
-        "text": "#e6f1f8"
+        "text": "#e6f1f8",
+        "border": "#1e3448",
+        "primaryHover": "#67e8f9",
+        "primaryActive": "#06b6d4"
       },
       "rounded": {
         "card": "6px",
@@ -311,7 +329,10 @@ export const TYPES = [
         "accent": "#c98a3d",
         "background": "#f6f8f2",
         "surface": "#ffffff",
-        "text": "#173028"
+        "text": "#173028",
+        "border": "#d8e2d5",
+        "primaryHover": "#234a3b",
+        "primaryActive": "#1b3a2f"
       },
       "rounded": {
         "card": "16px",
@@ -357,7 +378,10 @@ export const TYPES = [
         "accent": "#f5a623",
         "background": "#fff7ed",
         "surface": "#ffffff",
-        "text": "#262626"
+        "text": "#262626",
+        "border": "#f3d9c8",
+        "primaryHover": "#e63a74",
+        "primaryActive": "#c92f62"
       },
       "rounded": {
         "card": "24px",
@@ -393,11 +417,16 @@ export const TYPES = [
     "badWith": [
       "dashboard"
     ],
-    "prose": "一画面に主役を1つだけ置く。見出し、短い説明、行動ボタン、視覚の主役の順に視線を流す。",
+    "prose": "一画面に主役を1つだけ置く。見出し、短い説明、行動ボタン、視覚の主役の順に視線を流す。モバイル（768px以下）では余白を詰め、見出しと行動ボタンを縦に積む。",
     "tokens": {
       "spacing": {
         "heroPadding": "120px 24px",
         "maxWidth": "1200px"
+      },
+      "responsive": {
+        "breakpoint": "768px",
+        "mobileHeroPadding": "72px 20px",
+        "mobileSection": "64px"
       }
     },
     "donts": [
@@ -424,11 +453,17 @@ export const TYPES = [
     "badWith": [
       "editorial"
     ],
-    "prose": "カードは大きさを揃え、画像・題名・補足の順を固定する。絞り込みは上部に置く。",
+    "prose": "カードは大きさを揃え、画像・題名・補足の順を固定する。絞り込みは上部に置く。モバイル（768px以下）では1列にし、カードの情報順は変えない。",
     "tokens": {
       "spacing": {
         "gridGap": "20px",
         "cardMin": "280px"
+      },
+      "responsive": {
+        "breakpoint": "768px",
+        "mobileColumns": "1",
+        "mobileGridGap": "16px",
+        "mobileSection": "56px"
       }
     },
     "donts": [
@@ -454,11 +489,16 @@ export const TYPES = [
     "badWith": [
       "dark-hud"
     ],
-    "prose": "検索、カテゴリ、記事カード、ページネーションの順。探す道具は目立たせすぎず、記事を主役にする。",
+    "prose": "検索、カテゴリ、記事カード、ページネーションの順。探す道具は目立たせすぎず、記事を主役にする。モバイル（900px以下）では絞り込みを一覧の上へ積み、検索を先頭に置く。",
     "tokens": {
       "spacing": {
         "listGap": "16px",
         "sidebar": "320px"
+      },
+      "responsive": {
+        "breakpoint": "900px",
+        "mobileSidebar": "stacked-above-list",
+        "mobileSection": "56px"
       }
     },
     "donts": [
@@ -484,11 +524,17 @@ export const TYPES = [
     "badWith": [
       "pop"
     ],
-    "prose": "本文幅は680px前後、見出しの階層と目次で現在地を示す。装飾は本文の外に置く。",
+    "prose": "本文幅は680px前後、見出しの階層と目次で現在地を示す。装飾は本文の外に置く。モバイル（768px以下）では目次を本文の上へ移し、本文左右に20pxの余白を取る。目次の現在地はスクロール位置で強調する。",
     "tokens": {
       "spacing": {
         "bodyWidth": "680px",
         "lineHeight": "1.9"
+      },
+      "responsive": {
+        "breakpoint": "768px",
+        "mobileSection": "72px",
+        "mobileBodyPadding": "0 20px",
+        "mobileToc": "above-body"
       }
     },
     "donts": [
@@ -515,11 +561,17 @@ export const TYPES = [
     "badWith": [
       "wa"
     ],
-    "prose": "重要な数字を左上に、詳細は下と右へ。色は状態表示にだけ使う。",
+    "prose": "重要な数字を左上に、詳細は下と右へ。色は状態表示にだけ使う。モバイル（1024px以下）ではサイドバーを下部ナビにし、重要な数字を最上部に残す。",
     "tokens": {
       "spacing": {
         "panelGap": "16px",
         "sidebar": "240px"
+      },
+      "responsive": {
+        "breakpoint": "1024px",
+        "mobileSidebar": "bottom-nav",
+        "mobileSection": "40px",
+        "mobilePanelGap": "12px"
       }
     },
     "donts": [
@@ -545,11 +597,16 @@ export const TYPES = [
     "badWith": [
       "dashboard"
     ],
-    "prose": "主張、根拠、事例、料金、行動の順に積む。行動ボタンは繰り返し置く。",
+    "prose": "主張、根拠、事例、料金、行動の順に積む。行動ボタンは繰り返し置く。モバイル（768px以下）では区間の余白を詰め、行動ボタンは全幅にする。",
     "tokens": {
       "spacing": {
         "section": "96px",
         "maxWidth": "1080px"
+      },
+      "responsive": {
+        "breakpoint": "768px",
+        "mobileSection": "64px",
+        "mobilePadding": "0 20px"
       }
     },
     "donts": [
@@ -581,7 +638,10 @@ export const TYPES = [
         "background": "#ffffff",
         "surface": "#f7f7f7",
         "text": "#111111",
-        "muted": "#595959"
+        "muted": "#595959",
+        "border": "#d9d9d9",
+        "primaryHover": "#1d4ed8",
+        "primaryActive": "#1e40af"
       }
     },
     "donts": [
@@ -614,7 +674,10 @@ export const TYPES = [
         "background": "#fbf9f4",
         "surface": "#ffffff",
         "text": "#1a1a1a",
-        "muted": "#5c554b"
+        "muted": "#5c554b",
+        "border": "#e3ddcf",
+        "primaryHover": "#9c3124",
+        "primaryActive": "#84291e"
       }
     },
     "donts": [
@@ -647,7 +710,10 @@ export const TYPES = [
         "background": "#0b1220",
         "surface": "#121c2e",
         "text": "#f4f7fb",
-        "muted": "#a8b6c6"
+        "muted": "#a8b6c6",
+        "border": "#24344d",
+        "primaryHover": "#38bdf8",
+        "primaryActive": "#0284c7"
       }
     },
     "donts": [
@@ -679,7 +745,10 @@ export const TYPES = [
         "background": "#ffffff",
         "surface": "#ffe600",
         "text": "#000000",
-        "muted": "#333333"
+        "muted": "#333333",
+        "border": "#111111",
+        "primaryHover": "#e04400",
+        "primaryActive": "#c23a00"
       }
     },
     "donts": [
@@ -712,7 +781,10 @@ export const TYPES = [
         "background": "#f6f8f2",
         "surface": "#ffffff",
         "text": "#173028",
-        "muted": "#3d5a4e"
+        "muted": "#3d5a4e",
+        "border": "#d8e2d5",
+        "primaryHover": "#234a3b",
+        "primaryActive": "#1b3a2f"
       }
     },
     "donts": [
@@ -745,7 +817,10 @@ export const TYPES = [
         "background": "#fff7ed",
         "surface": "#ffffff",
         "text": "#262626",
-        "muted": "#595959"
+        "muted": "#595959",
+        "border": "#f3d9c8",
+        "primaryHover": "#e63a74",
+        "primaryActive": "#c92f62"
       }
     },
     "donts": [
@@ -777,7 +852,10 @@ export const TYPES = [
         "background": "#f7f3ea",
         "surface": "#ffffff",
         "text": "#222222",
-        "muted": "#5a5a52"
+        "muted": "#5a5a52",
+        "border": "#e3ddcf",
+        "primaryHover": "#16293f",
+        "primaryActive": "#101f31"
       }
     },
     "donts": [
@@ -809,7 +887,10 @@ export const TYPES = [
         "background": "#070b12",
         "surface": "#0e1622",
         "text": "#e6f1f8",
-        "muted": "#93a7b8"
+        "muted": "#93a7b8",
+        "border": "#1e3448",
+        "primaryHover": "#67e8f9",
+        "primaryActive": "#06b6d4"
       }
     },
     "donts": [
@@ -834,7 +915,7 @@ export const TYPES = [
     "badWith": [
       "dark-hud"
     ],
-    "prose": "見出しはArchivo 800、本文はZen Kaku Gothic New。本文PC16px・SP14px、注釈12px、最小10px。",
+    "prose": "見出しはArchivo 800、本文はZen Kaku Gothic New。本文PC16px・SP14px、注釈12px。最小サイズは合成時に決まる下限を守る。",
     "tokens": {
       "typography": {
         "display": "Archivo, 'Zen Kaku Gothic New', sans-serif",
@@ -842,11 +923,18 @@ export const TYPES = [
         "bodySize": "16px",
         "captionSize": "12px",
         "minSize": "10px",
-        "lineHeight": "1.8"
+        "lineHeight": "1.8",
+        "heading": {
+          "h1": "48px",
+          "h2": "32px",
+          "h3": "22px",
+          "h1Mobile": "32px",
+          "leading": "1.3"
+        }
       }
     },
     "donts": [
-      "本文を10px未満にしない"
+      "文字を合成時の最小サイズ未満にしない"
     ]
   },
   {
@@ -877,7 +965,14 @@ export const TYPES = [
         "bodySize": "16px",
         "captionSize": "12px",
         "minSize": "10px",
-        "lineHeight": "1.9"
+        "lineHeight": "1.9",
+        "heading": {
+          "h1": "44px",
+          "h2": "30px",
+          "h3": "21px",
+          "h1Mobile": "30px",
+          "leading": "1.3"
+        }
       }
     },
     "donts": [
@@ -913,7 +1008,14 @@ export const TYPES = [
         "bodySize": "16px",
         "captionSize": "12px",
         "minSize": "10px",
-        "lineHeight": "1.8"
+        "lineHeight": "1.8",
+        "heading": {
+          "h1": "40px",
+          "h2": "28px",
+          "h3": "20px",
+          "h1Mobile": "28px",
+          "leading": "1.3"
+        }
       }
     },
     "donts": [
@@ -948,7 +1050,14 @@ export const TYPES = [
         "bodySize": "15px",
         "captionSize": "12px",
         "minSize": "10px",
-        "lineHeight": "1.6"
+        "lineHeight": "1.6",
+        "heading": {
+          "h1": "36px",
+          "h2": "26px",
+          "h3": "19px",
+          "h1Mobile": "26px",
+          "leading": "1.3"
+        }
       }
     },
     "donts": [

@@ -16,6 +16,21 @@ Google公式 gemini-frontend-design（Apache-2.0）の判断基準を取り込�
 - 文字・比率・色・画像・動きで体験を作り、装飾のUIで誤魔化さない
 - 完成前に実描画で確認する
 
+## トークンの優先順位（合成時の矛盾解消）
+
+型を組み合わせると同じ意味の値がぶつかることがあります。合成時に次の規則で1つの値へ解決し、
+DESIGN.mdには解決済みの値だけを書き出します。
+
+- Guidelinesの制約は下限。最小文字サイズ・コントラスト・タッチ領域は厳しい方の値を採用し、下回らない
+- 部品固有の値はComponentsが優先。例：ボタンの角丸は `components.button.radius` だけを書き出し、
+  Directionの汎用値 `rounded.button` は出さない
+- 行間と文字サイズはTypographyが優先。ただしGuidelinesの下限は下回らない。
+  行間は `typography.lineHeight`、最小サイズは `constraints.minFontSize` の1か所だけに書く
+- 色はColorがDirectionより優先され、部品の高さはタッチ領域の下限まで引き上げられる
+
+Typographyの型は見出しのサイズ階段（h1/h2/h3・モバイルh1）、Colorの型は境界色と
+ホバー／押下の状態色、Layoutの型はブレークポイントとモバイル時の余白・配置を持ちます。
+
 ## 使い方
 
 ```bash
