@@ -1,0 +1,146 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guidelines/Coding/モーションとフォーム実装" />
+
+# モーションとフォーム実装
+
+動きは状態変化を伝えるためのもので、装飾の主役ではありません。
+フォームは入力の失敗を前提に、直し方まで案内して初めて完成です。
+
+## 原則
+
+- 動きは「何がどう変わったか」を伝えるために使う。意味のない動きは足さない
+- 動きを止めても情報と操作が成立すること（`prefers-reduced-motion` 対応は必須）
+- フォームのエラーは、責める文言ではなく直し方の案内にする
+- 入力の手間はブラウザの支援機能（自動入力、キーボード種別）で減らす
+
+## 具体的な規則
+
+### モーションの時間と対象
+
+- 時間は150〜400msを目安にする。短い反応（ホバー、押下）は150〜200ms、画面遷移や開閉は250〜400ms
+- 動かすのは `transform` と `opacity` のみ。`width`／`height`／`top`／`left` のアニメーションはレイアウト計算を誘発し、カクつきの原因になる
+- イージングは入りが速く終わりが緩やかな形を基本にし、跳ねるような過剰な演出は避ける
+- 激しいアニメーションや、クリックできない箇所のホバー演出など「くどい」動きは抑える
+- 攻撃エフェクトのような見せ場でも、素材そのものの発光で見せ、模様や形状を足しすぎない
+
+### prefers-reduced-motion
+
+- OSで「視差効果を減らす」等が有効な利用者には、動きを止めるか最小化する
+- 対象はアニメーション、トランジション、自動再生のスライドショー、視差スクロール
+- 動きを止めた状態でも、状態変化（開いた／閉じた、選択された）が分かる表示にする
+- JS側の動き（スクロール連動、タイマー演出）も同じ判定で止める
+
+### フォーム検証
+
+- 検証は送信時だけでなく、入力欄から離れたタイミングでも行う。ただし入力途中に責めない
+- 必須・形式・範囲など、条件は入力前に分かる形で示す（ヒント文、単位、例）
+- エラーは該当欄の近くに置き、`aria-describedby` で結び付け、`aria-invalid` を付ける
+- 送信失敗時は、最初のエラー欄へフォーカスを移し、エラー件数の概要も知らせる
+- 入力内容はエラーでも保持する。再入力を強いるフォームにしない
+
+### エラー文は直し方まで
+
+- 「入力が正しくありません」だけでは不十分。何がどう違うか、どう直すかまで書く
+- 例：「メールアドレスの形式が正しくありません。例：name@example.com の形で入力してください」
+- 例：「パスワードは8文字以上です。あと3文字追加してください」
+- 専門用語やエラーコードだけを利用者に見せない
+
+### autocomplete と inputmode
+
+- 名前、メール、住所、電話などには `autocomplete` を付け、ブラウザの自動入力を効かせる
+- 数字入力には `inputmode="numeric"`、電話には `type="tel"` など、適切なキーボードを出す
+- `type` は意味で選ぶ。メールは `type="email"`、URLは `type="url"`。検証とキーボードの両方が効く
+- フォーム部品の角丸は全テーマ共通4px。入力欄の文字は16px目安（iOSの自動ズーム回避）
+
+## コード例
+
+良い例：transform／opacityのみ、時間の目安、縮小モーション対応。
+
+```scss
+.panel {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 250ms ease-out,
+    transform 250ms ease-out;
+}
+.panel.is-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: none;
+    transform: none;
+  }
+}
+```
+
+良い例：JS側でも縮小モーションを判定する。
+
+```js
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+).matches;
+
+const scrollToSection = (element) => {
+  element.scrollIntoView({
+    behavior: prefersReducedMotion ? "auto" : "smooth",
+  });
+};
+```
+
+良い例：ラベル、ヒント、直し方までのエラー、自動入力支援。
+
+```html
+<form novalidate>
+  <label for="phone">電話番号</label>
+  <input
+    id="phone"
+    name="phone"
+    type="tel"
+    autocomplete="tel"
+    inputmode="tel"
+    aria-describedby="phone-hint phone-error"
+    aria-invalid="true"
+  />
+  <p id="phone-hint">ハイフンなしの数字で入力してください</p>
+  <p id="phone-error">
+    数字以外が含まれています。ハイフンを除いて、09012345678 のように入力してください
+  </p>
+  <button type="submit">送信する</button>
+</form>
+```
+
+悪い例：レイアウトを動かす、長すぎる動き、直し方の無いエラー。
+
+```scss
+/* NG: widthアニメーションはレイアウト計算を誘発し、1秒は長すぎる */
+.panel {
+  transition: width 1000ms ease;
+}
+```
+
+```html
+<!-- NG: ラベルが無く、エラーが直し方を示さず、自動入力も効かない -->
+<input type="text" placeholder="電話番号" />
+<p class="error">エラーです</p>
+```
+
+## Do・Don't
+
+- Do: 動きの時間を150〜400msに収め、`transform` と `opacity` だけを動かす
+- Do: `prefers-reduced-motion` で動きを止めても、状態が分かる表示にする
+- Do: エラー文に「何が違うか」と「どう直すか」と具体例を入れる
+- Do: `autocomplete` と `inputmode` と `type` を意味どおりに付ける
+- Don't: 装飾のための長いアニメーションや、視差・自動再生を止められない演出を入れる
+- Don't: プレースホルダーをラベル代わりにする。エラーで入力を消す
+
+## DESIGN.mdとの対応
+
+- トークンの動き（時間、イージング）は150〜400msの範囲で受け取り、範囲外なら下限・上限へ寄せる
+- Motionの型が指定する演出も、`prefers-reduced-motion` 対応とセットで実装する
+- Componentsのフォーム部品は、角丸4px・タッチ領域44px・エラー表示の作法を型として守る
+- 状態色トークン（エラー、成功）は、色だけでなく文言と組み合わせて使う

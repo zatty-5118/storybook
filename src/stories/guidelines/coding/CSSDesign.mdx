@@ -1,0 +1,166 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guidelines/Coding/CSS設計とトークン運用" />
+
+# CSS設計とトークン運用
+
+`DESIGN.md` のYAMLトークンを、壊れにくいCSSへ変換するための規則です。
+値の置き場所を3層に分け、部品側は意味の層だけを参照します。
+テーマ切替（ライト／ダーク）や型の差し替えは、層の差し替えだけで済む形にします。
+
+## 原則
+
+- 数値と色はトークン経由。部品CSSに生の色コードやマジックナンバーを散らさない
+- 詳細度は低く保つ。勝てないからと強いセレクタや `!important` で殴らない
+- 上書きは決まった経路だけ：トークン → variant／props → 部品CSS変数 → 配置調整のclassName
+- 実機（iPhone Safari）で壊れる書き方を避ける。デスクトップで見えても安心しない
+
+## 具体的な規則
+
+### CSS変数の3層
+
+| 層 | 役割 | 例 |
+| --- | --- | --- |
+| 原始（primitive） | 生の値そのもの。色パレット、余白スケール | `--blue-600`、`--space-4` |
+| 意味（semantic） | 用途への割り当て。部品はここだけ参照する | `--color-action`、`--color-text-muted` |
+| テーマ（theme） | ライト／ダーク等で意味層の割り当てを差し替える | `[data-theme="dark"]` 内の再定義 |
+
+- 原始層は `DESIGN.md` のYAMLトークンから機械的に変換する。手で値を足さない
+- 部品CSSが原始層を直接参照しない。意味層を経由することで、テーマ差し替えが1か所で済む
+- 状態色（ホバー／押下／無効／フォーカス）も意味層に置く。部品ごとに色を計算し直さない
+- 境界色は背景とのコントラストを確保する。薄すぎる境界は「枠が無い」ように見える
+
+### SCSS Modules
+
+- コンポーネント単位で `*.module.scss` を置き、クラス名の衝突を構造で防ぐ
+- グローバルCSSはリセット、トークン定義、フォントなど土台だけに限定する
+- ネストは3段まで。深いネストは詳細度とHTML構造への依存を同時に増やす
+- 部品の内部クラスを外から直接指定しない。調整はCSS変数か配置用classNameで受ける
+- JavaScript／JSXで書き、TypeScriptは使わない（このプロジェクトの前提）
+
+### 命名
+
+- クラス名は役割で付ける。`.blue-box` ではなく `.card`、`.text-red` ではなく `.error-message`
+- 状態は接頭辞で表す。`.is-open`、`.is-disabled` のように、状態であることが分かる形にする
+- CSS変数は層が分かる名前にする。原始は値の名前、意味は用途の名前
+- 略語を増やさない。`.btn` のような慣用略語以外は、読んで分かる長さを優先する
+
+### 詳細度と禁止事項
+
+- IDセレクタでスタイルを当てない（アンカーやラベル対応付けの用途は別）
+- `!important` は禁止。必要になったら、詳細度の設計が壊れている合図として直す
+- 要素セレクタの多段指定（`div ul li a` のような形）で勝ちにいかない
+- フォーカス表示を消さない。`outline: none` 単体は禁止
+- 文字サイズ10px未満、タッチ領域44px未満になる指定を書かない
+
+### data URIの引用符（iPhone Safari事例）
+
+CSSの `url()` にdata URIを書くときは、必ず引用符で囲みます。
+
+過去に、引用符なしの巨大なdata URI（ヒーロータイトルのマスク画像）で
+iPhone SafariがCSSの解釈を止め、それより後ろのコンテンツ用スタイルが全部落ちた事例があります。
+デスクトップ確認では正常に見えたため、原因の切り分けに時間がかかりました。
+
+- `url("data:image/svg+xml,...")` のように、常にダブルクォートで囲む
+- 巨大なdata URIをCSSへ埋め込むこと自体を避け、可能ならファイルとして分ける
+- 表示確認はユーザーの実機環境（iPhone Safari）を基準にする。こちらで正常でも断定しない
+
+### フォーム部品の角丸4px
+
+- フォーム部品（入力欄、セレクト、テキストエリア）の角丸は全テーマ共通で4px
+- 理由は、横に伸ばしたときの形が破綻しないため。ピル型の入力欄は長文入力で間延びする
+- ボタンの角丸は部品トークン（`components.button.radius`）に従い、フォーム部品と混同しない
+
+### 文字と色の下限
+
+- 本文はPC16px／SP14px、注釈12px、最小10px。黒は `#333` を基準にする
+- フォントはArchivo＋Zen Kaku Gothic New＋Noto Sans JPの組み合わせを土台にする
+- コントラストは本文4.5:1以上。色だけで意味を伝えない（エラーは文言やアイコンも添える）
+
+## コード例
+
+良い例：3層のトークンと、意味層だけを参照する部品。
+
+```scss
+:root {
+  // 原始層：DESIGN.mdのYAMLトークンから変換
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --gray-900: #333333;
+  --space-4: 16px;
+  --radius-form: 4px;
+
+  // 意味層：部品はここだけ参照する
+  --color-action: var(--blue-600);
+  --color-action-hover: var(--blue-700);
+  --color-text: var(--gray-900);
+  --color-focus: var(--blue-600);
+}
+
+[data-theme="dark"] {
+  // テーマ層：意味層の割り当てだけ差し替える
+  --color-action: #60a5fa;
+  --color-text: #f5f5f5;
+}
+```
+
+```scss
+// Button.module.scss
+.primary {
+  min-height: 44px;
+  padding-inline: var(--space-4);
+  background: var(--color-action);
+  color: #ffffff;
+
+  &:hover {
+    background: var(--color-action-hover);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+.input {
+  border-radius: var(--radius-form); // フォーム部品は全テーマ共通4px
+}
+```
+
+良い例：data URIは引用符で囲む。
+
+```scss
+.mask {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3C/svg%3E");
+}
+```
+
+悪い例：直書き、強い詳細度、引用符なしdata URI。
+
+```scss
+// NG: 生の色コード直書き、ID＋!important、フォーカス消去
+#main .card .title {
+  color: #ff0000 !important;
+  outline: none;
+}
+
+// NG: 引用符なしdata URIはiPhone SafariでCSS解釈が止まることがある
+.mask {
+  mask-image: url(data:image/svg+xml,%3Csvg%3E%3C/svg%3E);
+}
+```
+
+## Do・Don't
+
+- Do: 新しい値が必要になったら、まずトークン（原始→意味）へ足してから部品で参照する
+- Do: テーマ切替は意味層の再定義だけで完結させる。部品CSSにテーマ分岐を書かない
+- Do: 上書きはトークン → variant／props → 部品CSS変数 → 配置classNameの順で検討する
+- Don't: `!important`、IDセレクタ、内部クラス直接指定で無理に上書きする
+- Don't: 引用符なしのdata URIを書く。巨大なdata URIをCSSへ埋め込む
+- Don't: フォーム部品の角丸をテーマや画面ごとに変える（全テーマ共通4px）
+
+## DESIGN.mdとの対応
+
+- YAMLトークンの色・余白・角丸・動きは原始層へ、用途の割り当ては意味層へ対応する
+- ライト／ダークの値はテーマ層で差し替え、部品CSSは変更しない
+- `components.button.radius` のような部品固有値は、意味層の部品変数として1か所に置く
+- `constraints` の下限（最小文字サイズ、コントラスト、タッチ領域）は、意味層の値が下回らないよう変換時に検証する

@@ -2,7 +2,7 @@ import React from "react";
 import { typesByCategory } from "../catalog/types.js";
 import { EntryCard, TypographyPreview } from "../catalog/Previews.jsx";
 
-export default { title: "Typography/一覧" };
+export default { title: "Catalog/Typography" };
 export const Typography = {
   render: () => (
     <div className="catalog-grid">

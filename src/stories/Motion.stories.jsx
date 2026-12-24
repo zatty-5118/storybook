@@ -2,7 +2,7 @@ import React from "react";
 import { typesByCategory } from "../catalog/types.js";
 import { EntryCard, MotionPreview } from "../catalog/Previews.jsx";
 
-export default { title: "Motion/一覧" };
+export default { title: "Catalog/Motion" };
 export const Motion = {
   render: () => (
     <div className="catalog-grid">
