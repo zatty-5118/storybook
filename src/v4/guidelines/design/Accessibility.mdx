@@ -1,0 +1,135 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guidelines/Design/アクセシビリティ" />
+
+# アクセシビリティ
+
+アクセシビリティは、利用者の視力、操作手段、環境の違いにかかわらず、情報を受け取り、操作できるようにするための最低基準です。このページでは、デザイン側で判断する基準を定めます。
+
+セマンティックHTML、ARIA属性、キーボード操作の実装方法などの実装の詳細は、GuidelinesのCodingで扱います。このページは、見た目と構成の段階で守るべき基準を対象とします。
+
+## この基準の位置づけ
+
+このシステムの土台の層構造において、アクセシビリティは「制約の下限」の層に位置します。WCAG 2.2 AAとデジタル庁デザインシステムに基づき、型の見た目や個別の好みよりも優先します。
+
+衝突時の優先順位では、次の順序の最上位にあります。
+
+1. **制約の下限（このページを含む）**
+2. 原則（Gemini frontend design）
+3. 型の見た目（Catalogの型の組み合わせ）
+4. 個別の好み
+
+したがって、選んだ型の色や寸法が下限を満たさない場合は、型の方向性を保ちながら明度や当たり判定などを調整し、下限を満たす形に補正します。下限を下回る見た目を、型や好みを理由に採用することはありません。
+
+## 数値の下限
+
+デザインの段階で守る下限は次のとおりです。いずれも最低基準であり、より読みやすく、操作しやすい値にすることは妨げません。
+
+<div style={{ overflowX: "auto" }}>
+  <table>
+    <thead>
+      <tr><th>項目</th><th>下限</th><th>補足</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>コントラスト（通常の文字）</td><td>4.5:1以上</td><td>本文、ラベル、注釈など。背景との明度差で確保する</td></tr>
+      <tr><td>コントラスト（大きな文字）</td><td>3:1以上</td><td>24px以上、または太字で約19px以上の文字</td></tr>
+      <tr><td>コントラスト（UI部品）</td><td>3:1以上</td><td>ボタンの輪郭、入力欄の境界、アイコン、状態表示など</td></tr>
+      <tr><td>タッチ領域</td><td>44px四方以上</td><td>ボタン、リンク、選択肢など。見た目が小さい場合は当たり判定を広げる</td></tr>
+      <tr><td>最小文字サイズ</td><td>12px</td><td>注釈などの補助情報の下限。本文は16pxを目安とする</td></tr>
+      <tr><td>行間</td><td>1.5以上</td><td>日本語の本文は1.7前後を目安とする</td></tr>
+      <tr><td>フォーカス表示</td><td>輪郭2px以上、コントラスト3:1以上</td><td>キーボード操作時に、現在位置が常に見えること</td></tr>
+      <tr><td>動き</td><td>prefers-reduced-motionで抑制</td><td>大きな移動や点滅を避け、利用者の設定を優先する</td></tr>
+    </tbody>
+  </table>
+</div>
+
+数値で表せない基準も、同様に下限として扱います。
+
+- **色だけに頼らない**：状態や意味の区別は、色に加えて文字、アイコン、形、下線などでも伝えます。エラー、必須、選択中、リンクなどが対象です。
+- **代替テキスト**：情報を伝える画像には、その情報を言葉で表した代替テキストを用意します。装飾のみの画像は、読み上げの対象から外します。
+- **見出し階層**：見出しは内容の階層に沿って順序立て、見た目の大きさだけで階層を表しません。階層を飛ばしません。
+- **フォームのラベルとエラー**：入力欄には常に見えるラベルを付け、プレースホルダーをラベルの代わりにしません。エラーは、どの項目が、なぜ、どう直せばよいかを文字で示します。
+
+## Do / Don't
+
+### コントラスト
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff" }}>
+      <div style={{ fontSize: "16px", fontWeight: 700, color: "#1f2328" }}>営業時間のご案内</div>
+      <p style={{ fontSize: "14px", lineHeight: 1.7, color: "#3d444d" }}>平日は9時から18時まで営業しています。土日祝日は休業です。</p>
+    </div>
+    <p style={{ fontSize: "14px" }}>色味を保ちながら明度を下げ、4.5:1以上を確保する。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff" }}>
+      <div style={{ fontSize: "16px", fontWeight: 700, color: "#9aa5b1" }}>営業時間のご案内</div>
+      <p style={{ fontSize: "14px", lineHeight: 1.7, color: "#b6bfc9" }}>平日は9時から18時まで営業しています。土日祝日は休業です。</p>
+    </div>
+    <p style={{ fontSize: "14px" }}>薄い灰色の文字は背景との差が小さく、読みにくい。</p>
+  </div>
+</div>
+
+### 色だけに頼らないエラー表示
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <div style={{ fontSize: "14px", marginBottom: "6px" }}>メールアドレス</div>
+      <div style={{ border: "2px solid #b3261e", borderRadius: "4px", padding: "10px 12px", fontSize: "14px", color: "#222222" }}>example@</div>
+      <p style={{ fontSize: "14px", color: "#b3261e", margin: "8px 0 0" }}>⚠ メールアドレスの形式が正しくありません。「@」の後ろにドメインを入力してください。</p>
+    </div>
+    <p style={{ fontSize: "14px" }}>アイコンと文字で、場所・理由・直し方を示す。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <div style={{ fontSize: "14px", marginBottom: "6px" }}>メールアドレス</div>
+      <div style={{ border: "2px solid #d32f2f", borderRadius: "4px", padding: "10px 12px", fontSize: "14px", color: "#555555" }}>example@</div>
+    </div>
+    <p style={{ fontSize: "14px" }}>赤い枠だけでは、色の区別がつきにくい利用者にエラーが伝わらない。</p>
+  </div>
+</div>
+
+### タッチ領域
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", border: "1px solid #1f4d3a", color: "#1f4d3a", borderRadius: "6px", padding: "0 20px", fontSize: "14px", marginRight: "12px" }}>戻る</span>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", background: "#1f4d3a", color: "#ffffff", borderRadius: "6px", padding: "0 20px", fontSize: "14px" }}>進む</span>
+    </div>
+    <p style={{ fontSize: "14px" }}>高さ44px以上を確保し、隣との間隔も空ける。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <span style={{ display: "inline-block", background: "#1f4d3a", color: "#ffffff", borderRadius: "4px", padding: "2px 8px", fontSize: "12px", marginRight: "4px" }}>戻る</span>
+      <span style={{ display: "inline-block", background: "#1f4d3a", color: "#ffffff", borderRadius: "4px", padding: "2px 8px", fontSize: "12px" }}>進む</span>
+    </div>
+    <p style={{ fontSize: "14px" }}>小さく近接したボタンは、押し間違いが起きやすい。</p>
+  </div>
+</div>
+
+## チェック方法
+
+デザインの段階と、描画された画面の段階の両方で確認します。
+
+- **実描画で確認する**：実際に描画された画面で、文字の読みやすさ、色の差、要素の重なりを確認します。色や寸法の値が正しいことだけでは判断しません。
+- **キーボードで操作する**：マウスやタッチを使わず、キーボードのみで全ての操作ができること、フォーカスの現在位置が常に見えること、移動の順序が内容の順序と合っていることを確認します。
+- **200%に拡大する**：ブラウザを200%に拡大しても、文字が切れたり重なったりせず、横スクロールなしに読めることを確認します。
+- **色を外して見る**：画面をグレースケールで表示し、色だけに頼った区別（エラー、選択中、リンクなど）が残っていないかを確認します。
+
+AIに依頼する場合は、このページの下限を設計指示に含め、成果物に対して上記のチェックを行います。型の見た目が下限に触れている場合は、型の方向性を保った補正を求めます。
+
+## 出典
+
+このページの基準は、次の公式資料に基づいています。
+
+- WCAG 2.2：[w3.org/TR/WCAG22](https://www.w3.org/TR/WCAG22/)
+- デジタル庁デザインシステム：[design.digital.go.jp/dads](https://design.digital.go.jp/dads/)
