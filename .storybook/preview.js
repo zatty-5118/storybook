@@ -7,6 +7,26 @@ const preview = {
         date: /Date$/i,
       },
     },
+    options: {
+      storySort: {
+        order: [
+          "Documents",
+          ["はじめに"],
+          "Guidelines",
+          [
+            "Design",
+            ["デザイン原則", "アクセシビリティ", "*"],
+            "Coding",
+            ["*"],
+          ],
+          "Catalog",
+          ["*"],
+          "Components",
+          ["*"],
+          "*",
+        ],
+      },
+    },
   },
 };
 

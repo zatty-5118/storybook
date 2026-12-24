@@ -50,7 +50,7 @@ import { Meta } from "@storybook/addon-docs/blocks";
 - **見出し階層**：見出しは内容の階層に沿って順序立て、見た目の大きさだけで階層を表しません。階層を飛ばしません。
 - **フォームのラベルとエラー**：入力欄には常に見えるラベルを付け、プレースホルダーをラベルの代わりにしません。エラーは、どの項目が、なぜ、どう直せばよいかを文字で示します。
 
-## Do / Don't
+## 具体例
 
 ### コントラスト
 
@@ -101,16 +101,16 @@ import { Meta } from "@storybook/addon-docs/blocks";
   <div>
     <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
     <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
-      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", border: "1px solid #1f4d3a", color: "#1f4d3a", borderRadius: "6px", padding: "0 20px", fontSize: "14px", marginRight: "12px" }}>戻る</span>
-      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", background: "#1f4d3a", color: "#ffffff", borderRadius: "6px", padding: "0 20px", fontSize: "14px" }}>進む</span>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", background: "#1f4d3a", color: "#ffffff", borderRadius: "6px", padding: "0 20px", fontSize: "14px", marginRight: "12px" }}>進む</span>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", border: "1px solid #1f4d3a", color: "#1f4d3a", borderRadius: "6px", padding: "0 20px", fontSize: "14px" }}>戻る</span>
     </div>
     <p style={{ fontSize: "14px" }}>高さ44px以上を確保し、隣との間隔も空ける。</p>
   </div>
   <div>
     <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
     <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
-      <span style={{ display: "inline-block", background: "#1f4d3a", color: "#ffffff", borderRadius: "4px", padding: "2px 8px", fontSize: "12px", marginRight: "4px" }}>戻る</span>
-      <span style={{ display: "inline-block", background: "#1f4d3a", color: "#ffffff", borderRadius: "4px", padding: "2px 8px", fontSize: "12px" }}>進む</span>
+      <span style={{ display: "inline-block", background: "#1f4d3a", color: "#ffffff", borderRadius: "4px", padding: "2px 8px", fontSize: "12px", marginRight: "4px" }}>進む</span>
+      <span style={{ display: "inline-block", background: "#1f4d3a", color: "#ffffff", borderRadius: "4px", padding: "2px 8px", fontSize: "12px" }}>戻る</span>
     </div>
     <p style={{ fontSize: "14px" }}>小さく近接したボタンは、押し間違いが起きやすい。</p>
   </div>
