@@ -21,6 +21,24 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 したがって、原則に基づく判断であっても、コントラストやタッチ領域などの下限を下回ることはできません。一方で、型の組み合わせや個別の好みよりも、原則に沿った判断を優先します。例えば、選んだ型の見た目が題材と合っていない場合は、型をそのまま使うのではなく、原則に立ち返って型の選択や調整を見直します。
 
+
+## 5原則の概要
+
+<div style={{ overflowX: "auto" }}>
+  <table>
+    <thead>
+      <tr><th>原則</th><th>一言で</th><th>避けること</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1. 方向性を決めて貫く</td><td>全体の印象を1つに定める</td><td>部分ごとに印象が混在する</td></tr>
+      <tr><td>2. 題材から引く</td><td>素材・環境・読者が根拠</td><td>好みや流行だけで選ぶ</td></tr>
+      <tr><td>3. 定型に逃げない</td><td>根拠のない定番を避ける</td><td>ベージュ＋テラコッタ、暗色＋ネオン紫の使い回し</td></tr>
+      <tr><td>4. 基本要素で体験を作る</td><td>文字・比率・色・画像・動き</td><td>装飾で平板さを補う</td></tr>
+      <tr><td>5. 実描画で確認する</td><td>描画された画面で判断する</td><td>数値やコードだけで正しいと判断する</td></tr>
+    </tbody>
+  </table>
+</div>
+
 ## 原則1：視覚的な方向性を決めて貫く
 
 ### 意味
@@ -40,6 +58,30 @@ import { Meta } from "@storybook/addon-docs/blocks";
 - 方向性を定めないまま、部分ごとの見た目を個別に決めていくこと。
 - ページや部品ごとに、異なる方向性の要素を混在させること。
 - 途中で方向性を変えた際に、既に作った部分との整合を確認しないこと。
+
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <div style={{ fontFamily: "serif", fontSize: "20px", color: "#7a3b00" }}>お知らせ</div>
+      <p style={{ fontSize: "13px", color: "#555555" }}>新商品のご案内です。</p>
+      <span style={{ display: "inline-block", background: "#ff5a8a", color: "#ffffff", borderRadius: "999px", padding: "6px 14px", fontSize: "13px" }}>詳しく見る</span>
+      <span style={{ display: "inline-block", marginLeft: "8px", border: "2px solid #2244aa", color: "#2244aa", borderRadius: "2px", padding: "5px 12px", fontSize: "13px", fontWeight: 700 }}>申し込む</span>
+    </div>
+    <p style={{ fontSize: "14px" }}>書体・色・角丸が部品ごとに異なり、印象が定まらない。</p>
+  </div>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <div style={{ fontSize: "18px", fontWeight: 700 }}>お知らせ</div>
+      <p style={{ fontSize: "13px", color: "#555555" }}>新商品のご案内です。</p>
+      <span style={{ display: "inline-block", background: "#1f4d3a", color: "#ffffff", borderRadius: "6px", padding: "6px 14px", fontSize: "13px" }}>詳しく見る</span>
+      <span style={{ display: "inline-block", marginLeft: "8px", border: "1px solid #1f4d3a", color: "#1f4d3a", borderRadius: "6px", padding: "5px 12px", fontSize: "13px" }}>申し込む</span>
+    </div>
+    <p style={{ fontSize: "14px" }}>色と形の規則をそろえ、全体の印象を1つに保つ。</p>
+  </div>
+</div>
 
 ### 判断例
 
@@ -91,6 +133,28 @@ import { Meta } from "@storybook/addon-docs/blocks";
 - 題材が異なる複数のサイトに、同じ見た目の組み合わせを使い回すこと。
 - 「おしゃれに見える」「先進的に見える」といった印象だけを根拠に選択すること。
 
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ borderRadius: "12px", padding: "20px", background: "#f3e7d7", color: "#4a3428" }}>
+      <div style={{ fontSize: "20px", fontWeight: 700 }}>CAFE &amp; LIFE</div>
+      <p style={{ fontSize: "13px" }}>ほっとする時間を、あなたに。</p>
+      <span style={{ display: "inline-block", background: "#c96f4a", color: "#ffffff", borderRadius: "999px", padding: "6px 16px", fontSize: "13px" }}>メニューを見る</span>
+    </div>
+    <p style={{ fontSize: "14px" }}>題材と関係のないベージュ＋テラコッタの定型。どの店にも当てはまる。</p>
+  </div>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ borderRadius: "4px", padding: "20px", background: "#173f2c", color: "#f2efe4" }}>
+      <div style={{ fontFamily: "serif", fontSize: "20px", letterSpacing: "0.12em" }}>宇治茶舗</div>
+      <p style={{ fontSize: "13px" }}>新茶の香り、今年も届きました。</p>
+      <span style={{ display: "inline-block", border: "1px solid #d8c690", color: "#d8c690", borderRadius: "2px", padding: "6px 16px", fontSize: "13px" }}>新茶を見る</span>
+    </div>
+    <p style={{ fontSize: "14px" }}>茶葉の深緑と金茶色など、題材の素材から色を引く。</p>
+  </div>
+</div>
+
 ### 判断例
 
 - 温かみのある印象を目指す場合でも、ベージュとテラコッタの定型をそのまま使うのではなく、題材の素材にある温かい色（木、紙、食材など）から具体的な色を選びます。
@@ -117,6 +181,29 @@ import { Meta } from "@storybook/addon-docs/blocks";
 - 文字の階層や余白が整っていない段階で、影や装飾で見栄えを補うこと。
 - 強調の色や大きな文字を多用し、どこが重要か分からなくすること。
 - 目的のない動きを加えること。動きは、利用者の設定（`prefers-reduced-motion`）に応じて抑えられるようにします。
+
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#444444" }}>
+      <div style={{ fontSize: "15px" }}>新商品のお知らせ</div>
+      <p style={{ fontSize: "14px", lineHeight: 1.4 }}>今年の新商品が入荷しました。数量に限りがありますので、お早めにご注文ください。価格は税込3,800円です。</p>
+      <div style={{ fontSize: "14px", color: "#c96f4a", fontWeight: 700 }}>今すぐ注文する</div>
+    </div>
+    <p style={{ fontSize: "14px" }}>見出し・本文・行動の大きさが近く、読む順序が分からない。</p>
+  </div>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "20px", background: "#ffffff", color: "#222222" }}>
+      <div style={{ fontSize: "12px", letterSpacing: "0.14em", color: "#666666" }}>新商品</div>
+      <div style={{ fontSize: "24px", fontWeight: 700, lineHeight: 1.3, margin: "4px 0 8px" }}>今年の新茶が入荷しました</div>
+      <p style={{ fontSize: "14px", lineHeight: 1.8, color: "#444444", margin: "0 0 12px" }}>数量に限りがあります。価格は税込3,800円です。</p>
+      <span style={{ display: "inline-block", background: "#173f2c", color: "#ffffff", borderRadius: "6px", padding: "8px 18px", fontSize: "14px" }}>注文する</span>
+    </div>
+    <p style={{ fontSize: "14px" }}>文字の段階と余白で階層を作り、主役を大きく見せる。</p>
+  </div>
+</div>
 
 ### 判断例
 
