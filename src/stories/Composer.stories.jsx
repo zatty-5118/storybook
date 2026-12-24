@@ -6,6 +6,7 @@ import "../catalog/catalog.css";
 
 function ComposerStory() {
   const [selection, setSelection] = useState({
+    guidelines: "wcag-22",
     direction: "minimal",
     layout: "hero",
     color: "mono-blue",
@@ -29,7 +30,7 @@ function ComposerStory() {
       <div>
         <h2 style={{ margin: "0 0 8px" }}>型を選んで、DESIGN.mdを書き出す</h2>
         <p style={{ margin: 0, color: "#595959", lineHeight: 1.8 }}>
-          6分類から1つずつ選ぶと、文章とYAMLトークンを合成したDESIGN.mdが生成されます。コピーしてAIに渡してください。
+          7分類から1つずつ選ぶと、文章とYAMLトークンを合成したDESIGN.mdが生成されます。コピーしてAIに渡してください。
         </p>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: 16 }}>

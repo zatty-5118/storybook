@@ -1,6 +1,7 @@
 // Design catalog types. Each entry carries a DESIGN.md fragment:
 // prose for humans/AI plus YAML-able tokens.
 export const CATEGORIES = [
+  { id: "guidelines", label: "Guidelines", ja: "ガイドライン" },
   { id: "direction", label: "Direction", ja: "見た目の方向" },
   { id: "layout", label: "Layout", ja: "レイアウト型" },
   { id: "color", label: "Color", ja: "配色" },
@@ -1331,6 +1332,185 @@ export const TYPES = [
     "donts": [
       "右下に置かない",
       "重要通知を自動で消さない"
+    ]
+  },
+  {
+    "id": "apple-hig",
+    "category": "guidelines",
+    "name": "Apple Human Interface Guidelines",
+    "summary": "階層・余白・素材の作法を借りる。見た目の真似ではなく、読みやすさの下限として使う。",
+    "useFor": [
+      "階層設計",
+      "余白の判断",
+      "タッチ領域",
+      "意味色の使い分け"
+    ],
+    "avoidFor": [
+      "Apple製品の見た目をそのまま真似ること",
+      "Android固有の作法が必要な場面"
+    ],
+    "goodWith": [
+      "minimal",
+      "glass",
+      "wcag-22"
+    ],
+    "badWith": [
+      "brutalist"
+    ],
+    "prose": "制約として取り込む。主役を大きく、脇役は気配で示し、階層はサイズと余白と太さで作る。タッチ領域は44pt以上を目安にし、色は意味（主色・補助・警告など）で使い分けて装飾で増やさない。半透明の素材を使う場合は文字のコントラストを必ず確保する。正確な数値と最新の作法は公式ページで確認すること: https://developer.apple.com/design/human-interface-guidelines",
+    "tokens": {
+      "constraints": {
+        "minTouchTarget": "44px",
+        "hierarchy": "size-space-weight",
+        "semanticColor": "role-based"
+      }
+    },
+    "donts": [
+      "フォーカス表示を消さない",
+      "半透明の上に低コントラストの文字を置かない",
+      "意味のない色を増やさない"
+    ]
+  },
+  {
+    "id": "material-3",
+    "category": "guidelines",
+    "name": "Google Material Design 3",
+    "summary": "色の役割・文字と形の階段・状態表現の仕組みを借りる。",
+    "useFor": [
+      "色トークンの役割分け",
+      "状態（ホバー・押下・無効）の表現",
+      "動きのパターン"
+    ],
+    "avoidFor": [
+      "Materialの見た目そのものを移植すること",
+      "ブランド色が固定された案件"
+    ],
+    "goodWith": [
+      "dashboard",
+      "pop",
+      "wcag-22"
+    ],
+    "badWith": [
+      "wa"
+    ],
+    "prose": "制約として取り込む。色はprimaryやsurfaceのような役割で持ち、状態は重ね色（state layer）で表現して色相を増やさない。タッチ領域は48dp以上を目安にし、文字と角丸は階段で管理する。動きは入場・退場・状態変化で速度とイージングを使い分ける。正確な数値と最新の仕様は公式ページで確認すること: https://m3.material.io/",
+    "tokens": {
+      "constraints": {
+        "minTouchTarget": "48px",
+        "colorRoles": "primary-surface-onSurface",
+        "stateLayer": "overlay"
+      }
+    },
+    "donts": [
+      "役割のない色を直接指定しない",
+      "状態ごとに別色相を作らない",
+      "角丸を場当たりに変えない"
+    ]
+  },
+  {
+    "id": "dads",
+    "category": "guidelines",
+    "name": "デジタル庁デザインシステム",
+    "summary": "日本語の組み方・フォーム・アクセシビリティの下限と、平易な言葉の作法を借りる。",
+    "useFor": [
+      "日本語本文",
+      "フォーム設計",
+      "行政・公共系の案内",
+      "アクセシビリティの下限"
+    ],
+    "avoidFor": [
+      "海外向け英語サイトの文体",
+      "演出重視のブランドサイト"
+    ],
+    "goodWith": [
+      "editorial",
+      "article-page",
+      "wcag-22"
+    ],
+    "badWith": [
+      "dark-hud"
+    ],
+    "prose": "制約として取り込む。日本語本文は行間と行長を読みやすく保ち、見出しと本文の階層を崩さない。フォームはラベル・入力例・エラー文をセットで設計し、エラーは直し方まで書く。言葉は平易にし、専門用語には説明を添える。正確な数値と最新の仕様は公式ページで確認すること: https://design.digital.go.jp/dads/",
+    "tokens": {
+      "constraints": {
+        "minFontSize": "12px",
+        "bodyLineHeight": "1.7",
+        "formLabel": "always-visible"
+      }
+    },
+    "donts": [
+      "プレースホルダーをラベルの代わりにしない",
+      "エラー文を色だけで伝えない",
+      "本文を詰め込みすぎない"
+    ]
+  },
+  {
+    "id": "wcag-22",
+    "category": "guidelines",
+    "name": "WCAG 2.2 AA",
+    "summary": "コントラスト・フォーカス・ターゲットサイズ・動きの配慮という、落とせない下限。",
+    "useFor": [
+      "全サイト共通の下限",
+      "公開前の確認",
+      "色と文字の検証"
+    ],
+    "avoidFor": [
+      "下限を目標にして上を目指さないこと"
+    ],
+    "goodWith": [
+      "dads",
+      "apple-hig",
+      "material-3"
+    ],
+    "badWith": [],
+    "prose": "制約として取り込む。文字のコントラストは4.5:1以上（大きな文字は3:1以上）、フォーカスは常に見える形にし、操作対象は十分な大きさと間隔を確保する。動きはprefers-reduced-motionで止められるようにし、色だけで情報を伝えない。正確な達成基準は公式ページで確認すること: https://www.w3.org/TR/WCAG22/",
+    "tokens": {
+      "constraints": {
+        "minContrast": "4.5:1",
+        "minTouchTarget": "44px",
+        "focusVisible": "required",
+        "reducedMotion": "required"
+      }
+    },
+    "donts": [
+      "コントラスト4.5:1未満の本文を置かない",
+      "フォーカス輪郭を消さない",
+      "色だけで状態を伝えない"
+    ]
+  },
+  {
+    "id": "govuk",
+    "category": "guidelines",
+    "name": "GOV.UK Design System",
+    "summary": "フォームとエラーメッセージ、平易な文章の型を借りて日本語に適応する。",
+    "useFor": [
+      "申し込み・申請フォーム",
+      "エラー文の書き方",
+      "案内文の構成"
+    ],
+    "avoidFor": [
+      "見た目をそのまま真似ること",
+      "英語の言い回しを直訳すること"
+    ],
+    "goodWith": [
+      "dads",
+      "minimal"
+    ],
+    "badWith": [
+      "pop"
+    ],
+    "prose": "制約として取り込む。1画面1質問を基本にし、エラーは項目の近くに、原因と直し方を平易な言葉で書く。案内文は結論から書き、専門用語と二重否定を避ける。日本語に適応する場合は言い回しを直訳せず、読み手の言葉に置き換える。正確な仕様は公式ページで確認すること: https://design-system.service.gov.uk/",
+    "tokens": {
+      "constraints": {
+        "formLayout": "one-question-per-page",
+        "errorMessage": "cause-and-fix",
+        "plainLanguage": "required"
+      }
+    },
+    "donts": [
+      "エラーを画面上部だけにまとめない",
+      "専門用語を説明なしに使わない",
+      "入力途中で勝手に遷移させない"
     ]
   }
 ];

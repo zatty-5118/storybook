@@ -34,6 +34,7 @@ function toYaml(object, indent = 0) {
 }
 
 const SECTION_TITLES = {
+  guidelines: "Guidelines",
   direction: "Direction",
   layout: "Layout",
   color: "Colors",

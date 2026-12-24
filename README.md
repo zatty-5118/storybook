@@ -2,7 +2,7 @@
 
 AI（Museなど）にサイトをデザインさせる時の**デザインカタログ**です。
 
-型（Direction / Layout / Color / Typography / Motion / Components）を選んで組み合わせると、
+型（Guidelines / Direction / Layout / Color / Typography / Motion / Components の7分類）を選んで組み合わせると、
 1枚の `DESIGN.md`（Google DESIGN.md形式：人間向けの文章＋YAMLトークン）が書き出されます。
 それをAIに渡せば、そのまま設計指示になります。
 

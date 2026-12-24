@@ -8,7 +8,7 @@ AI（Museなど）にサイトをデザインさせる時の**デザインカタ
 
 ## 使い方
 
-1. **Direction**（見た目の方向）、**Layout**（レイアウト型）、**Color**（配色）、
+1. **Guidelines**（ガイドライン・制約）、**Direction**（見た目の方向）、**Layout**（レイアウト型）、**Color**（配色）、
    **Typography**（文字）、**Motion**（動き）、**Components**（部品の型）から型を選ぶ
 2. **Catalog / Composer** で組み合わせると、1枚の `DESIGN.md` が生成される
 3. それをコピーしてAIに渡す。文章とYAMLトークンが、そのまま設計指示になる
@@ -27,3 +27,8 @@ Google公式 gemini-frontend-design（Apache-2.0）の判断基準を取り込�
 
 GoogleのDESIGN.md形式（人間向けの文章＋機械可読なYAMLトークン）を採用しています。
 トークンは色・文字・余白・角丸・動き・部品を持ち、tokens.jsonやCSS変数へ変換できます。
+
+## ガイドライン（制約レイヤー）
+
+Apple HIG、Material Design 3、デジタル庁デザインシステム、WCAG 2.2 AA、GOV.UK Design Systemから、
+下限と作法だけを借ります。見た目の真似はしません。正確な数値は各公式ページで確認してください。
