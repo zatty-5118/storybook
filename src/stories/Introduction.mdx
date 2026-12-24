@@ -1,0 +1,47 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# zatty Design System
+
+AI（Museなど）にサイトをデザインさせる時の**デザインカタログ**です。
+
+## 使い方
+
+1. **Guidelines**（ガイドライン・制約）、**Direction**（見た目の方向）、**Layout**（レイアウト型）、**Color**（配色）、
+   **Typography**（文字）、**Motion**（動き）、**Components**（部品の型）から型を選ぶ
+2. **Catalog / Composer** で組み合わせると、1枚の `DESIGN.md` が生成される
+3. それをコピーしてAIに渡す。文章とYAMLトークンが、そのまま設計指示になる
+
+## 原則
+
+Google公式 gemini-frontend-design（Apache-2.0）の判断基準を取り込んでいます。
+
+- 視覚的な方向性を最初に決めて、最後まで貫く
+- 題材の素材・環境・読者から色とレイアウトを引く。カテゴリの反射で決めない
+- ベージュ＋テラコッタ、暗色＋ネオン紫みたいな逃げ道に寄せない
+- 文字・比率・色・画像・動きで体験を作り、装飾のUIで誤魔化さない
+- 完成前に実描画で確認する
+
+## DESIGN.md形式
+
+GoogleのDESIGN.md形式（人間向けの文章＋機械可読なYAMLトークン）を採用しています。
+トークンは色（境界色・ホバー／押下の状態色を含む）・文字（見出しのサイズ階段を含む）・余白・
+レスポンシブ・角丸・動き・部品を持ち、tokens.jsonやCSS変数へ変換できます。
+
+## トークンの優先順位（合成時の矛盾解消）
+
+型を組み合わせると同じ意味の値がぶつかることがあります。合成時に次の規則で1つの値へ解決し、
+DESIGN.mdには解決済みの値だけを書き出します。
+
+- **Guidelinesの制約は下限**。最小文字サイズ・コントラスト・タッチ領域は厳しい方の値を採用し、下回らない
+- **部品固有の値はComponentsが優先**。例：ボタンの角丸は `components.button.radius` だけを書き出し、
+  Directionの汎用値 `rounded.button` は出さない
+- **行間と文字サイズはTypographyが優先**。ただしGuidelinesの下限（行間・最小サイズ）は下回らない。
+  行間は `typography.lineHeight`、最小サイズは `constraints.minFontSize` の1か所だけに書く
+- 色はColorがDirectionより優先され、部品の高さはタッチ領域の下限まで引き上げられる
+
+## ガイドライン（制約レイヤー）
+
+Apple HIG、Material Design 3、デジタル庁デザインシステム、WCAG 2.2 AA、GOV.UK Design Systemから、
+下限と作法だけを借ります。見た目の真似はしません。正確な数値は各公式ページで確認してください。
