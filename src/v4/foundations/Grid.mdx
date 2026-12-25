@@ -13,9 +13,9 @@ export const columnScale = [
   ["デスクトップ", "1200px以上", 4, "24px"],
 ];
 
-export const gutterScale = [
-  ["gutter", "16px", "スマートフォンとタブレット縦の溝"],
-  ["gutter-wide", "24px", "992px以上の溝"],
+export const gapScale = [
+  ["gap", "16px", "スマートフォンとタブレット縦のgap"],
+  ["gap-wide", "24px", "992px以上のgap"],
 ];
 
 export const maxWidthScale = [
@@ -112,13 +112,13 @@ export const TokenTable = ({ rows }) => (
 
 export const ColumnSpecimens = () => (
   <div style={{ ...specimenStyle, marginTop: "24px" }}>
-    {columnScale.map(([name, range, columns, gutter]) => (
+    {columnScale.map(([name, range, columns, gap]) => (
       <div key={name} style={{ margin: "0 0 24px" }}>
         <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 8px" }}>
-          {name} <span style={{ ...monoStyle, color: "#666666" }}>{range} / {columns}列 / 溝 {gutter}</span>
+          {name} <span style={{ ...monoStyle, color: "#666666" }}>{range} / {columns}列 / gap {gap}</span>
         </p>
         <div style={{ background: "#ffffff", border: "1px solid #dddddd", padding: "16px" }}>
-          <div style={{ display: "grid", gap: gutter, gridTemplateColumns: `repeat(${columns}, 1fr)` }}>
+          <div style={{ display: "grid", gap: gap, gridTemplateColumns: `repeat(${columns}, 1fr)` }}>
             {Array.from({ length: columns * 2 }).map((_, index) => (
               <div key={index} style={{ background: "#dbeafe", height: "48px" }} />
             ))}
@@ -140,12 +140,12 @@ export const ColumnTable = () => (
           <th style={thStyle}>画面</th>
           <th style={thStyle}>画面幅</th>
           <th style={thStyle}>列数</th>
-          <th style={thStyle}>溝</th>
+          <th style={thStyle}>gap</th>
           <th style={thStyle}>値をコピー</th>
         </tr>
       </thead>
       <tbody>
-        {columnScale.map(([name, range, columns, gutter], index) => {
+        {columnScale.map(([name, range, columns, gap], index) => {
           const rowStyle = index % 2 === 1 ? { background: "#f4f8f9" } : undefined;
           const value = `repeat(${columns}, 1fr)`;
           return (
@@ -153,7 +153,7 @@ export const ColumnTable = () => (
               <td style={tdStyle}>{name}</td>
               <td style={{ ...tdStyle, ...monoStyle }}>{range}</td>
               <td style={{ ...tdStyle, ...monoStyle }}>{columns}列</td>
-              <td style={{ ...tdStyle, ...monoStyle }}>{gutter}</td>
+              <td style={{ ...tdStyle, ...monoStyle }}>{gap}</td>
               <td style={{ ...tdStyle, textAlign: "center" }}>
                 <CopyButton label="列指定をコピー" text={value} />
               </td>
@@ -165,9 +165,9 @@ export const ColumnTable = () => (
   </div>
 );
 
-export const GutterSpecimens = () => (
+export const GapSpecimens = () => (
   <div style={{ ...specimenStyle, marginTop: "24px" }}>
-    {gutterScale.map(([token, value, use]) => (
+    {gapScale.map(([token, value, use]) => (
       <div key={token} style={{ margin: "0 0 24px" }}>
         <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 8px" }}>
           {use} <span style={{ ...monoStyle, color: "#666666" }}>{value}</span>
@@ -180,7 +180,7 @@ export const GutterSpecimens = () => (
       </div>
     ))}
     <p style={{ color: "#666666", fontSize: "13px", lineHeight: 1.7, margin: 0 }}>
-      溝は列と列の間、行と行の間に同じ値を使います。
+      gapは列と列の間、行と行の間に同じ値を使います。
     </p>
   </div>
 );
@@ -234,15 +234,15 @@ export const ColumnsSection = () => (
   </>
 );
 
-export const GutterSection = () => (
+export const GapSection = () => (
   <>
-    <h2 style={h2Style}>Gutter</h2>
+    <h2 style={h2Style}>Gap</h2>
     <p style={{ margin: 0 }}>
-      列と列の間の溝は、狭い画面で16px、992px以上で24pxです。<br />
+      列と列の間のgapは、狭い画面で16px、992px以上で24pxです。<br />
       行と行の間にも同じ値を使い、縦と横で変えません。
     </p>
-    <GutterSpecimens />
-    <TokenTable rows={gutterScale} />
+    <GapSpecimens />
+    <TokenTable rows={gapScale} />
   </>
 );
 
@@ -279,8 +279,8 @@ export const CodeSection = () => (
       基準はスマートフォン向けに書き、広い画面の分をmin-widthで足します。
     </p>
     <pre style={{ ...codeStyle, marginTop: "24px" }}>{`:root {
-    --gr-gutter: 16px;
-    --gr-gutter-wide: 24px;
+    --gr-gap: 16px;
+    --gr-gap-wide: 24px;
     --gr-max-reading: 720px;
     --gr-max-content: 1200px;
     --gr-margin: 16px;
@@ -299,7 +299,7 @@ export const CodeSection = () => (
 
 .l-grid {
     display: grid;
-    gap: var(--gr-gutter);
+    gap: var(--gr-gap);
     grid-template-columns: 1fr;
 }
 
@@ -315,7 +315,7 @@ export const CodeSection = () => (
 
 @media (min-width: 992px) {
     .l-grid {
-      gap: var(--gr-gutter-wide);
+      gap: var(--gr-gap-wide);
       grid-template-columns: repeat(3, 1fr);
     }
 }
@@ -334,7 +334,7 @@ export const FixedAndFreeSection = () => (
     <h3 style={h3Style}>Fixed</h3>
     <p style={{ margin: 0 }}>
       列数はブレークポイントに合わせて1列、2列、3列、4列と増やす形を固定します。<br />
-      溝は16pxと24px、最大幅は720pxと1200px、画面の縁の余白は16pxと24pxで固定します。<br />
+      gapは16pxと24px、最大幅は720pxと1200px、画面の縁の余白は16pxと24pxで固定します。<br />
       狭い画面では横スクロールを起こさず、1列に組み替えます。
     </p>
     <h3 style={h3Style}>Free</h3>
@@ -348,11 +348,11 @@ export const FixedAndFreeSection = () => (
 <main style={pageStyle}>
   <h1 style={h1Style}>Grid</h1>
   <p style={{ margin: 0 }}>
-    列数と溝と最大幅は、画面幅に合わせて決めます。<br />
+    列数とgapと最大幅は、画面幅に合わせて決めます。<br />
     基準はスマートフォン向けに書きます。
   </p>
   <ColumnsSection />
-  <GutterSection />
+  <GapSection />
   <MaxWidthSection />
   <MarginSection />
   <CodeSection />
