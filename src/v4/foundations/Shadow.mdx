@@ -1,0 +1,231 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { useState } from "react";
+
+<Meta title="Foundations/Shadow" />
+
+export const sansFamily = '"Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif';
+export const monoFamily = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+
+export const scale = [
+  ["none", "none"],
+  ["sm", "0 1px 2px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.10)"],
+  ["md", "0 4px 8px rgb(0 0 0 / 0.08), 0 2px 4px rgb(0 0 0 / 0.06)"],
+  ["lg", "0 12px 24px rgb(0 0 0 / 0.12), 0 4px 8px rgb(0 0 0 / 0.08)"],
+  ["xl", "0 24px 48px rgb(0 0 0 / 0.16), 0 8px 16px rgb(0 0 0 / 0.10)"],
+];
+
+export const roleTokens = [
+  ["Card", "card", "0 1px 2px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.10)", "カードやパネルなど、面から少し浮く部品に使います。"],
+  ["Hover", "hover", "0 4px 8px rgb(0 0 0 / 0.08), 0 2px 4px rgb(0 0 0 / 0.06)", "ホバーで持ち上がるカードなど、操作に反応する浮き上がりに使います。"],
+  ["Dropdown", "dropdown", "0 12px 24px rgb(0 0 0 / 0.12), 0 4px 8px rgb(0 0 0 / 0.08)", "ドロップダウンやポップオーバーなど、前面に重なる部品に使います。"],
+  ["Modal", "modal", "0 24px 48px rgb(0 0 0 / 0.16), 0 8px 16px rgb(0 0 0 / 0.10)", "モーダルなど、画面で最も前面に置く面に使います。"],
+];
+
+export const pageStyle = { fontFamily: sansFamily, lineHeight: 1.7, margin: "0 auto", maxWidth: "880px", padding: "24px", color: "#333333", background: "#ffffff" };
+export const h1Style = { fontSize: "40px", fontWeight: 700, lineHeight: 1.3, margin: "0 0 16px" };
+export const h2Style = { fontSize: "28px", fontWeight: 700, lineHeight: 1.4, margin: "56px 0 12px" };
+export const h3Style = { fontSize: "24px", fontWeight: 700, lineHeight: 1.4, margin: "48px 0 4px" };
+export const subtitleStyle = { fontSize: "14px", color: "#666666", margin: "0 0 16px" };
+export const specimenStyle = { background: "#f7f7f7", border: "1px solid #dddddd", margin: "0 0 24px", padding: "32px 24px" };
+export const tableWrapStyle = { overflowX: "auto" };
+export const tableStyle = { borderCollapse: "collapse", width: "100%", minWidth: "640px", fontSize: "14px" };
+export const thStyle = { background: "#f7f7f7", border: "1px solid #e5e5e5", fontWeight: 700, padding: "12px 16px", textAlign: "left" };
+export const tdStyle = { border: "1px solid #e5e5e5", padding: "16px", textAlign: "center", verticalAlign: "middle" };
+export const monoStyle = { fontFamily: monoFamily, fontSize: "13px" };
+export const copyButtonStyle = { background: "#ffffff", border: "1px solid #dddddd", borderRadius: "6px", boxSizing: "border-box", color: "#333333", cursor: "pointer", display: "block", fontSize: "13px", height: "36px", margin: "0 auto 8px", padding: "0 16px", whiteSpace: "nowrap", width: "168px" };
+export const codeStyle = { background: "#f7f7f7", border: "1px solid #e5e5e5", fontFamily: monoFamily, fontSize: "13px", lineHeight: 1.7, margin: "0 0 24px", overflowX: "auto", padding: "16px", whiteSpace: "pre" };
+
+export const copyText = async (text) => {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch { ok = false; }
+    document.body.removeChild(textarea);
+    return ok;
+  }
+};
+
+export const CopyButton = ({ label, text }) => {
+  const [copied, setCopied] = useState(false);
+  const handleClick = async () => {
+    const ok = await copyText(text);
+    if (ok) {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    }
+  };
+  return (
+    <button type="button" style={copyButtonStyle} onClick={handleClick}>
+      {copied ? "コピーしました" : label}
+    </button>
+  );
+};
+
+export const TokenTable = ({ rows }) => (
+  <div style={tableWrapStyle}>
+    <table style={tableStyle}>
+      <thead>
+        <tr>
+          <th style={thStyle}>Token</th>
+          <th style={thStyle}>CSS変数</th>
+          <th style={thStyle}>値</th>
+          <th style={thStyle}>値をコピー</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([token, value], index) => {
+          const cssVar = `var(--sh-${token})`;
+          const rowStyle = index % 2 === 1 ? { background: "#f4f8f9" } : undefined;
+          return (
+            <tr key={token} style={rowStyle}>
+              <td style={{ ...tdStyle, ...monoStyle }}>{token}</td>
+              <td style={{ ...tdStyle, ...monoStyle }}>{cssVar}</td>
+              <td style={{ ...tdStyle, ...monoStyle }}>{value}</td>
+              <td style={{ ...tdStyle, textAlign: "center" }}>
+                <CopyButton label="CSS変数をコピー" text={cssVar} />
+                <CopyButton label="値をコピー" text={value} />
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+);
+
+export const ScaleSection = () => (
+  <>
+    <h2 style={h2Style}>Scale</h2>
+    <p style={{ margin: 0 }}>
+      影はnoneからxlまでの段階で持ちます。<br />
+      段階にない値は使わず、近い段階へ寄せます。<br />
+      影は重なりの深さを表すため、前面の部品ほど大きい段階を使います。
+    </p>
+    <div style={{ ...specimenStyle, display: "flex", flexWrap: "wrap", gap: "32px", marginTop: "24px" }}>
+      {scale.map(([token, value]) => (
+        <div key={token} style={{ textAlign: "center" }}>
+          <div style={{ background: "#ffffff", border: token === "none" ? "1px solid #dddddd" : "1px solid transparent", borderRadius: "12px", boxShadow: value, boxSizing: "border-box", height: "80px", width: "112px" }} />
+          <p style={{ ...monoStyle, margin: "16px 0 0" }}>{token}</p>
+        </div>
+      ))}
+    </div>
+    <TokenTable rows={scale} />
+  </>
+);
+
+export const RoleTokenSection = () => (
+  <>
+    <h2 style={h2Style}>Role Tokens</h2>
+    <p style={{ margin: 0 }}>
+      部品は段階の値ではなく、役割名のトークンを参照します。<br />
+      影だけで境界を表さず、必要に応じて枠線や面の色の差も併用します。
+    </p>
+    {roleTokens.map(([name, token, value, note]) => (
+      <section key={token}>
+        <h3 style={h3Style}>{name}</h3>
+        <p style={subtitleStyle}>{name} の Shadow</p>
+        <div style={specimenStyle}>
+          <div style={{ background: "#ffffff", borderRadius: "12px", boxShadow: value, boxSizing: "border-box", color: "#333333", fontSize: "14px", lineHeight: 1.5, maxWidth: "320px", padding: "16px 20px" }}>
+            {name} の見本です
+          </div>
+          <p style={{ color: "#666666", fontSize: "14px", lineHeight: 1.7, margin: "24px 0 0" }}>
+            {note}<br />
+            <span style={monoStyle}>var(--sh-{token}) / {value}</span>
+          </p>
+        </div>
+      </section>
+    ))}
+    <TokenTable rows={roleTokens.map(([, token, value]) => [token, value])} />
+  </>
+);
+
+export const DarkModeSection = () => (
+  <>
+    <h2 style={h2Style}>Dark Mode</h2>
+    <p style={{ margin: 0 }}>
+      暗い背景では影が見えにくくなります。<br />
+      ダークモードでは影の濃さを上げ、面の明るさの差と枠線で重なりを表します。<br />
+      影だけに頼らず、境界が分かる形にします。
+    </p>
+    <div style={{ ...specimenStyle, background: "#1a1a1a", border: "1px solid #333333", display: "flex", flexWrap: "wrap", gap: "32px", marginTop: "24px" }}>
+      {roleTokens.map(([name, token]) => (
+        <div key={token} style={{ textAlign: "center" }}>
+          <div style={{ background: "#2b2b2b", border: "1px solid #444444", borderRadius: "12px", boxShadow: "0 12px 24px rgb(0 0 0 / 0.48), 0 4px 8px rgb(0 0 0 / 0.32)", boxSizing: "border-box", color: "#ffffff", fontSize: "14px", height: "80px", lineHeight: "80px", width: "112px" }}>
+            {name}
+          </div>
+          <p style={{ ...monoStyle, color: "#cccccc", margin: "16px 0 0" }}>{token}</p>
+        </div>
+      ))}
+    </div>
+  </>
+);
+
+export const CodeSection = () => (
+  <>
+    <h2 style={h2Style}>Code</h2>
+    <p style={{ margin: 0 }}>
+      トークンはCSS変数として定義します。<br />
+      部品側は役割名の変数だけを参照します。<br />
+      ダークモードでは同じ変数の値を差し替えます。
+    </p>
+    <pre style={{ ...codeStyle, marginTop: "24px" }}>{`:root {
+    --sh-none: none;
+    --sh-sm: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.10);
+    --sh-md: 0 4px 8px rgb(0 0 0 / 0.08), 0 2px 4px rgb(0 0 0 / 0.06);
+    --sh-lg: 0 12px 24px rgb(0 0 0 / 0.12), 0 4px 8px rgb(0 0 0 / 0.08);
+    --sh-xl: 0 24px 48px rgb(0 0 0 / 0.16), 0 8px 16px rgb(0 0 0 / 0.10);
+
+    --sh-card: var(--sh-sm);
+    --sh-hover: var(--sh-md);
+    --sh-dropdown: var(--sh-lg);
+    --sh-modal: var(--sh-xl);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+      --sh-sm: 0 1px 2px rgb(0 0 0 / 0.32), 0 1px 3px rgb(0 0 0 / 0.40);
+      --sh-md: 0 4px 8px rgb(0 0 0 / 0.36), 0 2px 4px rgb(0 0 0 / 0.28);
+      --sh-lg: 0 12px 24px rgb(0 0 0 / 0.48), 0 4px 8px rgb(0 0 0 / 0.32);
+      --sh-xl: 0 24px 48px rgb(0 0 0 / 0.56), 0 8px 16px rgb(0 0 0 / 0.40);
+    }
+}`}</pre>
+  </>
+);
+
+export const FixedAndFreeSection = () => (
+  <>
+    <h2 style={h2Style}>Fixed and Free</h2>
+    <h3 style={h3Style}>Fixed</h3>
+    <p style={{ margin: 0 }}>
+      影の段階と、役割名とその対応は共通で固定します。<br />
+      前面の部品ほど大きい段階を使い、順序を逆転させません。<br />
+      ダークモードでは影の濃さを上げ、面の差と枠線を併用します。
+    </p>
+    <h3 style={h3Style}>Free</h3>
+    <p style={{ margin: 0 }}>
+      どの部品にどの役割を使うかは、サイトの性格で決めます。<br />
+      影を使わない方向も、段階のnoneとして選べます。
+    </p>
+  </>
+);
+
+<main style={pageStyle}>
+  <h1 style={h1Style}>Shadow</h1>
+  <p style={{ margin: 0 }}>
+    影は段階で持ちます。<br />
+    部品は役割名のトークンを参照します。
+  </p>
+  <ScaleSection />
+  <RoleTokenSection />
+  <DarkModeSection />
+  <CodeSection />
+  <FixedAndFreeSection />
+</main>
