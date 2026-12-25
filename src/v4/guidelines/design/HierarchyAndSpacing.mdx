@@ -1,0 +1,156 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guidelines/Design/階層と余白" />
+
+# 階層と余白
+
+階層と余白は、画面の中で何を先に読むべきかを示し、要素同士の関係を余白の大小で表すための基準です。階層が明確であれば、読み手は全体を眺めただけで主役と脇役を区別でき、余白の付け方に規則があれば、枠線や背景色に頼らなくてもまとまりが伝わります。
+
+具体的な大きさや余白の数値は、Catalogの型が決めます。このページは、どの型を選んでも共通する階層の作り方と、余白の目安を対象とします。
+
+## この基準の位置づけ
+
+このシステムの土台の層構造において、階層と余白は「参考とする指針」の層に位置します。Apple Human Interface Guidelinesの階層と余白の考え方に基づきます。
+
+参考とする指針は、衝突時の優先順位の順序の外にあります。判断に迷った際の手がかりとして参照しますが、制約の下限、原則、型の見た目のいずれも上書きしません。したがって、型の方向性がこのページの目安と合わない場合は、型の方向性を保ちながら、階層の順序と余白の相対的な大小だけを保つ形で調整します。ただし、文字サイズやタッチ領域などの下限に触れる場合は、下限側を優先して補正します。
+
+## 階層の作り方
+
+階層は、次の順序で付けます。上の手段で差が付く場合は、下の手段を重ねすぎないようにします。
+
+1. **大きさ**：主役を大きく、脇役を小さくする。最も素直で、最初に検討する手段です。
+2. **太さ**：同じ大きさの中で、見出しや要点だけを太くする。
+3. **色**：主役にprimaryを使い、脇役の文字色を弱める。色の役割は「色と状態」の基準に従います。
+4. **余白**：主役の周囲に余白を取り、他の要素から離して目立たせる。
+
+主役は、画面またはセクションごとに1つに絞ります。目立たせたい要素が複数ある場合は、すべてを大きく太くするのではなく、優先順位を付けて最も重要なものだけを主役にし、残りは一段下の階層に置きます。すべてが目立つ状態は、どれも目立たない状態と同じです。
+
+文字の段階は、本文を基準に比率で決めます。下表は本文16pxの場合の目安であり、型によって基準の大きさが変わる場合は、比率を保って全体を調整します。
+
+<div style={{ overflowX: "auto" }}>
+  <table>
+    <thead>
+      <tr><th>段階</th><th>大きさの目安</th><th>本文との比率</th><th>用途</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>大見出し</td><td>32px</td><td>2.0倍</td><td>ページの主題。1ページに1つを目安とする</td></tr>
+      <tr><td>中見出し</td><td>24px</td><td>1.5倍</td><td>セクションの見出し</td></tr>
+      <tr><td>小見出し</td><td>20px</td><td>1.25倍</td><td>セクション内の区分の見出し</td></tr>
+      <tr><td>本文</td><td>16px</td><td>1.0倍（基準）</td><td>説明文や記事の本文</td></tr>
+      <tr><td>補足</td><td>14px</td><td>0.875倍</td><td>日付、分類、補助的な説明</td></tr>
+      <tr><td>注釈</td><td>12px</td><td>0.75倍</td><td>注記や免責など、最も弱い情報。最小文字サイズの下限を下回らない</td></tr>
+    </tbody>
+  </table>
+</div>
+
+段階の数を増やしすぎないことも重要です。大きさの違いがわずかな段階を並べると、階層として読み取れず、単なるばらつきに見えます。隣り合う段階の間では、大きさ、太さ、色のいずれかで、はっきり分かる差を付けます。
+
+## 余白の基準
+
+余白は4px刻みで決めます。8px、12px、16px、24px、32px、48px、64pxのように、4の倍数の中から選び、任意の数値を増やさないようにします。刻みをそろえることで、画面全体のリズムが保たれます。
+
+<div style={{ overflowX: "auto" }}>
+  <table>
+    <thead>
+      <tr><th>場所</th><th>余白の目安</th><th>考え方</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>要素の内側（ボタン、カード）</td><td>12〜24px</td><td>文字や内容が縁に触れない距離を取る。小さな要素は12px、カードは16〜24pxを目安とする</td></tr>
+      <tr><td>関係の強い要素の間（見出しと本文、ラベルと入力欄）</td><td>4〜8px</td><td>ひとまとまりとして読めるよう、近づけて置く</td></tr>
+      <tr><td>要素の間（段落同士、カード同士）</td><td>16〜24px</td><td>別々の要素であることが分かる距離を取る</td></tr>
+      <tr><td>セクションの間</td><td>48〜64px</td><td>話題の切り替わりが分かるよう、要素の間より明確に広く取る</td></tr>
+      <tr><td>画面の縁</td><td>16〜24px以上</td><td>内容が画面端に張り付かないよう、左右に余白を確保する</td></tr>
+    </tbody>
+  </table>
+</div>
+
+余白の大小は、関係の強さを表します。関係の強い要素同士は近くに、関係の弱い要素同士は遠くに置くという近接の原則に従います。見出しは、その下の本文に近づけ、前のセクションからは離します。すべての間隔を均一にすると、どの要素同士が関係しているのか読み取れなくなります。
+
+区切りが必要な場合は、まず余白で表せないか検討します。枠線や背景色は、余白だけではまとまりが伝わらない場合に限り、最小限に使います。
+
+## 具体例
+
+### 主役を明確にする
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <p style={{ fontSize: "20px", fontWeight: 700, lineHeight: 1.5, margin: "0 0 8px" }}>春の新茶が入荷しました</p>
+      <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 12px", color: "#555555" }}>今年の摘みたてを数量限定で販売します。</p>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", background: "#1f4d3a", color: "#ffffff", borderRadius: "6px", padding: "0 20px", fontSize: "14px", marginRight: "12px" }}>申し込む</span>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", border: "1px solid #1f4d3a", color: "#1f4d3a", borderRadius: "6px", padding: "0 20px", fontSize: "14px" }}>詳しく見る</span>
+    </div>
+    <p style={{ fontSize: "14px" }}>見出しを大きく太くし、補足を弱めることで、読む順序が分かる。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <p style={{ fontSize: "15px", lineHeight: 1.7, margin: "0 0 8px" }}>春の新茶が入荷しました</p>
+      <p style={{ fontSize: "15px", lineHeight: 1.7, margin: "0 0 12px" }}>今年の摘みたてを数量限定で販売します。</p>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", border: "1px solid #999999", color: "#222222", borderRadius: "6px", padding: "0 20px", fontSize: "14px", marginRight: "12px" }}>申し込む</span>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", border: "1px solid #999999", color: "#222222", borderRadius: "6px", padding: "0 20px", fontSize: "14px" }}>詳しく見る</span>
+    </div>
+    <p style={{ fontSize: "14px" }}>すべて同じ大きさと強さでは、主役がなく読む順序が決まらない。</p>
+  </div>
+</div>
+
+### 近接でグループ化する
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222", fontSize: "14px", lineHeight: 1.7 }}>
+      <p style={{ fontWeight: 700, margin: "0 0 4px" }}>営業時間</p>
+      <p style={{ margin: "0 0 16px" }}>9時から18時まで</p>
+      <p style={{ fontWeight: 700, margin: "0 0 4px" }}>定休日</p>
+      <p style={{ margin: 0 }}>毎週火曜日</p>
+    </div>
+    <p style={{ fontSize: "14px" }}>見出しと内容を近づけ、組と組の間を広げることで、対応が分かる。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222", fontSize: "14px", lineHeight: 1.7 }}>
+      <p style={{ fontWeight: 700, margin: "0 0 12px" }}>営業時間</p>
+      <p style={{ margin: "0 0 12px" }}>9時から18時まで</p>
+      <p style={{ fontWeight: 700, margin: "0 0 12px" }}>定休日</p>
+      <p style={{ margin: 0 }}>毎週火曜日</p>
+    </div>
+    <p style={{ fontSize: "14px" }}>間隔が均一だと、どの見出しがどの内容に対応するか分かりにくい。</p>
+  </div>
+</div>
+
+### 余白で区切る
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222", fontSize: "14px", lineHeight: 1.7 }}>
+      <p style={{ fontWeight: 700, margin: "0 0 4px" }}>新茶</p>
+      <p style={{ margin: "0 0 20px", color: "#555555" }}>摘みたての香りが楽しめます。</p>
+      <p style={{ fontWeight: 700, margin: "0 0 4px" }}>ほうじ茶</p>
+      <p style={{ margin: 0, color: "#555555" }}>香ばしく、食事に合わせやすいお茶です。</p>
+    </div>
+    <p style={{ fontSize: "14px" }}>余白の大小だけで区切りが伝わり、画面が静かに保たれる。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222", fontSize: "14px", lineHeight: 1.7 }}>
+      <div style={{ border: "1px solid #999999", borderRadius: "4px", padding: "8px", marginBottom: "8px" }}>
+        <p style={{ fontWeight: 700, margin: "0 0 4px" }}>新茶</p>
+        <p style={{ margin: 0 }}>摘みたての香りが楽しめます。</p>
+      </div>
+      <div style={{ border: "1px solid #999999", borderRadius: "4px", padding: "8px" }}>
+        <p style={{ fontWeight: 700, margin: "0 0 4px" }}>ほうじ茶</p>
+        <p style={{ margin: 0 }}>香ばしく、食事に合わせやすいお茶です。</p>
+      </div>
+    </div>
+    <p style={{ fontSize: "14px" }}>枠線で囲い続けると、区切り自体が目立ち、内容より先に目に入る。</p>
+  </div>
+</div>
+
+## 出典
+
+このページの基準は、次の公式資料に基づいています。
+
+- Apple Human Interface Guidelines：[developer.apple.com/design/human-interface-guidelines](https://developer.apple.com/design/human-interface-guidelines)
