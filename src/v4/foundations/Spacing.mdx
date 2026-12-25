@@ -1,0 +1,211 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { useState } from "react";
+
+<Meta title="Foundations/Spacing" />
+
+export const sansFamily = '"Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif';
+export const monoFamily = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+
+export const scale = [0, 4, 8, 12, 16, 24, 32, 48, 64, 96];
+
+export const roleTokens = [
+  ["Inset", "inset", "12〜24px", "clamp(12px, 2vw, 24px)", "要素の内側の余白です。"],
+  ["Gap Tight", "gap-tight", "4〜8px", "clamp(4px, 1vw, 8px)", "関係の強い要素同士の間隔です。"],
+  ["Gap", "gap", "16〜24px", "clamp(16px, 2vw, 24px)", "要素同士の間隔です。"],
+  ["Section", "section", "48〜64px", "clamp(48px, 6vw, 64px)", "セクション同士の間隔です。"],
+  ["Page Edge", "page-edge", "16〜24px", "clamp(16px, 4vw, 24px)", "画面の縁の余白です。"],
+];
+
+export const pageStyle = { fontFamily: sansFamily, lineHeight: 1.7, margin: "0 auto", maxWidth: "880px", padding: "24px", color: "#333333", background: "#ffffff" };
+export const h1Style = { fontSize: "40px", fontWeight: 700, lineHeight: 1.3, margin: "0 0 16px" };
+export const h2Style = { fontSize: "28px", fontWeight: 700, lineHeight: 1.4, margin: "56px 0 12px" };
+export const h3Style = { fontSize: "24px", fontWeight: 700, lineHeight: 1.4, margin: "48px 0 4px" };
+export const subtitleStyle = { fontSize: "14px", color: "#666666", margin: "0 0 16px" };
+export const specimenStyle = { border: "1px solid #dddddd", margin: "0 0 24px", padding: "24px" };
+export const tableWrapStyle = { overflowX: "auto" };
+export const tableStyle = { borderCollapse: "collapse", width: "100%", minWidth: "640px", fontSize: "14px" };
+export const thStyle = { background: "#f7f7f7", border: "1px solid #e5e5e5", fontWeight: 700, padding: "12px 16px", textAlign: "left" };
+export const tdStyle = { border: "1px solid #e5e5e5", padding: "16px", textAlign: "center", verticalAlign: "middle" };
+export const monoStyle = { fontFamily: monoFamily, fontSize: "13px" };
+export const copyButtonStyle = { background: "#ffffff", border: "1px solid #dddddd", borderRadius: "6px", boxSizing: "border-box", color: "#333333", cursor: "pointer", display: "block", fontSize: "13px", height: "36px", margin: "0 auto 8px", padding: "0 16px", whiteSpace: "nowrap", width: "168px" };
+export const codeStyle = { background: "#f7f7f7", border: "1px solid #e5e5e5", fontFamily: monoFamily, fontSize: "13px", lineHeight: 1.7, margin: "0 0 24px", overflowX: "auto", padding: "16px", whiteSpace: "pre" };
+export const barStyle = { background: "#227fb4", height: "24px" };
+export const boxStyle = { background: "#e4eef4", border: "1px solid #227fb4", boxSizing: "border-box", color: "#333333", fontSize: "14px", lineHeight: 1.5, padding: "12px 16px" };
+
+export const copyText = async (text) => {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch { ok = false; }
+    document.body.removeChild(textarea);
+    return ok;
+  }
+};
+
+export const CopyButton = ({ label, text }) => {
+  const [copied, setCopied] = useState(false);
+  const handleClick = async () => {
+    const ok = await copyText(text);
+    if (ok) {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    }
+  };
+  return (
+    <button type="button" style={copyButtonStyle} onClick={handleClick}>
+      {copied ? "コピーしました" : label}
+    </button>
+  );
+};
+
+export const TokenTable = ({ rows }) => (
+  <div style={tableWrapStyle}>
+    <table style={tableStyle}>
+      <thead>
+        <tr>
+          <th style={thStyle}>Token</th>
+          <th style={thStyle}>CSS変数</th>
+          <th style={thStyle}>値</th>
+          <th style={thStyle}>値をコピー</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([token, value, copyValue], index) => {
+          const cssVar = `var(--sp-${token})`;
+          const rowStyle = index % 2 === 1 ? { background: "#f4f8f9" } : undefined;
+          return (
+            <tr key={token} style={rowStyle}>
+              <td style={{ ...tdStyle, ...monoStyle }}>{token}</td>
+              <td style={{ ...tdStyle, ...monoStyle }}>{cssVar}</td>
+              <td style={{ ...tdStyle, ...monoStyle }}>{value}</td>
+              <td style={{ ...tdStyle, textAlign: "center" }}>
+                <CopyButton label="CSS変数をコピー" text={cssVar} />
+                <CopyButton label="値をコピー" text={String(copyValue ?? value)} />
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+);
+
+export const ScaleSection = () => (
+  <>
+    <h2 style={h2Style}>Scale</h2>
+    <p style={{ margin: 0 }}>
+      余白は4pxを単位とし、0から96までの段階を持ちます。<br />
+      段階にない値は使わず、近い段階へ寄せます。
+    </p>
+    <div style={{ ...specimenStyle, marginTop: "24px" }}>
+      {scale.map((value) => (
+        <div key={value} style={{ alignItems: "center", display: "flex", gap: "16px", margin: "0 0 12px" }}>
+          <span style={{ ...monoStyle, flex: "0 0 64px", textAlign: "right" }}>{value}px</span>
+          <div style={{ ...barStyle, width: `${value}px` }} />
+        </div>
+      ))}
+    </div>
+    <TokenTable rows={scale.map((value) => [String(value), `${value}px`])} />
+  </>
+);
+
+export const RoleTokenSection = () => (
+  <>
+    <h2 style={h2Style}>Role Tokens</h2>
+    <p style={{ margin: 0 }}>
+      部品は段階の値ではなく、役割名のトークンを参照します。<br />
+      役割ごとの範囲は固定し、その中で画面幅に応じて変えます。
+    </p>
+    {roleTokens.map(([name, token, range, value, note]) => (
+      <section key={token}>
+        <h3 style={h3Style}>{name}</h3>
+        <p style={subtitleStyle}>{name} の Spacing（{range}）</p>
+        <div style={specimenStyle}>
+          {token === "inset" ? (
+            <div style={{ background: "#e4eef4", border: "1px solid #227fb4", padding: value }}>
+              <div style={{ background: "#ffffff", border: "1px solid #dddddd", padding: "12px 16px" }}>要素の中身です</div>
+            </div>
+          ) : token === "page-edge" ? (
+            <div style={{ background: "#f7f7f7", border: "1px solid #dddddd", padding: `0 ${value}` }}>
+              <div style={{ background: "#ffffff", borderLeft: "1px solid #dddddd", borderRight: "1px solid #dddddd", padding: "16px" }}>画面の縁からの余白です</div>
+            </div>
+          ) : (
+            <div style={{ display: "flex", flexDirection: "column", gap: value }}>
+              <div style={boxStyle}>要素です</div>
+              <div style={boxStyle}>次の要素です</div>
+            </div>
+          )}
+          <p style={{ color: "#666666", fontSize: "14px", lineHeight: 1.7, margin: "16px 0 0" }}>
+            {note}<br />
+            <span style={monoStyle}>var(--sp-{token}) / {range}</span>
+          </p>
+        </div>
+      </section>
+    ))}
+    <TokenTable rows={roleTokens.map(([, token, range, value]) => [token, range, value])} />
+  </>
+);
+
+export const CodeSection = () => (
+  <>
+    <h2 style={h2Style}>Code</h2>
+    <p style={{ margin: 0 }}>
+      トークンはCSS変数として定義します。<br />
+      部品側は役割名の変数だけを参照します。
+    </p>
+    <pre style={{ ...codeStyle, marginTop: "24px" }}>{`:root {
+  --sp-0: 0;
+  --sp-4: 4px;
+  --sp-8: 8px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --sp-48: 48px;
+  --sp-64: 64px;
+  --sp-96: 96px;
+
+  --sp-inset: clamp(12px, 2vw, 24px);
+  --sp-gap-tight: clamp(4px, 1vw, 8px);
+  --sp-gap: clamp(16px, 2vw, 24px);
+  --sp-section: clamp(48px, 6vw, 64px);
+  --sp-page-edge: clamp(16px, 4vw, 24px);
+}`}</pre>
+  </>
+);
+
+export const FixedAndFreeSection = () => (
+  <>
+    <h2 style={h2Style}>Fixed and Free</h2>
+    <h3 style={h3Style}>Fixed</h3>
+    <p style={{ margin: 0 }}>
+      4px単位の段階と、役割名とその範囲は共通で固定します。<br />
+      関係の強い要素ほど間隔を狭くし、関係の弱い要素ほど広くします。
+    </p>
+    <h3 style={h3Style}>Free</h3>
+    <p style={{ margin: 0 }}>
+      範囲の中でどの段階を使うかは、サイトと画面ごとに決めます。<br />
+      固定した範囲を外れる余白は、理由がある場合だけ使います。
+    </p>
+  </>
+);
+
+<main style={pageStyle}>
+  <h1 style={h1Style}>Spacing</h1>
+  <p style={{ margin: 0 }}>
+    余白は4px単位の段階で持ちます。<br />
+    部品は役割名のトークンを参照します。
+  </p>
+  <ScaleSection />
+  <RoleTokenSection />
+  <CodeSection />
+  <FixedAndFreeSection />
+</main>
