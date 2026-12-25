@@ -22,7 +22,7 @@ const preview = {
           "Foundations",
           ["Color", "Typography", "Spacing", "Radius", "Shadow", "Motion", "Breakpoints", "Icon", "Grid", "Z-Index", "*"],
           "Components",
-          ["Button", ["Docs", "Playground", "Variants", "Sizes", "States", "Icon and Placement"], "*"],
+          ["Button", ["Docs", "Playground", "Variants", "Sizes", "States", "Icon and Placement"], "Link", ["Docs", "Playground", "Variants", "States", "External", "Icon"], "*"],
           "Catalog",
           ["*"],
           "*",
