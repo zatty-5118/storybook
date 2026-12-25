@@ -35,9 +35,39 @@ DESIGN.mdのYAMLトークンとは、名前と値を対応させます。DESIGN.
 
 トークンの上書きは、テーマや型の切り替えの単位で行います。部品の内部でトークンを個別に書き換えると、どこで値が決まっているか追えなくなります。
 
+## 命名規則（FLOCSS）
+
+クラス名の付け方は、FLOCSSのレイヤー分けに従います。名前の接頭辞で、そのクラスがどの役割のものかを一目で分かるようにします。再利用する部品と、そのページ固有のものが名前で区別できるため、部品を別のサイトへ持ち出す際や、AIに実装を依頼する際にも判断がぶれません。
+
+<div style={{ overflowX: "auto" }}>
+  <table>
+    <thead>
+      <tr><th>レイヤー</th><th>接頭辞</th><th>役割と例</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Foundation</td><td>なし</td><td>リセットと土台。要素セレクタと `:root` のトークン定義</td></tr>
+      <tr><td>Layout</td><td>l-</td><td>ページの大枠。`l-header`、`l-main`、`l-footer`</td></tr>
+      <tr><td>Object / Component</td><td>c-</td><td>再利用する部品。`c-button`、`c-card`、`c-form`</td></tr>
+      <tr><td>Object / Project</td><td>p-</td><td>そのページ固有の組み合わせ。`p-hero`、`p-article-list`</td></tr>
+      <tr><td>Object / Utility</td><td>u-</td><td>単一目的の微調整。`u-mt-16`、`u-text-center`。最小限にとどめる</td></tr>
+    </tbody>
+  </table>
+</div>
+
+Utilityは、部品やページ固有のクラスで表せない微調整にだけ使います。Utilityが増えると、見た目の決まりがHTML側に散らばり、トークン運用と二重管理になります。同じUtilityの組み合わせが繰り返し現れたら、ComponentかProjectへ切り出します。
+
+部品の内部要素とバリエーションは、BEM記法を併用します。要素はアンダースコア2つ、バリエーションはハイフン2つでつなぎます。
+
+- `c-card`：部品そのもの
+- `c-card__title`：部品の内部要素
+- `c-card__title--large`：内部要素のバリエーション
+- `c-button--primary`：部品のバリエーション
+
+ReactやCSS Modulesで実装する場合も、同じ名前を使います。CSS Modulesではクラス名の衝突は仕組みで防げますが、接頭辞による役割の区別はそのまま意味を持ちます。素のHTML/CSSのスニペットとReactの実装で名前がそろうため、コードスニペットをそのまま持ち運べます。
+
 ## 命名と詳細度
 
-クラス名は、部品や役割が分かる名前にし、見た目そのものを名前にしません。`blue-button` ではなく `button-primary` のように、役割で名付けます。
+クラス名は、部品や役割が分かる名前にし、見た目そのものを名前にしません。`blue-button` ではなく、上記のFLOCSSに従って `c-button--primary` のように、役割で名付けます。
 
 詳細度は低く保ちます。セレクタは原則として単一クラスで書き、要素名や親クラスを重ねて詳細度を上げません。詳細度が高いと、後からの上書きにさらに高い詳細度が必要になり、やがて `!important` に頼ることになります。
 
@@ -99,7 +129,7 @@ background-image: url(data:image/svg+xml,...);
   --color-on-primary: #ffffff;
 }
 
-.button-primary {
+.c-button--primary {
   background: var(--color-primary);
   color: var(--color-on-primary);
 }`}</code></pre>
@@ -113,11 +143,11 @@ background-image: url(data:image/svg+xml,...);
 <span style={{ display: "inline-block", background: "#1a56db", color: "#ffffff", borderRadius: "6px", padding: "10px 20px", fontSize: "14px", fontWeight: 700 }}>申し込む</span>
 <span style={{ display: "inline-block", background: "#ffffff", color: "#2563eb", border: "1px solid #2563eb", borderRadius: "6px", padding: "10px 20px", fontSize: "14px", fontWeight: 700 }}>詳しく見る</span>
       </div>
-      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222" }}><code>{`.button-primary {
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222" }}><code>{`.c-button--primary {
   background: #1a56db;
 }
 
-.button-secondary {
+.c-button--secondary {
   color: #2563eb;
   border: 1px solid #2563eb;
 }`}</code></pre>
@@ -136,7 +166,7 @@ background-image: url(data:image/svg+xml,...);
 <p style={{ fontSize: "16px", fontWeight: 700, margin: "0 0 6px" }}>お知らせ</p>
         <p style={{ fontSize: "14px", lineHeight: 1.7, margin: 0 }}>カードの見出しは、単一クラスで指定します。</p>
       </div>
-      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222" }}><code>{`.card-title {
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222" }}><code>{`.c-card__title {
   font-size: 16px;
   font-weight: 700;
 }`}</code></pre>
@@ -150,7 +180,7 @@ background-image: url(data:image/svg+xml,...);
 <p style={{ fontSize: "16px", fontWeight: 700, margin: "0 0 6px" }}>お知らせ</p>
         <p style={{ fontSize: "14px", lineHeight: 1.7, margin: 0 }}>カードの見出しは、単一クラスで指定します。</p>
       </div>
-      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222" }}><code>{`main .card .card-title {
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222" }}><code>{`main .c-card .c-card__title {
   font-size: 16px !important;
 }`}</code></pre>
     </div>
@@ -167,7 +197,7 @@ background-image: url(data:image/svg+xml,...);
       <div style={{ padding: "16px" }}>
 <span style={{ display: "inline-block", background: "#1a56db", color: "#ffffff", borderRadius: "6px", padding: "10px 20px", fontSize: "14px", fontWeight: 700, outline: "2px solid #f59e0b", outlineOffset: "2px" }}>申し込む</span>
       </div>
-      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222" }}><code>{`.button-primary:focus-visible {
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222" }}><code>{`.c-button--primary:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }`}</code></pre>
@@ -180,10 +210,45 @@ background-image: url(data:image/svg+xml,...);
       <div style={{ padding: "16px" }}>
 <span style={{ display: "inline-block", background: "#1a56db", color: "#ffffff", borderRadius: "6px", padding: "10px 20px", fontSize: "14px", fontWeight: 700 }}>申し込む</span>
       </div>
-      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222" }}><code>{`.button-primary:focus {
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222" }}><code>{`.c-button--primary:focus {
   outline: none;
 }`}</code></pre>
     </div>
     <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>輪郭を消すと、キーボードで操作する利用者が現在位置を見失います。</p>
+  </div>
+</div>
+
+### 接頭辞で役割を表す
+
+<div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <div style={{ padding: "16px" }}>
+<p style={{ fontSize: "18px", fontWeight: 700, margin: "0 0 6px" }}>春の新商品</p>
+        <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 12px" }}>ページ固有の見出しと、再利用するボタンの組み合わせです。</p>
+        <span style={{ display: "inline-block", background: "#1a56db", color: "#ffffff", borderRadius: "6px", padding: "10px 20px", fontSize: "14px", fontWeight: 700 }}>申し込む</span>
+      </div>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222" }}><code>{`<section class="p-hero">
+  <h2 class="p-hero__title">春の新商品</h2>
+  <a class="c-button c-button--primary" href="/apply">申し込む</a>
+</section>`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>接頭辞で、このページ固有のもの（p-）と再利用する部品（c-）が名前から区別できます。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <div style={{ padding: "16px" }}>
+<p style={{ fontSize: "18px", fontWeight: 700, margin: "0 0 6px" }}>春の新商品</p>
+        <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 12px" }}>ページ固有の見出しと、再利用するボタンの組み合わせです。</p>
+        <span style={{ display: "inline-block", background: "#1a56db", color: "#ffffff", borderRadius: "6px", padding: "10px 20px", fontSize: "14px", fontWeight: 700 }}>申し込む</span>
+      </div>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222" }}><code>{`<section class="hero blue-box">
+  <h2 class="big-title">春の新商品</h2>
+  <a class="btn main-btn mt16" href="/apply">申し込む</a>
+</section>`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>接頭辞がなく見た目由来の名前が混ざると、どれが再利用できる部品で、どれがこのページだけのものか分からなくなります。</p>
   </div>
 </div>
