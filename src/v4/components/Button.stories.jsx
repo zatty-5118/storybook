@@ -1,25 +1,43 @@
 const sansFamily =
   '"Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif';
 
-const htmlSnippet = `<button class="c-button c-button--primary" type="button">
-  保存する
-</button>
+const reactSnippet = `export const Button = ({
+  variant = "primary",
+  size = "md",
+  label,
+  disabled = false,
+  loading = false,
+  icon = null,
+  type = "button",
+  onClick,
+}) => {
+  const className = [
+    "c-button",
+    \`c-button--\${variant}\`,
+    size !== "md" ? \`c-button--\${size}\` : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
-<button class="c-button c-button--outline" type="button">
-  キャンセル
-</button>
-
-<button class="c-button c-button--primary" type="button">
-  <svg class="c-button__icon" aria-hidden="true" focusable="false">
-    <!-- icon -->
-  </svg>
-  追加する
-</button>
-
-<button class="c-button c-button--primary" type="button" disabled aria-busy="true">
-  <span class="c-button__spinner" aria-hidden="true"></span>
-  送信中…
-</button>`;
+  return (
+    <button
+      className={className}
+      type={type}
+      disabled={disabled || loading}
+      aria-busy={loading ? "true" : undefined}
+      onClick={onClick}
+    >
+      {loading ? (
+        <span className="c-button__spinner" aria-hidden="true" />
+      ) : icon ? (
+        <span className="c-button__icon" aria-hidden="true">
+          {icon}
+        </span>
+      ) : null}
+      {loading ? "送信中…" : label}
+    </button>
+  );
+};`;
 
 const cssSnippet = `.c-button {
   align-items: center;
@@ -167,12 +185,6 @@ const componentDescription = [
   "",
   "名前はFLOCSSのComponentとして付けます。",
   "色と角丸と余白と速さは、Foundationsのトークンを参照します。",
-  "",
-  "## HTML",
-  "",
-  "```html",
-  htmlSnippet,
-  "```",
   "",
   "## CSS",
   "",
@@ -408,8 +420,8 @@ export const Playground = {
           "Controlsで種類と大きさと状態を切り替えて確認します。\n文言もその場で変えられます。",
       },
       source: {
-        code: htmlSnippet,
-        language: "html",
+        code: reactSnippet,
+        language: "jsx",
       },
     },
   },
@@ -433,13 +445,13 @@ export const Variants = {
       },
       source: {
         code: [
-          '<button class="c-button c-button--primary" type="button">保存する</button>',
-          '<button class="c-button c-button--secondary" type="button">下書き保存</button>',
-          '<button class="c-button c-button--outline" type="button">キャンセル</button>',
-          '<button class="c-button c-button--ghost" type="button">詳しく見る</button>',
-          '<button class="c-button c-button--danger" type="button">削除する</button>',
+          '<Button variant="primary" label="保存する" />',
+          '<Button variant="secondary" label="下書き保存" />',
+          '<Button variant="outline" label="キャンセル" />',
+          '<Button variant="ghost" label="詳しく見る" />',
+          '<Button variant="danger" label="削除する" />',
         ].join("\n"),
-        language: "html",
+        language: "jsx",
       },
     },
   },
@@ -461,11 +473,11 @@ export const Sizes = {
       },
       source: {
         code: [
-          '<button class="c-button c-button--primary c-button--sm" type="button">Small</button>',
-          '<button class="c-button c-button--primary" type="button">Medium</button>',
-          '<button class="c-button c-button--primary c-button--lg" type="button">Large</button>',
+          '<Button size="sm" label="Small" />',
+          '<Button size="md" label="Medium" />',
+          '<Button size="lg" label="Large" />',
         ].join("\n"),
-        language: "html",
+        language: "jsx",
       },
     },
   },
@@ -490,29 +502,14 @@ export const States = {
       },
       source: {
         code: [
-          "/* Hover */",
-          ".c-button--primary:hover { background: var(--cl-blue-700); }",
+          '<Button label="通常" />',
+          '<Button label="無効" disabled />',
+          '<Button label="送信中…" loading />',
           "",
-          "/* Active */",
-          ".c-button--primary:active {",
-          "  background: var(--cl-blue-800);",
-          "  transform: translateY(1px);",
-          "}",
-          "",
-          "/* Focus */",
-          ".c-button:focus-visible {",
-          "  outline: 2px solid var(--cl-focus-ring);",
-          "  outline-offset: 2px;",
-          "}",
-          "",
-          "/* Disabled / Loading */",
-          '<button class="c-button c-button--primary" type="button" disabled>無効</button>',
-          '<button class="c-button c-button--primary" type="button" disabled aria-busy="true">',
-          '  <span class="c-button__spinner" aria-hidden="true"></span>',
-          "  送信中…",
-          "</button>",
+          "// ホバー、押下、フォーカスはCSSの疑似クラスで表します。",
+          "// 詳細はDocs末尾のCSSを参照してください。",
         ].join("\n"),
-        language: "html",
+        language: "jsx",
       },
     },
   },
@@ -557,20 +554,13 @@ export const IconAndPlacement = {
       },
       source: {
         code: [
-          '<button class="c-button c-button--primary" type="button">',
-          '  <svg class="c-button__icon" aria-hidden="true" focusable="false">',
-          "    <!-- icon -->",
-          "  </svg>",
-          "  追加する",
-          "</button>",
-          "",
-          '<button class="c-button c-button--primary" type="button">保存する</button>',
-          '<button class="c-button c-button--outline" type="button">キャンセル</button>',
-          "",
-          '<button class="c-button c-button--danger" type="button">削除する</button>',
-          '<button class="c-button c-button--outline" type="button">キャンセル</button>',
+          '<Button variant="primary" label="保存する" />',
+          '<Button variant="secondary" label="下書き保存" />',
+          '<Button variant="outline" label="キャンセル" />',
+          '<Button variant="ghost" label="詳しく見る" />',
+          '<Button variant="danger" label="削除する" />',
         ].join("\n"),
-        language: "html",
+        language: "jsx",
       },
     },
   },
