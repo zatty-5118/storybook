@@ -1,0 +1,195 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guidelines/Coding/JavaScript規約" />
+
+# JavaScript規約
+
+JavaScriptは、画面の振る舞いを担当する層です。表示の土台はHTMLとCSSで作り、JavaScriptは状態の変化や操作への応答に絞ります。書き方をそろえておくと、AIに実装を依頼した場合も、制作者が後から読む場合も、意図を追いやすくなります。
+
+## この基準の位置づけ
+
+このページは土台の層構造における「実装」の層に属します。デザイン側の判断基準（コンポーネント、モーション、フォームなど）で決めた振る舞いを、実際のコードとしてどう実現するかを示します。見た目の値はCSSのトークンで管理し、JavaScript側に色や寸法を直接書きません。
+
+## 変数の宣言
+
+変数は `const` を基本とし、再代入が必要な場合にのみ `let` を使います。`var` は使いません。`var` は宣言の巻き上げや関数スコープの振る舞いが分かりにくく、意図しない上書きや参照の原因になります。
+
+- 再代入しない値は `const` で宣言し、変わらないことを名前と合わせて伝えます
+- カウンタや状態のように値が変わるものだけ `let` を使います
+- オブジェクトや配列の中身を変更する場合も、再代入しなければ `const` で問題ありません
+
+## 命名
+
+名前は役割が分かるものにし、省略しすぎません。
+
+<div style={{ overflowX: "auto" }}>
+  <table>
+    <thead>
+      <tr><th>対象</th><th>付け方</th><th>例</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>変数・関数</td><td>camelCase。動詞＋対象、または名詞</td><td>submitForm / userName</td></tr>
+      <tr><td>真偽値</td><td>is / has / can で始める</td><td>isOpen / hasError</td></tr>
+      <tr><td>定数（固定値）</td><td>UPPER_SNAKE_CASE</td><td>MAX_ITEMS</td></tr>
+      <tr><td>DOM要素</td><td>要素の役割が分かる名前</td><td>submitButton / errorMessage</td></tr>
+      <tr><td>イベントハンドラ</td><td>handle＋対象＋出来事</td><td>handleSubmitClick</td></tr>
+    </tbody>
+  </table>
+</div>
+
+見た目由来の名前（`blueButton` など）は避け、役割で名付けます。CSSのクラス名（FLOCSS）と同じ考え方です。
+
+## 関数と分割
+
+関数は1つの仕事に絞り、名前から内容が分かる大きさに分けます。長くなった処理は、入力を受け取って結果を返す小さな関数へ切り出します。副作用（DOMの変更、通信）は関数の境界に寄せ、計算だけの部分は副作用なしで書くと、確認や再利用がしやすくなります。
+
+- 引数は必要なものだけを渡し、外部の変数に暗黙に依存しません
+- 早期リターンで条件の入れ子を浅く保ちます
+- 同じ処理が2回現れたら切り出しを検討し、3回目で必ず切り出します
+
+## DOM操作とイベント
+
+DOMの取得は `querySelector` / `querySelectorAll` を使い、対象はクラス名や `data-` 属性で特定します。イベントは `addEventListener` で登録し、HTML側に `onclick` などの属性を書きません。見た目の切り替えは、スタイルを直接書き換えるのではなく、クラスの付け外しで行い、見た目の定義はCSS側に置きます。
+
+- 取得した要素は変数に保持し、同じ検索を繰り返しません
+- 要素が存在しない場合に備え、取得結果を確認してから操作します
+- 状態は `aria-expanded` などの属性にも反映し、支援技術へ伝えます
+
+## 非同期とエラー処理
+
+非同期処理は `async` / `await` で書き、失敗する可能性のある箇所は `try` / `catch` で受け止めます。エラーは握りつぶさず、利用者には次の行動が分かる文言で知らせ、開発者向けの詳細はコンソールやログに残します。
+
+- 通信中はボタンの無効化や読み込み表示で、状態が分かるようにします
+- 失敗時は、入力内容を保持したまま再試行できる形にします
+- 想定外のエラーでも画面全体が止まらないよう、影響範囲を区切ります
+
+## 外部スクリプトの精査
+
+外部のスクリプトやパッケージは、入れる前に必ず中身を確認します。人気やランキングの見かけだけで判断しません。
+
+- 提供元が公式であることを確認します
+- スクリプトの中身を読み、不審な通信や認証情報へのアクセスがないか確認します
+- 確認結果を記録し、許可を得てから導入します。許可なく外部のものをインストール・実行しません
+- 読み込む場合はバージョンを固定し、更新時にも差分を確認します
+
+## 具体例
+
+見た目と、その見た目を作るコードをセットで示します。見た目に現れないものはコードのみ示します。
+
+### 変数は const を基本にする
+
+<div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`const MAX_ITEMS = 20;
+const userName = getUserName();
+
+let itemCount = 0;
+itemCount += 1;`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>変わらない値は const、変わる値だけ let で宣言します。読む側は、どこで値が変わるかを追いやすくなります。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`var maxItems = 20;
+var userName = getUserName();
+var itemCount = 0;`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>var は巻き上げや再宣言が許されるため、意図しない上書きや、宣言前の参照による不具合を招きます。</p>
+  </div>
+</div>
+
+### 見た目の切り替えはクラスで行う
+
+<div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <div style={{ padding: "16px", display: "flex", gap: "12px" }}>
+<span style={{ display: "inline-block", background: "#1a56db", color: "#ffffff", borderRadius: "6px", padding: "10px 20px", fontSize: "14px", fontWeight: 700 }}>開く</span>
+<span style={{ display: "inline-block", background: "#ffffff", color: "#1a56db", border: "1px solid #1a56db", borderRadius: "6px", padding: "10px 20px", fontSize: "14px", fontWeight: 700 }}>閉じる</span>
+      </div>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`const toggleButton =
+    document.querySelector(".c-toggle");
+const panel =
+    document.querySelector(".c-toggle__panel");
+
+toggleButton.addEventListener("click", () => {
+    const isOpen =
+      panel.classList.toggle("is-open");
+    toggleButton.setAttribute(
+      "aria-expanded",
+      String(isOpen)
+    );
+});`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>イベントは addEventListener で登録し、見た目はクラスの付け外しで切り替えます。状態は aria-expanded にも反映します。プライマリーは一番左に置きます。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <div style={{ padding: "16px", display: "flex", gap: "12px" }}>
+<span style={{ display: "inline-block", background: "#1a56db", color: "#ffffff", borderRadius: "6px", padding: "10px 20px", fontSize: "14px", fontWeight: 700 }}>開く</span>
+<span style={{ display: "inline-block", background: "#ffffff", color: "#1a56db", border: "1px solid #1a56db", borderRadius: "6px", padding: "10px 20px", fontSize: "14px", fontWeight: 700 }}>閉じる</span>
+      </div>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`<button onclick="openPanel()">
+    開く
+</button>
+
+<script>
+    function openPanel() {
+      var panel =
+        document.getElementById("panel");
+      panel.style.display = "block";
+      panel.style.color = "#1a56db";
+    }
+</script>`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>HTML側の onclick や、スタイルの直接書き換えは、見た目の定義がHTML・CSS・JavaScriptに散らばり、状態も支援技術へ伝わりません。</p>
+  </div>
+</div>
+
+### 非同期の失敗を受け止める
+
+<div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <div style={{ padding: "16px" }}>
+<p style={{ fontSize: "14px", lineHeight: 1.7, margin: 0, color: "#b3261e", fontWeight: 700 }}>送信できませんでした。通信状態を確認して、もう一度お試しください。</p>
+      </div>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`const handleSubmit = async () => {
+    submitButton.disabled = true;
+    try {
+      await sendForm(formData);
+      showMessage("送信しました。");
+    } catch (error) {
+      console.error(error);
+      showMessage(
+        "送信できませんでした。" +
+        "通信状態を確認して、" +
+        "もう一度お試しください。"
+      );
+    } finally {
+      submitButton.disabled = false;
+    }
+};`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>失敗を受け止め、利用者には次の行動が分かる文言で知らせます。通信中はボタンを無効化し、二重送信を防ぎます。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <div style={{ padding: "16px" }}>
+<p style={{ fontSize: "14px", lineHeight: 1.7, margin: 0, color: "#555555" }}>（何も表示されない）</p>
+      </div>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`const handleSubmit = async () => {
+    await sendForm(formData);
+    showMessage("送信しました。");
+};`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>失敗を受け止めないと、利用者には何も起きていないように見え、送信できたかどうか分からなくなります。</p>
+  </div>
+</div>
