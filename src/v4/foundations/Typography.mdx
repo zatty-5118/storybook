@@ -28,13 +28,13 @@ export const fontWeights = [
 ];
 
 export const roleTokens = [
-  ["Display", "display", 56, 700, "1.3", sansFamily],
-  ["Heading 1", "heading-1", 40, 700, "1.3", sansFamily],
-  ["Heading 2", "heading-2", 32, 700, "1.3", sansFamily],
+  ["Display", "display", 56, 700, "1.3", sansFamily, 32],
+  ["Heading 1", "heading-1", 40, 700, "1.3", sansFamily, 28],
+  ["Heading 2", "heading-2", 32, 700, "1.3", sansFamily, 24],
   ["Heading 3", "heading-3", 24, 700, "1.3", sansFamily],
   ["Heading 4", "heading-4", 20, 700, "1.5", sansFamily],
   ["Body Large", "body-large", 18, 400, "1.7", sansFamily],
-  ["Body", "body", 16, 400, "1.7", sansFamily],
+  ["Body", "body", 16, 400, "1.7", sansFamily, 14],
   ["Body Small", "body-small", 14, 400, "1.7", sansFamily],
   ["Caption", "caption", 12, 400, "1.5", sansFamily],
   ["Code", "code", 14, 400, "1.5", monoFamily],
@@ -66,7 +66,7 @@ export const tableStyle = { borderCollapse: "collapse", width: "100%", minWidth:
 export const thStyle = { background: "#f7f7f7", border: "1px solid #e5e5e5", fontWeight: 700, padding: "12px 16px", textAlign: "left" };
 export const tdStyle = { border: "1px solid #e5e5e5", padding: "16px", textAlign: "center", verticalAlign: "middle" };
 export const monoStyle = { fontFamily: monoFamily, fontSize: "13px" };
-export const copyButtonStyle = { background: "#ffffff", border: "1px solid #dddddd", borderRadius: "6px", color: "#333333", cursor: "pointer", display: "block", fontSize: "13px", margin: "0 auto 8px", padding: "8px 16px", whiteSpace: "nowrap" };
+export const copyButtonStyle = { background: "#ffffff", border: "1px solid #dddddd", borderRadius: "6px", boxSizing: "border-box", color: "#333333", cursor: "pointer", display: "block", fontSize: "13px", height: "36px", margin: "0 auto 8px", padding: "0 16px", whiteSpace: "nowrap", width: "168px" };
 export const codeStyle = { background: "#f7f7f7", border: "1px solid #e5e5e5", fontFamily: monoFamily, fontSize: "13px", lineHeight: 1.7, margin: "0 0 24px", overflowX: "auto", padding: "16px", whiteSpace: "pre" };
 
 export const copyText = async (text) => {
@@ -248,23 +248,31 @@ export const RoleTokenSection = () => (
     <h2 style={h2Style}>Role Tokens</h2>
     <p style={{ margin: 0 }}>
       部品はサイズの段階ではなく、役割名のトークンを参照します。<br />
-      BodyはPCで16、スマホで14とします。<br />
+      Display、Heading 1、Heading 2、Bodyは、PCとスマホでサイズを分けて見本を示します。<br />
       役割名は固定し、割り当てる段階はサイトごとに調整できます。
     </p>
     <div style={{ ...specimenStyle, marginTop: "24px" }}>
-      {roleTokens.map(([name, token, size, weight, leading, family]) => (
-        <p
-          key={token}
-          style={{ fontFamily: family, fontSize: `${size}px`, fontWeight: weight, lineHeight: Number(leading), margin: "0 0 16px", overflowWrap: "break-word" }}
-        >
-          {name} 文字の見本です
+      {roleTokens.map(([name, token, size, weight, leading, family, smartphoneSize]) => (
+        <div key={token} style={{ margin: "0 0 24px" }}>
+          <p
+            style={{ fontFamily: family, fontSize: `${size}px`, fontWeight: weight, lineHeight: Number(leading), margin: "0 0 4px", overflowWrap: "break-word" }}
+          >
+            {name}{smartphoneSize ? "（PC）" : ""} 文字の見本です
+          </p>
+          {smartphoneSize ? (
+            <p
+              style={{ fontFamily: family, fontSize: `${smartphoneSize}px`, fontWeight: weight, lineHeight: Number(leading), margin: "0 0 4px", overflowWrap: "break-word" }}
+            >
+              {name}（スマホ） 文字の見本です
+            </p>
+          ) : null}
           <span style={{ color: "#666666", display: "block", fontFamily: monoFamily, fontSize: "13px", fontWeight: 400, lineHeight: 1.5 }}>
-            var(--ty-{token}) / {size}px / {weight} / {leading}
+            var(--ty-{token}) / {smartphoneSize ? `PC ${size}px / スマホ ${smartphoneSize}px` : `${size}px`} / {weight} / {leading}
           </span>
-        </p>
+        </div>
       ))}
     </div>
-    <TokenTable rows={roleTokens.map(([, token, size]) => [token, `${size}px`])} />
+    <TokenTable rows={roleTokens.map(([, token, size, , , , smartphoneSize]) => [token, smartphoneSize ? `PC ${size}px / スマホ ${smartphoneSize}px` : `${size}px`])} />
   </>
 );
 
