@@ -236,6 +236,30 @@ const Link = ({
   </a>
 );
 
+const escapeChildren = (value) =>
+  String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+
+const linkCode = ({
+  variant = "default",
+  href = "/pricing",
+  label = "料金プランを見る",
+  external = false,
+  showIcon = false,
+} = {}) =>
+  [
+    "<Link",
+    `  variant=${JSON.stringify(variant)}`,
+    `  href=${JSON.stringify(href)}`,
+    `  external={${external}}`,
+    `  showIcon={${showIcon}}`,
+    ">",
+    `  ${escapeChildren(label)}`,
+    "</Link>",
+  ].join("\n");
+
 const rowStyle = {
   alignItems: "center",
   display: "flex",
@@ -333,16 +357,16 @@ const meta = {
 
 export default meta;
 
-export const Playground = {
+export const Default = {
   parameters: {
     docs: {
       description: {
         story:
-          "Controlsで種類と外部リンクとアイコンを切り替えて確認します。\n文言と移動先もその場で変えられます。",
+          "Controlsで種類と外部リンクとアイコンを切り替えて確認します。\n文言と移動先もその場で変えられます。\nShow codeはControlsの値に連動します。",
       },
       source: {
-        code: '<Link href="/pricing">料金プランを見る</Link>',
         language: "jsx",
+        transform: (_code, storyContext) => linkCode(storyContext.args),
       },
     },
   },
@@ -385,10 +409,10 @@ export const Variants = {
       },
       source: {
         code: [
-          '<Link href="/pricing">料金プラン</Link>',
-          '<Link variant="subtle" href="/guide">ガイド</Link>',
-          '<Link variant="inverse" href="/guide">ガイドを見る</Link>',
-        ].join("\n"),
+          linkCode({ href: "/pricing", label: "料金プラン" }),
+          linkCode({ variant: "subtle", href: "/guide", label: "ガイド" }),
+          linkCode({ variant: "inverse", href: "/guide", label: "ガイドを見る" }),
+        ].join("\n\n"),
         language: "jsx",
       },
     },
@@ -413,11 +437,11 @@ export const States = {
       },
       source: {
         code: [
-          '<Link href="/guide">ガイドを見る</Link>',
+          linkCode({ href: "/guide", label: "ガイドを見る" }),
           "",
           "// ホバー、押下、フォーカス、訪問済みはCSSの疑似クラスで表します。",
           "// 詳細はDocs末尾のCSSを参照してください。",
-        ].join("\n"),
+        ].join("\n\n"),
         language: "jsx",
       },
     },
@@ -449,9 +473,13 @@ export const External = {
       },
       source: {
         code: [
-          '<Link href="/guide">ガイドを見る</Link>',
-          '<Link href="https://example.com" external>公式サイトを見る</Link>',
-        ].join("\n"),
+          linkCode({ href: "/guide", label: "ガイドを見る" }),
+          linkCode({
+            href: "https://example.com",
+            label: "公式サイトを見る",
+            external: true,
+          }),
+        ].join("\n\n"),
         language: "jsx",
       },
     },
@@ -483,9 +511,13 @@ export const Icon = {
       },
       source: {
         code: [
-          '<Link href="/guide" showIcon>ガイドを見る</Link>',
-          '<Link href="https://example.com" external>公式サイトを見る</Link>',
-        ].join("\n"),
+          linkCode({ href: "/guide", label: "ガイドを見る", showIcon: true }),
+          linkCode({
+            href: "https://example.com",
+            label: "公式サイトを見る",
+            external: true,
+          }),
+        ].join("\n\n"),
         language: "jsx",
       },
     },

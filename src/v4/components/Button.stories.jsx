@@ -303,6 +303,32 @@ const Button = ({
   );
 };
 
+const escapeChildren = (value) =>
+  String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+
+const buttonCode = ({
+  variant = "primary",
+  size = "md",
+  label = "保存する",
+  disabled = false,
+  loading = false,
+  showIcon = false,
+} = {}) =>
+  [
+    "<Button",
+    `  variant=${JSON.stringify(variant)}`,
+    `  size=${JSON.stringify(size)}`,
+    `  disabled={${disabled}}`,
+    `  loading={${loading}}`,
+    `  showIcon={${showIcon}}`,
+    ">",
+    `  ${escapeChildren(label)}`,
+    "</Button>",
+  ].join("\n");
+
 const rowStyle = {
   alignItems: "center",
   display: "flex",
@@ -392,16 +418,16 @@ const meta = {
 
 export default meta;
 
-export const Playground = {
+export const Default = {
   parameters: {
     docs: {
       description: {
         story:
-          "Controlsで種類と大きさと状態を切り替えて確認します。\n文言もその場で変えられます。",
+          "Controlsで種類と大きさと状態を切り替えて確認します。\n文言もその場で変えられます。\nShow codeはControlsの値に連動します。",
       },
       source: {
-        code: '<Button variant="primary">保存する</Button>',
         language: "jsx",
+        transform: (_code, storyContext) => buttonCode(storyContext.args),
       },
     },
   },
@@ -425,12 +451,12 @@ export const Variants = {
       },
       source: {
         code: [
-          '<Button variant="primary">保存する</Button>',
-          '<Button variant="secondary">下書き保存</Button>',
-          '<Button variant="outline">キャンセル</Button>',
-          '<Button variant="ghost">詳しく見る</Button>',
-          '<Button variant="danger">削除する</Button>',
-        ].join("\n"),
+          buttonCode({ variant: "primary", label: "保存する" }),
+          buttonCode({ variant: "secondary", label: "下書き保存" }),
+          buttonCode({ variant: "outline", label: "キャンセル" }),
+          buttonCode({ variant: "ghost", label: "詳しく見る" }),
+          buttonCode({ variant: "danger", label: "削除する" }),
+        ].join("\n\n"),
         language: "jsx",
       },
     },
@@ -453,10 +479,10 @@ export const Sizes = {
       },
       source: {
         code: [
-          '<Button size="sm">Small</Button>',
-          '<Button size="md">Medium</Button>',
-          '<Button size="lg">Large</Button>',
-        ].join("\n"),
+          buttonCode({ size: "sm", label: "Small" }),
+          buttonCode({ size: "md", label: "Medium" }),
+          buttonCode({ size: "lg", label: "Large" }),
+        ].join("\n\n"),
         language: "jsx",
       },
     },
@@ -482,13 +508,13 @@ export const States = {
       },
       source: {
         code: [
-          '<Button>通常</Button>',
-          '<Button disabled>無効</Button>',
-          '<Button loading>送信中…</Button>',
+          buttonCode({ label: "通常" }),
+          buttonCode({ label: "無効", disabled: true }),
+          buttonCode({ label: "送信中…", loading: true }),
           "",
           "// ホバー、押下、フォーカスはCSSの疑似クラスで表します。",
           "// 詳細はDocs末尾のCSSを参照してください。",
-        ].join("\n"),
+        ].join("\n\n"),
         language: "jsx",
       },
     },
@@ -534,14 +560,13 @@ export const IconAndPlacement = {
       },
       source: {
         code: [
-          '<Button showIcon>追加する</Button>',
-          "",
-          '<Button variant="primary">保存する</Button>',
-          '<Button variant="outline">キャンセル</Button>',
-          "",
-          '<Button variant="danger">削除する</Button>',
-          '<Button variant="outline">キャンセル</Button>',
-        ].join("\n"),
+          buttonCode({ label: "追加する", showIcon: true }),
+          buttonCode({ variant: "outline", label: "追加する", showIcon: true }),
+          buttonCode({ variant: "primary", label: "保存する" }),
+          buttonCode({ variant: "outline", label: "キャンセル" }),
+          buttonCode({ variant: "danger", label: "削除する" }),
+          buttonCode({ variant: "outline", label: "キャンセル" }),
+        ].join("\n\n"),
         language: "jsx",
       },
     },
