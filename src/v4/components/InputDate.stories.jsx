@@ -1,5 +1,5 @@
-import { useEffect, useId, useRef, useState } from "react";
-import { Calendar, ChevronLeft, ChevronRight, Clock } from "lucide-react";
+import { useEffect, useId, useState } from "react";
+import { Calendar, Clock } from "lucide-react";
 import {
   Title,
   Subtitle,
@@ -33,28 +33,7 @@ const cssSnippet = `.c-date {
 }
 
 .c-date__field {
-  align-items: stretch;
-  background: var(--cl-white-50);
-  border: 1px solid var(--cl-border-strong);
-  border-radius: var(--rd-control);
-  box-sizing: border-box;
-  display: flex;
-  min-height: 44px;
-  overflow: hidden;
-}
-
-.c-date__icon-button {
-  align-items: center;
-  background: transparent;
-  border: none;
-  color: var(--cl-text-secondary);
-  cursor: pointer;
-  display: flex;
-  flex: 0 0 44px;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0;
-  width: 44px;
+  position: relative;
 }
 
 .c-date__control {
@@ -67,20 +46,36 @@ const cssSnippet = `.c-date {
   font-size: 16px;
   line-height: 1.5;
   min-height: 44px;
-  flex: 1 1 auto;
-  min-width: 0;
-  padding: 9px var(--sp-4) 9px var(--sp-12);
+  padding: 9px 44px 9px var(--sp-12);
   transition:
     border-color var(--mo-response) var(--mo-ease-standard),
     box-shadow var(--mo-response) var(--mo-ease-standard);
   width: 100%;
 }
 
+/* 右側44px全体を標準ピッカーの押せる範囲にする */
 .c-date__control::-webkit-calendar-picker-indicator {
-  display: none;
+  cursor: pointer;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  padding: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 44px;
 }
 
-.c-date__control:hover:not(:disabled):not([readonly]) {
+.c-date__icon {
+  color: var(--cl-text-secondary);
+  pointer-events: none;
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.c-date__control:hover:not(:disabled) {
   border-color: var(--cl-text-secondary);
 }
 
@@ -102,20 +97,7 @@ const cssSnippet = `.c-date {
   background: var(--cl-gray-50);
 }
 
-.c-date--error .c-date__field {
-  position: relative;
-}
-
-.c-date__icon {
-  color: var(--cl-text-secondary);
-  pointer-events: none;
-  position: absolute;
-  right: var(--sp-12);
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.c-date__control {
+.c-date--error .c-date__control {
   border-color: var(--cl-error-default);
 }
 
@@ -139,75 +121,8 @@ const cssSnippet = `.c-date {
   margin: 0;
 }
 
-.c-date__popover {
-  background: var(--cl-white-50);
-  border: 1px solid var(--cl-border-default);
-  border-radius: var(--rd-card);
-  box-shadow: var(--sh-lg);
-  box-sizing: border-box;
-  padding: var(--sp-12);
-  position: absolute;
-  right: 0;
-  top: calc(100% + var(--sp-8));
-  width: min(320px, 90vw);
-  z-index: var(--z-dropdown);
-}
-
-.c-date__calendar-head {
-  align-items: center;
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: var(--sp-8);
-}
-
-.c-date__calendar-nav {
-  align-items: center;
-  background: transparent;
-  border: none;
-  border-radius: var(--rd-control);
-  cursor: pointer;
-  display: flex;
-  height: 44px;
-  justify-content: center;
-  width: 44px;
-}
-
-.c-date__calendar-grid {
-  display: grid;
-  gap: var(--sp-4);
-  grid-template-columns: repeat(7, 1fr);
-}
-
-.c-date__calendar-day {
-  background: transparent;
-  border: none;
-  border-radius: var(--rd-control);
-  cursor: pointer;
-  font: inherit;
-  min-height: 44px;
-}
-
-.c-date__calendar-day--selected {
-  background: var(--cl-focus-ring);
-  color: var(--cl-text-inverse);
-  font-weight: 700;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .c-date__field {
-  position: relative;
-}
-
-.c-date__icon {
-  color: var(--cl-text-secondary);
-  pointer-events: none;
-  position: absolute;
-  right: var(--sp-12);
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.c-date__control {
+  .c-date__control {
     transition: none;
   }
 }`;
@@ -215,7 +130,7 @@ const cssSnippet = `.c-date {
 const componentDescription = [
   "日付や時刻を入力するための部品です。",
   "入力欄と右側のアイコンのどちらを押しても、同じ選ぶ画面が開きます。",
-  "ブラウザー標準の選ぶ画面は使わず、見た目と操作を統一します。",
+  "選ぶ画面はブラウザー標準のものを使います。",
   "",
   "入力欄の高さは44px以上にし、文字は16pxにします。",
   "必須は色だけでなく「必須」の文字でも示します。",
@@ -291,189 +206,89 @@ const InputDate = ({
   state = "default",
 }) => {
   const generatedId = useId().replaceAll(":", "");
-  const inputRef = useRef(null);
   const [value, setValue] = useState(defaultValue);
-  const [open, setOpen] = useState(false);
-  const parseDate = (v) => {
-    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v || "");
-    return m ? { year: Number(m[1]), month: Number(m[2]) - 1, day: Number(m[3]) } : null;
-  };
-  const initial = parseDate(defaultValue) || { year: 2026, month: 11, day: 25 };
-  const [view, setView] = useState({ year: initial.year, month: initial.month });
+  const [focused, setFocused] = useState(false);
   useEffect(() => {
     setValue(defaultValue);
-    const parsed = parseDate(defaultValue);
-    if (parsed) setView({ year: parsed.year, month: parsed.month });
-    setOpen(false);
   }, [defaultValue, type]);
-  const openPicker = (event) => {
-    event?.preventDefault();
-    if (disabled || readOnly) return;
-    const parsed = parseDate(value) || initial;
-    setView({ year: parsed.year, month: parsed.month });
-    setOpen((prev) => !prev);
-  };
-  const selectDay = (day) => {
-    const mm = String(view.month + 1).padStart(2, "0");
-    const dd = String(day).padStart(2, "0");
-    const datePart = `${view.year}-${mm}-${dd}`;
-    const timePart = type === "datetime-local" ? (value.split("T")[1] || "09:30") : "";
-    if (type === "week") {
-      const d = new Date(Date.UTC(view.year, view.month, day));
-      const dayNum = d.getUTCDay() || 7;
-      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
-      const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-      const week = Math.ceil(((d - yearStart) / 86400000 + 1) / 7);
-      setValue(`${d.getUTCFullYear()}-W${String(week).padStart(2, "0")}`);
-    } else {
-      setValue(type === "datetime-local" ? `${datePart}T${timePart}` : datePart);
-    }
-    setOpen(false);
-    inputRef.current?.focus();
-  };
-  const moveMonth = (diff) => {
-    setView((prev) => {
-      const d = new Date(prev.year, prev.month + diff, 1);
-      return { year: d.getFullYear(), month: d.getMonth() };
-    });
-  };
-  const firstWeekday = new Date(view.year, view.month, 1).getDay();
-  const daysInMonth = new Date(view.year, view.month + 1, 0).getDate();
-  const selected = parseDate(value);
-  const isOutOfRange = (day) => {
-    const iso = `${view.year}-${String(view.month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-    const minDate = (min || "").slice(0, 10);
-    const maxDate = (max || "").slice(0, 10);
-    return Boolean((minDate && iso < minDate) || (maxDate && iso > maxDate));
-  };
   const inputId = `c-date-${generatedId}`;
   const hintId = hint ? `${inputId}-hint` : undefined;
   const errorId = error ? `${inputId}-error` : undefined;
   const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
-  const stateStyle =
-    state === "focus"
-      ? {
-          borderColor: error ? "#ec0000" : "#227fb4",
-          boxShadow: error
-            ? "0 0 0 3px rgb(236 0 0 / 0.14)"
-            : "0 0 0 3px rgb(34 127 180 / 0.18)",
-          outline: `2px solid ${error ? "#ec0000" : "#227fb4"}`,
-          outlineOffset: "1px",
-        }
-      : {};
+  const showFocus = focused || state === "focus";
+  const Icon = type === "time" ? Clock : Calendar;
 
   return (
-    <div style={{ ...wrapperStyle, position: "relative" }}>
+    <div style={wrapperStyle}>
       <label htmlFor={inputId} style={labelStyle}>
         {label}
         {required ? (
           <span style={{ color: "#ec0000", marginLeft: "4px" }}>必須</span>
         ) : null}
       </label>
-      <div style={{ alignItems:"stretch", background: disabled ? "#f7f7f7" : "#ffffff", border:`1px solid ${error ? "#ec0000" : "#999999"}`, borderRadius:"8px", boxSizing:"border-box", display:"flex", minHeight:"44px", overflow:"hidden", width:"100%", ...stateStyle }}>
+      <div style={{ position: "relative", width: "100%" }}>
         <style>
-          {`.c-date__control::-webkit-calendar-picker-indicator { display: none; }`}
+          {`.c-date__control::-webkit-calendar-picker-indicator { cursor:pointer; height:100%; margin:0; opacity:0; padding:0; position:absolute; right:0; top:0; width:44px; }`}
         </style>
         <input
           className="c-date__control"
-        id={inputId}
-        type={type}
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-        min={min || undefined}
-        max={max || undefined}
-        required={required}
-        disabled={disabled}
-        readOnly
-        onClick={openPicker}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        aria-invalid={error ? "true" : undefined}
-        aria-describedby={describedBy}
-        ref={inputRef}
-        style={{
-          ...controlStyle,
-          background:"transparent",
-          border:"none",
-          borderRadius:0,
-          flex:"1 1 auto",
-          minWidth:0,
-          outline:"none",
-          ...(error ? { borderColor: "#ec0000" } : {}),
-          ...(disabled
-            ? {
-                background: "#f7f7f7",
-                borderColor: "#dddddd",
-                color: "#999999",
-                cursor: "not-allowed",
-              }
-            : {}),
-          ...(readOnly ? { background: "#f7f7f7" } : {}),
+          id={inputId}
+          type={type}
+          value={value}
+          onChange={(event) => setValue(event.target.value)}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          min={min || undefined}
+          max={max || undefined}
+          required={required}
+          disabled={disabled}
+          readOnly={readOnly}
+          aria-invalid={error ? "true" : undefined}
+          aria-describedby={describedBy}
+          style={{
+            ...controlStyle,
+            padding: "9px 44px 9px 12px",
+            ...(error ? { borderColor: "#ec0000" } : {}),
+            ...(showFocus
+              ? {
+                  borderColor: error ? "#ec0000" : "#227fb4",
+                  boxShadow: error
+                    ? "0 0 0 3px rgb(236 0 0 / 0.14)"
+                    : "0 0 0 3px rgb(34 127 180 / 0.18)",
+                  outline: `2px solid ${error ? "#ec0000" : "#227fb4"}`,
+                  outlineOffset: "1px",
+                }
+              : {}),
+            ...(disabled
+              ? {
+                  background: "#f7f7f7",
+                  borderColor: "#dddddd",
+                  color: "#999999",
+                  cursor: "not-allowed",
+                }
+              : {}),
+            ...(readOnly ? { background: "#f7f7f7" } : {}),
           }}
         />
-        <button type="button" aria-label={type === "time" ? "時刻を選ぶ" : "カレンダーを開く"} aria-expanded={open} aria-haspopup="dialog" disabled={disabled || readOnly} onClick={openPicker} style={{ alignItems:"center", background:"transparent", border:"none", color: disabled ? "#999999" : "#666666", cursor: disabled || readOnly ? "not-allowed" : "pointer", WebkitTapHighlightColor: "transparent", touchAction: "manipulation", display:"flex", flex:"0 0 44px", justifyContent:"center", minHeight:"44px", padding:0, width:"44px" }}>
-          {type === "time" ? (
-            <Clock size={20} strokeWidth={2} />
-          ) : (
-            <Calendar size={20} strokeWidth={2} />
-          )}
-        </button>
+        <span
+          aria-hidden="true"
+          style={{
+            alignItems: "center",
+            color: disabled ? "#999999" : "#666666",
+            display: "flex",
+            height: "20px",
+            justifyContent: "center",
+            pointerEvents: "none",
+            position: "absolute",
+            right: "12px",
+            top: "50%",
+            transform: "translateY(-50%)",
+            width: "20px",
+          }}
+        >
+          <Icon size={20} strokeWidth={2} />
+        </span>
       </div>
-      {open ? (
-        <div role="dialog" aria-label="カレンダー" style={{ background:"#ffffff", border:"1px solid #dddddd", borderRadius:"12px", boxShadow:"0 12px 32px rgb(0 0 0 / 0.16)", boxSizing:"border-box", padding:"12px", position:"absolute", right:0, top:"calc(100% + 8px)", width:"min(320px, 90vw)", zIndex:100 }}>
-          {type === "time" ? (
-            <div>
-              <strong style={{ color:"#333333", display:"block", fontSize:"16px", marginBottom:"8px", textAlign:"center" }}>時刻を選ぶ</strong>
-              <div style={{ display:"grid", gap:"8px", gridTemplateColumns:"1fr 1fr" }}>
-                <label style={{ color:"#666666", fontSize:"14px" }}>時
-                  <select aria-label="時" value={(value.split(":")[0] || "09")} onChange={(e)=>setValue(`${e.target.value}:${value.split(":")[1] || "30"}`)} style={{ display:"block", fontSize:"16px", minHeight:"44px", width:"100%" }}>
-                    {Array.from({length:24},(_,i)=>String(i).padStart(2,"0")).map((h)=><option key={h} value={h}>{h}</option>)}
-                  </select>
-                </label>
-                <label style={{ color:"#666666", fontSize:"14px" }}>分
-                  <select aria-label="分" value={(value.split(":")[1] || "30")} onChange={(e)=>setValue(`${value.split(":")[0] || "09"}:${e.target.value}`)} style={{ display:"block", fontSize:"16px", minHeight:"44px", width:"100%" }}>
-                    {Array.from({length:12},(_,i)=>String(i*5).padStart(2,"0")).map((m)=><option key={m} value={m}>{m}</option>)}
-                  </select>
-                </label>
-              </div>
-            </div>
-          ) : type === "month" ? (
-            <div>
-              <div style={{ alignItems:"center", display:"flex", justifyContent:"space-between", marginBottom:"8px" }}>
-                <button type="button" aria-label="前の年" onClick={() => setView((prev)=>({ ...prev, year: prev.year - 1 }))} style={{ alignItems:"center", background:"transparent", border:"none", borderRadius:"8px", cursor:"pointer", display:"flex", height:"44px", justifyContent:"center", width:"44px" }}><ChevronLeft size={20} /></button>
-                <strong style={{ color:"#333333", fontSize:"16px" }}>{view.year}年</strong>
-                <button type="button" aria-label="次の年" onClick={() => setView((prev)=>({ ...prev, year: prev.year + 1 }))} style={{ alignItems:"center", background:"transparent", border:"none", borderRadius:"8px", cursor:"pointer", display:"flex", height:"44px", justifyContent:"center", width:"44px" }}><ChevronRight size={20} /></button>
-              </div>
-              <div style={{ display:"grid", gap:"4px", gridTemplateColumns:"repeat(3, 1fr)" }}>
-                {Array.from({length:12},(_,i)=>i+1).map((m)=>{
-                  const iso=`${view.year}-${String(m).padStart(2,"0")}`;
-                  const out=Boolean((min && iso < min.slice(0,7)) || (max && iso > max.slice(0,7)));
-                  const sel=value===iso;
-                  return <button key={m} type="button" disabled={out} aria-pressed={sel} onClick={()=>{setValue(iso);setOpen(false);inputRef.current?.focus();}} style={{ background:sel?"#227fb4":"transparent", border:"none", borderRadius:"8px", color:out?"#999999":sel?"#ffffff":"#333333", cursor:out?"not-allowed":"pointer", fontFamily:sansFamily, fontSize:"16px", fontWeight:sel?700:400, minHeight:"44px" }}>{m}月</button>;
-                })}
-              </div>
-            </div>
-          ) : (<>
-          <div style={{ alignItems:"center", display:"flex", justifyContent:"space-between", marginBottom:"8px" }}>
-            <button type="button" aria-label="前の月" onClick={() => moveMonth(-1)} style={{ alignItems:"center", background:"transparent", border:"none", borderRadius:"8px", cursor:"pointer", display:"flex", height:"44px", justifyContent:"center", width:"44px" }}><ChevronLeft size={20} /></button>
-            <strong style={{ color:"#333333", fontSize:"16px" }}>{view.year}年{view.month + 1}月</strong>
-            <button type="button" aria-label="次の月" onClick={() => moveMonth(1)} style={{ alignItems:"center", background:"transparent", border:"none", borderRadius:"8px", cursor:"pointer", display:"flex", height:"44px", justifyContent:"center", width:"44px" }}><ChevronRight size={20} /></button>
-          </div>
-          <div style={{ display:"grid", gap:"4px", gridTemplateColumns:"repeat(7, 1fr)", textAlign:"center" }}>
-            {["日","月","火","水","木","金","土"].map((d) => <span key={d} style={{ color:"#666666", fontSize:"12px", fontWeight:700, padding:"4px 0" }}>{d}</span>)}
-            {Array.from({ length: firstWeekday }).map((_, i) => <span key={`blank-${i}`} />)}
-            {Array.from({ length: daysInMonth }, (_, i) => i + 1).map((day) => {
-              const isSelected = selected && selected.year === view.year && selected.month === view.month && selected.day === day;
-              const out = isOutOfRange(day);
-              return (
-                <button key={day} type="button" disabled={out} aria-pressed={Boolean(isSelected)} onClick={() => selectDay(day)} style={{ background:isSelected ? "#227fb4" : "transparent", border:"none", borderRadius:"8px", color:out ? "#999999" : isSelected ? "#ffffff" : "#333333", cursor:out ? "not-allowed" : "pointer", fontFamily:sansFamily, fontSize:"16px", fontWeight:isSelected ? 700 : 400, minHeight:"44px", padding:0 }}>{day}</button>
-              );
-            })}
-          </div>
-          </>)}
-          <button type="button" onClick={() => setOpen(false)} style={{ background:"transparent", border:"none", color:"#227fb4", cursor:"pointer", fontFamily:sansFamily, fontSize:"14px", fontWeight:700, minHeight:"44px", width:"100%" }}>閉じる</button>
-        </div>
-      ) : null}
       {hint ? (
         <p id={hintId} style={hintStyle}>
           {hint}
