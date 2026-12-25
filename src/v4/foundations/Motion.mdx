@@ -1,0 +1,285 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { useState } from "react";
+
+<Meta title="Foundations/Motion" />
+
+export const sansFamily = '"Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif';
+export const monoFamily = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+
+export const durationScale = [
+  ["150", "150ms"],
+  ["250", "250ms"],
+  ["400", "400ms"],
+  ["600", "600ms"],
+];
+
+export const roleTokens = [
+  ["Response", "response", "150ms", "ホバーや押下など、操作への反応に使います。"],
+  ["Toggle", "toggle", "250ms", "アコーディオンやメニューなど、開閉に使います。"],
+  ["Modal", "modal", "400ms", "モーダルやドロワーなど、前面の面の出入りに使います。"],
+  ["Transition", "transition", "600ms", "画面遷移など、大きな場面の切り替えに使います。"],
+];
+
+export const easingTokens = [
+  ["Standard", "ease-standard", "cubic-bezier(0.22, 1, 0.36, 1)", "ほとんどの動きの標準として使います。"],
+  ["Enter", "ease-enter", "cubic-bezier(0, 0, 0.2, 1)", "要素が画面へ入ってくる動きに使います。"],
+  ["Exit", "ease-exit", "cubic-bezier(0.4, 0, 1, 1)", "要素が画面から出ていく動きに使います。"],
+  ["Linear", "ease-linear", "linear", "進行表示や回転など、等速が自然な動きにだけ使います。"],
+];
+
+export const pageStyle = { fontFamily: sansFamily, lineHeight: 1.7, margin: "0 auto", maxWidth: "880px", padding: "24px", color: "#333333", background: "#ffffff" };
+export const h1Style = { fontSize: "40px", fontWeight: 700, lineHeight: 1.3, margin: "0 0 16px" };
+export const h2Style = { fontSize: "28px", fontWeight: 700, lineHeight: 1.4, margin: "56px 0 12px" };
+export const h3Style = { fontSize: "24px", fontWeight: 700, lineHeight: 1.4, margin: "48px 0 4px" };
+export const subtitleStyle = { fontSize: "14px", color: "#666666", margin: "0 0 16px" };
+export const specimenStyle = { background: "#f7f7f7", border: "1px solid #dddddd", margin: "0 0 24px", padding: "32px 24px" };
+export const tableWrapStyle = { overflowX: "auto" };
+export const tableStyle = { borderCollapse: "collapse", width: "100%", minWidth: "640px", fontSize: "14px" };
+export const thStyle = { background: "#f7f7f7", border: "1px solid #e5e5e5", fontWeight: 700, padding: "12px 16px", textAlign: "left" };
+export const tdStyle = { border: "1px solid #e5e5e5", padding: "16px", textAlign: "center", verticalAlign: "middle" };
+export const monoStyle = { fontFamily: monoFamily, fontSize: "13px" };
+export const copyButtonStyle = { background: "#ffffff", border: "1px solid #dddddd", borderRadius: "6px", boxSizing: "border-box", color: "#333333", cursor: "pointer", display: "block", fontSize: "13px", height: "36px", margin: "0 auto 8px", padding: "0 16px", whiteSpace: "nowrap", width: "168px" };
+export const codeStyle = { background: "#f7f7f7", border: "1px solid #e5e5e5", fontFamily: monoFamily, fontSize: "13px", lineHeight: 1.7, margin: "0 0 24px", overflowX: "auto", padding: "16px", whiteSpace: "pre" };
+export const playButtonStyle = { background: "#333333", border: "1px solid #333333", borderRadius: "8px", boxSizing: "border-box", color: "#ffffff", cursor: "pointer", fontSize: "14px", height: "44px", margin: "0 0 24px", padding: "0 24px", whiteSpace: "nowrap" };
+
+export const copyText = async (text) => {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch { ok = false; }
+    document.body.removeChild(textarea);
+    return ok;
+  }
+};
+
+export const CopyButton = ({ label, text }) => {
+  const [copied, setCopied] = useState(false);
+  const handleClick = async () => {
+    const ok = await copyText(text);
+    if (ok) {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    }
+  };
+  return (
+    <button type="button" style={copyButtonStyle} onClick={handleClick}>
+      {copied ? "コピーしました" : label}
+    </button>
+  );
+};
+
+export const TokenTable = ({ rows }) => (
+  <div style={tableWrapStyle}>
+    <table style={tableStyle}>
+      <thead>
+        <tr>
+          <th style={thStyle}>Token</th>
+          <th style={thStyle}>CSS変数</th>
+          <th style={thStyle}>値</th>
+          <th style={thStyle}>値をコピー</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([token, value], index) => {
+          const cssVar = `var(--mo-${token})`;
+          const rowStyle = index % 2 === 1 ? { background: "#f4f8f9" } : undefined;
+          return (
+            <tr key={token} style={rowStyle}>
+              <td style={{ ...tdStyle, ...monoStyle }}>{token}</td>
+              <td style={{ ...tdStyle, ...monoStyle }}>{cssVar}</td>
+              <td style={{ ...tdStyle, ...monoStyle }}>{value}</td>
+              <td style={{ ...tdStyle, textAlign: "center" }}>
+                <CopyButton label="CSS変数をコピー" text={cssVar} />
+                <CopyButton label="値をコピー" text={value} />
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+);
+
+export const DurationDemo = () => {
+  const [moved, setMoved] = useState(false);
+  return (
+    <div style={{ ...specimenStyle, marginTop: "24px" }}>
+      <button type="button" style={playButtonStyle} onClick={() => setMoved(!moved)}>
+        動かす
+      </button>
+      {durationScale.map(([token, value]) => (
+        <div key={token} style={{ alignItems: "center", display: "flex", gap: "16px", margin: "0 0 16px" }}>
+          <span style={{ ...monoStyle, flex: "0 0 64px" }}>{value}</span>
+          <div style={{ background: "#ffffff", border: "1px solid #dddddd", borderRadius: "9999px", flex: "1 1 auto", height: "32px", position: "relative" }}>
+            <div style={{ background: "#333333", borderRadius: "9999px", height: "24px", left: moved ? "calc(100% - 28px)" : "4px", position: "absolute", top: "3px", transition: `left ${value} cubic-bezier(0.22, 1, 0.36, 1)`, width: "24px" }} />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export const DurationSection = () => (
+  <>
+    <h2 style={h2Style}>Duration</h2>
+    <p style={{ margin: 0 }}>
+      速さは150msから600msまでの段階で持ちます。<br />
+      段階にない値は使わず、近い段階へ寄せます。<br />
+      小さい反応ほど速く、大きい場面の切り替えほどゆっくりにします。
+    </p>
+    <DurationDemo />
+    <TokenTable rows={durationScale} />
+  </>
+);
+
+export const RoleTokenSection = () => (
+  <>
+    <h2 style={h2Style}>Role Tokens</h2>
+    <p style={{ margin: 0 }}>
+      部品は段階の値ではなく、役割名のトークンを参照します。<br />
+      動きは状態の変化を伝えるために使い、装飾だけの動きは増やしません。
+    </p>
+    {roleTokens.map(([name, token, value, note]) => (
+      <section key={token}>
+        <h3 style={h3Style}>{name}</h3>
+        <p style={subtitleStyle}>{name} の Motion</p>
+        <div style={specimenStyle}>
+          <p style={{ color: "#333333", fontSize: "14px", lineHeight: 1.7, margin: 0 }}>
+            {note}<br />
+            <span style={monoStyle}>var(--mo-{token}) / {value}</span>
+          </p>
+        </div>
+      </section>
+    ))}
+    <TokenTable rows={roleTokens.map(([, token, value]) => [token, value])} />
+  </>
+);
+
+export const EasingDemo = () => {
+  const [moved, setMoved] = useState(false);
+  return (
+    <div style={{ ...specimenStyle, marginTop: "24px" }}>
+      <button type="button" style={playButtonStyle} onClick={() => setMoved(!moved)}>
+        動かす
+      </button>
+      {easingTokens.map(([name, token, value]) => (
+        <div key={token} style={{ alignItems: "center", display: "flex", gap: "16px", margin: "0 0 16px" }}>
+          <span style={{ ...monoStyle, flex: "0 0 80px" }}>{name}</span>
+          <div style={{ background: "#ffffff", border: "1px solid #dddddd", borderRadius: "9999px", flex: "1 1 auto", height: "32px", position: "relative" }}>
+            <div style={{ background: "#333333", borderRadius: "9999px", height: "24px", left: moved ? "calc(100% - 28px)" : "4px", position: "absolute", top: "3px", transition: `left 600ms ${value}`, width: "24px" }} />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export const EasingSection = () => (
+  <>
+    <h2 style={h2Style}>Easing</h2>
+    <p style={{ margin: 0 }}>
+      イージングは標準を中心に、出入りと等速を使い分けます。<br />
+      標準は速く出て、ゆっくり止まる形です。<br />
+      等速は進行表示や回転など、止まる場所が決まっていない動きにだけ使います。
+    </p>
+    <EasingDemo />
+    {easingTokens.map(([name, token, value, note]) => (
+      <p key={token} style={{ color: "#666666", fontSize: "14px", lineHeight: 1.7, margin: "0 0 12px" }}>
+        {name}：{note}<br />
+        <span style={monoStyle}>var(--mo-{token}) / {value}</span>
+      </p>
+    ))}
+    <TokenTable rows={easingTokens.map(([, token, value]) => [token, value])} />
+  </>
+);
+
+export const ReducedMotionSection = () => (
+  <>
+    <h2 style={h2Style}>Reduced Motion</h2>
+    <p style={{ margin: 0 }}>
+      動きを減らす設定では、移動や拡大縮小の動きを止めるか、最小限にします。<br />
+      状態の変化そのものは、色や表示の切り替えで伝わる形にします。<br />
+      動きが無くても操作の結果が分かることが前提です。
+    </p>
+    <pre style={{ ...codeStyle, marginTop: "24px" }}>{`@media (prefers-reduced-motion: reduce) {
+    :root {
+      --mo-response: 0.01ms;
+      --mo-toggle: 0.01ms;
+      --mo-modal: 0.01ms;
+      --mo-transition: 0.01ms;
+    }
+}`}</pre>
+  </>
+);
+
+export const CodeSection = () => (
+  <>
+    <h2 style={h2Style}>Code</h2>
+    <p style={{ margin: 0 }}>
+      トークンはCSS変数として定義します。<br />
+      部品側は役割名の変数だけを参照します。<br />
+      動かすプロパティはtransformとopacityを中心にし、レイアウトを動かす指定は避けます。
+    </p>
+    <pre style={{ ...codeStyle, marginTop: "24px" }}>{`:root {
+    --mo-150: 150ms;
+    --mo-250: 250ms;
+    --mo-400: 400ms;
+    --mo-600: 600ms;
+
+    --mo-response: var(--mo-150);
+    --mo-toggle: var(--mo-250);
+    --mo-modal: var(--mo-400);
+    --mo-transition: var(--mo-600);
+
+    --mo-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+    --mo-ease-enter: cubic-bezier(0, 0, 0.2, 1);
+    --mo-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+    --mo-ease-linear: linear;
+}
+
+.c-button {
+    transition:
+      background-color var(--mo-response) var(--mo-ease-standard),
+      transform var(--mo-response) var(--mo-ease-standard);
+}`}</pre>
+  </>
+);
+
+export const FixedAndFreeSection = () => (
+  <>
+    <h2 style={h2Style}>Fixed and Free</h2>
+    <h3 style={h3Style}>Fixed</h3>
+    <p style={{ margin: 0 }}>
+      速さの段階と、役割名とその対応は共通で固定します。<br />
+      イージングは標準を中心とし、等速は限られた場面にだけ使います。<br />
+      動きを減らす設定では、移動や拡大縮小を止めるか最小限にします。
+    </p>
+    <h3 style={h3Style}>Free</h3>
+    <p style={{ margin: 0 }}>
+      どの場面にどの役割を使うかは、サイトの性格で決めます。<br />
+      主役級の場面では、遷移の段階まで使って演出できます。
+    </p>
+  </>
+);
+
+<main style={pageStyle}>
+  <h1 style={h1Style}>Motion</h1>
+  <p style={{ margin: 0 }}>
+    速さとイージングは段階で持ちます。<br />
+    部品は役割名のトークンを参照します。
+  </p>
+  <DurationSection />
+  <RoleTokenSection />
+  <EasingSection />
+  <ReducedMotionSection />
+  <CodeSection />
+  <FixedAndFreeSection />
+</main>
