@@ -24,7 +24,6 @@ export const semanticGroups = [
   ["Info", "info", [["1", "#227fb4"], ["2", "#e4eef4"]]],
   ["Text", "text", [["primary", "#333333"], ["secondary", "#666666"], ["disabled", "#999999"], ["inverse", "#ffffff"]]],
   ["Border", "border", [["default", "#dddddd"], ["strong", "#999999"]]],
-  ["Background / Surface", "background-surface", [["background", "#ffffff"], ["surface", "#ffffff"], ["surface-variant", "#f7f7f7"]]],
 ];
 
 export const pageStyle = { fontFamily: "sans-serif", lineHeight: 1.7, margin: "0 auto", maxWidth: "880px", padding: "24px", color: "#333333", background: "#ffffff" };
@@ -96,7 +95,7 @@ export const ColorGroup = ({ name, slug, kind, items }) => (
         </thead>
         <tbody>
           {items.map(([token, value], index) => {
-            const cssVar = `var(--colors-${slug}-${token})`;
+            const cssVar = `var(--cl-${slug}-${token})`;
             const hex = value.toUpperCase();
             const rowStyle = index % 2 === 1 ? { background: "#f4f8f9" } : undefined;
             return (
