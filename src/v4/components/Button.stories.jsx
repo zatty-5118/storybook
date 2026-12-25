@@ -1,43 +1,16 @@
+import {
+  Title,
+  Subtitle,
+  Description,
+  Primary,
+  Controls,
+  Stories,
+  Heading,
+  Source,
+} from "@storybook/addon-docs/blocks";
+
 const sansFamily =
   '"Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif';
-
-const reactSnippet = `export const Button = ({
-  variant = "primary",
-  size = "md",
-  label,
-  disabled = false,
-  loading = false,
-  icon = null,
-  type = "button",
-  onClick,
-}) => {
-  const className = [
-    "c-button",
-    \`c-button--\${variant}\`,
-    size !== "md" ? \`c-button--\${size}\` : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
-
-  return (
-    <button
-      className={className}
-      type={type}
-      disabled={disabled || loading}
-      aria-busy={loading ? "true" : undefined}
-      onClick={onClick}
-    >
-      {loading ? (
-        <span className="c-button__spinner" aria-hidden="true" />
-      ) : icon ? (
-        <span className="c-button__icon" aria-hidden="true">
-          {icon}
-        </span>
-      ) : null}
-      {loading ? "送信中…" : label}
-    </button>
-  );
-};`;
 
 const cssSnippet = `.c-button {
   align-items: center;
@@ -185,12 +158,6 @@ const componentDescription = [
   "",
   "名前はFLOCSSのComponentとして付けます。",
   "色と角丸と余白と速さは、Foundationsのトークンを参照します。",
-  "",
-  "## CSS",
-  "",
-  "```css",
-  cssSnippet,
-  "```",
 ].join("\n");
 
 const baseButtonStyle = {
@@ -308,7 +275,8 @@ const Spinner = () => (
 const Button = ({
   variant = "primary",
   size = "md",
-  label = "保存する",
+  label,
+  children,
   disabled = false,
   loading = false,
   showIcon = false,
@@ -330,7 +298,7 @@ const Button = ({
       }}
     >
       {loading ? <Spinner /> : showIcon ? <PlusIcon /> : null}
-      {loading ? "送信中…" : label}
+      {loading ? "送信中…" : (children ?? label ?? "保存する")}
     </button>
   );
 };
@@ -366,6 +334,18 @@ const meta = {
       description: {
         component: componentDescription,
       },
+      page: () => (
+        <>
+          <Title />
+          <Subtitle />
+          <Description />
+          <Primary />
+          <Controls />
+          <Stories />
+          <Heading>CSS</Heading>
+          <Source code={cssSnippet} language="css" />
+        </>
+      ),
     },
   },
   argTypes: {
@@ -420,7 +400,7 @@ export const Playground = {
           "Controlsで種類と大きさと状態を切り替えて確認します。\n文言もその場で変えられます。",
       },
       source: {
-        code: reactSnippet,
+        code: '<Button variant="primary">保存する</Button>',
         language: "jsx",
       },
     },
@@ -445,11 +425,11 @@ export const Variants = {
       },
       source: {
         code: [
-          '<Button variant="primary" label="保存する" />',
-          '<Button variant="secondary" label="下書き保存" />',
-          '<Button variant="outline" label="キャンセル" />',
-          '<Button variant="ghost" label="詳しく見る" />',
-          '<Button variant="danger" label="削除する" />',
+          '<Button variant="primary">保存する</Button>',
+          '<Button variant="secondary">下書き保存</Button>',
+          '<Button variant="outline">キャンセル</Button>',
+          '<Button variant="ghost">詳しく見る</Button>',
+          '<Button variant="danger">削除する</Button>',
         ].join("\n"),
         language: "jsx",
       },
@@ -473,9 +453,9 @@ export const Sizes = {
       },
       source: {
         code: [
-          '<Button size="sm" label="Small" />',
-          '<Button size="md" label="Medium" />',
-          '<Button size="lg" label="Large" />',
+          '<Button size="sm">Small</Button>',
+          '<Button size="md">Medium</Button>',
+          '<Button size="lg">Large</Button>',
         ].join("\n"),
         language: "jsx",
       },
@@ -502,9 +482,9 @@ export const States = {
       },
       source: {
         code: [
-          '<Button label="通常" />',
-          '<Button label="無効" disabled />',
-          '<Button label="送信中…" loading />',
+          '<Button>通常</Button>',
+          '<Button disabled>無効</Button>',
+          '<Button loading>送信中…</Button>',
           "",
           "// ホバー、押下、フォーカスはCSSの疑似クラスで表します。",
           "// 詳細はDocs末尾のCSSを参照してください。",
@@ -554,11 +534,13 @@ export const IconAndPlacement = {
       },
       source: {
         code: [
-          '<Button variant="primary" label="保存する" />',
-          '<Button variant="secondary" label="下書き保存" />',
-          '<Button variant="outline" label="キャンセル" />',
-          '<Button variant="ghost" label="詳しく見る" />',
-          '<Button variant="danger" label="削除する" />',
+          '<Button showIcon>追加する</Button>',
+          "",
+          '<Button variant="primary">保存する</Button>',
+          '<Button variant="outline">キャンセル</Button>',
+          "",
+          '<Button variant="danger">削除する</Button>',
+          '<Button variant="outline">キャンセル</Button>',
         ].join("\n"),
         language: "jsx",
       },
