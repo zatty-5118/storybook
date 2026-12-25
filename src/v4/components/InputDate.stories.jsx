@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Calendar, Clock } from "lucide-react";
 import {
   Title,
@@ -33,7 +33,9 @@ const cssSnippet = `.c-date {
 }
 
 .c-date__field {
+  box-sizing: border-box;
   position: relative;
+  width: 100%;
 }
 
 .c-date__control {
@@ -53,12 +55,22 @@ const cssSnippet = `.c-date {
   width: 100%;
 }
 
-/* 右側44px全体を標準ピッカーの押せる範囲にする */
+/* 標準ピッカーの印は隠し、右側44pxのボタンから開く */
 .c-date__control::-webkit-calendar-picker-indicator {
-  cursor: pointer;
-  height: 100%;
-  margin: 0;
   opacity: 0;
+}
+
+.c-date__icon-button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  box-sizing: border-box;
+  color: var(--cl-text-secondary);
+  cursor: pointer;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  min-height: 44px;
   padding: 0;
   position: absolute;
   right: 0;
@@ -66,13 +78,9 @@ const cssSnippet = `.c-date {
   width: 44px;
 }
 
-.c-date__icon {
-  color: var(--cl-text-secondary);
-  pointer-events: none;
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
+.c-date__icon-button:disabled {
+  color: var(--cl-text-disabled);
+  cursor: not-allowed;
 }
 
 .c-date__control:hover:not(:disabled) {
@@ -171,7 +179,8 @@ const controlStyle = {
   fontSize: "16px",
   lineHeight: 1.5,
   minHeight: "44px",
-  padding: "9px 4px 9px 12px",
+  display: "block",
+  padding: "9px 44px 9px 12px",
   transition:
     "border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1)",
   width: "100%",
@@ -208,6 +217,7 @@ const InputDate = ({
   const generatedId = useId().replaceAll(":", "");
   const [value, setValue] = useState(defaultValue);
   const [focused, setFocused] = useState(false);
+  const inputRef = useRef(null);
   useEffect(() => {
     setValue(defaultValue);
   }, [defaultValue, type]);
@@ -217,6 +227,16 @@ const InputDate = ({
   const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
   const showFocus = focused || state === "focus";
   const Icon = type === "time" ? Clock : Calendar;
+  const openPicker = () => {
+    const input = inputRef.current;
+    if (!input || disabled || readOnly) return;
+    input.focus();
+    try {
+      input.showPicker();
+    } catch {
+      input.focus();
+    }
+  };
 
   return (
     <div style={wrapperStyle}>
@@ -226,11 +246,12 @@ const InputDate = ({
           <span style={{ color: "#ec0000", marginLeft: "4px" }}>必須</span>
         ) : null}
       </label>
-      <div style={{ position: "relative", width: "100%" }}>
+      <div style={{ boxSizing: "border-box", position: "relative", width: "100%" }}>
         <style>
-          {`.c-date__control::-webkit-calendar-picker-indicator { cursor:pointer; height:100%; margin:0; opacity:0; padding:0; position:absolute; right:0; top:0; width:44px; }`}
+          {`.c-date__control::-webkit-calendar-picker-indicator { opacity:0; }`}
         </style>
         <input
+          ref={inputRef}
           className="c-date__control"
           id={inputId}
           type={type}
@@ -270,24 +291,32 @@ const InputDate = ({
             ...(readOnly ? { background: "#f7f7f7" } : {}),
           }}
         />
-        <span
-          aria-hidden="true"
+        <button
+          type="button"
+          className="c-date__icon-button"
+          aria-label={type === "time" ? "時刻を選ぶ" : "日付を選ぶ"}
+          disabled={disabled || readOnly}
+          onClick={openPicker}
           style={{
             alignItems: "center",
+            background: "transparent",
+            border: 0,
+            boxSizing: "border-box",
             color: disabled ? "#999999" : "#666666",
+            cursor: disabled || readOnly ? "not-allowed" : "pointer",
             display: "flex",
-            height: "20px",
+            height: "100%",
             justifyContent: "center",
-            pointerEvents: "none",
+            minHeight: "44px",
+            padding: 0,
             position: "absolute",
-            right: "12px",
-            top: "50%",
-            transform: "translateY(-50%)",
-            width: "20px",
+            right: 0,
+            top: 0,
+            width: "44px",
           }}
         >
-          <Icon size={20} strokeWidth={2} />
-        </span>
+          <Icon aria-hidden="true" size={20} strokeWidth={2} />
+        </button>
       </div>
       {hint ? (
         <p id={hintId} style={hintStyle}>
