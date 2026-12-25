@@ -21,6 +21,11 @@ export const roleTokens = [
   ["Modal", "modal", "0 24px 48px rgb(0 0 0 / 0.16), 0 8px 16px rgb(0 0 0 / 0.10)", "モーダルなど、画面で最も前面に置く面に使います。"],
 ];
 
+export const textShadowTokens = [
+  ["On Image", "text-on-image", "0 1px 2px rgb(0 0 0 / 0.55), 0 2px 12px rgb(0 0 0 / 0.45)", "画像の上に置く文字の読みやすさを補うために使います。"],
+  ["Heading", "text-heading", "0 2px 0 rgb(0 0 0 / 0.08)", "見出しにわずかな立体感を付ける装飾として使います。"],
+];
+
 export const pageStyle = { fontFamily: sansFamily, lineHeight: 1.7, margin: "0 auto", maxWidth: "880px", padding: "24px", color: "#333333", background: "#ffffff" };
 export const h1Style = { fontSize: "40px", fontWeight: 700, lineHeight: 1.3, margin: "0 0 16px" };
 export const h2Style = { fontSize: "28px", fontWeight: 700, lineHeight: 1.4, margin: "56px 0 12px" };
@@ -147,6 +152,58 @@ export const RoleTokenSection = () => (
   </>
 );
 
+export const TextShadowSection = () => (
+  <>
+    <h2 style={h2Style}>Text Shadow</h2>
+    <p style={{ margin: 0 }}>
+      文字の影は、面の影とは別のトークンで持ちます。<br />
+      写真に文字を重ねないことが原則です。<br />
+      画像の上に文字を置く場合は例外として扱い、影だけで読みやすさを確保しません。<br />
+      まず文字を画像の外へ置くか、画像の上に半透明の面（スクリム）を敷く方法を検討します。<br />
+      スクリムでも足りない場合に限り、文字の影を補助として併用します。
+    </p>
+    {textShadowTokens.map(([name, token, value, note]) => (
+      <section key={token}>
+        <h3 style={h3Style}>{name}</h3>
+        <p style={subtitleStyle}>{name} の Text Shadow</p>
+        {token === "text-on-image" ? (
+          <>
+            <div style={{ background: "linear-gradient(135deg, #7fb2d9 0%, #3d7ea6 45%, #274b63 100%)", margin: "0 0 16px", padding: "48px 24px" }}>
+              <p style={{ color: "#ffffff", fontSize: "28px", fontWeight: 700, lineHeight: 1.4, margin: 0, textShadow: value }}>
+                画像の上の文字
+              </p>
+              <p style={{ color: "#ffffff", fontSize: "14px", lineHeight: 1.7, margin: "12px 0 0", textShadow: value }}>
+                影だけの見本です
+              </p>
+            </div>
+            <div style={{ background: "linear-gradient(135deg, #7fb2d9 0%, #3d7ea6 45%, #274b63 100%)", margin: "0 0 24px", padding: "24px" }}>
+              <div style={{ background: "rgb(0 0 0 / 0.45)", padding: "24px" }}>
+                <p style={{ color: "#ffffff", fontSize: "28px", fontWeight: 700, lineHeight: 1.4, margin: 0, textShadow: value }}>
+                  画像の上の文字
+                </p>
+                <p style={{ color: "#ffffff", fontSize: "14px", lineHeight: 1.7, margin: "12px 0 0", textShadow: value }}>
+                  スクリムを敷いた見本です
+                </p>
+              </div>
+            </div>
+          </>
+        ) : (
+          <div style={specimenStyle}>
+            <p style={{ color: "#333333", fontSize: "40px", fontWeight: 700, lineHeight: 1.3, margin: 0, textShadow: value }}>
+              見出しの文字
+            </p>
+          </div>
+        )}
+        <p style={{ color: "#666666", fontSize: "14px", lineHeight: 1.7, margin: "0 0 24px" }}>
+          {note}<br />
+          <span style={monoStyle}>var(--sh-{token}) / {value}</span>
+        </p>
+      </section>
+    ))}
+    <TokenTable rows={textShadowTokens.map(([, token, value]) => [token, value])} />
+  </>
+);
+
 export const DarkModeSection = () => (
   <>
     <h2 style={h2Style}>Dark Mode</h2>
@@ -187,6 +244,9 @@ export const CodeSection = () => (
     --sh-hover: var(--sh-md);
     --sh-dropdown: var(--sh-lg);
     --sh-modal: var(--sh-xl);
+
+    --sh-text-on-image: 0 1px 2px rgb(0 0 0 / 0.55), 0 2px 12px rgb(0 0 0 / 0.45);
+    --sh-text-heading: 0 2px 0 rgb(0 0 0 / 0.08);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -207,7 +267,8 @@ export const FixedAndFreeSection = () => (
     <p style={{ margin: 0 }}>
       影の段階と、役割名とその対応は共通で固定します。<br />
       前面の部品ほど大きい段階を使い、順序を逆転させません。<br />
-      ダークモードでは影の濃さを上げ、面の差と枠線を併用します。
+      ダークモードでは影の濃さを上げ、面の差と枠線を併用します。<br />
+      写真に文字を重ねる場合は例外とし、スクリムを優先して文字の影は補助に留めます。
     </p>
     <h3 style={h3Style}>Free</h3>
     <p style={{ margin: 0 }}>
@@ -225,6 +286,7 @@ export const FixedAndFreeSection = () => (
   </p>
   <ScaleSection />
   <RoleTokenSection />
+  <TextShadowSection />
   <DarkModeSection />
   <CodeSection />
   <FixedAndFreeSection />
