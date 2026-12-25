@@ -1,0 +1,195 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { useState } from "react";
+
+<Meta title="Foundations/Radius" />
+
+export const sansFamily = '"Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif';
+export const monoFamily = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+
+export const scale = [0, 4, 8, 12, 16, 24, 9999];
+
+export const roleTokens = [
+  ["Control", "control", "8px", "ボタンや入力欄などの操作部品に使います。"],
+  ["Card", "card", "12px", "カードやパネルに使います。"],
+  ["Modal", "modal", "16px", "モーダルや大きな面に使います。"],
+  ["Pill", "pill", "9999px", "ピル型のボタンやバッジに使います。"],
+];
+
+export const pageStyle = { fontFamily: sansFamily, lineHeight: 1.7, margin: "0 auto", maxWidth: "880px", padding: "24px", color: "#333333", background: "#ffffff" };
+export const h1Style = { fontSize: "40px", fontWeight: 700, lineHeight: 1.3, margin: "0 0 16px" };
+export const h2Style = { fontSize: "28px", fontWeight: 700, lineHeight: 1.4, margin: "56px 0 12px" };
+export const h3Style = { fontSize: "24px", fontWeight: 700, lineHeight: 1.4, margin: "48px 0 4px" };
+export const subtitleStyle = { fontSize: "14px", color: "#666666", margin: "0 0 16px" };
+export const specimenStyle = { border: "1px solid #dddddd", margin: "0 0 24px", padding: "24px" };
+export const tableWrapStyle = { overflowX: "auto" };
+export const tableStyle = { borderCollapse: "collapse", width: "100%", minWidth: "640px", fontSize: "14px" };
+export const thStyle = { background: "#f7f7f7", border: "1px solid #e5e5e5", fontWeight: 700, padding: "12px 16px", textAlign: "left" };
+export const tdStyle = { border: "1px solid #e5e5e5", padding: "16px", textAlign: "center", verticalAlign: "middle" };
+export const monoStyle = { fontFamily: monoFamily, fontSize: "13px" };
+export const copyButtonStyle = { background: "#ffffff", border: "1px solid #dddddd", borderRadius: "6px", boxSizing: "border-box", color: "#333333", cursor: "pointer", display: "block", fontSize: "13px", height: "36px", margin: "0 auto 8px", padding: "0 16px", whiteSpace: "nowrap", width: "168px" };
+export const codeStyle = { background: "#f7f7f7", border: "1px solid #e5e5e5", fontFamily: monoFamily, fontSize: "13px", lineHeight: 1.7, margin: "0 0 24px", overflowX: "auto", padding: "16px", whiteSpace: "pre" };
+
+export const radiusLabel = (value) => (value === 9999 ? "9999px（pill）" : `${value}px`);
+export const radiusToken = (value) => (value === 9999 ? "pill" : String(value));
+
+export const copyText = async (text) => {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch { ok = false; }
+    document.body.removeChild(textarea);
+    return ok;
+  }
+};
+
+export const CopyButton = ({ label, text }) => {
+  const [copied, setCopied] = useState(false);
+  const handleClick = async () => {
+    const ok = await copyText(text);
+    if (ok) {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    }
+  };
+  return (
+    <button type="button" style={copyButtonStyle} onClick={handleClick}>
+      {copied ? "コピーしました" : label}
+    </button>
+  );
+};
+
+export const TokenTable = ({ rows }) => (
+  <div style={tableWrapStyle}>
+    <table style={tableStyle}>
+      <thead>
+        <tr>
+          <th style={thStyle}>Token</th>
+          <th style={thStyle}>CSS変数</th>
+          <th style={thStyle}>値</th>
+          <th style={thStyle}>値をコピー</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([token, value], index) => {
+          const cssVar = `var(--rd-${token})`;
+          const rowStyle = index % 2 === 1 ? { background: "#f4f8f9" } : undefined;
+          return (
+            <tr key={token} style={rowStyle}>
+              <td style={{ ...tdStyle, ...monoStyle }}>{token}</td>
+              <td style={{ ...tdStyle, ...monoStyle }}>{cssVar}</td>
+              <td style={{ ...tdStyle, ...monoStyle }}>{value}</td>
+              <td style={{ ...tdStyle, textAlign: "center" }}>
+                <CopyButton label="CSS変数をコピー" text={cssVar} />
+                <CopyButton label="値をコピー" text={value} />
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+);
+
+export const ScaleSection = () => (
+  <>
+    <h2 style={h2Style}>Scale</h2>
+    <p style={{ margin: 0 }}>
+      角丸は0から24までの段階と、ピル型の9999を持ちます。<br />
+      段階にない値は使わず、近い段階へ寄せます。
+    </p>
+    <div style={{ ...specimenStyle, display: "flex", flexWrap: "wrap", gap: "24px", marginTop: "24px" }}>
+      {scale.map((value) => (
+        <div key={value} style={{ textAlign: "center" }}>
+          <div style={{ background: "#e4eef4", border: "1px solid #227fb4", borderRadius: `${value}px`, boxSizing: "border-box", height: "64px", width: value === 9999 ? "128px" : "96px" }} />
+          <p style={{ ...monoStyle, margin: "8px 0 0" }}>{radiusLabel(value)}</p>
+        </div>
+      ))}
+    </div>
+    <TokenTable rows={scale.map((value) => [radiusToken(value), `${value}px`])} />
+  </>
+);
+
+export const RoleTokenSection = () => (
+  <>
+    <h2 style={h2Style}>Role Tokens</h2>
+    <p style={{ margin: 0 }}>
+      部品は段階の値ではなく、役割名のトークンを参照します。<br />
+      大きい面ほど角丸を大きくし、内側の部品は外側より小さくします。
+    </p>
+    {roleTokens.map(([name, token, value, note]) => (
+      <section key={token}>
+        <h3 style={h3Style}>{name}</h3>
+        <p style={subtitleStyle}>{name} の Radius（{value}）</p>
+        <div style={specimenStyle}>
+          <div style={{ background: "#e4eef4", border: "1px solid #227fb4", borderRadius: value, boxSizing: "border-box", color: "#333333", fontSize: "14px", lineHeight: 1.5, maxWidth: token === "pill" ? "240px" : "320px", padding: token === "pill" ? "10px 24px" : "16px 20px", textAlign: token === "pill" ? "center" : "left" }}>
+            {name} の見本です
+          </div>
+          <p style={{ color: "#666666", fontSize: "14px", lineHeight: 1.7, margin: "16px 0 0" }}>
+            {note}<br />
+            <span style={monoStyle}>var(--rd-{token}) / {value}</span>
+          </p>
+        </div>
+      </section>
+    ))}
+    <TokenTable rows={roleTokens.map(([, token, value]) => [token, value])} />
+  </>
+);
+
+export const CodeSection = () => (
+  <>
+    <h2 style={h2Style}>Code</h2>
+    <p style={{ margin: 0 }}>
+      トークンはCSS変数として定義します。<br />
+      部品側は役割名の変数だけを参照します。
+    </p>
+    <pre style={{ ...codeStyle, marginTop: "24px" }}>{`:root {
+    --rd-0: 0;
+    --rd-4: 4px;
+    --rd-8: 8px;
+    --rd-12: 12px;
+    --rd-16: 16px;
+    --rd-24: 24px;
+    --rd-pill: 9999px;
+
+    --rd-control: 8px;
+    --rd-card: 12px;
+    --rd-modal: 16px;
+}`}</pre>
+  </>
+);
+
+export const FixedAndFreeSection = () => (
+  <>
+    <h2 style={h2Style}>Fixed and Free</h2>
+    <h3 style={h3Style}>Fixed</h3>
+    <p style={{ margin: 0 }}>
+      角丸の段階と、役割名とその値は共通で固定します。<br />
+      内側の部品の角丸は、外側の面より大きくしません。
+    </p>
+    <h3 style={h3Style}>Free</h3>
+    <p style={{ margin: 0 }}>
+      どの部品にどの役割を使うかは、サイトの性格で決めます。<br />
+      角丸を使わない方向も、段階の0として選べます。
+    </p>
+  </>
+);
+
+<main style={pageStyle}>
+  <h1 style={h1Style}>Radius</h1>
+  <p style={{ margin: 0 }}>
+    角丸は段階で持ちます。<br />
+    部品は役割名のトークンを参照します。
+  </p>
+  <ScaleSection />
+  <RoleTokenSection />
+  <CodeSection />
+  <FixedAndFreeSection />
+</main>
