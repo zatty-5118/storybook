@@ -1,0 +1,292 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { useState } from "react";
+
+<Meta title="Foundations/Breakpoints" />
+
+export const sansFamily = '"Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif';
+export const monoFamily = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+
+export const breakpointScale = [
+  ["sm", "768px", "@media (min-width: 768px)"],
+  ["md", "992px", "@media (min-width: 992px)"],
+  ["lg", "1200px", "@media (min-width: 1200px)"],
+  ["xl", "1400px", "@media (min-width: 1400px)"],
+];
+
+export const deviceRanges = [
+  ["スマートフォン", "768px未満", 0, 768, "#dbeafe"],
+  ["タブレット縦／小さい画面", "768px〜991px", 768, 992, "#bfdbfe"],
+  ["タブレット横／小さいノートPC", "992px〜1199px", 992, 1200, "#93c5fd"],
+  ["デスクトップ", "1200px〜1399px", 1200, 1400, "#60a5fa"],
+  ["大きいデスクトップ", "1400px以上", 1400, 1600, "#3b82f6"],
+];
+
+export const pageStyle = { fontFamily: sansFamily, lineHeight: 1.7, margin: "0 auto", maxWidth: "880px", padding: "24px", color: "#333333", background: "#ffffff" };
+export const h1Style = { fontSize: "40px", fontWeight: 700, lineHeight: 1.3, margin: "0 0 16px" };
+export const h2Style = { fontSize: "28px", fontWeight: 700, lineHeight: 1.4, margin: "56px 0 12px" };
+export const h3Style = { fontSize: "24px", fontWeight: 700, lineHeight: 1.4, margin: "48px 0 4px" };
+export const subtitleStyle = { fontSize: "14px", color: "#666666", margin: "0 0 16px" };
+export const specimenStyle = { background: "#f7f7f7", border: "1px solid #dddddd", margin: "0 0 24px", padding: "32px 24px" };
+export const tableWrapStyle = { overflowX: "auto" };
+export const tableStyle = { borderCollapse: "collapse", width: "100%", minWidth: "640px", fontSize: "14px" };
+export const thStyle = { background: "#f7f7f7", border: "1px solid #e5e5e5", fontWeight: 700, padding: "12px 16px", textAlign: "left" };
+export const tdStyle = { border: "1px solid #e5e5e5", padding: "16px", textAlign: "center", verticalAlign: "middle" };
+export const monoStyle = { fontFamily: monoFamily, fontSize: "13px" };
+export const copyButtonStyle = { background: "#ffffff", border: "1px solid #dddddd", borderRadius: "6px", boxSizing: "border-box", color: "#333333", cursor: "pointer", display: "block", fontSize: "13px", height: "36px", margin: "0 auto 8px", padding: "0 16px", whiteSpace: "nowrap", width: "168px" };
+export const codeStyle = { background: "#f7f7f7", border: "1px solid #e5e5e5", fontFamily: monoFamily, fontSize: "13px", lineHeight: 1.7, margin: "0 0 24px", overflowX: "auto", padding: "16px", whiteSpace: "pre" };
+
+export const copyText = async (text) => {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch { ok = false; }
+    document.body.removeChild(textarea);
+    return ok;
+  }
+};
+
+export const CopyButton = ({ label, text }) => {
+  const [copied, setCopied] = useState(false);
+  const handleClick = async () => {
+    const ok = await copyText(text);
+    if (ok) {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    }
+  };
+  return (
+    <button type="button" style={copyButtonStyle} onClick={handleClick}>
+      {copied ? "コピーしました" : label}
+    </button>
+  );
+};
+
+export const TokenTable = () => (
+  <div style={tableWrapStyle}>
+    <table style={tableStyle}>
+      <thead>
+        <tr>
+          <th style={thStyle}>Token</th>
+          <th style={thStyle}>値</th>
+          <th style={thStyle}>メディアクエリ</th>
+          <th style={thStyle}>値をコピー</th>
+        </tr>
+      </thead>
+      <tbody>
+        {breakpointScale.map(([token, value, query], index) => {
+          const rowStyle = index % 2 === 1 ? { background: "#f4f8f9" } : undefined;
+          return (
+            <tr key={token} style={rowStyle}>
+              <td style={{ ...tdStyle, ...monoStyle }}>{token}</td>
+              <td style={{ ...tdStyle, ...monoStyle }}>{value}</td>
+              <td style={{ ...tdStyle, ...monoStyle }}>{query}</td>
+              <td style={{ ...tdStyle, textAlign: "center" }}>
+                <CopyButton label="メディアクエリをコピー" text={query} />
+                <CopyButton label="値をコピー" text={value} />
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+);
+
+export const RangeBars = () => (
+  <div style={{ ...specimenStyle, marginTop: "24px" }}>
+    {deviceRanges.map(([name, range, from, to, color]) => (
+      <div key={name} style={{ margin: "0 0 16px" }}>
+        <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 4px" }}>
+          {name} <span style={{ ...monoStyle, color: "#666666" }}>{range}</span>
+        </p>
+        <div style={{ background: "#ffffff", border: "1px solid #dddddd", height: "24px", position: "relative" }}>
+          <div style={{ background: color, height: "100%", left: `${(from / 1600) * 100}%`, position: "absolute", top: 0, width: `${((to - from) / 1600) * 100}%` }} />
+        </div>
+      </div>
+    ))}
+    <p style={{ color: "#666666", fontSize: "13px", lineHeight: 1.7, margin: 0 }}>
+      バーの長さは画面幅1600pxを全体とした割合です。
+    </p>
+  </div>
+);
+
+export const WidthDemo = () => {
+  const [width, setWidth] = useState(390);
+  const current = deviceRanges.find(([, , from, to]) => width >= from && width < to) || deviceRanges[deviceRanges.length - 1];
+  const columns = width < 768 ? 1 : width < 992 ? 2 : width < 1200 ? 3 : 4;
+  return (
+    <div style={{ ...specimenStyle, marginTop: "24px" }}>
+      <label style={{ display: "block", fontSize: "14px", margin: "0 0 12px" }}>
+        画面幅：<span style={monoStyle}>{width}px</span>（{current[0]}）
+        <input
+          type="range"
+          min="320"
+          max="1600"
+          step="1"
+          value={width}
+          onChange={(event) => setWidth(Number(event.target.value))}
+          style={{ display: "block", margin: "12px 0 0", width: "100%" }}
+        />
+      </label>
+      <div style={{ background: "#ffffff", border: "1px solid #dddddd", margin: "0 auto", maxWidth: "100%", padding: "16px", width: `${(width / 1600) * 100}%` }}>
+        <div style={{ display: "grid", gap: "12px", gridTemplateColumns: `repeat(${columns}, 1fr)` }}>
+          {Array.from({ length: columns * 2 }).map((_, index) => (
+            <div key={index} style={{ background: "#dbeafe", height: "48px" }} />
+          ))}
+        </div>
+      </div>
+      <p style={{ color: "#666666", fontSize: "13px", lineHeight: 1.7, margin: "16px 0 0" }}>
+        狭い画面は1列にし、広くなるにつれて列を増やす形の見本です。
+      </p>
+    </div>
+  );
+};
+
+export const ScaleSection = () => (
+  <>
+    <h2 style={h2Style}>Scale</h2>
+    <p style={{ margin: 0 }}>
+      ブレークポイントは768px、992px、1200px、1400pxの4種類です。<br />
+      段階にない値は使わず、近い段階へ寄せます。<br />
+      CSS変数はメディアクエリの条件には使えないため、値はそのまま書きます。
+    </p>
+    <RangeBars />
+    <TokenTable />
+  </>
+);
+
+export const DeviceMappingSection = () => (
+  <>
+    <h2 style={h2Style}>Device Mapping</h2>
+    <p style={{ margin: 0 }}>
+      768px未満はスマートフォンとして扱います。<br />
+      768pxから991pxはタブレット縦や小さい画面、992pxから1199pxはタブレット横や小さいノートPCです。<br />
+      1200pxから1399pxはデスクトップ、1400px以上は大きいデスクトップです。<br />
+      デバイス名は目安で、判定は画面幅だけで行います。
+    </p>
+    <WidthDemo />
+  </>
+);
+
+export const MediaQuerySection = () => (
+  <>
+    <h2 style={h2Style}>Media Query</h2>
+    <p style={{ margin: 0 }}>
+      基準のスタイルはスマートフォン向けに書き、広い画面の分をmin-widthで足します。<br />
+      max-widthで狭い画面を上書きする書き方は、原則として使いません。<br />
+      境界の値そのものは、広い側の扱いに含めます。
+    </p>
+    <pre style={{ ...codeStyle, marginTop: "24px" }}>{`/* スマートフォン（基準） */
+.l-card-list {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+    .l-card-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 992px) {
+    .l-card-list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1200px) {
+    .l-card-list {
+      grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (min-width: 1400px) {
+    .l-card-list {
+      gap: 24px;
+    }
+}`}</pre>
+  </>
+);
+
+export const ContainerQuerySection = () => (
+  <>
+    <h2 style={h2Style}>Container Query</h2>
+    <p style={{ margin: 0 }}>
+      部品の形が置かれる場所の幅で決まる場合は、コンテナクエリを使います。<br />
+      画面全体の組み替えはメディアクエリ、部品の中の組み替えはコンテナクエリ、という分け方です。<br />
+      値の段階はブレークポイントと同じ考え方で、部品ごとに必要な値だけを使います。
+    </p>
+    <pre style={{ ...codeStyle, marginTop: "24px" }}>{`.l-card-area {
+    container-type: inline-size;
+}
+
+.c-card {
+    display: grid;
+    gap: 12px;
+}
+
+@container (min-width: 560px) {
+    .c-card {
+      grid-template-columns: 160px 1fr;
+    }
+}`}</pre>
+  </>
+);
+
+export const CodeSection = () => (
+  <>
+    <h2 style={h2Style}>Code</h2>
+    <p style={{ margin: 0 }}>
+      SCSSでは変数として定義し、メディアクエリへそのまま使います。<br />
+      素のCSSでは、値をそのまま書きます。
+    </p>
+    <pre style={{ ...codeStyle, marginTop: "24px" }}>{`$bp-sm: 768px;
+$bp-md: 992px;
+$bp-lg: 1200px;
+$bp-xl: 1400px;
+
+@media (min-width: $bp-sm) {
+    /* 768px以上 */
+}`}</pre>
+  </>
+);
+
+export const FixedAndFreeSection = () => (
+  <>
+    <h2 style={h2Style}>Fixed and Free</h2>
+    <h3 style={h3Style}>Fixed</h3>
+    <p style={{ margin: 0 }}>
+      768px、992px、1200px、1400pxの4種類と、デバイスとの対応は共通で固定します。<br />
+      基準はスマートフォン向けに書き、min-widthで広い画面を足します。<br />
+      狭い画面では横スクロールを起こさず、1列に組み替えます。
+    </p>
+    <h3 style={h3Style}>Free</h3>
+    <p style={{ margin: 0 }}>
+      どの段階で何列にするかは、内容の量で決めます。<br />
+      コンテナクエリの値は、部品ごとに決めます。
+    </p>
+  </>
+);
+
+<main style={pageStyle}>
+  <h1 style={h1Style}>Breakpoints</h1>
+  <p style={{ margin: 0 }}>
+    画面幅の区切りは4種類で持ちます。<br />
+    基準はスマートフォン向けに書きます。
+  </p>
+  <ScaleSection />
+  <DeviceMappingSection />
+  <MediaQuerySection />
+  <ContainerQuerySection />
+  <CodeSection />
+  <FixedAndFreeSection />
+</main>
