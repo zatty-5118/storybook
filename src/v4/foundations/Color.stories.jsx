@@ -1,303 +1,174 @@
-const palettes = [
-  ["Neutral", "neutral", ["#fafafa", "#f5f5f5", "#e5e5e5", "#d4d4d4", "#a3a3a3", "#737373", "#525252", "#404040", "#262626", "#171717"]],
-  ["Primary（一例）", "primary", ["#eef4f1", "#dbe8e0", "#b9d2c4", "#8fb8a2", "#5f9278", "#3a7057", "#2b5c46", "#1f4d3a", "#173c2d", "#0f2b20"]],
-  ["Red", "red", ["#fdf2f2", "#fde8e8", "#fbd5d5", "#f8b4b4", "#f98080", "#d64545", "#c0352b", "#b3261e", "#8f1d17", "#6b140f"]],
-  ["Green", "green", ["#f2fbf4", "#e3f5e8", "#c3e9cf", "#93d6a8", "#5cb87a", "#339653", "#1f7a3d", "#146c2e", "#0f5524", "#0a3d1a"]],
-  ["Amber", "amber", ["#fffaf0", "#fef3c7", "#fde68a", "#fcd34d", "#f5b921", "#d97706", "#b45309", "#8a5a00", "#6b4500", "#451a03"]],
-  ["Blue", "blue", ["#eff6ff", "#dbeafe", "#bfdbfe", "#93c5fd", "#60a5fa", "#3b82f6", "#2563eb", "#1a56db", "#1e40af", "#1e3a8a"]],
+const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200];
+
+const primitiveGroups = [
+  ["Blue", "blue", ["#f2f6fd", "#e4edfb", "#c8dbf9", "#a1c2f7", "#71a3f4", "#4786eb", "#226ce2", "#1e5bbd", "#1d4d9a", "#1b3f79", "#18335e", "#132643", "#0f1b2e"]],
+  ["Light Blue", "light-blue", ["#f1f9fd", "#e3f4fc", "#c6eafb", "#9eddfa", "#6eccf7", "#42b9f0", "#1da7e7", "#1a8cc2", "#1a749e", "#185c7c", "#164860", "#123545", "#0e252f"]],
+  ["Cyan", "cyan", ["#f2fcfd", "#e4f9fb", "#c8f3f9", "#a1edf7", "#71e4f4", "#47d8eb", "#22cbe2", "#1eaabd", "#1d8c9a", "#1b6e79", "#18555e", "#133e43", "#0f2b2e"]],
+  ["Green", "green", ["#f3fcf7", "#e7f9ee", "#cef3dd", "#abedc6", "#81e4aa", "#5ad88f", "#39cb76", "#31aa64", "#2c8c54", "#266e44", "#205536", "#193e28", "#132b1d"]],
+  ["Lime", "lime", ["#f8fcf3", "#f2f9e6", "#e4f5cc", "#d3f0a8", "#bde87d", "#a7dd55", "#92d133", "#7baf2c", "#668f28", "#527123", "#40571e", "#2f3f18", "#212b12"]],
+  ["Yellow", "yellow", ["#fefbf1", "#fdf8e3", "#fcf1c5", "#fce99c", "#fbde6a", "#f5d03d", "#edc217", "#c6a315", "#a28616", "#7f6a15", "#625214", "#463b11", "#30290d"]],
+  ["Orange", "orange", ["#fdf7f1", "#fcefe3", "#fbdfc6", "#fbc99d", "#f9ae6c", "#f29340", "#ea7b1b", "#c36818", "#9f5718", "#7d4717", "#603815", "#452a11", "#2f1d0e"]],
+  ["Red", "red", ["#fdf3f2", "#fbe6e5", "#f8ccc9", "#f5a9a3", "#f07d75", "#e7564b", "#dc3428", "#b82d23", "#972921", "#76231e", "#5b1e1a", "#421815", "#2d1210"]],
+  ["Magenta", "magenta", ["#fcf2f9", "#fae5f2", "#f6cbe6", "#f2a6d6", "#ec79c2", "#e250ac", "#d62e99", "#b42880", "#93256a", "#742055", "#591c43", "#401631", "#2c1122"]],
+  ["Purple", "purple", ["#f6f3fc", "#ede6f9", "#dbccf5", "#c2a8f0", "#a47de8", "#8755dd", "#6d33d1", "#5c2caf", "#4e288f", "#402371", "#331e57", "#26183f", "#1b122b"]],
+  ["Solid Gray", "solid-gray", ["#f7f7f8", "#efeff1", "#dfe0e2", "#c9cbcf", "#aeb1b7", "#93979f", "#7b8089", "#686c73", "#575a60", "#47494d", "#383a3d", "#2a2b2d", "#1d1e20"]],
 ];
 
-const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
-
-const semantic = [
-  ["--color-primary", "primary-700", "#1f4d3a", "主要な操作・強調"],
-  ["--color-on-primary", "white", "#ffffff", "primary上の文字"],
-  ["--color-primary-container", "primary-100", "#dbe8e0", "primaryの薄い面"],
-  ["--color-on-primary-container", "primary-800", "#173c2d", "primary-container上の文字"],
-  ["--color-secondary", "primary-500", "#3a7057", "補助的な強調"],
-  ["--color-on-secondary", "white", "#ffffff", "secondary上の文字"],
-  ["--color-background", "white", "#ffffff", "ページの地"],
-  ["--color-surface", "neutral-50", "#fafafa", "カード・パネルの面"],
-  ["--color-on-surface", "neutral-900", "#171717", "本文の文字"],
-  ["--color-on-surface-variant", "neutral-600", "#525252", "補足・注釈の文字"],
-  ["--color-outline", "neutral-500", "#737373", "入力欄・部品の輪郭"],
-  ["--color-outline-variant", "neutral-300", "#d4d4d4", "区切り線・弱い枠線"],
+const semanticGroups = [
+  ["Success", [["Success 1", "#146c2e"], ["Success 2", "#e3f5e8"]]],
+  ["Error", [["Error 1", "#b3261e"], ["Error 2", "#fde8e8"]]],
+  ["Warning", [["Warning 1", "#8a5a00"], ["Warning 2", "#fef3c7"]]],
 ];
 
-const fixed = [
-  ["--color-error", "#b3261e", "エラー・危険な操作"],
-  ["--color-on-error", "#ffffff", "error上の文字"],
-  ["--color-success", "#146c2e", "成功・完了"],
-  ["--color-on-success", "#ffffff", "success上の文字"],
-  ["--color-warning", "#8a5a00", "警告・注意"],
-  ["--color-on-warning", "#ffffff", "warning上の文字"],
-  ["--color-info", "#1a56db", "情報・お知らせ"],
-  ["--color-on-info", "#ffffff", "info上の文字"],
-  ["--color-text", "#171717", "黒のテキスト"],
-  ["--color-text-variant", "#525252", "グレーのテキスト"],
-  ["--color-text-inverse", "#ffffff", "白のテキスト"],
-  ["--color-border", "#d4d4d4", "グレーの枠線"],
-  ["--color-border-strong", "#737373", "濃いグレーの枠線"],
-];
-
-const cssCode = `:root {
-  /* Primitive（一例） */
-  --color-neutral-50: #fafafa;
-  --color-neutral-100: #f5f5f5;
-  --color-neutral-300: #d4d4d4;
-  --color-neutral-500: #737373;
-  --color-neutral-600: #525252;
-  --color-neutral-900: #171717;
-  --color-primary-100: #dbe8e0;
-  --color-primary-500: #3a7057;
-  --color-primary-700: #1f4d3a;
-  --color-primary-800: #173c2d;
-
-  /* Semantic */
-  --color-primary: var(--color-primary-700);
-  --color-on-primary: #ffffff;
-  --color-primary-container: var(--color-primary-100);
-  --color-on-primary-container: var(--color-primary-800);
-  --color-secondary: var(--color-primary-500);
-  --color-on-secondary: #ffffff;
-  --color-background: #ffffff;
-  --color-surface: var(--color-neutral-50);
-  --color-on-surface: var(--color-neutral-900);
-  --color-on-surface-variant: var(--color-neutral-600);
-  --color-outline: var(--color-neutral-500);
-  --color-outline-variant: var(--color-neutral-300);
-
-  /* 共通で固定 */
-  --color-error: #b3261e;
-  --color-on-error: #ffffff;
-  --color-success: #146c2e;
-  --color-on-success: #ffffff;
-  --color-warning: #8a5a00;
-  --color-on-warning: #ffffff;
-  --color-info: #1a56db;
-  --color-on-info: #ffffff;
-  --color-text: #171717;
-  --color-text-variant: #525252;
-  --color-text-inverse: #ffffff;
-  --color-border: #d4d4d4;
-  --color-border-strong: #737373;
-}`;
-
-const sectionStyle = {
-  background: "#ffffff",
-  color: "#222222",
+const pageStyle = {
   fontFamily: "sans-serif",
   lineHeight: 1.7,
+  margin: "0 auto",
+  maxWidth: "880px",
   padding: "24px",
 };
 
-const headingStyle = {
+const h1Style = {
+  fontSize: "40px",
+  fontWeight: 700,
+  lineHeight: 1.3,
+  margin: "0 0 16px",
+};
+
+const h2Style = {
+  fontSize: "28px",
+  fontWeight: 700,
+  lineHeight: 1.4,
+  margin: "56px 0 12px",
+};
+
+const h3Style = {
   fontSize: "20px",
   fontWeight: 700,
-  margin: "0 0 8px",
+  lineHeight: 1.5,
+  margin: "40px 0 16px",
 };
 
-const tableStyle = {
-  borderCollapse: "collapse",
+const gridStyle = {
+  display: "grid",
+  gap: "24px 16px",
+  gridTemplateColumns: "repeat(8, minmax(0, 64px))",
+};
+
+const labelStyle = {
   fontSize: "13px",
+  lineHeight: 1.5,
+  margin: "0 0 6px",
+};
+
+const swatchStyle = (value) => ({
+  background: value,
+  border: "1px solid #d8d8d8",
+  boxSizing: "border-box",
+  height: "80px",
   width: "100%",
-};
+});
 
-const cellStyle = {
-  borderBottom: "1px solid #e5e5e5",
-  padding: "8px 12px 8px 0",
-  textAlign: "left",
-  verticalAlign: "middle",
-};
-
-const codeStyle = {
-  background: "#f6f6f6",
-  border: "1px solid #e5e5e5",
-  borderRadius: "8px",
-  color: "#222222",
-  fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
-  fontSize: "12px",
-  lineHeight: 1.6,
-  margin: 0,
-  overflowX: "auto",
-  padding: "12px 16px",
-  tabSize: 2,
-  whiteSpace: "pre",
-};
-
-const Swatch = ({ value }) => (
-  <span
-    style={{
-      background: value,
-      border: "1px solid #d8d8d8",
-      borderRadius: "4px",
-      display: "inline-block",
-      height: "18px",
-      verticalAlign: "middle",
-      width: "28px",
-    }}
-  />
+const SwatchItem = ({ label, value }) => (
+  <div>
+    <p style={labelStyle}>
+      <strong>{label}</strong>
+      <br />
+      {value.toUpperCase()}
+    </p>
+    <div style={swatchStyle(value)} />
+  </div>
 );
 
-const PrimitiveSection = () => (
-  <section style={sectionStyle}>
-    <h2 style={headingStyle}>Primitive</h2>
-    <p style={{ margin: "0 0 16px" }}>
-      色相ごとに50〜900の階段を持ちます。
-      <br />
-      以下は見本の1セットです。
+const PrimitiveColorSection = () => (
+  <>
+    <h2 style={h2Style}>Primitive Color</h2>
+    <p style={{ margin: 0 }}>
+      主要な色相ごとに、50から1200までの階段を持ちます。
     </p>
-    {palettes.map(([name, prefix, values]) => (
-      <div key={prefix} style={{ margin: "16px 0" }}>
-        <p style={{ fontSize: "14px", fontWeight: 700, margin: "0 0 6px" }}>
-          {name}{" "}
-          <span style={{ color: "#555555", fontWeight: 400 }}>
-            --color-{prefix}-*
-          </span>
-        </p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "4px" }}>
+    {primitiveGroups.map(([name, slug, values]) => (
+      <section key={slug}>
+        <h3 style={h3Style}>{name}</h3>
+        <div style={gridStyle}>
           {values.map((value, index) => (
-            <span
-              key={value}
-              style={{
-                background: value,
-                border: "1px solid #d8d8d8",
-                borderRadius: "4px",
-                color: index < 4 ? "#222222" : "#ffffff",
-                flex: "1 1 64px",
-                fontSize: "11px",
-                lineHeight: 1.5,
-                padding: "8px 4px",
-                textAlign: "center",
-              }}
-            >
-              {steps[index]}
-              <br />
-              {value}
-            </span>
+            <SwatchItem key={steps[index]} label={steps[index]} value={value} />
           ))}
         </div>
-      </div>
+      </section>
     ))}
-  </section>
+  </>
 );
 
-const SemanticSection = () => (
-  <section style={sectionStyle}>
-    <h2 style={headingStyle}>Semantic</h2>
-    <p style={{ margin: "0 0 16px" }}>
-      役割名と、Primitiveのどの段階を指すかを固定します。
+const SemanticColorSection = () => (
+  <>
+    <h2 style={h2Style}>Semantic Color</h2>
+    <p style={{ margin: 0 }}>
+      状態を表す色は、意味ごとに2色を持ちます。
     </p>
-    <div style={{ overflowX: "auto" }}>
-      <table style={tableStyle}>
-        <thead>
-          <tr>
-            <th style={cellStyle}>トークン</th>
-            <th style={cellStyle}>色見本</th>
-            <th style={cellStyle}>参照先</th>
-            <th style={cellStyle}>値（一例）</th>
-            <th style={cellStyle}>用途</th>
-          </tr>
-        </thead>
-        <tbody>
-          {semantic.map(([token, ref, value, use]) => (
-            <tr key={token}>
-              <td style={cellStyle}>{token}</td>
-              <td style={cellStyle}>
-                <Swatch value={value} />
-              </td>
-              <td style={cellStyle}>{ref}</td>
-              <td style={cellStyle}>{value}</td>
-              <td style={cellStyle}>{use}</td>
-            </tr>
+    {semanticGroups.map(([name, colors]) => (
+      <section key={name}>
+        <h3 style={h3Style}>{name}</h3>
+        <div style={gridStyle}>
+          {colors.map(([label, value]) => (
+            <SwatchItem key={label} label={label} value={value} />
           ))}
-        </tbody>
-      </table>
-    </div>
-  </section>
+        </div>
+      </section>
+    ))}
+  </>
 );
 
-const FixedSection = () => (
-  <section style={sectionStyle}>
-    <h2 style={headingStyle}>共通で固定する色</h2>
-    <p style={{ margin: "0 0 16px" }}>
-      状態色と、白・黒・グレーのテキスト、グレーの枠線は具体値まで共通で固定します。
+const ColorDocsPage = () => (
+  <main style={pageStyle}>
+    <h1 style={h1Style}>Color</h1>
+    <p style={{ margin: 0 }}>
+      色はPrimitive ColorとSemantic Colorの2層で持ちます。
+      <br />
+      プライマリーカラーはサイトごとに決めるため、ここには主要な色の見本だけを載せます。
     </p>
-    <div style={{ overflowX: "auto" }}>
-      <table style={tableStyle}>
-        <thead>
-          <tr>
-            <th style={cellStyle}>トークン</th>
-            <th style={cellStyle}>色見本</th>
-            <th style={cellStyle}>値</th>
-            <th style={cellStyle}>用途</th>
-          </tr>
-        </thead>
-        <tbody>
-          {fixed.map(([token, value, use]) => (
-            <tr key={token}>
-              <td style={cellStyle}>{token}</td>
-              <td style={cellStyle}>
-                <Swatch value={value} />
-              </td>
-              <td style={cellStyle}>{value}</td>
-              <td style={cellStyle}>{use}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-    <p style={{ margin: "16px 0 0" }}>
-      文字のコントラストは4.5:1以上、大きな文字とUI部品は3:1以上とします。
-    </p>
-  </section>
+    <PrimitiveColorSection />
+    <SemanticColorSection />
+  </main>
 );
 
-const FlexibilitySection = () => (
-  <section style={sectionStyle}>
-    <h2 style={headingStyle}>自由な部分</h2>
-    <ul style={{ margin: 0, paddingLeft: "20px" }}>
-      <li>
-        <strong>色相</strong>：Primitiveの色相そのものはサイトごとに選びます。
-      </li>
-      <li>
-        <strong>primaryの割当</strong>：どの色相をprimaryにするかは自由です。
-      </li>
-      <li>
-        <strong>ダークモードの具体値</strong>
-        ：役割は変えず、値だけをサイトごとに決めます。
-      </li>
-    </ul>
-  </section>
-);
+const cssCode = [
+  ":root {",
+  ...primitiveGroups.flatMap(([, slug, values]) =>
+    values.map((value, index) => `  --color-${slug}-${steps[index]}: ${value};`),
+  ),
+  "",
+  "  --color-success-1: #146c2e;",
+  "  --color-success-2: #e3f5e8;",
+  "  --color-error-1: #b3261e;",
+  "  --color-error-2: #fde8e8;",
+  "  --color-warning-1: #8a5a00;",
+  "  --color-warning-2: #fef3c7;",
+  "}",
+].join("\n");
 
 const CodeSection = () => (
-  <section style={sectionStyle}>
-    <h2 style={headingStyle}>コード</h2>
-    <pre style={codeStyle}>
+  <main style={pageStyle}>
+    <h1 style={h1Style}>Color</h1>
+    <pre
+      style={{
+        background: "#f6f6f6",
+        border: "1px solid #e5e5e5",
+        color: "#222222",
+        fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        fontSize: "12px",
+        lineHeight: 1.6,
+        margin: 0,
+        overflowX: "auto",
+        padding: "12px 16px",
+        tabSize: 2,
+        whiteSpace: "pre",
+      }}
+    >
       <code style={{ fontFamily: "inherit", whiteSpace: "inherit" }}>
         {cssCode}
       </code>
     </pre>
-    <h3 style={{ fontSize: "16px", fontWeight: 700, margin: "24px 0 8px" }}>
-      出典
-    </h3>
-    <ul style={{ margin: 0, paddingLeft: "20px" }}>
-      <li>
-        デジタル庁デザインシステム：
-        <a href="https://design.digital.go.jp/dads/react/?path=/docs/foundations-%E3%82%AB%E3%83%A9%E3%83%BC--docs">
-          design.digital.go.jp
-        </a>
-      </li>
-      <li>
-        Material Design 3：<a href="https://m3.material.io/">m3.material.io</a>
-      </li>
-      <li>
-        WCAG 2.2：
-        <a href="https://www.w3.org/TR/WCAG22/">w3.org/TR/WCAG22</a>
-      </li>
-    </ul>
-  </section>
+  </main>
 );
 
 export default {
@@ -305,29 +176,26 @@ export default {
   tags: ["autodocs"],
   parameters: {
     docs: {
-      description: {
-        component:
-          "色はPrimitiveとSemanticの2層で持ちます。\n部品はSemanticだけを参照します。",
-      },
+      page: ColorDocsPage,
     },
     layout: "fullscreen",
   },
 };
 
-export const Primitive = {
-  render: () => <PrimitiveSection />,
+export const PrimitiveColor = {
+  render: () => (
+    <main style={pageStyle}>
+      <PrimitiveColorSection />
+    </main>
+  ),
 };
 
-export const Semantic = {
-  render: () => <SemanticSection />,
-};
-
-export const Fixed = {
-  render: () => <FixedSection />,
-};
-
-export const Flexibility = {
-  render: () => <FlexibilitySection />,
+export const SemanticColor = {
+  render: () => (
+    <main style={pageStyle}>
+      <SemanticColorSection />
+    </main>
+  ),
 };
 
 export const Code = {
