@@ -214,8 +214,8 @@ const cssSnippet = `.c-date {
 
 const componentDescription = [
   "日付や時刻を入力するための部品です。",
-  "右側のアイコンを押すとカレンダーが開き、日付を選べます。",
-  "時刻などはブラウザー標準の選ぶ画面を使います。",
+  "入力欄と右側のアイコンのどちらを押しても、同じ選ぶ画面が開きます。",
+  "ブラウザー標準の選ぶ画面は使わず、見た目と操作を統一します。",
   "",
   "入力欄の高さは44px以上にし、文字は16pxにします。",
   "必須は色だけでなく「必須」の文字でも示します。",
@@ -306,29 +306,28 @@ const InputDate = ({
     if (parsed) setView({ year: parsed.year, month: parsed.month });
     setOpen(false);
   }, [defaultValue, type]);
-  const isDateLike = type === "date" || type === "datetime-local";
-  const openPicker = () => {
+  const openPicker = (event) => {
+    event?.preventDefault();
     if (disabled || readOnly) return;
-    if (isDateLike) {
-      const parsed = parseDate(value) || initial;
-      setView({ year: parsed.year, month: parsed.month });
-      setOpen((prev) => !prev);
-      return;
-    }
-    const el = inputRef.current;
-    if (!el) return;
-    el.focus();
-    if (typeof el.showPicker === "function") {
-      try { el.showPicker(); return; } catch { /* fall through */ }
-    }
-    el.click();
+    const parsed = parseDate(value) || initial;
+    setView({ year: parsed.year, month: parsed.month });
+    setOpen((prev) => !prev);
   };
   const selectDay = (day) => {
     const mm = String(view.month + 1).padStart(2, "0");
     const dd = String(day).padStart(2, "0");
     const datePart = `${view.year}-${mm}-${dd}`;
     const timePart = type === "datetime-local" ? (value.split("T")[1] || "09:30") : "";
-    setValue(type === "datetime-local" ? `${datePart}T${timePart}` : datePart);
+    if (type === "week") {
+      const d = new Date(Date.UTC(view.year, view.month, day));
+      const dayNum = d.getUTCDay() || 7;
+      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+      const week = Math.ceil(((d - yearStart) / 86400000 + 1) / 7);
+      setValue(`${d.getUTCFullYear()}-W${String(week).padStart(2, "0")}`);
+    } else {
+      setValue(type === "datetime-local" ? `${datePart}T${timePart}` : datePart);
+    }
     setOpen(false);
     inputRef.current?.focus();
   };
@@ -385,7 +384,10 @@ const InputDate = ({
         max={max || undefined}
         required={required}
         disabled={disabled}
-        readOnly={readOnly}
+        readOnly
+        onClick={openPicker}
+        aria-haspopup="dialog"
+        aria-expanded={open}
         aria-invalid={error ? "true" : undefined}
         aria-describedby={describedBy}
         ref={inputRef}
@@ -409,7 +411,7 @@ const InputDate = ({
           ...(readOnly ? { background: "#f7f7f7" } : {}),
           }}
         />
-        <button type="button" aria-label={type === "time" ? "時刻を選ぶ" : "カレンダーを開く"} aria-expanded={isDateLike ? open : undefined} aria-haspopup={isDateLike ? "dialog" : undefined} disabled={disabled || readOnly} onClick={openPicker} style={{ alignItems:"center", background:"transparent", border:"none", color: disabled ? "#999999" : "#666666", cursor: disabled || readOnly ? "not-allowed" : "pointer", WebkitTapHighlightColor: "transparent", touchAction: "manipulation", display:"flex", flex:"0 0 44px", justifyContent:"center", minHeight:"44px", padding:0, width:"44px" }}>
+        <button type="button" aria-label={type === "time" ? "時刻を選ぶ" : "カレンダーを開く"} aria-expanded={open} aria-haspopup="dialog" disabled={disabled || readOnly} onClick={openPicker} style={{ alignItems:"center", background:"transparent", border:"none", color: disabled ? "#999999" : "#666666", cursor: disabled || readOnly ? "not-allowed" : "pointer", WebkitTapHighlightColor: "transparent", touchAction: "manipulation", display:"flex", flex:"0 0 44px", justifyContent:"center", minHeight:"44px", padding:0, width:"44px" }}>
           {type === "time" ? (
             <Clock size={20} strokeWidth={2} />
           ) : (
@@ -417,8 +419,41 @@ const InputDate = ({
           )}
         </button>
       </div>
-      {open && isDateLike ? (
+      {open ? (
         <div role="dialog" aria-label="カレンダー" style={{ background:"#ffffff", border:"1px solid #dddddd", borderRadius:"12px", boxShadow:"0 12px 32px rgb(0 0 0 / 0.16)", boxSizing:"border-box", padding:"12px", position:"absolute", right:0, top:"calc(100% + 8px)", width:"min(320px, 90vw)", zIndex:100 }}>
+          {type === "time" ? (
+            <div>
+              <strong style={{ color:"#333333", display:"block", fontSize:"16px", marginBottom:"8px", textAlign:"center" }}>時刻を選ぶ</strong>
+              <div style={{ display:"grid", gap:"8px", gridTemplateColumns:"1fr 1fr" }}>
+                <label style={{ color:"#666666", fontSize:"14px" }}>時
+                  <select aria-label="時" value={(value.split(":")[0] || "09")} onChange={(e)=>setValue(`${e.target.value}:${value.split(":")[1] || "30"}`)} style={{ display:"block", fontSize:"16px", minHeight:"44px", width:"100%" }}>
+                    {Array.from({length:24},(_,i)=>String(i).padStart(2,"0")).map((h)=><option key={h} value={h}>{h}</option>)}
+                  </select>
+                </label>
+                <label style={{ color:"#666666", fontSize:"14px" }}>分
+                  <select aria-label="分" value={(value.split(":")[1] || "30")} onChange={(e)=>setValue(`${value.split(":")[0] || "09"}:${e.target.value}`)} style={{ display:"block", fontSize:"16px", minHeight:"44px", width:"100%" }}>
+                    {Array.from({length:12},(_,i)=>String(i*5).padStart(2,"0")).map((m)=><option key={m} value={m}>{m}</option>)}
+                  </select>
+                </label>
+              </div>
+            </div>
+          ) : type === "month" ? (
+            <div>
+              <div style={{ alignItems:"center", display:"flex", justifyContent:"space-between", marginBottom:"8px" }}>
+                <button type="button" aria-label="前の年" onClick={() => setView((prev)=>({ ...prev, year: prev.year - 1 }))} style={{ alignItems:"center", background:"transparent", border:"none", borderRadius:"8px", cursor:"pointer", display:"flex", height:"44px", justifyContent:"center", width:"44px" }}><ChevronLeft size={20} /></button>
+                <strong style={{ color:"#333333", fontSize:"16px" }}>{view.year}年</strong>
+                <button type="button" aria-label="次の年" onClick={() => setView((prev)=>({ ...prev, year: prev.year + 1 }))} style={{ alignItems:"center", background:"transparent", border:"none", borderRadius:"8px", cursor:"pointer", display:"flex", height:"44px", justifyContent:"center", width:"44px" }}><ChevronRight size={20} /></button>
+              </div>
+              <div style={{ display:"grid", gap:"4px", gridTemplateColumns:"repeat(3, 1fr)" }}>
+                {Array.from({length:12},(_,i)=>i+1).map((m)=>{
+                  const iso=`${view.year}-${String(m).padStart(2,"0")}`;
+                  const out=Boolean((min && iso < min.slice(0,7)) || (max && iso > max.slice(0,7)));
+                  const sel=value===iso;
+                  return <button key={m} type="button" disabled={out} aria-pressed={sel} onClick={()=>{setValue(iso);setOpen(false);inputRef.current?.focus();}} style={{ background:sel?"#227fb4":"transparent", border:"none", borderRadius:"8px", color:out?"#999999":sel?"#ffffff":"#333333", cursor:out?"not-allowed":"pointer", fontFamily:sansFamily, fontSize:"16px", fontWeight:sel?700:400, minHeight:"44px" }}>{m}月</button>;
+                })}
+              </div>
+            </div>
+          ) : (<>
           <div style={{ alignItems:"center", display:"flex", justifyContent:"space-between", marginBottom:"8px" }}>
             <button type="button" aria-label="前の月" onClick={() => moveMonth(-1)} style={{ alignItems:"center", background:"transparent", border:"none", borderRadius:"8px", cursor:"pointer", display:"flex", height:"44px", justifyContent:"center", width:"44px" }}><ChevronLeft size={20} /></button>
             <strong style={{ color:"#333333", fontSize:"16px" }}>{view.year}年{view.month + 1}月</strong>
@@ -435,6 +470,7 @@ const InputDate = ({
               );
             })}
           </div>
+          </>)}
           <button type="button" onClick={() => setOpen(false)} style={{ background:"transparent", border:"none", color:"#227fb4", cursor:"pointer", fontFamily:sansFamily, fontSize:"14px", fontWeight:700, minHeight:"44px", width:"100%" }}>閉じる</button>
         </div>
       ) : null}
