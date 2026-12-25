@@ -1,0 +1,164 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guidelines/Design/色と状態" />
+
+# 色と状態
+
+色と状態は、色を「どの色か」ではなく「何の役割か」で定義し、操作できる要素の状態変化を一貫した方法で表すための基準です。役割で定義しておくと、Catalogの型が変わって色味が入れ替わっても、画面の中での意味の割り当ては崩れません。
+
+具体的な色味の選定は、Catalogの型が決めます。このページは、どの型を選んでも共通する役割の分け方と、状態の表し方を対象とします。
+
+## この基準の位置づけ
+
+このシステムの土台の層構造において、色と状態は「参考とする指針」の層に位置します。Material Design 3の色の役割と状態の仕組みに基づきます。
+
+参考とする指針は、衝突時の優先順位の順序の外にあります。判断に迷った際の手がかりとして参照しますが、制約の下限、原則、型の見た目のいずれも上書きしません。したがって、型の方向性がこのページの分け方と合わない場合は、型の方向性を保ちながら、役割の対応付けだけを保つ形で調整します。ただし、コントラストなどの下限に触れる場合は、下限側を優先して補正します。
+
+## 色の役割
+
+色は、役割名で定義し、用途ごとに使い分けます。下表の色見本は一例であり、実際の色味は型ごとに異なります。役割名と用途の対応が、このページで定める基準です。
+
+<div style={{ overflowX: "auto" }}>
+  <table>
+    <thead>
+      <tr><th>役割</th><th>色見本</th><th>用途</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>primary</td>
+        <td><span style={{ display: "inline-block", width: "28px", height: "18px", borderRadius: "4px", background: "#1f4d3a", border: "1px solid #d8d8d8", verticalAlign: "middle" }}></span></td>
+        <td>主要な操作と強調。プライマリーボタン、選択中の表示など、画面で最も目立たせる要素に使う</td>
+      </tr>
+      <tr>
+        <td>on-primary</td>
+        <td><span style={{ display: "inline-block", width: "28px", height: "18px", borderRadius: "4px", background: "#ffffff", border: "1px solid #d8d8d8", verticalAlign: "middle" }}></span></td>
+        <td>primaryの上に置く文字とアイコン。primaryとのコントラストが下限を満たす色にする</td>
+      </tr>
+      <tr>
+        <td>secondary</td>
+        <td><span style={{ display: "inline-block", width: "28px", height: "18px", borderRadius: "4px", background: "#8a6d3b", border: "1px solid #d8d8d8", verticalAlign: "middle" }}></span></td>
+        <td>補助的な強調。副次的な操作や、primaryと区別したい分類・装飾に使う。primaryと競合する目立ち方にしない</td>
+      </tr>
+      <tr>
+        <td>surface</td>
+        <td><span style={{ display: "inline-block", width: "28px", height: "18px", borderRadius: "4px", background: "#f7f5f0", border: "1px solid #d8d8d8", verticalAlign: "middle" }}></span></td>
+        <td>カードやパネルなど、要素の面。backgroundの上に重なる面を表す</td>
+      </tr>
+      <tr>
+        <td>on-surface</td>
+        <td><span style={{ display: "inline-block", width: "28px", height: "18px", borderRadius: "4px", background: "#222222", border: "1px solid #d8d8d8", verticalAlign: "middle" }}></span></td>
+        <td>surfaceとbackgroundの上に置く本文の文字とアイコン</td>
+      </tr>
+      <tr>
+        <td>background</td>
+        <td><span style={{ display: "inline-block", width: "28px", height: "18px", borderRadius: "4px", background: "#ffffff", border: "1px solid #d8d8d8", verticalAlign: "middle" }}></span></td>
+        <td>ページ全体の地。surfaceの面は、この地の上に重ねて区別する</td>
+      </tr>
+      <tr>
+        <td>error</td>
+        <td><span style={{ display: "inline-block", width: "28px", height: "18px", borderRadius: "4px", background: "#b3261e", border: "1px solid #d8d8d8", verticalAlign: "middle" }}></span></td>
+        <td>エラーと危険な操作。入力の誤り、削除などの取り消せない操作に使う。色だけに頼らず、文言やアイコンを併用する</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+役割を分ける際の注意は次のとおりです。
+
+- **「on-」は対で決める**：primaryとon-primary、surfaceとon-surfaceのように、面の色とその上の文字色は対で定義し、組み合わせた状態でコントラストの下限を満たすことを確認します。
+- **役割を混ぜない**：primaryを装飾に多用したり、errorを通常の強調に使ったりすると、色の意味が読み取れなくなります。目立たせたい要素が増えた場合は、色を増やす前に、階層と余白で整理できないか検討します。
+- **色味は型、役割は共通**：型が変わる場合は各役割へ割り当てる色味を入れ替え、役割名と用途の対応は変えません。
+
+## 状態の表し方
+
+操作できる要素は、状態が変わったことが見て分かるようにします。変化は色だけで表さず、下線、枠線、太さ、アイコンなどの形の変化を併用します。
+
+<div style={{ overflowX: "auto" }}>
+  <table>
+    <thead>
+      <tr><th>状態</th><th>変化の付け方</th><th>補足</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>通常</td><td>役割の色をそのまま使う</td><td>操作できる要素は、通常の状態でも操作可能であることが分かる形にする</td></tr>
+      <tr><td>ホバー</td><td>面の色をわずかに濃く（または薄く）する</td><td>ポインターが乗ったことの確認。変化は小さくてよいが、無変化にしない</td></tr>
+      <tr><td>押下</td><td>ホバーよりさらに濃くし、必要に応じてわずかに沈める</td><td>押した手応えを即座に返す。ホバーとの差が分かる段階にする</td></tr>
+      <tr><td>フォーカス</td><td>要素の外側に輪郭線を表示する</td><td>キーボード操作の現在地。輪郭は消さず、背景とのコントラストの下限を満たす</td></tr>
+      <tr><td>無効</td><td>色を弱め、操作できないことを形でも示す</td><td>薄くしすぎて読めなくしない。無効の理由が分かる場合は文言で添える</td></tr>
+      <tr><td>選択中</td><td>面の色の変化に加え、太字、下線、チェックなどの印を付ける</td><td>色だけの違いにしない。選択されていない要素との差を形でも示す</td></tr>
+    </tbody>
+  </table>
+</div>
+
+## 具体例
+
+### 色の役割の分離
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <p style={{ fontSize: "15px", lineHeight: 1.7, margin: "0 0 12px" }}>申込内容を確認してください。</p>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", background: "#1f4d3a", color: "#ffffff", borderRadius: "6px", padding: "0 20px", fontSize: "14px", marginRight: "12px" }}>申し込む</span>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", border: "1px solid #1f4d3a", color: "#1f4d3a", borderRadius: "6px", padding: "0 20px", fontSize: "14px" }}>戻る</span>
+    </div>
+    <p style={{ fontSize: "14px" }}>primaryは主要な操作だけに使い、役割が一目で分かる。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#1f4d3a", color: "#ffffff" }}>
+      <p style={{ fontSize: "15px", lineHeight: 1.7, margin: "0 0 12px" }}>申込内容を確認してください。</p>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", background: "#b3261e", color: "#ffffff", borderRadius: "6px", padding: "0 20px", fontSize: "14px", marginRight: "12px" }}>申し込む</span>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", background: "#8a6d3b", color: "#ffffff", borderRadius: "6px", padding: "0 20px", fontSize: "14px" }}>戻る</span>
+    </div>
+    <p style={{ fontSize: "14px" }}>primaryを地に、errorを通常の操作に使うと、色の意味が崩れる。</p>
+  </div>
+</div>
+
+### 選択中の表し方
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222", fontSize: "14px" }}>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", background: "#1f4d3a", color: "#ffffff", borderRadius: "999px", padding: "0 18px", fontWeight: 700, marginRight: "8px" }}>✓ すべて</span>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", border: "1px solid #999999", color: "#222222", borderRadius: "999px", padding: "0 18px", marginRight: "8px" }}>新着</span>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", border: "1px solid #999999", color: "#222222", borderRadius: "999px", padding: "0 18px" }}>人気</span>
+    </div>
+    <p style={{ fontSize: "14px" }}>色に加えてチェックと太字で、選択中が形でも分かる。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222", fontSize: "14px" }}>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", color: "#1f4d3a", padding: "0 18px", marginRight: "8px" }}>すべて</span>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", color: "#222222", padding: "0 18px", marginRight: "8px" }}>新着</span>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", color: "#222222", padding: "0 18px" }}>人気</span>
+    </div>
+    <p style={{ fontSize: "14px" }}>文字色の違いだけでは、選択中かどうか判別しにくい。</p>
+  </div>
+</div>
+
+### 無効の表し方
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", background: "#e3e3e3", color: "#555555", borderRadius: "6px", padding: "0 20px", fontSize: "14px", marginRight: "12px" }}>申し込む</span>
+      <span style={{ fontSize: "14px", color: "#555555" }}>必須項目を入力すると押せるようになります。</span>
+    </div>
+    <p style={{ fontSize: "14px" }}>読める濃さを保ち、無効の理由も添える。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", background: "#f4f4f4", color: "#cccccc", borderRadius: "6px", padding: "0 20px", fontSize: "14px" }}>申し込む</span>
+    </div>
+    <p style={{ fontSize: "14px" }}>薄すぎると、文言自体が読めず存在にも気づけない。</p>
+  </div>
+</div>
+
+## 出典
+
+このページの基準は、次の公式資料に基づいています。
+
+- Material Design 3：[m3.material.io](https://m3.material.io/)
