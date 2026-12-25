@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, useRef } from "react";
 import { Calendar, Clock } from "lucide-react";
 import {
   Title,
@@ -33,16 +33,28 @@ const cssSnippet = `.c-date {
 }
 
 .c-date__field {
-  position: relative;
+  align-items: stretch;
+  background: var(--cl-white-50);
+  border: 1px solid var(--cl-border-strong);
+  border-radius: var(--rd-control);
+  box-sizing: border-box;
+  display: flex;
+  min-height: 44px;
+  overflow: hidden;
 }
 
-.c-date__icon {
+.c-date__icon-button {
+  align-items: center;
+  background: transparent;
+  border: none;
   color: var(--cl-text-secondary);
-  pointer-events: none;
-  position: absolute;
-  right: var(--sp-12);
-  top: 50%;
-  transform: translateY(-50%);
+  cursor: pointer;
+  display: flex;
+  flex: 0 0 44px;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0;
+  width: 44px;
 }
 
 .c-date__control {
@@ -55,7 +67,9 @@ const cssSnippet = `.c-date {
   font-size: 16px;
   line-height: 1.5;
   min-height: 44px;
-  padding: 9px calc(var(--sp-12) + 32px) 9px var(--sp-12);
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 9px var(--sp-4) 9px var(--sp-12);
   transition:
     border-color var(--mo-response) var(--mo-ease-standard),
     box-shadow var(--mo-response) var(--mo-ease-standard);
@@ -63,12 +77,7 @@ const cssSnippet = `.c-date {
 }
 
 .c-date__control::-webkit-calendar-picker-indicator {
-  cursor: pointer;
-  height: 100%;
-  opacity: 0;
-  position: absolute;
-  right: 0;
-  width: 44px;
+  display: none;
 }
 
 .c-date__control:hover:not(:disabled):not([readonly]) {
@@ -192,7 +201,7 @@ const controlStyle = {
   fontSize: "16px",
   lineHeight: 1.5,
   minHeight: "44px",
-  padding: "9px 44px 9px 12px",
+  padding: "9px 4px 9px 12px",
   transition:
     "border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1)",
   width: "100%",
@@ -227,6 +236,7 @@ const InputDate = ({
   state = "default",
 }) => {
   const generatedId = useId().replaceAll(":", "");
+  const inputRef = useRef(null);
   const inputId = `c-date-${generatedId}`;
   const hintId = hint ? `${inputId}-hint` : undefined;
   const errorId = error ? `${inputId}-error` : undefined;
@@ -251,9 +261,9 @@ const InputDate = ({
           <span style={{ color: "#ec0000", marginLeft: "4px" }}>必須</span>
         ) : null}
       </label>
-      <div style={{ position: "relative", width: "100%" }}>
+      <div style={{ alignItems:"stretch", background: disabled ? "#f7f7f7" : "#ffffff", border:`1px solid ${error ? "#ec0000" : "#999999"}`, borderRadius:"8px", boxSizing:"border-box", display:"flex", minHeight:"44px", overflow:"hidden", width:"100%", ...stateStyle }}>
         <style>
-          {`.c-date__control::-webkit-calendar-picker-indicator { cursor: pointer; height: 100%; opacity: 0; position: absolute; right: 0; width: 44px; }`}
+          {`.c-date__control::-webkit-calendar-picker-indicator { display: none; }`}
         </style>
         <input
           className="c-date__control"
@@ -268,8 +278,15 @@ const InputDate = ({
         readOnly={readOnly}
         aria-invalid={error ? "true" : undefined}
         aria-describedby={describedBy}
+        ref={inputRef}
         style={{
           ...controlStyle,
+          background:"transparent",
+          border:"none",
+          borderRadius:0,
+          flex:"1 1 auto",
+          minWidth:0,
+          outline:"none",
           ...(error ? { borderColor: "#ec0000" } : {}),
           ...(disabled
             ? {
@@ -280,28 +297,15 @@ const InputDate = ({
               }
             : {}),
           ...(readOnly ? { background: "#f7f7f7" } : {}),
-            ...stateStyle,
           }}
         />
-        <span
-          aria-hidden="true"
-          style={{
-            alignItems: "center",
-            color: disabled ? "#999999" : "#666666",
-            display: "flex",
-            pointerEvents: "none",
-            position: "absolute",
-            right: "12px",
-            top: "50%",
-            transform: "translateY(-50%)",
-          }}
-        >
+        <button type="button" aria-label="カレンダーを開く" disabled={disabled} onClick={() => { const el=inputRef.current; if(!el) return; if(typeof el.showPicker==="function"){ try{el.showPicker(); return;}catch{/* fall through */} } el.focus(); el.click(); }} style={{ alignItems:"center", background:"transparent", border:"none", color: disabled ? "#999999" : "#666666", cursor: disabled ? "not-allowed" : "pointer", display:"flex", flex:"0 0 44px", justifyContent:"center", minHeight:"44px", padding:0, width:"44px" }}>
           {type === "time" ? (
             <Clock size={20} strokeWidth={2} />
           ) : (
             <Calendar size={20} strokeWidth={2} />
           )}
-        </span>
+        </button>
       </div>
       {hint ? (
         <p id={hintId} style={hintStyle}>
