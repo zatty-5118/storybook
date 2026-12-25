@@ -1,0 +1,124 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guidelines/Design/コンポーネント" />
+
+# コンポーネント
+
+コンポーネントは、ボタン、カード、ナビゲーション、フォーム、モーダル、通知などの部品を、どの場面でどう使うかを決める判断基準です。部品そのものの見た目はCatalogの型が決め、実装例はComponentsに掲載します。このページは、型によらず共通する判断の総論を対象とします。個別部品の詳細は後続のページで扱います。
+
+## この基準の位置づけ
+
+コンポーネントの判断基準は、土台の層構造では「見た目」の層と「実装」の層の間に位置します。どの部品を選ぶか、部品同士の優先順位をどう付けるかという判断は、型の見た目より前に決まります。一方、タッチ領域やコントラストなどの数値は制約の下限に従い、型や好みより優先されます。
+
+## 共通原則
+
+<div style={{ overflowX: "auto" }}>
+  <table>
+    <thead>
+      <tr><th>原則</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>主役は1つ</td><td>画面またはセクションごとに、最も重要な操作は1つに絞る。プライマリーボタンは1画面に1つを目安とする</td></tr>
+      <tr><td>プライマリーは左</td><td>ボタンを2つ以上横に並べる場合は、プライマリーを必ず一番左に置く</td></tr>
+      <tr><td>状態は色と形で</td><td>ホバー、押下、選択中、無効などの状態は、色の変化だけでなく形の変化も併用する。詳細は「色と状態」の基準に従う</td></tr>
+      <tr><td>タッチ領域は44px以上</td><td>押せる要素は44px四方以上の当たり判定を持つ。見た目が小さくても、余白を含めて判定を確保する</td></tr>
+      <tr><td>文言は動作で</td><td>ボタンの文言は「申し込む」「保存する」のように、押した結果の動作を表す。「こちら」「OK」のような曖昧な文言は使わない</td></tr>
+      <tr><td>迷ったら部品を増やさない</td><td>新しい部品や種類を増やす前に、既存の部品で表せないか検討する。種類が増えるほど、使い分けの判断が難しくなる</td></tr>
+      <tr><td>同じ役割は同じ見た目</td><td>同じ役割の部品は、画面が変わっても同じ見た目と振る舞いにする。役割が違う場合は、見た目もはっきり変える</td></tr>
+    </tbody>
+  </table>
+</div>
+
+## 部品の選び方
+
+似た役割の部品は、場面によって使い分けます。判断に迷う代表的な組み合わせは次のとおりです。
+
+<div style={{ overflowX: "auto" }}>
+  <table>
+    <thead>
+      <tr><th>組み合わせ</th><th>使い分け</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>ボタンとリンク</td><td>操作を実行する場合はボタン、別の場所へ移動する場合はリンクを使う。移動先があるのにボタン、送信するのにリンク、という混同をしない</td></tr>
+      <tr><td>モーダルとページ遷移</td><td>今の文脈を離れずに短い確認や入力を済ませる場合はモーダル、情報量が多い場合や共有・ブックマークの対象になる場合はページ遷移を使う</td></tr>
+      <tr><td>タブとアコーディオン</td><td>同じ階層の分類を切り替えて比べる場合はタブ、縦に並んだ項目を開閉して読む場合はアコーディオンを使う</td></tr>
+      <tr><td>通知の種類</td><td>操作の結果は画面内の控えめな表示、対応が必要な警告は目立つ表示と対応手段の提示、緊急でないお知らせは一覧への蓄積を基本とする</td></tr>
+      <tr><td>カードとリスト</td><td>画像や要約をまとまりとして見せる場合はカード、項目を比較しながら探す場合はリストを使う</td></tr>
+      <tr><td>プルダウンとラジオボタン</td><td>選択肢が少なく常に見せたい場合はラジオボタン、選択肢が多い場合はプルダウンを使う</td></tr>
+    </tbody>
+  </table>
+</div>
+
+## 具体例
+
+### プライマリーは1つに絞る
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 12px" }}>申し込み内容を確認してください。</p>
+      <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+        <span style={{ background: "#1a56db", color: "#ffffff", borderRadius: "6px", padding: "10px 16px", fontSize: "14px", fontWeight: 700 }}>申し込む</span>
+        <span style={{ border: "1px solid #999999", color: "#333333", borderRadius: "6px", padding: "10px 16px", fontSize: "14px" }}>戻る</span>
+      </div>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>主な操作が1つに絞られ、プライマリーが一番左にあるため、次に押す場所が迷いません。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 12px" }}>申し込み内容を確認してください。</p>
+      <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+        <span style={{ background: "#1a56db", color: "#ffffff", borderRadius: "6px", padding: "10px 16px", fontSize: "14px", fontWeight: 700 }}>申し込む</span>
+        <span style={{ background: "#1a56db", color: "#ffffff", borderRadius: "6px", padding: "10px 16px", fontSize: "14px", fontWeight: 700 }}>保存する</span>
+        <span style={{ background: "#1a56db", color: "#ffffff", borderRadius: "6px", padding: "10px 16px", fontSize: "14px", fontWeight: 700 }}>戻る</span>
+      </div>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>すべてがプライマリーの見た目では、どれが主な操作か分かりません。</p>
+  </div>
+</div>
+
+### モーダルを乱用しない
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 8px" }}>保存しました。</p>
+      <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "0", color: "#555555" }}>結果は画面内に控えめに表示し、作業を止めません。</p>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>確認だけの通知は、モーダルで作業を止めずに画面内で伝えます。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#f2f2f2", color: "#222222" }}>
+      <div style={{ border: "1px solid #bbbbbb", borderRadius: "8px", padding: "12px", background: "#ffffff", boxShadow: "0 4px 16px rgba(0,0,0,0.15)" }}>
+        <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 12px" }}>保存しました。</p>
+        <span style={{ background: "#1a56db", color: "#ffffff", borderRadius: "6px", padding: "8px 16px", fontSize: "14px", fontWeight: 700 }}>閉じる</span>
+      </div>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>閉じる操作を強いるモーダルは、短い確認や入力が必要な場面に限ります。</p>
+  </div>
+</div>
+
+### リンクとボタンを混同しない
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 12px" }}>詳しくは<a href="#" style={{ color: "#1a56db" }}>料金の案内</a>をご覧ください。</p>
+      <span style={{ background: "#1a56db", color: "#ffffff", borderRadius: "6px", padding: "10px 16px", fontSize: "14px", fontWeight: 700 }}>申し込む</span>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>移動はリンク、操作はボタンと、見た目で役割が分かります。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 12px" }}>詳しくは<span style={{ color: "#1a56db", fontWeight: 700 }}>料金の案内</span>をご覧ください。</p>
+      <span style={{ color: "#1a56db", textDecoration: "underline", fontSize: "14px" }}>申し込む</span>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>送信がリンクの見た目では、押した結果が予想できません。</p>
+  </div>
+</div>
