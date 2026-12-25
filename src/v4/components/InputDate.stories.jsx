@@ -1,5 +1,5 @@
-import { useId, useRef } from "react";
-import { Calendar, Clock } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { Calendar, ChevronLeft, ChevronRight, Clock } from "lucide-react";
 import {
   Title,
   Subtitle,
@@ -139,6 +139,60 @@ const cssSnippet = `.c-date {
   margin: 0;
 }
 
+.c-date__popover {
+  background: var(--cl-white-50);
+  border: 1px solid var(--cl-border-default);
+  border-radius: var(--rd-card);
+  box-shadow: var(--sh-lg);
+  box-sizing: border-box;
+  padding: var(--sp-12);
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--sp-8));
+  width: min(320px, 90vw);
+  z-index: var(--z-dropdown);
+}
+
+.c-date__calendar-head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--sp-8);
+}
+
+.c-date__calendar-nav {
+  align-items: center;
+  background: transparent;
+  border: none;
+  border-radius: var(--rd-control);
+  cursor: pointer;
+  display: flex;
+  height: 44px;
+  justify-content: center;
+  width: 44px;
+}
+
+.c-date__calendar-grid {
+  display: grid;
+  gap: var(--sp-4);
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.c-date__calendar-day {
+  background: transparent;
+  border: none;
+  border-radius: var(--rd-control);
+  cursor: pointer;
+  font: inherit;
+  min-height: 44px;
+}
+
+.c-date__calendar-day--selected {
+  background: var(--cl-focus-ring);
+  color: var(--cl-text-inverse);
+  font-weight: 700;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .c-date__field {
   position: relative;
@@ -160,7 +214,8 @@ const cssSnippet = `.c-date {
 
 const componentDescription = [
   "日付や時刻を入力するための部品です。",
-  "ブラウザー標準の入力欄を使い、選ぶための画面はブラウザーによって異なります。",
+  "右側のアイコンを押すとカレンダーが開き、日付を選べます。",
+  "時刻などはブラウザー標準の選ぶ画面を使います。",
   "",
   "入力欄の高さは44px以上にし、文字は16pxにします。",
   "必須は色だけでなく「必須」の文字でも示します。",
@@ -237,6 +292,61 @@ const InputDate = ({
 }) => {
   const generatedId = useId().replaceAll(":", "");
   const inputRef = useRef(null);
+  const [value, setValue] = useState(defaultValue);
+  const [open, setOpen] = useState(false);
+  const parseDate = (v) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v || "");
+    return m ? { year: Number(m[1]), month: Number(m[2]) - 1, day: Number(m[3]) } : null;
+  };
+  const initial = parseDate(defaultValue) || { year: 2026, month: 11, day: 25 };
+  const [view, setView] = useState({ year: initial.year, month: initial.month });
+  useEffect(() => {
+    setValue(defaultValue);
+    const parsed = parseDate(defaultValue);
+    if (parsed) setView({ year: parsed.year, month: parsed.month });
+    setOpen(false);
+  }, [defaultValue, type]);
+  const isDateLike = type === "date" || type === "datetime-local";
+  const openPicker = () => {
+    if (disabled || readOnly) return;
+    if (isDateLike) {
+      const parsed = parseDate(value) || initial;
+      setView({ year: parsed.year, month: parsed.month });
+      setOpen((prev) => !prev);
+      return;
+    }
+    const el = inputRef.current;
+    if (!el) return;
+    el.focus();
+    if (typeof el.showPicker === "function") {
+      try { el.showPicker(); return; } catch { /* fall through */ }
+    }
+    el.click();
+  };
+  const selectDay = (day) => {
+    const mm = String(view.month + 1).padStart(2, "0");
+    const dd = String(day).padStart(2, "0");
+    const datePart = `${view.year}-${mm}-${dd}`;
+    const timePart = type === "datetime-local" ? (value.split("T")[1] || "09:30") : "";
+    setValue(type === "datetime-local" ? `${datePart}T${timePart}` : datePart);
+    setOpen(false);
+    inputRef.current?.focus();
+  };
+  const moveMonth = (diff) => {
+    setView((prev) => {
+      const d = new Date(prev.year, prev.month + diff, 1);
+      return { year: d.getFullYear(), month: d.getMonth() };
+    });
+  };
+  const firstWeekday = new Date(view.year, view.month, 1).getDay();
+  const daysInMonth = new Date(view.year, view.month + 1, 0).getDate();
+  const selected = parseDate(value);
+  const isOutOfRange = (day) => {
+    const iso = `${view.year}-${String(view.month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    const minDate = (min || "").slice(0, 10);
+    const maxDate = (max || "").slice(0, 10);
+    return Boolean((minDate && iso < minDate) || (maxDate && iso > maxDate));
+  };
   const inputId = `c-date-${generatedId}`;
   const hintId = hint ? `${inputId}-hint` : undefined;
   const errorId = error ? `${inputId}-error` : undefined;
@@ -254,7 +364,7 @@ const InputDate = ({
       : {};
 
   return (
-    <div style={wrapperStyle}>
+    <div style={{ ...wrapperStyle, position: "relative" }}>
       <label htmlFor={inputId} style={labelStyle}>
         {label}
         {required ? (
@@ -267,10 +377,10 @@ const InputDate = ({
         </style>
         <input
           className="c-date__control"
-          key={`${type}-${defaultValue}-${min}-${max}`}
         id={inputId}
         type={type}
-        defaultValue={defaultValue}
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
         min={min || undefined}
         max={max || undefined}
         required={required}
@@ -299,7 +409,7 @@ const InputDate = ({
           ...(readOnly ? { background: "#f7f7f7" } : {}),
           }}
         />
-        <button type="button" aria-label="カレンダーを開く" disabled={disabled} onClick={() => { const el=inputRef.current; if(!el) return; if(typeof el.showPicker==="function"){ try{el.showPicker(); return;}catch{/* fall through */} } el.focus(); el.click(); }} style={{ alignItems:"center", background:"transparent", border:"none", color: disabled ? "#999999" : "#666666", cursor: disabled ? "not-allowed" : "pointer", display:"flex", flex:"0 0 44px", justifyContent:"center", minHeight:"44px", padding:0, width:"44px" }}>
+        <button type="button" aria-label={type === "time" ? "時刻を選ぶ" : "カレンダーを開く"} aria-expanded={isDateLike ? open : undefined} aria-haspopup={isDateLike ? "dialog" : undefined} disabled={disabled || readOnly} onClick={openPicker} style={{ alignItems:"center", background:"transparent", border:"none", color: disabled ? "#999999" : "#666666", cursor: disabled || readOnly ? "not-allowed" : "pointer", WebkitTapHighlightColor: "transparent", touchAction: "manipulation", display:"flex", flex:"0 0 44px", justifyContent:"center", minHeight:"44px", padding:0, width:"44px" }}>
           {type === "time" ? (
             <Clock size={20} strokeWidth={2} />
           ) : (
@@ -307,6 +417,27 @@ const InputDate = ({
           )}
         </button>
       </div>
+      {open && isDateLike ? (
+        <div role="dialog" aria-label="カレンダー" style={{ background:"#ffffff", border:"1px solid #dddddd", borderRadius:"12px", boxShadow:"0 12px 32px rgb(0 0 0 / 0.16)", boxSizing:"border-box", padding:"12px", position:"absolute", right:0, top:"calc(100% + 8px)", width:"min(320px, 90vw)", zIndex:100 }}>
+          <div style={{ alignItems:"center", display:"flex", justifyContent:"space-between", marginBottom:"8px" }}>
+            <button type="button" aria-label="前の月" onClick={() => moveMonth(-1)} style={{ alignItems:"center", background:"transparent", border:"none", borderRadius:"8px", cursor:"pointer", display:"flex", height:"44px", justifyContent:"center", width:"44px" }}><ChevronLeft size={20} /></button>
+            <strong style={{ color:"#333333", fontSize:"16px" }}>{view.year}年{view.month + 1}月</strong>
+            <button type="button" aria-label="次の月" onClick={() => moveMonth(1)} style={{ alignItems:"center", background:"transparent", border:"none", borderRadius:"8px", cursor:"pointer", display:"flex", height:"44px", justifyContent:"center", width:"44px" }}><ChevronRight size={20} /></button>
+          </div>
+          <div style={{ display:"grid", gap:"4px", gridTemplateColumns:"repeat(7, 1fr)", textAlign:"center" }}>
+            {["日","月","火","水","木","金","土"].map((d) => <span key={d} style={{ color:"#666666", fontSize:"12px", fontWeight:700, padding:"4px 0" }}>{d}</span>)}
+            {Array.from({ length: firstWeekday }).map((_, i) => <span key={`blank-${i}`} />)}
+            {Array.from({ length: daysInMonth }, (_, i) => i + 1).map((day) => {
+              const isSelected = selected && selected.year === view.year && selected.month === view.month && selected.day === day;
+              const out = isOutOfRange(day);
+              return (
+                <button key={day} type="button" disabled={out} aria-pressed={Boolean(isSelected)} onClick={() => selectDay(day)} style={{ background:isSelected ? "#227fb4" : "transparent", border:"none", borderRadius:"8px", color:out ? "#999999" : isSelected ? "#ffffff" : "#333333", cursor:out ? "not-allowed" : "pointer", fontFamily:sansFamily, fontSize:"16px", fontWeight:isSelected ? 700 : 400, minHeight:"44px", padding:0 }}>{day}</button>
+              );
+            })}
+          </div>
+          <button type="button" onClick={() => setOpen(false)} style={{ background:"transparent", border:"none", color:"#227fb4", cursor:"pointer", fontFamily:sansFamily, fontSize:"14px", fontWeight:700, minHeight:"44px", width:"100%" }}>閉じる</button>
+        </div>
+      ) : null}
       {hint ? (
         <p id={hintId} style={hintStyle}>
           {hint}
