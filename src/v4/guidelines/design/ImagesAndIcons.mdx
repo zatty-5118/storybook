@@ -1,0 +1,91 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guidelines/Design/画像とアイコン" />
+
+# 画像とアイコン
+
+画像とアイコンは、内容を伝える素材の扱い方を決める判断基準です。写真は題材そのものを伝え、アイコンは操作や分類の目印になります。どちらも、装飾として増やすのではなく、伝える内容に対して必要な分だけ使います。
+
+## この基準の位置づけ
+
+素材の選び方は「見た目」の層で型の方向性に従いますが、代替テキストやコントラストは制約の下限に含まれます。提供された素材を加工しないことも、型によらない共通の原則とします。
+
+## 写真の扱い
+
+<div style={{ overflowX: "auto" }}>
+  <table>
+    <thead>
+      <tr><th>項目</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>加工しない</td><td>提供された写真や画像は、色調の変更や切り抜きなどの加工をせず、そのまま使う。加工が必要な場合は、事前に確認する</td></tr>
+      <tr><td>題材から選ぶ</td><td>汎用的な素材写真で埋めず、題材の素材・環境・読者に合う写真を選ぶ。合う写真が無い場合は、写真なしの構成を検討する</td></tr>
+      <tr><td>文字を重ねない</td><td>写真の上に文字を置く場合は、背景とのコントラストを確保する。確保できない場合は、文字を写真の外に置く</td></tr>
+      <tr><td>比率を保つ</td><td>縦横比を崩して引き伸ばさない。切り取る場合は、主題が欠けない範囲で行う</td></tr>
+    </tbody>
+  </table>
+</div>
+
+## アイコンの統一
+
+<div style={{ overflowX: "auto" }}>
+  <table>
+    <thead>
+      <tr><th>項目</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>様式をそろえる</td><td>線の太さ、角の丸み、塗りと線の使い分けを、サイト全体で1つの様式にそろえる。異なる様式を混ぜない</td></tr>
+      <tr><td>大きさをそろえる</td><td>同じ役割のアイコンは同じ大きさにする。文字と並べる場合は、文字の大きさに合わせる</td></tr>
+      <tr><td>色は役割に従う</td><td>アイコンの色は、本文や状態の色の役割に従う。装飾目的で色数を増やさない</td></tr>
+      <tr><td>単独で意味を持たせない</td><td>操作のアイコンは、原則として文字ラベルと併記する。単独で使う場合は、誰が見ても意味が分かるものに限る</td></tr>
+    </tbody>
+  </table>
+</div>
+
+## 代替テキスト
+
+内容を伝える画像には、その内容を言葉で表す代替テキストを付けます。装飾だけの画像には、読み上げの対象にならないよう空の代替テキストを設定します。代替テキストは「画像」「写真」のような種類の説明ではなく、画像が伝えている内容そのものを書きます。
+
+## 具体例
+
+### アイコンの様式をそろえる
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222", fontSize: "14px", lineHeight: 2 }}>
+      <div>○ 検索</div>
+      <div>○ 設定</div>
+      <div>○ 通知</div>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>線の太さと大きさがそろい、文字ラベルも併記されています。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222", fontSize: "14px", lineHeight: 2 }}>
+      <div>● 検索</div>
+      <div>△ 設定</div>
+      <div>■ 通知</div>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>様式が混ざると、同じ役割の目印として読み取れません。</p>
+  </div>
+</div>
+
+### 代替テキストは内容を書く
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0" }}>代替テキスト：「店先で茶葉を量る店主」</p>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>画像が見えなくても、伝わる内容が同じになります。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0" }}>代替テキスト：「画像1」</p>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>種類の説明だけでは、内容が伝わりません。</p>
+  </div>
+</div>

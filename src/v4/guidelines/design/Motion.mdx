@@ -1,0 +1,81 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guidelines/Design/モーション" />
+
+# モーション
+
+モーションは、画面の変化を動きで伝えるための判断基準です。動きの目的は、状態がどう変わったか、要素がどこから来てどこへ行くかを伝えることにあります。装飾のためだけの動きは、読み手の注意を奪い、操作の待ち時間を増やすため、原則として使いません。
+
+## この基準の位置づけ
+
+モーションの速さや場面は「見た目」の層で型ごとに調整できますが、動きを止める設定への配慮は制約の下限に含まれます。型の方向性よりも、利用者の設定と操作の妨げにならないことを優先します。
+
+## 場面と速さの基準
+
+<div style={{ overflowX: "auto" }}>
+  <table>
+    <thead>
+      <tr><th>場面</th><th>速さの目安</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>ホバー・押下などの反応</td><td>150ms前後</td><td>触れたことへの即時の反応。遅いと操作が重く感じられる</td></tr>
+      <tr><td>開閉・切り替え</td><td>250ms前後</td><td>メニュー、アコーディオン、タブなどの状態変化</td></tr>
+      <tr><td>モーダル・画面内の移動</td><td>400ms前後</td><td>要素の出現や移動。どこから来たかが分かる程度に留める</td></tr>
+      <tr><td>ページ遷移・大きな演出</td><td>600msまで</td><td>主役級の場面に限る。これを超えると待ち時間として感じられる</td></tr>
+    </tbody>
+  </table>
+</div>
+
+速さは、要素が大きいほど、移動距離が長いほど、わずかに長くします。同じ種類の変化には、画面が変わっても同じ速さを使います。
+
+## イージング
+
+動きの加速と減速は、自然な減速を基本とします。入ってくる要素は速く始まってゆっくり止まり、出ていく要素はゆっくり始まって速く去る形が読み取りやすくなります。等速の動きや、行き過ぎて戻る動きは、意図がある場合に限ります。イージングの種類はサイト全体でそろえ、場面ごとに変えません。
+
+## 動きを止める設定への配慮
+
+利用者がOSやブラウザで動きを減らす設定（`prefers-reduced-motion`）を有効にしている場合は、大きな移動や点滅を伴う動きを止めるか、フェード程度に置き換えます。自動再生される動きは止める手段を用意し、点滅は1秒に3回を超えないようにします。
+
+## 具体例
+
+### 速さは場面に合わせる
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 8px" }}>メニューの開閉：250ms</p>
+      <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "0", color: "#555555" }}>開いたことが分かり、操作を待たせません。</p>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>日常の開閉は短く、変化の向きが読み取れる速さにします。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 8px" }}>メニューの開閉：1200ms</p>
+      <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "0", color: "#555555" }}>開き切るまで次の操作ができず、待ち時間になります。</p>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>演出の長さが操作の妨げになると、動き自体が嫌われます。</p>
+  </div>
+</div>
+
+### 動きには意味を持たせる
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 8px" }}>保存しました。</p>
+      <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "0", color: "#555555" }}>通知が下から現れ、結果の発生を示します。</p>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>状態が変わった場所で動くため、変化に気付けます。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 8px" }}>見出しが常時ゆれ続けています。</p>
+      <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "0", color: "#555555" }}>意味のない動きは、読む集中を妨げます。</p>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>常時動く要素は、状態変化の合図としての意味を失います。</p>
+  </div>
+</div>

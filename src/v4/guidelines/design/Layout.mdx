@@ -1,0 +1,77 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guidelines/Design/レイアウト" />
+
+# レイアウト
+
+レイアウトは、画面全体の骨格を決める判断基準です。最大幅、列の分け方、画面幅に応じた切り替えを定め、型や部品がその骨格の上で組み合わさるようにします。
+
+## この基準の位置づけ
+
+レイアウトは「見た目」の層に属し、型ごとに骨格の性格は変わります。ただし、読みやすさに関わる最大幅や、スマートフォンで崩れないことは、型によらない共通の基準とします。余白の付け方は「階層と余白」の基準と合わせて使います。
+
+## 基準
+
+<div style={{ overflowX: "auto" }}>
+  <table>
+    <thead>
+      <tr><th>項目</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>最大幅</td><td>本文中心のページは、1行が全角35〜45文字程度に収まる幅を目安とする。画面いっぱいに広げない</td></tr>
+      <tr><td>グリッド</td><td>列の分け方は一定の単位でそろえ、要素の左端と右端が画面全体で揃うようにする</td></tr>
+      <tr><td>ブレークポイント</td><td>切り替えは機器の種類ではなく、内容が崩れる幅で決める。スマートフォン（〜600px程度）、タブレット（〜960px程度）、デスクトップを目安とする</td></tr>
+      <tr><td>画面の縁</td><td>コンテンツと画面端の間には、スマートフォンで16px以上、デスクトップで24px以上の余白を確保する</td></tr>
+      <tr><td>並びの優先順位</td><td>狭い画面では、重要な要素を上から順に1列に並べる。横並びを無理に維持して要素を縮めない</td></tr>
+    </tbody>
+  </table>
+</div>
+
+## 余白との関係
+
+レイアウトが骨格を決め、余白が要素同士の関係を示します。区切りはまず余白で作り、枠線や背景色は補助として使います。セクション間の余白は要素間の余白より大きく取り、関係の強さが余白の大きさで読み取れるようにします。詳細は「階層と余白」の基準に従います。
+
+## 具体例
+
+### 本文の幅を制限する
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <div style={{ maxWidth: "220px", margin: "0 auto", fontSize: "14px", lineHeight: 1.7 }}>本文の幅が制限され、行を追う視線の移動が短く保たれています。</div>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>1行の長さが読みやすい範囲に収まっています。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <div style={{ fontSize: "14px", lineHeight: 1.7 }}>画面いっぱいに広がった本文は、行末から次の行頭への視線の移動が長くなり、読み進める負担が増えます。</div>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>広い画面ほど行が長くなり、読みにくくなります。</p>
+  </div>
+</div>
+
+### 狭い画面では1列に並べる
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222", fontSize: "14px", lineHeight: 1.7 }}>
+      <div style={{ border: "1px solid #d8d8d8", borderRadius: "6px", padding: "10px", marginBottom: "8px" }}>主な内容</div>
+      <div style={{ border: "1px solid #d8d8d8", borderRadius: "6px", padding: "10px" }}>補足の内容</div>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>重要度順に縦に並び、要素の大きさが保たれています。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222", fontSize: "12px", lineHeight: 1.6 }}>
+      <div style={{ display: "flex", gap: "6px" }}>
+        <div style={{ flex: 1, border: "1px solid #d8d8d8", borderRadius: "6px", padding: "8px" }}>主な内容</div>
+        <div style={{ flex: 1, border: "1px solid #d8d8d8", borderRadius: "6px", padding: "8px" }}>補足</div>
+        <div style={{ flex: 1, border: "1px solid #d8d8d8", borderRadius: "6px", padding: "8px" }}>広告</div>
+      </div>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>横並びを維持すると、要素が縮んで読みにくくなります。</p>
+  </div>
+</div>

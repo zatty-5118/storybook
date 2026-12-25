@@ -1,0 +1,73 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guidelines/Design/フォーム" />
+
+# フォーム
+
+フォームは、入力を求める場面の判断基準です。入力は利用者にとって負担の大きい操作であり、迷いや間違いがそのまま離脱につながります。項目を減らし、何をどう入力すればよいかが一目で分かる形を基本とします。
+
+## この基準の位置づけ
+
+フォームの作法は、デジタル庁デザインシステムとGOV.UKの指針を参考とする「制約の下限」に近い領域です。入力欄の大きさやエラーの伝え方は、型の見た目より優先します。
+
+## 基準
+
+<div style={{ overflowX: "auto" }}>
+  <table>
+    <thead>
+      <tr><th>項目</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>ラベルの配置</td><td>ラベルは入力欄の上に置き、常に見える状態にする。プレースホルダーをラベルの代わりにしない</td></tr>
+      <tr><td>入力欄の大きさ</td><td>高さは44px以上を目安とし、文字サイズは16px以上にする。16px未満では、スマートフォンで入力時に画面が拡大される場合がある</td></tr>
+      <tr><td>必須の表示</td><td>必須項目には「必須」の文字表示を付け、色だけに頼らない。任意項目が多い場合は、任意の方に表示を付ける</td></tr>
+      <tr><td>入力形式の案内</td><td>形式が決まっている項目は、例や補足をラベルの近くに示す。入力の途中で形式を強制して書き換えない</td></tr>
+      <tr><td>エラーの表示</td><td>エラーは該当項目の近くに、場所・理由・直し方が分かる文で示す。色や枠線だけの表示にしない</td></tr>
+      <tr><td>送信ボタン</td><td>文言は「申し込む」「保存する」のように動作を表す。ボタンを2つ以上並べる場合は、プライマリーを一番左に置く</td></tr>
+    </tbody>
+  </table>
+</div>
+
+## 具体例
+
+### ラベルを常に見せる
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <p style={{ fontSize: "14px", fontWeight: 700, margin: "0 0 6px" }}>メールアドレス <span style={{ color: "#b3261e", fontSize: "12px" }}>必須</span></p>
+      <div style={{ border: "1px solid #999999", borderRadius: "4px", padding: "12px", fontSize: "14px", color: "#555555" }}>例：name@example.com</div>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>入力中もラベルと必須表示が見え、形式の例も示されています。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <div style={{ border: "1px solid #999999", borderRadius: "4px", padding: "12px", fontSize: "14px", color: "#999999" }}>メールアドレス</div>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>プレースホルダーだけでは、入力を始めると項目名が消えてしまいます。</p>
+  </div>
+</div>
+
+### エラーは直し方まで示す
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <p style={{ fontSize: "14px", fontWeight: 700, margin: "0 0 6px" }}>電話番号</p>
+      <div style={{ border: "2px solid #b3261e", borderRadius: "4px", padding: "12px", fontSize: "14px" }}>0901234</div>
+      <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0", color: "#b3261e" }}>桁数が不足しています。市外局番から入力してください。</p>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>理由と直し方が項目の近くに示され、色以外でも伝わります。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <p style={{ fontSize: "14px", fontWeight: 700, margin: "0 0 6px" }}>電話番号</p>
+      <div style={{ border: "2px solid #b3261e", borderRadius: "4px", padding: "12px", fontSize: "14px" }}>0901234</div>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>赤い枠だけでは、何が間違いでどう直せばよいか分かりません。</p>
+  </div>
+</div>
