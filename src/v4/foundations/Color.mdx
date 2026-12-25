@@ -18,12 +18,14 @@ export const primitiveGroups = [
 ];
 
 export const semanticGroups = [
-  ["Success", "success", [["1", "#259d63"], ["2", "#197a4b"]]],
-  ["Error", "error", [["1", "#ec0000"], ["2", "#ce0000"]]],
-  ["Warning", "warning", [["1", "#8a5a00"], ["2", "#fef3c7"]]],
-  ["Info", "info", [["1", "#227fb4"], ["2", "#e4eef4"]]],
-  ["Text", "text", [["primary", "#333333"], ["secondary", "#666666"], ["disabled", "#999999"], ["inverse", "#ffffff"]]],
-  ["Border", "border", [["default", "#dddddd"], ["strong", "#999999"]]],
+  ["Success", "success", [["success-default", "#259d63"], ["success-hover", "#197a4b"]]],
+  ["Error", "error", [["error-default", "#ec0000"], ["error-hover", "#ce0000"]]],
+  ["Warning", "warning", [["warning-default", "#8a5a00"], ["warning-hover", "#6b4500"]]],
+  ["Info", "info", [["info-default", "#1c6692"], ["info-hover", "#154e6f"]]],
+  ["Text", "text", [["text-primary", "#333333"], ["text-secondary", "#666666"], ["text-disabled", "#999999"], ["text-inverse", "#ffffff"]]],
+  ["Border", "border", [["border-default", "#dddddd"], ["border-strong", "#999999"]]],
+  ["Focus Ring", "focus-ring", [["focus-ring", "#227fb4"]]],
+  ["Link", "link", [["link-default", "#0b57d0"], ["link-hover", "#0842a0"], ["link-visited", "#681da8"]]],
 ];
 
 export const pageStyle = { fontFamily: "sans-serif", lineHeight: 1.7, margin: "0 auto", maxWidth: "880px", padding: "24px", color: "#333333", background: "#ffffff" };
@@ -95,7 +97,7 @@ export const ColorGroup = ({ name, slug, kind, items }) => (
         </thead>
         <tbody>
           {items.map(([token, value], index) => {
-            const cssVar = `var(--cl-${slug}-${token})`;
+            const cssVar = kind === "Semantic" ? `var(--cl-${token})` : `var(--cl-${slug}-${token})`;
             const hex = value.toUpperCase();
             const rowStyle = index % 2 === 1 ? { background: "#f4f8f9" } : undefined;
             return (
@@ -141,7 +143,10 @@ export const PrimitiveColorSection = () => (
 export const SemanticColorSection = () => (
   <>
     <h2 style={h2Style}>Semantic Color</h2>
-    <p style={{ margin: 0 }}>状態を表す色と、文字・枠線・背景の役割色を持ちます。</p>
+    <p style={{ margin: 0 }}>
+      状態を表す色と、文字・枠線・フォーカス・リンクの役割色を持ちます。<br />
+      ここに載せる色は、どのサイトでも共通で固定して使います。
+    </p>
     {semanticGroups.map(([name, slug, colors]) => (
       <ColorGroup key={slug} name={name} slug={slug} kind="Semantic" items={colors} />
     ))}
