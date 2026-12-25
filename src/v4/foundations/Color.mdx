@@ -5,19 +5,19 @@ import { Meta } from "@storybook/addon-docs/blocks";
 export const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
 
 export const primitiveGroups = [
-  ["Blue", "blue", ["#f7f6f3", "#ecebe8", "#d7d9da", "#b7bfc4", "#8fa2b0", "#67859c", "#526f86", "#435c6f", "#354857", "#27343f"]],
-  ["Green", "green", ["#f7f8f2", "#edf0e4", "#dbe2cb", "#bccba7", "#97ad80", "#75915d", "#5f7a4b", "#4f643e", "#3f4f32", "#2e3a25"]],
-  ["Red", "red", ["#faf5f1", "#f4e9e2", "#e9d2c6", "#dab3a3", "#c98e78", "#b76b52", "#9d5740", "#824836", "#66382b", "#4a2920"]],
-  ["Amber", "amber", ["#fbf7ee", "#f6eeda", "#efe0ba", "#e3cb92", "#d4b268", "#c39842", "#a67e30", "#886726", "#6a501f", "#4d3a17"]],
-  ["Purple", "purple", ["#f8f5f4", "#f0eaeb", "#e0d5d7", "#c8b4ba", "#ac8f99", "#8f6f7c", "#765a67", "#614a55", "#4d3b44", "#382b31"]],
-  ["Warm Gray", "warm-gray", ["#faf7f2", "#f2ece3", "#e5dacb", "#d2c3ae", "#b8a58c", "#9c876c", "#826f57", "#6b5b48", "#54473a", "#3d342b"]],
+  ["Blue", "blue", ["#f2f7fa", "#e4eef4", "#c5e0ef", "#96cceb", "#63b3e1", "#2f9ad7", "#227fb4", "#1c6692", "#154e6f", "#0f384f"]],
+  ["Green", "green", ["#f5f9f3", "#e9f2e6", "#d3eaca", "#b4e1a0", "#8fd272", "#6ac443", "#55a333", "#45842a", "#356520", "#254817"]],
+  ["Red", "red", ["#faf4f2", "#f4e7e4", "#f1cec3", "#eea994", "#e57e5f", "#dc542a", "#b8421e", "#953518", "#722913", "#511d0d"]],
+  ["Amber", "amber", ["#fbf7f1", "#f6eee2", "#f6e0be", "#f8cc8a", "#f4b250", "#f09916", "#c97e0d", "#a3660a", "#7d4e08", "#593706"]],
+  ["Purple", "purple", ["#f8f4f5", "#f1e7eb", "#e7cdd7", "#dba6ba", "#c97b98", "#b74f75", "#983e5f", "#7b324d", "#5e263b", "#431b2a"]],
+  ["Warm Gray", "warm-gray", ["#f8f6f4", "#f0ece8", "#e5dacf", "#d6c1ab", "#c2a282", "#ad8359", "#906b47", "#745739", "#59422c", "#3f2f1f"]],
 ];
 
 export const semanticGroups = [
   ["Success", [["Success 1", "#259d63"], ["Success 2", "#197a4b"]]],
   ["Error", [["Error 1", "#ec0000"], ["Error 2", "#ce0000"]]],
   ["Warning", [["Warning 1", "#8a5a00"], ["Warning 2", "#fef3c7"]]],
-  ["Info", [["Info 1", "#526f86"], ["Info 2", "#ecebe8"]]],
+  ["Info", [["Info 1", "#227fb4"], ["Info 2", "#e4eef4"]]],
   ["Text", [["Primary", "#3d342b"], ["Secondary", "#6b5b48"], ["Disabled", "#b8a58c"]]],
   ["Border", [["Default", "#e5dacb"], ["Strong", "#9c876c"]]],
   ["Background / Surface", [["Background", "#faf7f2"], ["Surface", "#ffffff"], ["Surface Variant", "#f2ece3"]]],
@@ -88,7 +88,7 @@ export const PrimitiveColorSection = () => (
     <h2 style={h2Style}>Primitive Color</h2>
     <p style={{ margin: 0 }}>
       色相はBlue、Green、Red、Amber、Purple、Warm Grayに絞り、50から900までの階段を持ちます。<br />
-      全体に彩度を抑え、温かみのあるトーンとし、グレーはWarm Grayを使います。
+      全体に彩度を高め、温かみのあるトーンとし、グレーはWarm Grayを使います。
     </p>
     {primitiveGroups.map(([name, slug, values]) => (
       <section key={slug}>
@@ -128,7 +128,7 @@ export const SemanticColorSection = () => (
     色はPrimitive ColorとSemantic Colorの2層で持ちます。
     <br />
     プライマリーカラーはサイトごとに決めるため、ここには主要な色の見本だけを載せます。<br />
-    色相を絞り、彩度を抑えた温かみのあるトーンで統一します。
+    色相を絞り、彩度を高めた温かみのあるトーンで統一します。
   </p>
   <PrimitiveColorSection />
   <SemanticColorSection />
