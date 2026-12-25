@@ -26,25 +26,28 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 ## ブレークポイント
 
-ブレークポイントは、特定の端末に合わせるのではなく、内容が崩れる幅で決めます。<br />
-目安として600pxと960pxを置き、実際の切り替え位置は、文字の1行の長さやカードの並びが無理になる幅で調整します。<br />
+ブレークポイントは768px、992px、1200px、1400pxの4種類を基準とします。<br />
+これらの値は目安であり、特定の端末に合わせるのではなく、内容が崩れる幅で切ります。<br />
+実際の切り替え位置は、文字の1行の長さやカードの並びが無理になる幅で調整します。<br />
 端末名で条件を書かず、幅の条件として書きます。
 
 <div style={{ overflowX: "auto" }}>
   <table>
     <thead>
-      <tr><th>幅の目安</th><th>想定する形</th><th>主な調整</th></tr>
+      <tr><th>幅の目安</th><th>対応するデバイスの種類</th><th>主な調整</th></tr>
     </thead>
     <tbody>
-      <tr><td>600px未満</td><td>スマートフォン。1列が基本</td><td>余白は画面の縁16px以上。ボタンは押しやすい大きさに</td></tr>
-      <tr><td>600px以上</td><td>大きなスマートフォンやタブレット</td><td>カードは2列。余白を広げる</td></tr>
-      <tr><td>960px以上</td><td>パソコン</td><td>カードは3列以上。本文は最大幅で止める</td></tr>
+      <tr><td>768px未満</td><td>スマートフォン</td><td>1列が基本。余白は画面の縁16px以上。ボタンは押しやすい大きさに</td></tr>
+      <tr><td>768px〜991px</td><td>タブレット（縦）や小さい画面</td><td>カードは2列。余白を広げる</td></tr>
+      <tr><td>992px〜1199px</td><td>タブレット（横）や小さいノートPC</td><td>カードは3列。本文は最大幅で止める</td></tr>
+      <tr><td>1200px〜1399px</td><td>デスクトップ</td><td>カードは3〜4列。余白と最大幅を広げる</td></tr>
+      <tr><td>1400px以上</td><td>大きいデスクトップ</td><td>最大幅で止め、画面いっぱいに広げない</td></tr>
     </tbody>
   </table>
 </div>
 
 ブレークポイントを増やしすぎると、確認する幅の組み合わせが増えて保守が難しくなります。<br />
-まずは2つの目安で組み、内容の都合で必要な場合にだけ追加します。
+まずはこの4種類で組み、内容の都合で必要な場合にだけ追加します。
 
 ## 相対単位と clamp
 
@@ -129,7 +132,7 @@ import { Meta } from "@storybook/addon-docs/blocks";
       </div>
       <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`.p-card-list {
     display: flex;
-    width: 960px;
+    width: 1200px;
 }
 
 .p-card {
