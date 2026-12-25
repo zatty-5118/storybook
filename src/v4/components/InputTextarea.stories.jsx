@@ -147,8 +147,8 @@ const wrapperStyle = {
   display: "grid",
   fontFamily: sansFamily,
   gap: "8px",
-  maxWidth: "480px",
-  width: "100%",
+  maxWidth: "640px",
+  width: "min(640px, 90vw)",
 };
 
 const labelStyle = {
@@ -345,8 +345,8 @@ const sectionStyle = {
   display: "grid",
   fontFamily: sansFamily,
   gap: "24px",
-  maxWidth: "480px",
-  width: "100%",
+  maxWidth: "640px",
+  width: "min(640px, 90vw)",
 };
 
 const meta = {

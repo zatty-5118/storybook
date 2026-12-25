@@ -212,6 +212,7 @@ const inputStyle = {
   top: "50%",
   transform: "translateY(-50%)",
   width: "24px",
+  zIndex: 1,
 };
 
 const boxStyle = {
@@ -291,7 +292,6 @@ const Checkbox = ({
   return (
     <div style={wrapperStyle}>
       <label
-        htmlFor={checkboxId}
         style={{
           ...rowStyle,
           ...(disabled ? { cursor: "not-allowed" } : {}),
@@ -338,11 +338,23 @@ const Checkbox = ({
               : {}),
           }}
         >
-          {indeterminate ? (
-            <Minus size={16} strokeWidth={3} />
-          ) : checked ? (
-            <Check size={16} strokeWidth={3} />
-          ) : null}
+          <span
+            style={{
+              alignItems: "center",
+              color: "#ffffff",
+              display: "flex",
+              height: "16px",
+              justifyContent: "center",
+              opacity: marked ? 1 : 0,
+              width: "16px",
+            }}
+          >
+            {indeterminate ? (
+              <Minus size={16} strokeWidth={3} />
+            ) : (
+              <Check size={16} strokeWidth={3} />
+            )}
+          </span>
         </span>
         <span style={textStyle}>
           <span

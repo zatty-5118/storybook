@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { Calendar, Clock } from "lucide-react";
 import {
   Title,
   Subtitle,
@@ -31,6 +32,19 @@ const cssSnippet = `.c-date {
   margin-left: var(--sp-4);
 }
 
+.c-date__field {
+  position: relative;
+}
+
+.c-date__icon {
+  color: var(--cl-text-secondary);
+  pointer-events: none;
+  position: absolute;
+  right: var(--sp-12);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
 .c-date__control {
   background: var(--cl-white-50);
   border: 1px solid var(--cl-border-strong);
@@ -41,11 +55,20 @@ const cssSnippet = `.c-date {
   font-size: 16px;
   line-height: 1.5;
   min-height: 44px;
-  padding: 9px var(--sp-12);
+  padding: 9px calc(var(--sp-12) + 32px) 9px var(--sp-12);
   transition:
     border-color var(--mo-response) var(--mo-ease-standard),
     box-shadow var(--mo-response) var(--mo-ease-standard);
   width: 100%;
+}
+
+.c-date__control::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  height: 100%;
+  opacity: 0;
+  position: absolute;
+  right: 0;
+  width: 44px;
 }
 
 .c-date__control:hover:not(:disabled):not([readonly]) {
@@ -70,7 +93,20 @@ const cssSnippet = `.c-date {
   background: var(--cl-gray-50);
 }
 
-.c-date--error .c-date__control {
+.c-date--error .c-date__field {
+  position: relative;
+}
+
+.c-date__icon {
+  color: var(--cl-text-secondary);
+  pointer-events: none;
+  position: absolute;
+  right: var(--sp-12);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.c-date__control {
   border-color: var(--cl-error-default);
 }
 
@@ -95,7 +131,20 @@ const cssSnippet = `.c-date {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .c-date__control {
+  .c-date__field {
+  position: relative;
+}
+
+.c-date__icon {
+  color: var(--cl-text-secondary);
+  pointer-events: none;
+  position: absolute;
+  right: var(--sp-12);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.c-date__control {
     transition: none;
   }
 }`;
@@ -143,7 +192,7 @@ const controlStyle = {
   fontSize: "16px",
   lineHeight: 1.5,
   minHeight: "44px",
-  padding: "9px 12px",
+  padding: "9px 44px 9px 12px",
   transition:
     "border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1)",
   width: "100%",
@@ -202,8 +251,13 @@ const InputDate = ({
           <span style={{ color: "#ec0000", marginLeft: "4px" }}>必須</span>
         ) : null}
       </label>
-      <input
-        key={`${type}-${defaultValue}-${min}-${max}`}
+      <div style={{ position: "relative", width: "100%" }}>
+        <style>
+          {`.c-date__control::-webkit-calendar-picker-indicator { cursor: pointer; height: 100%; opacity: 0; position: absolute; right: 0; width: 44px; }`}
+        </style>
+        <input
+          className="c-date__control"
+          key={`${type}-${defaultValue}-${min}-${max}`}
         id={inputId}
         type={type}
         defaultValue={defaultValue}
@@ -226,9 +280,29 @@ const InputDate = ({
               }
             : {}),
           ...(readOnly ? { background: "#f7f7f7" } : {}),
-          ...stateStyle,
-        }}
-      />
+            ...stateStyle,
+          }}
+        />
+        <span
+          aria-hidden="true"
+          style={{
+            alignItems: "center",
+            color: disabled ? "#999999" : "#666666",
+            display: "flex",
+            pointerEvents: "none",
+            position: "absolute",
+            right: "12px",
+            top: "50%",
+            transform: "translateY(-50%)",
+          }}
+        >
+          {type === "time" ? (
+            <Clock size={20} strokeWidth={2} />
+          ) : (
+            <Calendar size={20} strokeWidth={2} />
+          )}
+        </span>
+      </div>
       {hint ? (
         <p id={hintId} style={hintStyle}>
           {hint}
