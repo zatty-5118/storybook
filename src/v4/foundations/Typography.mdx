@@ -47,8 +47,8 @@ export const letterSpacings = [
 ];
 
 export const headingLevels = [
-  ["h1", "heading-1", 40, 700, "1.3"],
-  ["h2", "heading-2", 32, 700, "1.3"],
+  ["h1", "heading-1", 40, 700, "1.3", 28],
+  ["h2", "heading-2", 32, 700, "1.3", 24],
   ["h3", "heading-3", 24, 700, "1.3"],
   ["h4", "heading-4", 20, 700, "1.5"],
   ["h5", "heading-5", 18, 700, "1.5"],
@@ -320,19 +320,27 @@ export const HeadingLevelSection = () => (
     <h2 style={h2Style}>Heading Levels</h2>
     <p style={{ margin: 0 }}>
       見出しの要素と役割トークンは、段階を対応させます。<br />
+      h1とh2は、PCとスマホでサイズを分けて見本を示します。<br />
       大きさの都合で、見出しの段階を飛ばしません。
     </p>
     <div style={{ ...specimenStyle, marginTop: "24px" }}>
-      {headingLevels.map(([level, token, size, weight, leading]) => (
-        <p key={level} style={{ fontSize: `${size}px`, fontWeight: weight, letterSpacing: "-0.02em", lineHeight: Number(leading), margin: "0 0 16px", overflowWrap: "break-word" }}>
-          {level} 見出しの見本です
+      {headingLevels.map(([level, token, size, weight, leading, smartphoneSize]) => (
+        <div key={level} style={{ margin: "0 0 16px" }}>
+          <p style={{ fontSize: `${size}px`, fontWeight: weight, letterSpacing: "-0.02em", lineHeight: Number(leading), margin: "0 0 4px", overflowWrap: "break-word" }}>
+            {level}{smartphoneSize ? "（PC）" : ""} 見出しの見本です
+          </p>
+          {smartphoneSize ? (
+            <p style={{ fontSize: `${smartphoneSize}px`, fontWeight: weight, letterSpacing: "-0.02em", lineHeight: Number(leading), margin: "0 0 4px", overflowWrap: "break-word" }}>
+              {level}（スマホ） 見出しの見本です
+            </p>
+          ) : null}
           <span style={{ color: "#666666", display: "block", fontFamily: monoFamily, fontSize: "13px", fontWeight: 400, letterSpacing: "0", lineHeight: 1.5 }}>
-            var(--ty-{token}) / {size}px / {weight} / {leading}
+            var(--ty-{token}) / {smartphoneSize ? `PC ${size}px / スマホ ${smartphoneSize}px` : `${size}px`} / {weight} / {leading}
           </span>
-        </p>
+        </div>
       ))}
     </div>
-    <TokenTable rows={headingLevels.map(([, token, size]) => [token, `${size}px`])} />
+    <TokenTable rows={headingLevels.map(([, token, size, , , smartphoneSize]) => [token, smartphoneSize ? `PC ${size}px / スマホ ${smartphoneSize}px` : `${size}px`])} />
   </>
 );
 
