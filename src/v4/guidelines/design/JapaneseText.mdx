@@ -1,0 +1,123 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guidelines/Design/日本語の組み方と文章" />
+
+# 日本語の組み方と文章
+
+日本語の組み方と文章は、文字の大きさ、行間、見出し、言葉の選び方など、読みやすさの土台となる基準です。このページでは、型がどう振れても共通して守る基準を定めます。
+
+書体の選定や文字の階層の演出は、Catalogの型が決めます。このページは、どの型を選んでも下回らない読みやすさの下限を対象とします。
+
+## この基準の位置づけ
+
+このシステムの土台の層構造において、日本語の組み方と文章は「制約の下限」の層に位置します。デジタル庁デザインシステムの日本語の組み方と、GOV.UK Design Systemの文章の平易さに基づき、型の見た目や個別の好みよりも優先します。
+
+衝突時の優先順位では、次の順序の最上位にあります。
+
+1. **制約の下限（このページを含む）**
+2. 原則（Gemini frontend design）
+3. 型の見た目（Catalogの型の組み合わせ）
+4. 個別の好み
+
+したがって、型の演出のために文字を小さくしたり、行間を詰めたりして読みにくくすることはありません。方向性は、色、余白、画像、動きなど、下限に触れない要素で表します。
+
+## 組み方の基準
+
+<div style={{ overflowX: "auto" }}>
+  <table>
+    <thead>
+      <tr><th>項目</th><th>基準</th><th>補足</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>本文サイズ</td><td>16pxを目安、最小12px</td><td>注釈などの補助情報も12pxを下回らない</td></tr>
+      <tr><td>行間</td><td>1.7前後、下限1.5</td><td>日本語は文字の密度が高いため、英語より広めに取る</td></tr>
+      <tr><td>1行の長さ</td><td>全角35〜45文字程度まで</td><td>長すぎると次の行の頭を見失いやすい。本文の最大幅で制御する</td></tr>
+      <tr><td>段落間隔</td><td>1行分の空きを目安</td><td>段落の区切りは空きで示し、字下げと併用しない</td></tr>
+      <tr><td>見出し階層</td><td>階層を飛ばさない</td><td>大きさと太さで階層を表し、本文より目立つ形にする</td></tr>
+      <tr><td>約物と禁則</td><td>行頭に句読点・閉じ括弧を置かない</td><td>禁則処理を有効にし、約物まわりの空きを整える</td></tr>
+      <tr><td>英数字との混植</td><td>英数字は半角、和欧間の空きは自動調整に任せる</td><td>全角英数字は使わない。数字の桁区切りは半角カンマ</td></tr>
+      <tr><td>リンク文言</td><td>遷移先や内容が分かる文言にする</td><td>「こちら」「詳しくはこちら」だけにしない</td></tr>
+    </tbody>
+  </table>
+</div>
+
+## 文章の基準
+
+- **平易さ**：専門用語や略語は、初出で説明するか、日常の言葉に言い換えます。読み手が辞書なしで意味を取れる文を目指します。
+- **一文の長さ**：一文は短く保ち、目安として60文字程度までに収めます。長い文は、主語と述語の対応が分かりやすい位置で分けます。
+- **見出しは内容を表す**：見出しだけを読んで、その節に何が書かれているか分かる文言にします。「概要」「その他」のような中身の分からない見出しは避けます。
+- **ボタン文言は動作**：ボタンには、押した結果が分かる動作を書きます。「OK」「こちら」ではなく、「申し込む」「保存する」のように具体的にします。
+- **エラー文は場所・理由・直し方**：どの項目が、なぜ、どう直せばよいかを一つの文で示します。利用者を責める表現は使いません。
+- **敬語の統一**：文体は「です・ます」調で統一し、常体と混ぜません。過剰な敬語の重ね掛けも避けます。
+
+## 具体例
+
+### 行間
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <p style={{ fontSize: "15px", lineHeight: 1.7, margin: 0 }}>申込受付は平日の9時から18時までです。窓口が混み合う場合は、順番にご案内しますので、そのままお待ちください。</p>
+    </div>
+    <p style={{ fontSize: "14px" }}>行間1.7前後で、行の区別がつきやすい。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <p style={{ fontSize: "15px", lineHeight: 1.25, margin: 0 }}>申込受付は平日の9時から18時までです。窓口が混み合う場合は、順番にご案内しますので、そのままお待ちください。</p>
+    </div>
+    <p style={{ fontSize: "14px" }}>行間が詰まると、行を追う目がずれやすい。</p>
+  </div>
+</div>
+
+### ボタン文言
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", background: "#1f4d3a", color: "#ffffff", borderRadius: "6px", padding: "0 20px", fontSize: "14px", marginRight: "12px" }}>申し込む</span>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", border: "1px solid #1f4d3a", color: "#1f4d3a", borderRadius: "6px", padding: "0 20px", fontSize: "14px" }}>内容を確認する</span>
+    </div>
+    <p style={{ fontSize: "14px" }}>押した結果が文言から分かる。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", background: "#1f4d3a", color: "#ffffff", borderRadius: "6px", padding: "0 20px", fontSize: "14px", marginRight: "12px" }}>こちら</span>
+      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", border: "1px solid #1f4d3a", color: "#1f4d3a", borderRadius: "6px", padding: "0 20px", fontSize: "14px" }}>詳しくはこちら</span>
+    </div>
+    <p style={{ fontSize: "14px" }}>「こちら」だけでは、何が起きるか分からない。</p>
+  </div>
+</div>
+
+### エラー文
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <div style={{ fontSize: "14px", marginBottom: "6px" }}>電話番号</div>
+      <div style={{ border: "2px solid #b3261e", borderRadius: "4px", padding: "10px 12px", fontSize: "14px", color: "#222222" }}>090-1234</div>
+      <p style={{ fontSize: "14px", color: "#b3261e", margin: "8px 0 0" }}>⚠ 電話番号の桁数が不足しています。市外局番から最後まで入力してください。</p>
+    </div>
+    <p style={{ fontSize: "14px" }}>場所・理由・直し方が一文で分かる。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <div style={{ fontSize: "14px", marginBottom: "6px" }}>電話番号</div>
+      <div style={{ border: "2px solid #b3261e", borderRadius: "4px", padding: "10px 12px", fontSize: "14px", color: "#222222" }}>090-1234</div>
+      <p style={{ fontSize: "14px", color: "#b3261e", margin: "8px 0 0" }}>入力内容に誤りがあります。</p>
+    </div>
+    <p style={{ fontSize: "14px" }}>何が誤りか分からず、直しようがない。</p>
+  </div>
+</div>
+
+## 出典
+
+このページの基準は、次の公式資料に基づいています。
+
+- デジタル庁デザインシステム：[design.digital.go.jp/dads](https://design.digital.go.jp/dads/)
+- GOV.UK Design System：[design-system.service.gov.uk](https://design-system.service.gov.uk/)
