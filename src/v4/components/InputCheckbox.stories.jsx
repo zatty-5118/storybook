@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useState } from "react";
 import {
   Title,
   Subtitle,
@@ -63,34 +63,31 @@ const cssSnippet = `.c-checkbox {
   width: 16px;
 }
 
-.c-checkbox__row:hover .c-checkbox__input:not(:disabled) + .c-checkbox__box {
+.c-checkbox__row:hover:not(.c-checkbox__row--disabled) .c-checkbox__box {
   border-color: var(--cl-text-secondary);
 }
 
-.c-checkbox__input:checked + .c-checkbox__box,
-.c-checkbox__input:indeterminate + .c-checkbox__box {
+.c-checkbox__box--checked {
   background: var(--cl-focus-ring);
   border-color: var(--cl-focus-ring);
 }
 
-.c-checkbox__input:checked + .c-checkbox__box .c-checkbox__icon,
-.c-checkbox__input:indeterminate + .c-checkbox__box .c-checkbox__icon {
+.c-checkbox__box--checked .c-checkbox__icon {
   opacity: 1;
 }
 
-.c-checkbox__input:focus-visible + .c-checkbox__box {
+.c-checkbox__box--focused {
   box-shadow: 0 0 0 3px rgb(34 127 180 / 0.18);
   outline: 2px solid var(--cl-focus-ring);
   outline-offset: 1px;
 }
 
-.c-checkbox__input:disabled + .c-checkbox__box {
+.c-checkbox__box--disabled {
   background: var(--cl-gray-50);
   border-color: var(--cl-border-default);
 }
 
-.c-checkbox__input:disabled:checked + .c-checkbox__box,
-.c-checkbox__input:disabled:indeterminate + .c-checkbox__box {
+.c-checkbox__box--disabled.c-checkbox__box--checked {
   background: var(--cl-text-disabled);
   border-color: var(--cl-text-disabled);
 }
@@ -132,7 +129,7 @@ const cssSnippet = `.c-checkbox {
   border-color: var(--cl-error-default);
 }
 
-.c-checkbox--error .c-checkbox__input:focus-visible + .c-checkbox__box {
+.c-checkbox--error .c-checkbox__box--focused {
   box-shadow: 0 0 0 3px rgb(236 0 0 / 0.14);
   outline-color: var(--cl-error-default);
 }
@@ -257,17 +254,6 @@ const errorStyle = {
   paddingLeft: "36px",
 };
 
-const checkboxStyleTag = `
-.c-checkbox__input:checked + .c-checkbox__box,
-.c-checkbox__input:indeterminate + .c-checkbox__box { background:#227fb4; border-color:#227fb4; }
-.c-checkbox__input:checked + .c-checkbox__box .c-checkbox__icon,
-.c-checkbox__input:indeterminate + .c-checkbox__box .c-checkbox__icon { opacity:1 !important; }
-.c-checkbox__input:focus-visible + .c-checkbox__box { box-shadow:0 0 0 3px rgb(34 127 180 / 0.18); outline:2px solid #227fb4; outline-offset:1px; }
-.c-checkbox__input:disabled + .c-checkbox__box { background:#f7f7f7; border-color:#dddddd; }
-.c-checkbox__input:disabled:checked + .c-checkbox__box,
-.c-checkbox__input:disabled:indeterminate + .c-checkbox__box { background:#999999; border-color:#999999; }
-`;
-
 const Checkbox = ({
   label = "お知らせメールを受け取る",
   description = "",
@@ -282,40 +268,42 @@ const Checkbox = ({
   const descriptionId = description ? `${checkboxId}-description` : undefined;
   const errorId = error ? `${checkboxId}-error` : undefined;
   const describedBy = [descriptionId, errorId].filter(Boolean).join(" ") || undefined;
-  const inputRef = useRef(null);
-  useEffect(() => {
-    if (inputRef.current) inputRef.current.indeterminate = indeterminate;
-  }, [indeterminate]);
+  const [checked, setChecked] = useState(defaultChecked);
+  const [isIndeterminate, setIsIndeterminate] = useState(indeterminate);
+  const [focused, setFocused] = useState(false);
+  useEffect(() => { setChecked(defaultChecked); }, [defaultChecked]);
+  useEffect(() => { setIsIndeterminate(indeterminate); }, [indeterminate]);
+  const active = checked || isIndeterminate;
+  const boxBackground = active ? (disabled ? "#999999" : "#227fb4") : disabled ? "#f7f7f7" : "#ffffff";
+  const boxBorder = active ? boxBackground : error ? "#ec0000" : disabled ? "#dddddd" : "#999999";
   return (
     <div style={wrapperStyle}>
-      <style>{checkboxStyleTag}</style>
-      <div style={{ ...rowStyle, ...(disabled ? { cursor: "not-allowed" } : {}) }}>
+      <label style={{ ...rowStyle, ...(disabled ? { cursor: "not-allowed" } : {}) }}>
         <input
-          ref={inputRef}
-          className="c-checkbox__input"
-          key={String(defaultChecked)}
           id={checkboxId}
           type="checkbox"
-          defaultChecked={defaultChecked}
+          checked={checked}
+          onChange={(event) => { setChecked(event.target.checked); setIsIndeterminate(false); }}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          ref={(node) => { if (node) node.indeterminate = isIndeterminate; }}
           required={required}
           disabled={disabled}
           aria-invalid={error ? "true" : undefined}
           aria-describedby={describedBy}
-          style={inputStyle}
+          style={{ ...inputStyle, pointerEvents: "none" }}
         />
-        <span aria-hidden="true" className="c-checkbox__box" style={{ ...boxStyle, ...(error ? { borderColor: "#ec0000" } : {}) }}>
-          <span className="c-checkbox__icon" style={{ alignItems:"center", color:"#ffffff", display:"flex", height:"16px", justifyContent:"center", opacity:0, width:"16px" }}>
-            {indeterminate ? <Minus size={16} strokeWidth={3} /> : <Check size={16} strokeWidth={3} />}
-          </span>
+        <span aria-hidden="true" style={{ ...boxStyle, background: boxBackground, borderColor: boxBorder, ...(focused ? { boxShadow: "0 0 0 3px rgb(34 127 180 / 0.18)", outline: "2px solid #227fb4", outlineOffset: "1px" } : {}) }}>
+          {active ? (isIndeterminate ? <Minus size={16} strokeWidth={3} color="#ffffff" /> : <Check size={16} strokeWidth={3} color="#ffffff" />) : null}
         </span>
-        <label htmlFor={checkboxId} style={{ ...textStyle, cursor: disabled ? "not-allowed" : "pointer", flex:1, minHeight:"44px", justifyContent:"center" }}>
+        <span style={{ ...textStyle, flex: 1, minHeight: "44px", justifyContent: "center" }}>
           <span style={{ ...labelStyle, ...(disabled ? { color: "#999999" } : {}) }}>
             {label}
-            {required ? <span style={{ color:"#ec0000", fontSize:"14px", fontWeight:700, marginLeft:"4px" }}>必須</span> : null}
+            {required ? <span style={{ color: "#ec0000", fontSize: "14px", fontWeight: 700, marginLeft: "4px" }}>必須</span> : null}
           </span>
-          {description ? <span id={descriptionId} style={{ ...descriptionStyle, ...(disabled ? { color:"#999999" } : {}) }}>{description}</span> : null}
-        </label>
-      </div>
+          {description ? <span id={descriptionId} style={{ ...descriptionStyle, ...(disabled ? { color: "#999999" } : {}) }}>{description}</span> : null}
+        </span>
+      </label>
       {error ? <p id={errorId} style={errorStyle}>{error}</p> : null}
     </div>
   );
