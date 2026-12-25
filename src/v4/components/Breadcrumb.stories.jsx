@@ -92,6 +92,10 @@ const componentDescription = [
   "",
   "階層が深い場合は、途中の階層を省かずに折り返します。",
   "文言は行き先が分かる短い言葉にします。",
+  "",
+  "階層はitemsに、ラベルと行き先の配列で渡します。",
+  "最後の1つは現在地として扱い、リンクにしません。",
+  "ページごとに配列だけを変えて使い回します。",
   "主要な移動先の代わりには使わず、Navigationと役割を分けます。",
   "",
   "名前はFLOCSSのComponentとして付けます。",
@@ -103,16 +107,22 @@ const breadcrumbItems = [
   { label: "記事", href: "/articles" },
   { label: "デザイン", href: "/articles/design" },
   { label: "コンポーネント", href: "/articles/design/components" },
-  { label: "パンくずリスト", href: "/articles/design/components/breadcrumb" },
+  { label: "パンくずリスト" },
 ];
 
+const sampleItems = (depth) =>
+  breadcrumbItems
+    .slice(0, depth)
+    .map((item, index, items) =>
+      index === items.length - 1 ? { label: item.label } : item,
+    );
+
 const Breadcrumb = ({
+  items = sampleItems(4),
   separator = "chevron",
   ariaLabel = "パンくずリスト",
-  depth = 4,
   showHomeIcon = false,
 }) => {
-  const items = breadcrumbItems.slice(0, depth);
 
   return (
     <nav
@@ -140,7 +150,7 @@ const Breadcrumb = ({
           const isFirst = index === 0;
           return (
             <li
-              key={item.href}
+              key={`${item.label}-${index}`}
               style={{
                 alignItems: "center",
                 display: "inline-flex",
@@ -227,16 +237,22 @@ const Breadcrumb = ({
 };
 
 const breadcrumbCode = ({
+  items = sampleItems(4),
   separator = "chevron",
   ariaLabel = "パンくずリスト",
-  depth = 4,
   showHomeIcon = false,
 } = {}) =>
   [
     "<Breadcrumb",
+    "  items={[",
+    ...items.map((item) =>
+      item.href
+        ? `    { label: ${JSON.stringify(item.label)}, href: ${JSON.stringify(item.href)} },`
+        : `    { label: ${JSON.stringify(item.label)} },`,
+    ),
+    "  ]}",
     `  separator=${JSON.stringify(separator)}`,
     `  ariaLabel=${JSON.stringify(ariaLabel)}`,
-    `  depth={${depth}}`,
     `  showHomeIcon={${showHomeIcon}}`,
     "/>",
   ].join("\n");
@@ -282,9 +298,10 @@ const meta = {
       control: "text",
       description: "階層のまとまりの名前です。",
     },
-    depth: {
-      control: { type: "range", min: 2, max: 5, step: 1 },
-      description: "表示する階層の数です。",
+    items: {
+      control: "object",
+      description:
+        "階層の配列です。最後の1つは現在地として扱い、リンクにしません。",
     },
     showHomeIcon: {
       control: "boolean",
@@ -292,9 +309,9 @@ const meta = {
     },
   },
   args: {
+    items: sampleItems(4),
     separator: "chevron",
     ariaLabel: "パンくずリスト",
-    depth: 4,
     showHomeIcon: false,
   },
 };
@@ -306,7 +323,7 @@ export const Default = {
     docs: {
       description: {
         story:
-          "Controlsで区切りと階層の数とアイコンを切り替えて確認します。\nShow codeはControlsの値に連動します。",
+          "Controlsで階層の配列と区切りとアイコンを切り替えて確認します。\n最後の1つは現在地として表示します。\nShow codeはControlsの値に連動します。",
       },
       source: {
         language: "jsx",
@@ -345,8 +362,8 @@ export const Variants = {
 export const States = {
   render: () => (
     <div style={sectionStyle}>
-      <Breadcrumb depth={3} />
-      <Breadcrumb depth={5} showHomeIcon />
+      <Breadcrumb items={sampleItems(3)} />
+      <Breadcrumb items={sampleItems(5)} showHomeIcon />
     </div>
   ),
   parameters: {
@@ -357,8 +374,8 @@ export const States = {
       },
       source: {
         code: [
-          breadcrumbCode({ depth: 3 }),
-          breadcrumbCode({ depth: 5, showHomeIcon: true }),
+          breadcrumbCode({ items: sampleItems(3) }),
+          breadcrumbCode({ items: sampleItems(5), showHomeIcon: true }),
         ].join("\n\n"),
         language: "jsx",
       },
@@ -369,8 +386,8 @@ export const States = {
 export const Usage = {
   render: () => (
     <div style={sectionStyle}>
-      <Breadcrumb depth={2} />
-      <Breadcrumb depth={5} separator="slash" />
+      <Breadcrumb items={sampleItems(2)} />
+      <Breadcrumb items={sampleItems(5)} separator="slash" />
     </div>
   ),
   parameters: {
@@ -381,8 +398,8 @@ export const Usage = {
       },
       source: {
         code: [
-          breadcrumbCode({ depth: 2 }),
-          breadcrumbCode({ depth: 5, separator: "slash" }),
+          breadcrumbCode({ items: sampleItems(2) }),
+          breadcrumbCode({ items: sampleItems(5), separator: "slash" }),
         ].join("\n\n"),
         language: "jsx",
       },
