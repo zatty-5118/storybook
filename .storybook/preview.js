@@ -19,6 +19,8 @@ const preview = {
             "Coding",
             ["HTMLとアクセシビリティ実装", "CSS設計とトークン運用", "JavaScript規約", "レスポンシブ実装", "モーションとフォーム実装", "パフォーマンスと検証", "*"],
           ],
+          "Foundations",
+          ["色", "*"],
           "Catalog",
           ["*"],
           "Components",
