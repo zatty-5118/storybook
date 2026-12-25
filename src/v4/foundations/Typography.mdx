@@ -1,0 +1,298 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { useState } from "react";
+
+<Meta title="Foundations/Typography" />
+
+export const sansFamily = '"Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif';
+export const serifFamily = '"Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif';
+export const monoFamily = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+
+export const fontFamilies = [
+  ["Sans", "family-sans", sansFamily, "日本語ゴシックを基本とします。", "本文とUIの標準です。"],
+  ["Serif", "family-serif", serifFamily, "明朝は見出し用とします。", "本文には使いません。"],
+  ["Mono", "family-mono", monoFamily, "等幅はコードと数値用とします。", "桁を揃える場所に使います。"],
+];
+
+export const fontSizes = [12, 14, 16, 18, 20, 24, 32, 40, 56];
+
+export const lineHeights = [
+  ["Heading", "leading-heading", "1.3", "見出し用です。"],
+  ["Body", "leading-body", "1.7", "本文の目安です。"],
+  ["Minimum", "leading-min", "1.5", "行間の下限です。"],
+];
+
+export const fontWeights = [
+  ["Regular", "weight-regular", 400, "本文の標準です。"],
+  ["Medium", "weight-medium", 500, "少しだけ強調します。"],
+  ["Bold", "weight-bold", 700, "見出しと強い強調です。"],
+];
+
+export const roleTokens = [
+  ["Display", "display", 56, 700, "1.3", sansFamily],
+  ["Heading 1", "heading-1", 40, 700, "1.3", sansFamily],
+  ["Heading 2", "heading-2", 32, 700, "1.3", sansFamily],
+  ["Heading 3", "heading-3", 24, 700, "1.3", sansFamily],
+  ["Heading 4", "heading-4", 20, 700, "1.5", sansFamily],
+  ["Body Large", "body-large", 18, 400, "1.7", sansFamily],
+  ["Body", "body", 16, 400, "1.7", sansFamily],
+  ["Body Small", "body-small", 14, 400, "1.7", sansFamily],
+  ["Caption", "caption", 12, 400, "1.5", sansFamily],
+  ["Code", "code", 14, 400, "1.5", monoFamily],
+];
+
+export const pageStyle = { fontFamily: sansFamily, lineHeight: 1.7, margin: "0 auto", maxWidth: "880px", padding: "24px", color: "#333333", background: "#ffffff" };
+export const h1Style = { fontSize: "40px", fontWeight: 700, lineHeight: 1.3, margin: "0 0 16px" };
+export const h2Style = { fontSize: "28px", fontWeight: 700, lineHeight: 1.4, margin: "56px 0 12px" };
+export const h3Style = { fontSize: "24px", fontWeight: 700, lineHeight: 1.4, margin: "48px 0 4px" };
+export const subtitleStyle = { fontSize: "14px", color: "#666666", margin: "0 0 16px" };
+export const specimenStyle = { border: "1px solid #dddddd", margin: "0 0 24px", padding: "24px" };
+export const tableWrapStyle = { overflowX: "auto" };
+export const tableStyle = { borderCollapse: "collapse", width: "100%", minWidth: "640px", fontSize: "14px" };
+export const thStyle = { background: "#f7f7f7", border: "1px solid #e5e5e5", fontWeight: 700, padding: "12px 16px", textAlign: "left" };
+export const tdStyle = { border: "1px solid #e5e5e5", padding: "16px", textAlign: "center", verticalAlign: "middle" };
+export const monoStyle = { fontFamily: monoFamily, fontSize: "13px" };
+export const copyButtonStyle = { background: "#ffffff", border: "1px solid #dddddd", borderRadius: "6px", color: "#333333", cursor: "pointer", display: "block", fontSize: "13px", margin: "0 0 8px auto", padding: "8px 16px" };
+export const codeStyle = { background: "#f7f7f7", border: "1px solid #e5e5e5", fontFamily: monoFamily, fontSize: "13px", lineHeight: 1.7, margin: "0 0 24px", overflowX: "auto", padding: "16px", whiteSpace: "pre" };
+
+export const copyText = async (text) => {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch { ok = false; }
+    document.body.removeChild(textarea);
+    return ok;
+  }
+};
+
+export const CopyButton = ({ label, text }) => {
+  const [copied, setCopied] = useState(false);
+  const handleClick = async () => {
+    const ok = await copyText(text);
+    if (ok) {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    }
+  };
+  return (
+    <button type="button" style={copyButtonStyle} onClick={handleClick}>
+      {copied ? "コピーしました" : label}
+    </button>
+  );
+};
+
+export const TokenTable = ({ rows }) => (
+  <div style={tableWrapStyle}>
+    <table style={tableStyle}>
+      <thead>
+        <tr>
+          <th style={thStyle}>Token</th>
+          <th style={thStyle}>CSS変数</th>
+          <th style={thStyle}>値</th>
+          <th style={thStyle}>値をコピー</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([token, value], index) => {
+          const cssVar = `var(--ty-${token})`;
+          const rowStyle = index % 2 === 1 ? { background: "#f4f8f9" } : undefined;
+          return (
+            <tr key={token} style={rowStyle}>
+              <td style={{ ...tdStyle, ...monoStyle }}>{token}</td>
+              <td style={{ ...tdStyle, ...monoStyle }}>{cssVar}</td>
+              <td style={{ ...tdStyle, ...monoStyle }}>{value}</td>
+              <td style={{ ...tdStyle, textAlign: "right" }}>
+                <CopyButton label="CSS変数をコピー" text={cssVar} />
+                <CopyButton label="値をコピー" text={String(value)} />
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+);
+
+export const FontFamilySection = () => (
+  <>
+    <h2 style={h2Style}>Font Family</h2>
+    <p style={{ margin: 0 }}>
+      日本語ゴシックを基本とし、明朝は見出し用、等幅はコードと数値用とします。<br />
+      具体的な書体はサイトごとに選べます。
+    </p>
+    {fontFamilies.map(([name, token, family, note, use]) => (
+      <section key={token}>
+        <h3 style={h3Style}>{name}</h3>
+        <p style={subtitleStyle}>{name} の Font Family</p>
+        <div style={{ ...specimenStyle, fontFamily: family }}>
+          <p style={{ fontSize: "32px", fontWeight: 700, lineHeight: 1.3, margin: "0 0 12px" }}>文字の見本です</p>
+          <p style={{ fontSize: "16px", lineHeight: 1.7, margin: 0 }}>
+            {note}<br />
+            {use}
+          </p>
+          <p style={{ fontSize: "16px", lineHeight: 1.7, margin: "12px 0 0" }}>あいうえお アイウエオ 漢字 ABC abc 0123456789</p>
+        </div>
+        <TokenTable rows={[[token, family]]} />
+      </section>
+    ))}
+  </>
+);
+
+export const FontSizeSection = () => (
+  <>
+    <h2 style={h2Style}>Font Size</h2>
+    <p style={{ margin: 0 }}>
+      文字サイズは12から56までの段階を持ちます。<br />
+      本文は16を目安とし、最小は12とします。
+    </p>
+    <div style={{ ...specimenStyle, marginTop: "24px" }}>
+      {fontSizes.map((size) => (
+        <p key={size} style={{ fontSize: `${size}px`, lineHeight: 1.3, margin: "0 0 12px", overflowWrap: "break-word" }}>
+          {size}px 文字の見本です
+        </p>
+      ))}
+    </div>
+    <TokenTable rows={fontSizes.map((size) => [`size-${size}`, `${size}px`])} />
+  </>
+);
+
+export const LineHeightSection = () => (
+  <>
+    <h2 style={h2Style}>Line Height</h2>
+    <p style={{ margin: 0 }}>
+      本文の行間は1.7を目安とします。<br />
+      行間の下限は1.5とし、それより詰めません。
+    </p>
+    {lineHeights.map(([name, token, value, note]) => (
+      <section key={token}>
+        <h3 style={h3Style}>{name} {value}</h3>
+        <p style={subtitleStyle}>{note}</p>
+        <div style={specimenStyle}>
+          <p style={{ fontSize: "16px", lineHeight: Number(value), margin: 0 }}>
+            行間の見本です。<br />
+            文章が複数行にわたる時の、行と行の間隔を確認します。<br />
+            日本語の文章は、行間が詰まると読みにくくなります。
+          </p>
+        </div>
+      </section>
+    ))}
+    <TokenTable rows={lineHeights.map(([, token, value]) => [token, value])} />
+  </>
+);
+
+export const FontWeightSection = () => (
+  <>
+    <h2 style={h2Style}>Font Weight</h2>
+    <p style={{ margin: 0 }}>
+      太さは400、500、700の3段階を持ちます。<br />
+      強調は太さだけでなく、大きさと余白でも表します。
+    </p>
+    <div style={{ ...specimenStyle, marginTop: "24px" }}>
+      {fontWeights.map(([name, token, weight, note]) => (
+        <p key={token} style={{ fontSize: "24px", fontWeight: weight, lineHeight: 1.5, margin: "0 0 12px" }}>
+          {weight} {name} 文字の見本です
+          <span style={{ color: "#666666", display: "block", fontSize: "14px", fontWeight: 400 }}>{note}</span>
+        </p>
+      ))}
+    </div>
+    <TokenTable rows={fontWeights.map(([, token, weight]) => [token, weight])} />
+  </>
+);
+
+export const RoleTokenSection = () => (
+  <>
+    <h2 style={h2Style}>Role Tokens</h2>
+    <p style={{ margin: 0 }}>
+      部品はサイズの段階ではなく、役割名のトークンを参照します。<br />
+      役割名は固定し、割り当てる段階はサイトごとに調整できます。
+    </p>
+    <div style={{ ...specimenStyle, marginTop: "24px" }}>
+      {roleTokens.map(([name, token, size, weight, leading, family]) => (
+        <p
+          key={token}
+          style={{ fontFamily: family, fontSize: `${size}px`, fontWeight: weight, lineHeight: Number(leading), margin: "0 0 16px", overflowWrap: "break-word" }}
+        >
+          {name} 文字の見本です
+          <span style={{ color: "#666666", display: "block", fontFamily: monoFamily, fontSize: "13px", fontWeight: 400, lineHeight: 1.5 }}>
+            var(--ty-{token}) / {size}px / {weight} / {leading}
+          </span>
+        </p>
+      ))}
+    </div>
+    <TokenTable rows={roleTokens.map(([, token, size]) => [token, `${size}px`])} />
+  </>
+);
+
+export const CodeSection = () => (
+  <>
+    <h2 style={h2Style}>Code</h2>
+    <p style={{ margin: 0 }}>
+      トークンはCSS変数として定義します。<br />
+      部品側は役割名の変数だけを参照します。
+    </p>
+    <pre style={{ ...codeStyle, marginTop: "24px" }}>{`:root {
+  --ty-family-sans: ${sansFamily};
+  --ty-family-serif: ${serifFamily};
+  --ty-family-mono: ${monoFamily};
+
+  --ty-size-12: 12px;
+  --ty-size-14: 14px;
+  --ty-size-16: 16px;
+  --ty-size-18: 18px;
+  --ty-size-20: 20px;
+  --ty-size-24: 24px;
+  --ty-size-32: 32px;
+  --ty-size-40: 40px;
+  --ty-size-56: 56px;
+
+  --ty-leading-heading: 1.3;
+  --ty-leading-body: 1.7;
+  --ty-leading-min: 1.5;
+
+  --ty-weight-regular: 400;
+  --ty-weight-medium: 500;
+  --ty-weight-bold: 700;
+
+  --ty-body: var(--ty-size-16);
+  --ty-caption: var(--ty-size-12);
+}`}</pre>
+  </>
+);
+
+export const FixedAndFreeSection = () => (
+  <>
+    <h2 style={h2Style}>Fixed and Free</h2>
+    <h3 style={h3Style}>Fixed</h3>
+    <p style={{ margin: 0 }}>
+      サイズの段階、行間の下限、太さの段階、役割名は共通で固定します。<br />
+      本文16と最小12も固定します。
+    </p>
+    <h3 style={h3Style}>Free</h3>
+    <p style={{ margin: 0 }}>
+      具体的な書体、明朝を見出しに使うかどうか、役割へ割り当てる段階はサイトごとに決めます。<br />
+      固定した下限を下回る変更はしません。
+    </p>
+  </>
+);
+
+<main style={pageStyle}>
+  <h1 style={h1Style}>Typography</h1>
+  <p style={{ margin: 0 }}>
+    文字はフォントファミリー、サイズ、行間、太さの段階で持ちます。<br />
+    部品は役割名のトークンを参照します。
+  </p>
+  <FontFamilySection />
+  <FontSizeSection />
+  <LineHeightSection />
+  <FontWeightSection />
+  <RoleTokenSection />
+  <CodeSection />
+  <FixedAndFreeSection />
+</main>

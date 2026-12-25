@@ -20,7 +20,7 @@ const preview = {
             ["HTMLとアクセシビリティ実装", "CSS設計とトークン運用", "JavaScript規約", "レスポンシブ実装", "モーションとフォーム実装", "パフォーマンスと検証", "*"],
           ],
           "Foundations",
-          ["Color", "*"],
+          ["Color", "Typography", "*"],
           "Catalog",
           ["*"],
           "Components",
