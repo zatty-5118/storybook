@@ -73,10 +73,19 @@ DRY（Don't Repeat Yourself）は、同じ知識や処理を複数箇所に書�
 
 ## DOM操作とイベント
 
-DOMの取得は `querySelector` / `querySelectorAll` を使い、対象はクラス名や `data-` 属性で特定します。<br />
+DOMの取得は、極力idやクラスで取得します。<br />
+1つの要素は `getElementById` で、同じ役割の複数要素は `getElementsByClassName` などで取得します。<br />
+`querySelector` / `querySelectorAll` の使用は最小限にします。<br />
+取得方法から対象が一目で分かり、意図が明確になるためです。<br />
+idやクラスでの取得は処理も速く、セレクタ文字列が複雑化して読みにくくなることも防げます。
+
+`querySelector` / `querySelectorAll` は、属性の組み合わせや階層関係など、複雑な条件が本当に必要な時だけ使います。<br />
+その場合も、セレクタは短く保ち、対象を特定できる最小限の条件に絞ります。
+
 イベントは `addEventListener` で登録し、HTML側に `onclick` などの属性を書きません。<br />
 見た目の切り替えは、スタイルを直接書き換えるのではなく、クラスの付け外しで行い、見た目の定義はCSS側に置きます。
 
+- JavaScriptから取得する要素には、役割が分かるidやクラスを付けておきます
 - 取得した要素は変数に保持し、同じ検索を繰り返しません
 - 要素が存在しない場合に備え、取得結果を確認してから操作します
 - 状態は `aria-expanded` などの属性にも反映し、支援技術へ伝えます
@@ -141,9 +150,11 @@ var itemCount = 0;`}</code></pre>
 <span style={{ display: "inline-block", background: "#ffffff", color: "#1a56db", border: "1px solid #1a56db", borderRadius: "6px", padding: "10px 20px", fontSize: "14px", fontWeight: 700 }}>閉じる</span>
       </div>
       <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`const toggleButton =
-    document.querySelector(".c-toggle");
+    document.getElementById("toggle-button");
 const panel =
-    document.querySelector(".c-toggle__panel");
+    document.getElementsByClassName(
+      "c-toggle__panel"
+    )[0];
 
 toggleButton.addEventListener("click", () => {
     const isOpen =
@@ -154,7 +165,7 @@ toggleButton.addEventListener("click", () => {
     );
 });`}</code></pre>
     </div>
-    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>イベントは addEventListener で登録し、見た目はクラスの付け外しで切り替えます。<br />状態は aria-expanded にも反映します。<br />プライマリーは一番左に置きます。</p>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>要素はidやクラスで取得し、イベントは addEventListener で登録します。<br />見た目はクラスの付け外しで切り替え、状態は aria-expanded にも反映します。<br />プライマリーは一番左に置きます。</p>
   </div>
   <div>
     <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
