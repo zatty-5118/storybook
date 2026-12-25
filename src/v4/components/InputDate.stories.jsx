@@ -47,8 +47,12 @@ const cssSnippet = `.c-date {
   font: inherit;
   font-size: 16px;
   line-height: 1.5;
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
   min-height: 44px;
   padding: 9px 44px 9px var(--sp-12);
+  text-align: left;
   transition:
     border-color var(--mo-response) var(--mo-ease-standard),
     box-shadow var(--mo-response) var(--mo-ease-standard);
@@ -58,6 +62,13 @@ const cssSnippet = `.c-date {
 /* 標準ピッカーの印は隠し、右側44pxのボタンから開く */
 .c-date__control::-webkit-calendar-picker-indicator {
   opacity: 0;
+}
+
+/* iOS Safariで日付文字が中央寄せ・全幅になるのを防ぐ */
+.c-date__control::-webkit-datetime-edit,
+.c-date__control::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+  text-align: left;
 }
 
 .c-date__icon-button {
@@ -179,7 +190,10 @@ const controlStyle = {
   fontSize: "16px",
   lineHeight: 1.5,
   minHeight: "44px",
+  WebkitAppearance: "none",
+  appearance: "none",
   display: "block",
+  textAlign: "left",
   padding: "9px 44px 9px 12px",
   transition:
     "border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1)",
@@ -248,7 +262,7 @@ const InputDate = ({
       </label>
       <div style={{ boxSizing: "border-box", position: "relative", width: "100%" }}>
         <style>
-          {`.c-date__control::-webkit-calendar-picker-indicator { opacity:0; }`}
+          {`.c-date__control { -webkit-appearance:none; appearance:none; text-align:left; } .c-date__control::-webkit-calendar-picker-indicator { opacity:0; } .c-date__control::-webkit-datetime-edit, .c-date__control::-webkit-datetime-edit-fields-wrapper { padding:0; text-align:left; }`}
         </style>
         <input
           ref={inputRef}
@@ -313,6 +327,7 @@ const InputDate = ({
             right: 0,
             top: 0,
             width: "44px",
+            zIndex: 1,
           }}
         >
           <Icon aria-hidden="true" size={20} strokeWidth={2} />
