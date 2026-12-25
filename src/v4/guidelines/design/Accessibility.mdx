@@ -4,13 +4,16 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 # アクセシビリティ
 
-アクセシビリティは、利用者の視力、操作手段、環境の違いにかかわらず、情報を受け取り、操作できるようにするための最低基準です。このページでは、デザイン側で判断する基準を定めます。
+アクセシビリティは、利用者の視力、操作手段、環境の違いにかかわらず、情報を受け取り、操作できるようにするための最低基準です。<br />
+このページでは、デザイン側で判断する基準を定めます。
 
-セマンティックHTML、ARIA属性、キーボード操作の実装方法などの実装の詳細は、GuidelinesのCodingで扱います。このページは、見た目と構成の段階で守るべき基準を対象とします。
+セマンティックHTML、ARIA属性、キーボード操作の実装方法などの実装の詳細は、GuidelinesのCodingで扱います。<br />
+このページは、見た目と構成の段階で守るべき基準を対象とします。
 
 ## この基準の位置づけ
 
-このシステムの土台の層構造において、アクセシビリティは「制約の下限」の層に位置します。WCAG 2.2 AAとデジタル庁デザインシステムに基づき、型の見た目や個別の好みよりも優先します。
+このシステムの土台の層構造において、アクセシビリティは「制約の下限」の層に位置します。<br />
+WCAG 2.2 AAとデジタル庁デザインシステムに基づき、型の見た目や個別の好みよりも優先します。
 
 衝突時の優先順位では、次の順序の最上位にあります。
 
@@ -19,11 +22,13 @@ import { Meta } from "@storybook/addon-docs/blocks";
 3. 型の見た目（Catalogの型の組み合わせ）
 4. 個別の好み
 
-したがって、選んだ型の色や寸法が下限を満たさない場合は、型の方向性を保ちながら明度や当たり判定などを調整し、下限を満たす形に補正します。下限を下回る見た目を、型や好みを理由に採用することはありません。
+したがって、選んだ型の色や寸法が下限を満たさない場合は、型の方向性を保ちながら明度や当たり判定などを調整し、下限を満たす形に補正します。<br />
+下限を下回る見た目を、型や好みを理由に採用することはありません。
 
 ## 数値の下限
 
-デザインの段階で守る下限は次のとおりです。いずれも最低基準であり、より読みやすく、操作しやすい値にすることは妨げません。
+デザインの段階で守る下限は次のとおりです。<br />
+いずれも最低基準であり、より読みやすく、操作しやすい値にすることは妨げません。
 
 <div style={{ overflowX: "auto" }}>
   <table>
@@ -59,7 +64,7 @@ import { Meta } from "@storybook/addon-docs/blocks";
     <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
     <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff" }}>
       <div style={{ fontSize: "16px", fontWeight: 700, color: "#1f2328" }}>営業時間のご案内</div>
-      <p style={{ fontSize: "14px", lineHeight: 1.7, color: "#3d444d" }}>平日は9時から18時まで営業しています。土日祝日は休業です。</p>
+      <p style={{ fontSize: "14px", lineHeight: 1.7, color: "#3d444d" }}>平日は9時から18時まで営業しています。<br />土日祝日は休業です。</p>
     </div>
     <p style={{ fontSize: "14px" }}>色味を保ちながら明度を下げ、4.5:1以上を確保する。</p>
   </div>
@@ -67,7 +72,7 @@ import { Meta } from "@storybook/addon-docs/blocks";
     <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
     <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff" }}>
       <div style={{ fontSize: "16px", fontWeight: 700, color: "#9aa5b1" }}>営業時間のご案内</div>
-      <p style={{ fontSize: "14px", lineHeight: 1.7, color: "#b6bfc9" }}>平日は9時から18時まで営業しています。土日祝日は休業です。</p>
+      <p style={{ fontSize: "14px", lineHeight: 1.7, color: "#b6bfc9" }}>平日は9時から18時まで営業しています。<br />土日祝日は休業です。</p>
     </div>
     <p style={{ fontSize: "14px" }}>薄い灰色の文字は背景との差が小さく、読みにくい。</p>
   </div>
@@ -81,7 +86,7 @@ import { Meta } from "@storybook/addon-docs/blocks";
     <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
       <div style={{ fontSize: "14px", marginBottom: "6px" }}>メールアドレス</div>
       <div style={{ border: "2px solid #b3261e", borderRadius: "4px", padding: "10px 12px", fontSize: "14px", color: "#222222" }}>example@</div>
-      <p style={{ fontSize: "14px", color: "#b3261e", margin: "8px 0 0" }}>⚠ メールアドレスの形式が正しくありません。「@」の後ろにドメインを入力してください。</p>
+      <p style={{ fontSize: "14px", color: "#b3261e", margin: "8px 0 0" }}>⚠ メールアドレスの形式が正しくありません。<br />「@」の後ろにドメインを入力してください。</p>
     </div>
     <p style={{ fontSize: "14px" }}>アイコンと文字で、場所・理由・直し方を示す。</p>
   </div>
@@ -125,7 +130,8 @@ import { Meta } from "@storybook/addon-docs/blocks";
 - **200%に拡大する**：ブラウザを200%に拡大しても、文字が切れたり重なったりせず、横スクロールなしに読めることを確認します。
 - **色を外して見る**：画面をグレースケールで表示し、色だけに頼った区別（エラー、選択中、リンクなど）が残っていないかを確認します。
 
-AIに依頼する場合は、このページの下限を設計指示に含め、成果物に対して上記のチェックを行います。型の見た目が下限に触れている場合は、型の方向性を保った補正を求めます。
+AIに依頼する場合は、このページの下限を設計指示に含め、成果物に対して上記のチェックを行います。<br />
+型の見た目が下限に触れている場合は、型の方向性を保った補正を求めます。
 
 ## 出典
 
