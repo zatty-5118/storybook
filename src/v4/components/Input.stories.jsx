@@ -321,7 +321,7 @@ const sectionStyle = {
 };
 
 const meta = {
-  title: "Components/Input",
+  title: "Components/Input/Text",
   component: Input,
   tags: ["autodocs"],
   parameters: {
