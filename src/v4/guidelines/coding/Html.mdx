@@ -1,0 +1,169 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guidelines/Coding/HTMLとアクセシビリティ実装" />
+
+# HTMLとアクセシビリティ実装
+
+HTMLは、見た目を作るためだけの記法ではなく、文書の構造と意味を伝えるための言語です。要素を意味どおりに使うことで、ブラウザ、検索エンジン、スクリーンリーダーなどの支援技術が内容を正しく解釈できます。見た目はCSSで整え、HTMLでは構造と意味を表すことが基本です。
+
+## この基準の位置づけ
+
+このページは土台の層構造における「実装」の層に属します。デザイン側の判断基準（アクセシビリティ、日本語の組み方と文章、フォームなど）を、実際のマークアップとしてどう実現するかを示します。見た目の型がどう振れても、構造の作り方は共通です。
+
+## セマンティックHTML
+
+要素は、見た目ではなく意味で選びます。`div` と `span` は意味を持たない要素であり、適切な要素がほかにない場合にのみ使います。
+
+<div style={{ overflowX: "auto" }}>
+  <table>
+    <thead>
+      <tr><th>要素</th><th>用途</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>header / footer</td><td>ページやセクションの冒頭・末尾。サイト名、ナビゲーション、著作権表示など</td></tr>
+      <tr><td>nav</td><td>主要なナビゲーションのまとまり</td></tr>
+      <tr><td>main</td><td>ページの主題となる内容。1ページに1つだけ置く</td></tr>
+      <tr><td>section</td><td>見出しを持つ意味のまとまり</td></tr>
+      <tr><td>article</td><td>単体で完結する内容。記事、カード、コメントなど</td></tr>
+      <tr><td>aside</td><td>本文の補足。関連リンク、注記など</td></tr>
+      <tr><td>h1〜h6</td><td>見出し。大きさではなく階層で選ぶ</td></tr>
+      <tr><td>p</td><td>段落</td></tr>
+      <tr><td>ul / ol / li</td><td>並列の項目（ul）と順序のある項目（ol）</td></tr>
+      <tr><td>a</td><td>別の場所への移動（リンク）</td></tr>
+      <tr><td>button</td><td>その場で起きる操作（送信、開閉、切り替えなど）</td></tr>
+      <tr><td>label</td><td>入力欄の名前。入力欄と関連付ける</td></tr>
+      <tr><td>figure / figcaption</td><td>画像や図と、その説明文のまとまり</td></tr>
+      <tr><td>time</td><td>日付や時刻。機械可読な値は datetime 属性に書く</td></tr>
+    </tbody>
+  </table>
+</div>
+
+## 見出し階層
+
+見出しは `h1` から順に、階層を飛ばさずに使います。`h1` はページに1つだけ置き、ページの主題を表します。文字の大きさは見出しレベルではなくCSSで決めます。見出しだけを読み上げたときに、文書の目次として意味が通る状態が目安です。
+
+## ランドマーク
+
+`header`、`nav`、`main`、`footer` などのランドマーク要素は、支援技術がページ内を移動する際の目印になります。同じランドマークが複数ある場合は、`aria-label` で区別できる名前にします。`main` は1ページに1つだけ置きます。
+
+## ボタンとリンクの使い分け
+
+移動はリンク（`a`）、操作はボタン（`button`）と使い分けます。別のページやページ内の位置へ移るものはリンク、送信・開閉・切り替えのようにその場で状態が変わるものはボタンです。見た目をボタン風にしたリンクや、リンク風にしたボタンは、利用者の予測とずれるため避けます。ボタンを2つ以上並べる場合は、プライマリーを一番左に置きます。
+
+## フォームのlabelとaria
+
+入力欄には必ず `label` を関連付けます。`for` 属性と入力欄の `id` を対応させるか、入力欄を `label` の中に入れます。補足やエラー文は `aria-describedby` で関連付け、エラー状態は `aria-invalid` で示します。`aria-label` は、見える文字では名前を付けられない場合にのみ使います。HTMLの要素で表せる意味を、ariaで置き換えないことが原則です。
+
+## 画像のalt
+
+内容を伝える画像には、画像の内容を表す代替テキストを `alt` に書きます。装飾だけの画像は `alt=""` として、支援技術に読み上げさせません。「画像」「写真」のような種類の説明や、ファイル名を代替テキストにしません。リンクやボタンの中の画像は、移動先や操作が分かる文にします。
+
+## キーボード操作とフォーカス
+
+操作できる要素は、キーボードだけでもすべて到達でき、操作できる状態にします。`button` や `a` などの標準要素は、そのままでキーボード操作に対応します。フォーカスの表示は消さず、現在位置が分かる形にします。タブ移動の順序は、見た目の並びと一致させ、`tabindex` の正の値で順序を操作しません。モーダルを開いた場合はフォーカスをモーダル内へ移し、閉じた場合は開く前の要素へ戻します。
+
+## 具体例
+
+### 操作はbutton要素で作る
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <span style={{ display: "inline-block", background: "#1a56db", color: "#ffffff", borderRadius: "6px", padding: "10px 20px", fontSize: "14px", fontWeight: 700 }}>申し込む</span>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>button要素は、キーボード操作と支援技術への通知が標準で備わっています。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <span style={{ display: "inline-block", background: "#1a56db", color: "#ffffff", borderRadius: "6px", padding: "10px 20px", fontSize: "14px", fontWeight: 700 }}>申し込む</span>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>divにクリック処理を付けただけでは、キーボードで到達できず、ボタンであることも伝わりません。</p>
+  </div>
+</div>
+
+Do：
+
+```html
+<button type="button" class="button-primary">申し込む</button>
+```
+
+Don't：
+
+```html
+<div class="button-primary" onclick="submit()">申し込む</div>
+```
+
+### 見出しの階層を飛ばさない
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <p style={{ fontSize: "20px", fontWeight: 700, margin: "0 0 8px" }}>料金プラン</p>
+      <p style={{ fontSize: "16px", fontWeight: 700, margin: "0 0 6px" }}>個人向け</p>
+      <p style={{ fontSize: "14px", lineHeight: 1.7, margin: 0 }}>月額の目安と含まれる機能を示します。</p>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>h1、h2、h3と順に下がり、目次として読めます。大きさはCSSで調整します。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <p style={{ fontSize: "20px", fontWeight: 700, margin: "0 0 8px" }}>料金プラン</p>
+      <p style={{ fontSize: "16px", fontWeight: 700, margin: "0 0 6px" }}>個人向け</p>
+      <p style={{ fontSize: "14px", lineHeight: 1.7, margin: 0 }}>月額の目安と含まれる機能を示します。</p>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>見た目の大きさに合わせてh1の次にh4を使うと、階層が飛んで構造が伝わりません。</p>
+  </div>
+</div>
+
+Do：
+
+```html
+<h1>料金プラン</h1>
+<h2>個人向け</h2>
+<h3>月額の目安</h3>
+```
+
+Don't：
+
+```html
+<h1>料金プラン</h1>
+<h4>個人向け</h4>
+```
+
+### 入力欄にlabelを関連付ける
+
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <p style={{ fontSize: "14px", fontWeight: 700, margin: "0 0 6px" }}>メールアドレス <span style={{ color: "#b3261e", fontSize: "12px" }}>必須</span></p>
+      <div style={{ border: "1px solid #999999", borderRadius: "4px", padding: "12px", fontSize: "14px", color: "#555555" }}>例：name@example.com</div>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>labelを関連付けると、支援技術が項目名を読み上げ、ラベルのクリックでも入力欄に移動できます。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", background: "#ffffff", color: "#222222" }}>
+      <p style={{ fontSize: "14px", fontWeight: 700, margin: "0 0 6px" }}>メールアドレス</p>
+      <div style={{ border: "1px solid #999999", borderRadius: "4px", padding: "12px", fontSize: "14px", color: "#999999" }}>メールアドレス</div>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>見た目だけ近くに文字を置いても、入力欄との関連は伝わりません。</p>
+  </div>
+</div>
+
+Do：
+
+```html
+<label for="email">メールアドレス（必須）</label>
+<input id="email" name="email" type="email" autocomplete="email" required />
+```
+
+Don't：
+
+```html
+<p>メールアドレス</p>
+<input type="email" placeholder="メールアドレス" />
+```
