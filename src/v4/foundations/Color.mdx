@@ -5,9 +5,9 @@ import { Meta } from "@storybook/addon-docs/blocks";
 export const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
 
 export const primitiveGroups = [
-  ["White", "white", ["#ffffff"], ["White"]],
-  ["Black", "black", ["#1a1512"], ["Black"]],
-  ["Gray", "gray", ["#f8f6f4", "#f0ece8", "#e5dacf", "#d6c1ab", "#c2a282", "#ad8359", "#906b47", "#745739", "#59422c", "#3f2f1f"]],
+  ["White", "white", ["#ffffff", "#fefefe", "#fdfdfd", "#fcfcfc", "#fafafa", "#f8f8f8", "#f5f5f5", "#f2f2f2", "#eeeeee", "#e8e8e8"]],
+  ["Black", "black", ["#666666", "#595959", "#4d4d4d", "#404040", "#333333", "#262626", "#1a1a1a", "#111111", "#080808", "#000000"]],
+  ["Gray", "gray", ["#f7f7f7", "#eeeeee", "#dddddd", "#cccccc", "#bbbbbb", "#999999", "#777777", "#555555", "#333333", "#111111"]],
   ["Red", "red", ["#faf4f2", "#f4e7e4", "#f1cec3", "#eea994", "#e57e5f", "#dc542a", "#b8421e", "#953518", "#722913", "#511d0d"]],
   ["Blue", "blue", ["#f2f7fa", "#e4eef4", "#c5e0ef", "#96cceb", "#63b3e1", "#2f9ad7", "#227fb4", "#1c6692", "#154e6f", "#0f384f"]],
   ["Green", "green", ["#f5f9f3", "#e9f2e6", "#d3eaca", "#b4e1a0", "#8fd272", "#6ac443", "#55a333", "#45842a", "#356520", "#254817"]],
@@ -90,8 +90,8 @@ export const PrimitiveColorSection = () => (
   <>
     <h2 style={h2Style}>Primitive Color</h2>
     <p style={{ margin: 0 }}>
-      White、Black、Gray、Red、Blue、Green、Yellow、Orange、Purpleを持ち、Gray以降は50から900までの階段を持ちます。<br />
-      全体に彩度を高め、温かみのあるトーンとし、グレーは温かみのあるGrayを使います。
+      White、Black、Gray、Red、Blue、Green、Yellow、Orange、Purpleを持ち、全て50から900までの階段を持ちます。<br />
+      色相は彩度を高めたトーンとし、White、Black、Grayは中立色とします。
     </p>
     {primitiveGroups.map(([name, slug, values, labels]) => (
       <section key={slug}>
