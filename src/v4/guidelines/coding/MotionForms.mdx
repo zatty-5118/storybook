@@ -1,0 +1,275 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guidelines/Coding/モーションとフォーム実装" />
+
+# モーションとフォーム実装
+
+モーションとフォーム実装は、状態の変化を分かりやすく伝え、入力の誤りを直しやすくするための実装基準です。<br />
+動きは変化の意味を補助するために使い、操作の到達や理解を妨げないようにします。<br />
+フォームでは、送信できる状態と直すべき場所が常に分かる形にします。
+
+## この基準の位置づけ
+
+このページは土台の層構造における「実装」の層に属します。<br />
+デザイン側の「モーション」と「フォーム」で決めた速さや見せ方を、CSSとJavaScriptとしてどう実現するかを示します。<br />
+動きを抑える設定やエラー通知などの下限は、アクセシビリティの基準を下回りません。
+
+## transition と animation の使い分け
+
+状態が切り替わる時の変化には `transition` を使います。<br />
+ホバーや開閉のように、開始状態と終了状態が決まっている変化に適しています。<br />
+途中の形を段階的に指定したい場合や、読み込み中の表示のように繰り返す動きには `animation` を使います。
+
+- 開閉、色の変化、位置の移動は `transition` で扱います
+- 読み込み中の回転や、段階を踏む登場の動きは `animation` で扱います
+- 終わりのない繰り返しは、読み込み中であることなど、意味がある場合に限ります
+- 動きが無くても内容と操作が成立する形を土台にします
+
+## 速さとイージング
+
+速さは場面ごとに決め、同じ種類の変化ではそろえます。<br />
+反応は150ms、開閉は250ms、モーダルは400ms、画面遷移は600msまでを基準とします。<br />
+イージングは `cubic-bezier(0.22, 1, 0.36, 1)` を基本とし、終わりに向けてなめらかに減速させます。
+
+<div style={{ overflowX: "auto" }}>
+  <table>
+    <thead>
+      <tr><th>場面</th><th>速さの目安</th><th>使い方</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>反応</td><td>150ms</td><td>ホバーや押下など、操作への即時の応答</td></tr>
+      <tr><td>開閉</td><td>250ms</td><td>メニューやアコーディオンの開閉</td></tr>
+      <tr><td>モーダル</td><td>400ms</td><td>モーダルの表示と非表示</td></tr>
+      <tr><td>画面遷移</td><td>600msまで</td><td>画面や大きな領域の切り替え</td></tr>
+    </tbody>
+  </table>
+</div>
+
+速さをトークンとして持ち、部品ごとにばらばらな値を書かないようにします。<br />
+遅い動きは待ち時間として感じられるため、目安を超える場合は理由を明確にします。
+
+## 動かすプロパティ
+
+動きは `transform` と `opacity` を中心に組み立てます。<br />
+この2つは周囲の配置を計算し直さずに描画できるため、滑らかに動かしやすくなります。<br />
+`width`、`height`、`top`、`left` などの配置に関わる値を動かすと、周囲の要素まで再計算されてカクつきの原因になります。
+
+- 移動は `transform: translate()`、拡大縮小は `transform: scale()` で行います
+- 表示と非表示のなめらかさは `opacity` で調整します
+- 高さの開閉が必要な場合は、内容の配置がずれない方法を選び、動きの範囲を小さく保ちます
+- 影やぼかしのような重い描画は、広い範囲で動かさないようにします
+
+## 動きを抑える設定への対応
+
+利用者がOSやブラウザで動きを抑える設定をしている場合は、その設定を尊重します。<br />
+`prefers-reduced-motion: reduce` では、移動や拡大縮小を止めるか、短いフェード程度に弱めます。<br />
+動きを止めても、開いた状態や選択された状態は色や形で分かるようにします。
+
+- 大きな移動、回転、視差のある動きは止めます
+- 状態の変化そのものは、動きなしで即時に反映します
+- 読み込み中の表示は、回転を止めても進行中であることが文字や形で分かるようにします
+
+## フォーム検証のタイミング
+
+検証は送信時を基本とし、入力欄から離れた後にも行います。<br />
+入力の途中では急かさず、書き終えた時点で誤りに気づける形にします。<br />
+一度エラーになった項目は、直している途中で再検証し、直ったらすぐにエラーを消します。
+
+- 送信時には全項目を検証し、誤りがある場合は送信しません
+- 入力欄から離れた時点で、その項目だけを検証します
+- エラー表示中の項目は、入力のたびに再検証して直ったことを伝えます
+- 必須や形式の案内は、入力前からラベルの近くに示します
+
+## エラー表示と支援技術への通知
+
+エラーは、場所と理由と直し方が分かる文言で示します。<br />
+色だけで伝えず、入力欄の近くに文字で表示します。<br />
+エラー文には `id` を付け、入力欄の `aria-describedby` で関連付けます。<br />
+誤りのある入力欄には `aria-invalid="true"` を付け、直ったら外します。
+
+送信時に誤りがある場合は、最初のエラー項目へフォーカスを移します。<br />
+エラーが複数ある場合は、フォームの上部に件数と内容へのリンクを示す形も使えます。<br />
+入力した内容は消さず、直す場所だけを修正できるようにします。
+
+## 送信中の無効化と二重送信の防止
+
+送信が始まったら、送信ボタンを無効化して二重送信を防ぎます。<br />
+ボタンには送信中であることが分かる文言や表示を付け、押せない理由が伝わるようにします。<br />
+送信が失敗した場合はボタンを再び有効化し、失敗の理由と再試行の方法を示します。
+
+- 送信処理の開始時点で送信中であることを記録し、再入を防ぎます
+- 送信ボタンは `disabled` で無効化し、見た目でも押せない状態を示します
+- 成功した場合は完了したことを伝え、同じ内容を再送させない形にします
+- 失敗した場合は入力内容を保持したまま、再送信できる状態に戻します
+
+## 具体例
+
+見た目と、その見た目を作るコードをセットで示します。
+
+### 動きは transform と opacity で行う
+
+<div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <div style={{ padding: "16px" }}>
+<div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", transform: "translateY(0)", opacity: 1 }}>
+<p style={{ fontSize: "16px", fontWeight: 700, margin: "0 0 6px" }}>お知らせ</p>
+<p style={{ fontSize: "14px", lineHeight: 1.7, margin: 0 }}>下からなめらかに現れます。</p>
+</div>
+      </div>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`.c-notice {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 250ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.c-notice.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .c-notice {
+      transition: none;
+      transform: none;
+    }
+}`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>移動と透明度だけで現れるため、周囲の配置に影響しません。<br />動きを抑える設定では、移動と遷移を止めます。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <div style={{ padding: "16px" }}>
+<div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", padding: "16px", marginTop: "8px" }}>
+<p style={{ fontSize: "16px", fontWeight: 700, margin: "0 0 6px" }}>お知らせ</p>
+<p style={{ fontSize: "14px", lineHeight: 1.7, margin: 0 }}>高さと位置を動かすため、周囲もずれます。</p>
+</div>
+      </div>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`.c-notice {
+    height: 0;
+    margin-top: 24px;
+    overflow: hidden;
+    transition:
+      height 250ms ease,
+      margin-top 250ms ease;
+}
+
+.c-notice.is-visible {
+    height: 96px;
+    margin-top: 0;
+}`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>高さや余白を動かすと、周囲の要素の配置まで再計算されます。<br />内容量が変わると固定した高さにも収まらなくなります。</p>
+  </div>
+</div>
+
+### エラーは入力欄と関連付けて伝える
+
+<div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <div style={{ padding: "16px" }}>
+<p style={{ fontSize: "14px", fontWeight: 700, margin: "0 0 6px" }}>メールアドレス <span style={{ color: "#b3261e", fontSize: "12px" }}>必須</span></p>
+<div style={{ border: "2px solid #b3261e", borderRadius: "4px", padding: "12px", fontSize: "14px", color: "#222222" }}>name.example.com</div>
+<p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0", color: "#b3261e" }}>メールアドレスの形式が正しくありません。@を含む形で入力してください。</p>
+      </div>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`<label for="email">
+    メールアドレス（必須）
+</label>
+<input
+    id="email"
+    name="email"
+    type="email"
+    autocomplete="email"
+    aria-invalid="true"
+    aria-describedby="email-error"
+    required
+/>
+<p
+    id="email-error"
+    class="c-form__error"
+>
+    メールアドレスの形式が正しくありません。
+    @を含む形で入力してください。
+</p>`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>エラー文が入力欄と関連付けられているため、支援技術でも理由が伝わります。<br />直し方まで書くことで、次に何をすればよいか分かります。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <div style={{ padding: "16px" }}>
+<p style={{ fontSize: "14px", fontWeight: 700, margin: "0 0 6px" }}>メールアドレス</p>
+<div style={{ border: "2px solid #b3261e", borderRadius: "4px", padding: "12px", fontSize: "14px", color: "#222222" }}>name.example.com</div>
+      </div>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`<input
+    id="email"
+    name="email"
+    type="email"
+    class="is-error"
+/>`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>枠の色だけでは、何が誤りでどう直せばよいか伝わりません。<br />色が見分けにくい場合や支援技術では、誤りそのものにも気づけません。</p>
+  </div>
+</div>
+
+### 送信中はボタンを無効化する
+
+<div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <div style={{ padding: "16px", display: "flex", gap: "12px" }}>
+<span style={{ display: "inline-block", background: "#9db8e8", color: "#ffffff", borderRadius: "6px", padding: "12px 20px", fontSize: "14px", fontWeight: 700 }}>送信中…</span>
+<span style={{ display: "inline-block", background: "#ffffff", color: "#555555", border: "1px solid #999999", borderRadius: "6px", padding: "12px 20px", fontSize: "14px", fontWeight: 700 }}>キャンセル</span>
+      </div>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`const form = document.getElementById("contact-form");
+const submitButton =
+  document.getElementById("submit-button");
+let isSubmitting = false;
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (isSubmitting) {
+      return;
+    }
+
+    isSubmitting = true;
+    submitButton.disabled = true;
+    submitButton.textContent = "送信中…";
+
+    try {
+      await sendForm(new FormData(form));
+      submitButton.textContent = "送信しました";
+    } catch {
+      isSubmitting = false;
+      submitButton.disabled = false;
+      submitButton.textContent = "もう一度送信する";
+    }
+});`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>プライマリーは一番左に置き、送信中は無効化して文言でも状態を伝えます。<br />失敗した場合は再び押せる状態に戻し、入力内容は保持します。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <div style={{ padding: "16px", display: "flex", gap: "12px" }}>
+<span style={{ display: "inline-block", background: "#1a56db", color: "#ffffff", borderRadius: "6px", padding: "12px 20px", fontSize: "14px", fontWeight: 700 }}>送信する</span>
+<span style={{ display: "inline-block", background: "#ffffff", color: "#1a56db", border: "1px solid #1a56db", borderRadius: "6px", padding: "12px 20px", fontSize: "14px", fontWeight: 700 }}>キャンセル</span>
+      </div>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`const form = document.getElementById("contact-form");
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    await sendForm(new FormData(form));
+});`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>送信中も押せるままでは、連打や再送信で同じ内容が複数送られます。<br />状態の表示も無いため、送信できているかどうかも分かりません。</p>
+  </div>
+</div>
