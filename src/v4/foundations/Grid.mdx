@@ -1,0 +1,360 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { useState } from "react";
+
+<Meta title="Foundations/Grid" />
+
+export const sansFamily = '"Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif';
+export const monoFamily = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+
+export const columnScale = [
+  ["スマートフォン", "768px未満", 1, "16px"],
+  ["タブレット縦／小さい画面", "768px〜991px", 2, "16px"],
+  ["タブレット横／小さいノートPC", "992px〜1199px", 3, "24px"],
+  ["デスクトップ", "1200px以上", 4, "24px"],
+];
+
+export const gutterScale = [
+  ["gutter", "16px", "スマートフォンとタブレット縦の溝"],
+  ["gutter-wide", "24px", "992px以上の溝"],
+];
+
+export const maxWidthScale = [
+  ["max-reading", "720px", "記事や文章を読む面"],
+  ["max-content", "1200px", "カードや一覧など、内容全体の面"],
+];
+
+export const marginScale = [
+  ["margin", "16px", "スマートフォンの画面の縁"],
+  ["margin-wide", "24px", "768px以上の画面の縁"],
+];
+
+export const pageStyle = { fontFamily: sansFamily, lineHeight: 1.7, margin: "0 auto", maxWidth: "880px", padding: "24px", color: "#333333", background: "#ffffff" };
+export const h1Style = { fontSize: "40px", fontWeight: 700, lineHeight: 1.3, margin: "0 0 16px" };
+export const h2Style = { fontSize: "28px", fontWeight: 700, lineHeight: 1.4, margin: "56px 0 12px" };
+export const h3Style = { fontSize: "24px", fontWeight: 700, lineHeight: 1.4, margin: "48px 0 4px" };
+export const subtitleStyle = { fontSize: "14px", color: "#666666", margin: "0 0 16px" };
+export const specimenStyle = { background: "#f7f7f7", border: "1px solid #dddddd", margin: "0 0 24px", padding: "32px 24px" };
+export const tableWrapStyle = { overflowX: "auto" };
+export const tableStyle = { borderCollapse: "collapse", width: "100%", minWidth: "640px", fontSize: "14px" };
+export const thStyle = { background: "#f7f7f7", border: "1px solid #e5e5e5", fontWeight: 700, padding: "12px 16px", textAlign: "left" };
+export const tdStyle = { border: "1px solid #e5e5e5", padding: "16px", textAlign: "center", verticalAlign: "middle" };
+export const monoStyle = { fontFamily: monoFamily, fontSize: "13px" };
+export const copyButtonStyle = { background: "#ffffff", border: "1px solid #dddddd", borderRadius: "6px", boxSizing: "border-box", color: "#333333", cursor: "pointer", display: "block", fontSize: "13px", height: "36px", margin: "0 auto 8px", padding: "0 16px", whiteSpace: "nowrap", width: "168px" };
+export const codeStyle = { background: "#f7f7f7", border: "1px solid #e5e5e5", fontFamily: monoFamily, fontSize: "13px", lineHeight: 1.7, margin: "0 0 24px", overflowX: "auto", padding: "16px", whiteSpace: "pre" };
+
+export const copyText = async (text) => {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch { ok = false; }
+    document.body.removeChild(textarea);
+    return ok;
+  }
+};
+
+export const CopyButton = ({ label, text }) => {
+  const [copied, setCopied] = useState(false);
+  const handleClick = async () => {
+    const ok = await copyText(text);
+    if (ok) {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    }
+  };
+  return (
+    <button type="button" style={copyButtonStyle} onClick={handleClick}>
+      {copied ? "コピーしました" : label}
+    </button>
+  );
+};
+
+export const TokenTable = ({ rows }) => (
+  <div style={tableWrapStyle}>
+    <table style={tableStyle}>
+      <thead>
+        <tr>
+          <th style={thStyle}>Token</th>
+          <th style={thStyle}>CSS変数</th>
+          <th style={thStyle}>値</th>
+          <th style={thStyle}>用途</th>
+          <th style={thStyle}>値をコピー</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([token, value, use], index) => {
+          const rowStyle = index % 2 === 1 ? { background: "#f4f8f9" } : undefined;
+          const variable = `var(--gr-${token})`;
+          return (
+            <tr key={token} style={rowStyle}>
+              <td style={{ ...tdStyle, ...monoStyle }}>{token}</td>
+              <td style={{ ...tdStyle, ...monoStyle }}>{variable}</td>
+              <td style={{ ...tdStyle, ...monoStyle }}>{value}</td>
+              <td style={tdStyle}>{use}</td>
+              <td style={{ ...tdStyle, textAlign: "center" }}>
+                <CopyButton label="CSS変数をコピー" text={variable} />
+                <CopyButton label="値をコピー" text={value} />
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+);
+
+export const ColumnSpecimens = () => (
+  <div style={{ ...specimenStyle, marginTop: "24px" }}>
+    {columnScale.map(([name, range, columns, gutter]) => (
+      <div key={name} style={{ margin: "0 0 24px" }}>
+        <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 8px" }}>
+          {name} <span style={{ ...monoStyle, color: "#666666" }}>{range} / {columns}列 / 溝 {gutter}</span>
+        </p>
+        <div style={{ background: "#ffffff", border: "1px solid #dddddd", padding: "16px" }}>
+          <div style={{ display: "grid", gap: gutter, gridTemplateColumns: `repeat(${columns}, 1fr)` }}>
+            {Array.from({ length: columns * 2 }).map((_, index) => (
+              <div key={index} style={{ background: "#dbeafe", height: "48px" }} />
+            ))}
+          </div>
+        </div>
+      </div>
+    ))}
+    <p style={{ color: "#666666", fontSize: "13px", lineHeight: 1.7, margin: 0 }}>
+      列数はカードや一覧の並びの目安です。
+    </p>
+  </div>
+);
+
+export const ColumnTable = () => (
+  <div style={tableWrapStyle}>
+    <table style={tableStyle}>
+      <thead>
+        <tr>
+          <th style={thStyle}>画面</th>
+          <th style={thStyle}>画面幅</th>
+          <th style={thStyle}>列数</th>
+          <th style={thStyle}>溝</th>
+          <th style={thStyle}>値をコピー</th>
+        </tr>
+      </thead>
+      <tbody>
+        {columnScale.map(([name, range, columns, gutter], index) => {
+          const rowStyle = index % 2 === 1 ? { background: "#f4f8f9" } : undefined;
+          const value = `repeat(${columns}, 1fr)`;
+          return (
+            <tr key={name} style={rowStyle}>
+              <td style={tdStyle}>{name}</td>
+              <td style={{ ...tdStyle, ...monoStyle }}>{range}</td>
+              <td style={{ ...tdStyle, ...monoStyle }}>{columns}列</td>
+              <td style={{ ...tdStyle, ...monoStyle }}>{gutter}</td>
+              <td style={{ ...tdStyle, textAlign: "center" }}>
+                <CopyButton label="列指定をコピー" text={value} />
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+);
+
+export const GutterSpecimens = () => (
+  <div style={{ ...specimenStyle, marginTop: "24px" }}>
+    {gutterScale.map(([token, value, use]) => (
+      <div key={token} style={{ margin: "0 0 24px" }}>
+        <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 8px" }}>
+          {use} <span style={{ ...monoStyle, color: "#666666" }}>{value}</span>
+        </p>
+        <div style={{ display: "grid", gap: value, gridTemplateColumns: "repeat(3, 1fr)" }}>
+          {Array.from({ length: 3 }).map((_, index) => (
+            <div key={index} style={{ background: "#dbeafe", height: "64px" }} />
+          ))}
+        </div>
+      </div>
+    ))}
+    <p style={{ color: "#666666", fontSize: "13px", lineHeight: 1.7, margin: 0 }}>
+      溝は列と列の間、行と行の間に同じ値を使います。
+    </p>
+  </div>
+);
+
+export const MaxWidthSpecimens = () => (
+  <div style={{ ...specimenStyle, marginTop: "24px" }}>
+    {maxWidthScale.map(([token, value, use]) => (
+      <div key={token} style={{ margin: "0 0 24px" }}>
+        <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 8px" }}>
+          {use} <span style={{ ...monoStyle, color: "#666666" }}>{value}</span>
+        </p>
+        <div style={{ background: "#ffffff", border: "1px solid #dddddd", height: "48px", position: "relative" }}>
+          <div style={{ background: "#bfdbfe", height: "100%", left: 0, position: "absolute", top: 0, width: `${(Number.parseInt(value, 10) / 1200) * 100}%` }} />
+        </div>
+      </div>
+    ))}
+    <p style={{ color: "#666666", fontSize: "13px", lineHeight: 1.7, margin: 0 }}>
+      バーの長さは1200pxを全体とした割合です。
+    </p>
+  </div>
+);
+
+export const MarginSpecimens = () => (
+  <div style={{ ...specimenStyle, marginTop: "24px" }}>
+    {marginScale.map(([token, value, use]) => (
+      <div key={token} style={{ margin: "0 0 24px" }}>
+        <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 8px" }}>
+          {use} <span style={{ ...monoStyle, color: "#666666" }}>{value}</span>
+        </p>
+        <div style={{ background: "#ffffff", border: "1px solid #dddddd", padding: `16px ${value}` }}>
+          <div style={{ background: "#dbeafe", height: "64px" }} />
+        </div>
+      </div>
+    ))}
+    <p style={{ color: "#666666", fontSize: "13px", lineHeight: 1.7, margin: 0 }}>
+      内容が画面の縁に触れないよう、左右に余白を保ちます。
+    </p>
+  </div>
+);
+
+export const ColumnsSection = () => (
+  <>
+    <h2 style={h2Style}>Columns</h2>
+    <p style={{ margin: 0 }}>
+      列数はブレークポイントに合わせて、1列、2列、3列、4列と増やします。<br />
+      狭い画面では横スクロールを起こさず、1列に組み替えます。<br />
+      列の幅は均等に分け、内容の量で列数を減らすことはできます。
+    </p>
+    <ColumnSpecimens />
+    <ColumnTable />
+  </>
+);
+
+export const GutterSection = () => (
+  <>
+    <h2 style={h2Style}>Gutter</h2>
+    <p style={{ margin: 0 }}>
+      列と列の間の溝は、狭い画面で16px、992px以上で24pxです。<br />
+      行と行の間にも同じ値を使い、縦と横で変えません。
+    </p>
+    <GutterSpecimens />
+    <TokenTable rows={gutterScale} />
+  </>
+);
+
+export const MaxWidthSection = () => (
+  <>
+    <h2 style={h2Style}>Max Width</h2>
+    <p style={{ margin: 0 }}>
+      文章を読む面の最大幅は720pxです。<br />
+      カードや一覧など、内容全体の面の最大幅は1200pxです。<br />
+      最大幅を超えた分は、左右の余白として残します。
+    </p>
+    <MaxWidthSpecimens />
+    <TokenTable rows={maxWidthScale} />
+  </>
+);
+
+export const MarginSection = () => (
+  <>
+    <h2 style={h2Style}>Margin</h2>
+    <p style={{ margin: 0 }}>
+      画面の縁の余白は、スマートフォンで16px、768px以上で24pxです。<br />
+      最大幅に達していない画面でも、この余白は必ず保ちます。
+    </p>
+    <MarginSpecimens />
+    <TokenTable rows={marginScale} />
+  </>
+);
+
+export const CodeSection = () => (
+  <>
+    <h2 style={h2Style}>Code</h2>
+    <p style={{ margin: 0 }}>
+      CSS変数は--gr-の接頭辞で定義します。<br />
+      基準はスマートフォン向けに書き、広い画面の分をmin-widthで足します。
+    </p>
+    <pre style={{ ...codeStyle, marginTop: "24px" }}>{`:root {
+    --gr-gutter: 16px;
+    --gr-gutter-wide: 24px;
+    --gr-max-reading: 720px;
+    --gr-max-content: 1200px;
+    --gr-margin: 16px;
+    --gr-margin-wide: 24px;
+}
+
+.l-container {
+    margin-inline: auto;
+    max-width: var(--gr-max-content);
+    padding-inline: var(--gr-margin);
+}
+
+.l-container--reading {
+    max-width: var(--gr-max-reading);
+}
+
+.l-grid {
+    display: grid;
+    gap: var(--gr-gutter);
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+    .l-container {
+      padding-inline: var(--gr-margin-wide);
+    }
+
+    .l-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 992px) {
+    .l-grid {
+      gap: var(--gr-gutter-wide);
+      grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1200px) {
+    .l-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+}`}</pre>
+  </>
+);
+
+export const FixedAndFreeSection = () => (
+  <>
+    <h2 style={h2Style}>Fixed and Free</h2>
+    <h3 style={h3Style}>Fixed</h3>
+    <p style={{ margin: 0 }}>
+      列数はブレークポイントに合わせて1列、2列、3列、4列と増やす形を固定します。<br />
+      溝は16pxと24px、最大幅は720pxと1200px、画面の縁の余白は16pxと24pxで固定します。<br />
+      狭い画面では横スクロールを起こさず、1列に組み替えます。
+    </p>
+    <h3 style={h3Style}>Free</h3>
+    <p style={{ margin: 0 }}>
+      内容の量に合わせて、列数を目安より減らすことはできます。<br />
+      全幅で見せる面は、最大幅の外に置くことができます。
+    </p>
+  </>
+);
+
+<main style={pageStyle}>
+  <h1 style={h1Style}>Grid</h1>
+  <p style={{ margin: 0 }}>
+    列数と溝と最大幅は、画面幅に合わせて決めます。<br />
+    基準はスマートフォン向けに書きます。
+  </p>
+  <ColumnsSection />
+  <GutterSection />
+  <MaxWidthSection />
+  <MarginSection />
+  <CodeSection />
+  <FixedAndFreeSection />
+</main>
