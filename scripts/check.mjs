@@ -817,8 +817,10 @@ const toastRequired = [
   "right: 0",
   "width: 100%",
   "z-index: var(--z-toast, 500)",
-  "backdrop-filter: blur(12px)",
-  "-webkit-backdrop-filter: blur(12px)",
+  "backdrop-filter: blur(12px) saturate(160%)",
+  "-webkit-backdrop-filter: blur(12px) saturate(160%)",
+  "background: color-mix(in srgb, var(--cl-white-50, #ffffff) 60%, transparent)",
+  "background: color-mix(in srgb, var(--cl-gray-900, #111111) 60%, transparent)",
   "border-radius: 0 0 12px 12px",
   "box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15)",
   "border-top: none",
@@ -892,6 +894,10 @@ for (const required of [
   "buildFallbackCss",
   "c-toast-notification-in-fallback",
   "transform:none",
+  'backdropFilter: "blur(12px) saturate(160%)"',
+  'WebkitBackdropFilter: "blur(12px) saturate(160%)"',
+  "backdrop-filter:blur(12px) saturate(160%)",
+  "-webkit-backdrop-filter:blur(12px) saturate(160%)",
 ]) {
   toastGuards += 1;
   if (!toastJsx.includes(required)) {

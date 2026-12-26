@@ -6,7 +6,7 @@
 }
 
 /* Notification banner fixed to the top edge at full width, matching
- * the Genshin admin app: frosted glass (blur 12px), rounded bottom
+ * the Genshin admin app: frosted glass (blur 12px, saturate 160%, 60% translucent fill), rounded bottom
  * corners only (12px), soft shadow, a 28px round status icon, and a
  * 2px variant border with no top border. The animation is the
  * notification-in keyframes (fade in while sliding from -12px, hold,
@@ -22,9 +22,9 @@
   animation-fill-mode: forwards;
   animation-name: c-toast-notification-in;
   animation-timing-function: ease-in-out;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  background: color-mix(in srgb, var(--cl-white-50, #ffffff) 82%, transparent);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  background: color-mix(in srgb, var(--cl-white-50, #ffffff) 60%, transparent);
   border: 2px solid var(--cl-info-default, #1c6692);
   border-radius: 0 0 12px 12px;
   border-top: none;
@@ -115,7 +115,7 @@
 
 @media (prefers-color-scheme: dark) {
   .c-toast__panel {
-    background: color-mix(in srgb, var(--cl-gray-900, #111111) 82%, transparent);
+    background: color-mix(in srgb, var(--cl-gray-900, #111111) 60%, transparent);
     color: var(--cl-text-inverse, #ffffff);
   }
 }

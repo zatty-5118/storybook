@@ -64,7 +64,7 @@ const buildFallbackCss = () => {
   };
   const persistent = styles["is-persistent"];
   return [
-    `.${panel}{--toast-duration:3000ms;align-items:center;animation-duration:var(--toast-duration);animation-fill-mode:forwards;animation-name:c-toast-notification-in-fallback;animation-timing-function:ease-in-out;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:color-mix(in srgb,var(--cl-white-50,#ffffff) 82%,transparent);border:2px solid var(--cl-info-default,#1c6692);border-radius:0 0 12px 12px;border-top:none;box-shadow:0 8px 24px rgba(0,0,0,0.15);box-sizing:border-box;color:var(--cl-text-primary,#333333);display:flex;font-family:var(--ty-font-sans,"Inter","Noto Sans JP","Zen Kaku Gothic New",sans-serif);gap:12px;left:0;margin:0;padding:calc(env(safe-area-inset-top,0px) + 14px) calc(env(safe-area-inset-right,0px) + 18px) 14px calc(env(safe-area-inset-left,0px) + 18px);pointer-events:none;position:fixed;right:0;top:0;width:100%;z-index:2147483647}`,
+    `.${panel}{--toast-duration:3000ms;align-items:center;animation-duration:var(--toast-duration);animation-fill-mode:forwards;animation-name:c-toast-notification-in-fallback;animation-timing-function:ease-in-out;backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);background:color-mix(in srgb,var(--cl-white-50,#ffffff) 60%,transparent);border:2px solid var(--cl-info-default,#1c6692);border-radius:0 0 12px 12px;border-top:none;box-shadow:0 8px 24px rgba(0,0,0,0.15);box-sizing:border-box;color:var(--cl-text-primary,#333333);display:flex;font-family:var(--ty-font-sans,"Inter","Noto Sans JP","Zen Kaku Gothic New",sans-serif);gap:12px;left:0;margin:0;padding:calc(env(safe-area-inset-top,0px) + 14px) calc(env(safe-area-inset-right,0px) + 18px) 14px calc(env(safe-area-inset-left,0px) + 18px);pointer-events:none;position:fixed;right:0;top:0;width:100%;z-index:2147483647}`,
     persistent
       ? `.${panel}.${persistent}{animation-name:c-toast-notification-hold-fallback}`
       : "",
@@ -76,7 +76,7 @@ const buildFallbackCss = () => {
     variantRule("error", "#d64545"),
     "@keyframes c-toast-notification-in-fallback{0%{opacity:0;transform:translateY(-12px)}10%{opacity:1;transform:translateY(0)}80%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-12px)}}",
     "@keyframes c-toast-notification-hold-fallback{0%{opacity:0;transform:translateY(-12px)}10%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}",
-    `@media (prefers-color-scheme:dark){.${panel}{background:color-mix(in srgb,var(--cl-gray-900,#111111) 82%,transparent);color:var(--cl-text-inverse,#ffffff)}}`,
+    `@media (prefers-color-scheme:dark){.${panel}{background:color-mix(in srgb,var(--cl-gray-900,#111111) 60%,transparent);color:var(--cl-text-inverse,#ffffff)}}`,
     `@media (prefers-reduced-motion:reduce){.${panel}{animation:none}}`,
   ]
     .filter(Boolean)
@@ -235,6 +235,10 @@ export const Toast = (props) => {
         boxSizing: "border-box",
         margin: 0,
         pointerEvents: "none",
+        /* Frosted glass inline too, so the portal copy cannot lose
+         * it: translucent fill comes from the class CSS. */
+        backdropFilter: "blur(12px) saturate(160%)",
+        WebkitBackdropFilter: "blur(12px) saturate(160%)",
         ...(duration > 0 ? { "--toast-duration": `${duration}ms` } : null),
       }}
       className={`${styles["c-toast__panel"]} ${variantClass} ${
