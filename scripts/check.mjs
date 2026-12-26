@@ -841,6 +841,11 @@ const qualityGuards = [
   ["guidelines/design/ComponentGuidelines.mdx", ["部品・トークン・パターン・状態を全面的に使い", "横スクロールする状態はNG"]],
   ["common.css", ["overflow-x: clip", "ページ全体の横スクロールは禁止（NG）"]],
   ["components/Table/Table.module.css", ["overflow-x: auto", "min-width: 0", "width: 100%"]],
+  ["components/Header/Header.module.css", ["white-space: nowrap", "overflow-x: auto", "flex-wrap: nowrap", "min-width: 0"]],
+  ["components/Footer/Footer.module.css", ["white-space: nowrap", "min-width: 0"]],
+  ["components/Navigation/Navigation.module.css", ["white-space: nowrap", "overflow-x: auto", "flex-wrap: nowrap"]],
+  ["components/Breadcrumb/Breadcrumb.module.css", ["white-space: nowrap", "overflow-x: auto", "flex-wrap: nowrap"]],
+  ["components/Tabs/Tabs.module.css", ["white-space: nowrap", "overflow-x: auto"]],
 ];
 let qualityGuardCount = 0;
 for (const [relPath, keywords] of qualityGuards) {

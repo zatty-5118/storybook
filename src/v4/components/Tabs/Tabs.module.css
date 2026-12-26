@@ -23,6 +23,12 @@
   display: flex;
   gap: var(--sp-4, 4px);
   overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.c-tabs__list::-webkit-scrollbar {
+  display: none;
 }
 
 .c-tabs__list--pill {
@@ -43,6 +49,7 @@
   color: var(--cl-text-secondary, #666666);
   cursor: pointer;
   display: inline-flex;
+  flex: none;
   font-family: inherit;
   font-size: 16px;
   font-weight: 400;
@@ -95,7 +102,8 @@
 }
 
 .c-tabs__tab--full-width {
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .c-tabs__badge {
@@ -106,6 +114,7 @@
   font-variant-numeric: tabular-nums;
   line-height: 1.5;
   padding: 0 var(--sp-8, 8px);
+  white-space: nowrap;
   transition:
     background-color var(--mo-response, 150ms)
       var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
@@ -146,5 +155,12 @@
 
   .c-tabs__panel {
     animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .c-tabs__tab {
+    font-size: 14px;
+    padding-inline: var(--sp-12, 12px);
   }
 }

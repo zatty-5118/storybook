@@ -32,7 +32,11 @@
 
 .c-navigation__list {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
   gap: var(--sp-4, 4px);
   list-style: none;
   margin: 0;
@@ -47,6 +51,19 @@
 .c-navigation--bottom .c-navigation__list {
   flex-wrap: nowrap;
   justify-content: space-around;
+}
+
+.c-navigation__list > li {
+  flex: none;
+}
+
+.c-navigation--bottom .c-navigation__list > li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.c-navigation__list::-webkit-scrollbar {
+  display: none;
 }
 
 .c-navigation__item--vertical {
@@ -65,6 +82,7 @@
   min-height: 44px;
   padding-inline: var(--sp-12, 12px);
   text-decoration: none;
+  white-space: nowrap;
   transition:
     background-color var(--mo-response, 150ms)
       var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
@@ -80,8 +98,9 @@
   flex-direction: column;
   font-size: 12px;
   gap: var(--sp-4, 4px);
+  flex: 1 1 0;
   justify-content: center;
-  min-width: 56px;
+  min-width: 0;
   padding: var(--sp-4, 4px);
 }
 
@@ -147,5 +166,17 @@
 @media (prefers-reduced-motion: reduce) {
   .c-navigation__list .c-navigation__link {
     transition: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .c-navigation__list .c-navigation__link {
+    font-size: 14px;
+    padding-inline: var(--sp-8, 8px);
+  }
+
+  .c-navigation--bottom .c-navigation__list .c-navigation__link {
+    font-size: 12px;
+    padding-inline: var(--sp-4, 4px);
   }
 }

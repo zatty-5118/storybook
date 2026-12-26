@@ -37,9 +37,11 @@
   align-items: center;
   box-sizing: border-box;
   display: flex;
-  gap: var(--sp-24, 24px);
+  flex-wrap: nowrap;
+  gap: clamp(var(--sp-8, 8px), 2%, var(--sp-24, 24px));
   min-height: 64px;
-  padding-inline: var(--sp-24, 24px);
+  min-width: 0;
+  padding-inline: clamp(var(--sp-12, 12px), 3%, var(--sp-24, 24px));
 }
 
 .c-header__inner.c-header__inner--mobile {
@@ -55,10 +57,13 @@
   font-weight: 700;
   line-height: 1.5;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .c-header__nav {
+  flex: 1 1 auto;
   margin-inline-start: auto;
+  min-width: 0;
 }
 
 .c-header__nav.c-header__nav--mobile {
@@ -79,10 +84,23 @@
 .c-header__list {
   align-items: center;
   display: flex;
+  flex-wrap: nowrap;
   gap: var(--sp-8, 8px);
   list-style: none;
   margin: 0;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
   padding: 0;
+  scrollbar-width: none;
+}
+
+.c-header__list::-webkit-scrollbar {
+  display: none;
+}
+
+.c-header__list > li {
+  flex: none;
 }
 
 .c-header__list.c-header__list--mobile {
@@ -98,6 +116,7 @@
   min-height: 44px;
   padding-inline: var(--sp-12, 12px);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .c-header__list .c-header__link:hover {
@@ -126,7 +145,7 @@
   display: flex;
   flex: none;
   gap: var(--sp-8, 8px);
-  margin-inline-start: auto;
+  margin-inline-start: 0;
 }
 
 .c-header__actions .c-header__icon-button {
@@ -165,6 +184,7 @@
   min-height: 44px;
   padding-inline: var(--sp-16, 16px);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .c-header__actions .c-header__action:hover,
@@ -186,4 +206,44 @@
 .c-header__actions .c-header__action:focus-visible {
   outline: 2px solid var(--cl-focus-ring, #1c6692);
   outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .c-header__inner {
+    gap: var(--sp-8, 8px);
+    min-height: 56px;
+    padding-inline: var(--sp-12, 12px);
+  }
+
+  .c-header .c-header__logo {
+    font-size: 17px;
+  }
+
+  .c-header__list {
+    gap: 0;
+  }
+
+  .c-header__list .c-header__link {
+    font-size: 14px;
+    padding-inline: var(--sp-8, 8px);
+  }
+
+  .c-header__actions .c-header__action {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .c-header__inner {
+    padding-inline: var(--sp-8, 8px);
+  }
+
+  .c-header .c-header__logo {
+    font-size: 16px;
+  }
+
+  .c-header__list .c-header__link {
+    font-size: 13px;
+    padding-inline: 6px;
+  }
 }

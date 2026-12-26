@@ -59,6 +59,7 @@
   line-height: 1.5;
   min-height: 44px;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .c-footer__description {
@@ -115,7 +116,7 @@
 .c-footer__nav {
   display: grid;
   gap: var(--sp-24, 24px);
-  grid-template-columns: repeat(2, minmax(128px, auto));
+  grid-template-columns: repeat(2, minmax(0, auto));
 }
 
 .c-footer__nav.c-footer__nav--mobile {
@@ -147,6 +148,7 @@
   min-height: 44px;
   padding-inline: var(--sp-8, 8px);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .c-footer__list .c-footer__link:hover,
@@ -215,4 +217,28 @@
 .c-footer__social .c-footer__icon-link:focus-visible {
   outline: 2px solid var(--cl-focus-ring, #1c6692);
   outline-offset: 2px;
+}
+
+.c-footer__heading {
+  white-space: nowrap;
+}
+
+.c-footer__main > *,
+.c-footer__nav > * {
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .c-footer__inner {
+    padding-inline: var(--sp-16, 16px);
+  }
+
+  .c-footer__main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .c-footer__bottom {
+    align-items: start;
+    flex-direction: column;
+  }
 }
