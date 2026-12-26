@@ -19,6 +19,7 @@
 }
 
 .backdrop {
+  font-family: var(--ty-font-sans, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif);
   background: var(--cl-white-50, #ffffff);
   box-sizing: border-box;
   display: flex;
