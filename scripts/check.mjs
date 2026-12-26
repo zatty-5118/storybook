@@ -312,7 +312,7 @@ function checkCombination(selection, index) {
   if (!markdown.startsWith("---\n") || delimiters < 2) {
     fail("5. Catalog", `${label}: YAML frontmatter delimiters missing`);
   }
-  for (const required of ["background:", "## コンセプト", "## 制作の順序", "ヒーローの関門", "## 下限", "## 約束事", "## 正規化", "showPicker()", "## 自由と禁止", "## 型（補助・任意）", "## 逸脱の記録", "## 渡し方"]) {
+  for (const required of ["background:", "## コンセプト", "## 制作の順序", "ヒーローの関門", "## 下限", "## 約束事", "## 正規化", "showPicker()", "## 自由と禁止", "日本語フォントは特に指定がない限り Noto Sans JP", "Zen Kaku Gothic New", "## 型（補助・任意）", "## 逸脱の記録", "## 渡し方"]) {
     if (!markdown.includes(required)) {
       fail("5. Catalog", `${label}: output is missing "${required}"`);
     }
@@ -471,6 +471,13 @@ if (lineCounts.allNoConcept > 110) {
   fail("5. Catalog", `DESIGN.md all types, no concept is ${lineCounts.allNoConcept} lines (> 110)`);
 }
 summary.push(["concept-first sections", 2]);
+/* Japanese font rule: fixed to Noto Sans JP / Zen Kaku Gothic New
+ * unless explicitly specified (mincho only on explicit concept). */
+const tokensCssForFont = read(tokensPath);
+if (!tokensCssForFont.includes('--ty-family-sans: "Noto Sans JP", "Zen Kaku Gothic New"')) {
+  fail("5. Catalog", "tokens.css: --ty-family-sans must start with Noto Sans JP, Zen Kaku Gothic New");
+}
+summary.push(["japanese font rule", "Noto Sans JP / Zen Kaku Gothic New"]);
 summary.push([
   "DESIGN.md lines (all+concept / none+concept / all, no concept)",
   `${lineCounts.allConcept} / ${lineCounts.noneConcept} / ${lineCounts.allNoConcept}`,

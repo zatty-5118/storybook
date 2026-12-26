@@ -6,7 +6,7 @@
   box-sizing: border-box;
   color: var(--cl-text-primary, #333333);
   display: flex;
-  font-family: var(--ty-font-sans, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif);
+  font-family: var(--ty-font-sans, "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif);
   gap: var(--sp-12, 12px);
   padding: var(--sp-16, 16px);
   width: min(640px, 90vw);

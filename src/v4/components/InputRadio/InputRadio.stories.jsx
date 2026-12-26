@@ -12,7 +12,7 @@ import { InputRadio } from "./InputRadio.jsx";
 import cssText from "./InputRadio.module.css?raw";
 
 const sansFamily =
-  '"Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif';
+  '"Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
 
 const componentDescription = [
   "複数の選択肢から1つだけを選ぶための部品です。",

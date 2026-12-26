@@ -21,7 +21,7 @@ export const CATEGORIES = [
 ];
 
 const FONT_SANS =
-  '"Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif';
+  '"Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
 const FONT_SERIF =
   '"Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif';
 const FONT_MONO =

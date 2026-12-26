@@ -12,7 +12,7 @@ import { InputFile } from "./InputFile.jsx";
 import cssText from "./InputFile.module.css?raw";
 
 const sansFamily =
-  '"Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif';
+  '"Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
 
 const componentDescription = [
   "ファイルを選ぶための部品です。",

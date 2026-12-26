@@ -12,7 +12,7 @@ import { Badge } from "./Badge.jsx";
 import cssText from "./Badge.module.css?raw";
 
 const sansFamily =
-  '"Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif';
+  '"Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
 
 const componentDescription = [
   "状態や分類を、短い文言で示すための部品です。",

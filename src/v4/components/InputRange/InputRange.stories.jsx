@@ -12,7 +12,7 @@ import { InputRange } from "./InputRange.jsx";
 import cssText from "./InputRange.module.css?raw";
 
 const sansFamily =
-  '"Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif';
+  '"Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
 
 const componentDescription = [
   "範囲の中から数値を選ぶための部品です。",

@@ -1,9 +1,10 @@
 .c-modal {
   font-family: var(
     --ty-font-sans,
+    "Noto Sans JP",
+    "Zen Kaku Gothic New",
     "Hiragino Kaku Gothic ProN",
     "Hiragino Sans",
-    "Noto Sans JP",
     "Yu Gothic",
     Meiryo,
     sans-serif
@@ -27,9 +28,10 @@
   display: flex;
   font-family: var(
     --ty-font-sans,
+    "Noto Sans JP",
+    "Zen Kaku Gothic New",
     "Hiragino Kaku Gothic ProN",
     "Hiragino Sans",
-    "Noto Sans JP",
     "Yu Gothic",
     Meiryo,
     sans-serif

@@ -12,7 +12,7 @@ import { Footer } from "./Footer.jsx";
 import cssText from "./Footer.module.css?raw";
 
 const sansFamily =
-  '"Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif';
+  '"Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
 
 const componentDescription = [
   "サイト名と補助的な移動先を、画面の下部に示すための部品です。",

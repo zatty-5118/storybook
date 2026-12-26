@@ -12,7 +12,7 @@ import { Button } from "../Button/Button.jsx";
 import { Icon } from "./Icon.jsx";
 import cssText from "./Icon.module.css?raw";
 const sansFamily =
-  '"Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif';
+  '"Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
 
 const componentDescription = [
   "意味や操作を、絵柄で補助するための部品です。",

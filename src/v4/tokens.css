@@ -183,8 +183,13 @@
    * Typography
    * ============================================================ */
 
-  /* Font Family */
-  --ty-family-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  /* Font Family
+   * 日本語フォントは、特に指定がない限り Noto Sans JP か
+   * Zen Kaku Gothic New に固定する。Noto Sans JP は中立・UI向き、
+   * Zen Kaku Gothic New は柔らかく和の表情向きで、コンセプトで選ぶ。
+   * それ以外の日本語フォントは、明示の指定か逸脱の記録がある場合だけ。
+   * 明朝（serif）は「明朝見出し」などコンセプトで明示した場合だけ使う。 */
+  --ty-family-sans: "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
   --ty-family-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
   --ty-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   /* コンポーネント側の参照名（--ty-family-sans の別名） */

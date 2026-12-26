@@ -3,7 +3,7 @@ import { useState } from "react";
 
 <Meta title="Foundations/Typography" />
 
-export const sansFamily = '"Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif';
+export const sansFamily = '"Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
 export const serifFamily = '"Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif';
 export const monoFamily = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
@@ -164,15 +164,17 @@ export const FontCandidateSection = () => (
   <>
     <h2 style={h2Style}>Font Candidates</h2>
     <p style={{ margin: 0 }}>
-      書体は固定せず、役割ごとに候補から選びます。<br />
-      候補にない書体も、役割に合えば使えます。
+      日本語フォントは、特に指定がない限りNoto Sans JPかZen Kaku Gothic Newに固定します。<br />
+      Noto Sans JPは中立でUI向き、Zen Kaku Gothic Newは柔らかく和の表情向きです。コンセプトでどちらか選びます。<br />
+      それ以外の日本語フォントは、明示の指定か逸脱の記録がある場合だけ使います。<br />
+      明朝は「明朝見出し」などコンセプトで明示した場合だけ、見出しに使います。
     </p>
     <div style={{ ...specimenStyle, marginTop: "24px" }}>
       <p style={{ fontSize: "16px", lineHeight: 1.7, margin: "0 0 12px" }}>
-        Sans候補：Noto Sans JP、Zen Kaku Gothic New
+        Sans（固定）：Noto Sans JP（中立・UI）／Zen Kaku Gothic New（柔らかい・和の表情）
       </p>
       <p style={{ fontFamily: serifFamily, fontSize: "16px", lineHeight: 1.7, margin: "0 0 12px" }}>
-        Serif候補：Noto Serif JP、Zen Old Mincho
+        Serif（明示指定時のみ）：Noto Serif JP、Zen Old Mincho
       </p>
       <p style={{ fontFamily: monoFamily, fontSize: "16px", lineHeight: 1.7, margin: 0 }}>
         Mono候補：JetBrains Mono、IBM Plex Mono

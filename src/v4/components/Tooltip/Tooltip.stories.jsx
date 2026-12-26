@@ -12,7 +12,7 @@ import { Tooltip } from "./Tooltip.jsx";
 import cssText from "./Tooltip.module.css?raw";
 
 const sansFamily =
-  '"Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif';
+  '"Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
 
 const componentDescription = [
   "操作や項目の近くに、短い補足を重ねて示す部品です。",

@@ -12,7 +12,7 @@ import { Accordion } from "./Accordion.jsx";
 import cssText from "./Accordion.module.css?raw";
 
 const sansFamily =
-  '"Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif';
+  '"Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
 
 const componentDescription = [
   "見出しを押すと、その内容を開いたり閉じたりできる部品です。",
