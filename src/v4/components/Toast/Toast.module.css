@@ -1,144 +1,119 @@
 .c-toast {
   box-sizing: border-box;
   font-family: var(--ty-font-sans, "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif);
-  position: relative;
   min-width: 0;
   width: 100%;
 }
 
+/* Notification banner fixed to the top edge at full width, matching
+ * the Genshin admin app: frosted glass (blur 12px), rounded bottom
+ * corners only (12px), soft shadow, a 28px round status icon, and a
+ * 2px variant border with no top border. The animation is the
+ * notification-in keyframes (fade in while sliding from -12px, hold,
+ * fade back out); duration stretches the same keyframes. The glass
+ * fill is the surface token made translucent so the text stays
+ * readable in light and dark. */
 .c-toast__panel {
-  --toast-enter-x: 24px;
-  --toast-enter-y: 8px;
-  align-items: flex-start;
-  animation: c-toast-in var(--mo-response, 150ms)
-    var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) both;
-  background: var(--cl-white-50, #ffffff);
-  border: 1px solid var(--cl-border-default, #dddddd);
-  border-left: 4px solid var(--cl-info-default, #1c6692);
-  border-radius: var(--rd-card, 12px);
-  box-shadow: var(--sh-dropdown, 0 12px 24px rgb(0 0 0 / 0.12), 0 4px 8px rgb(0 0 0 / 0.08));
+  --toast-duration: 3000ms;
+  align-items: center;
+  animation-duration: var(--toast-duration);
+  animation-fill-mode: forwards;
+  animation-name: c-toast-notification-in;
+  animation-timing-function: ease-in-out;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--cl-white-50, #ffffff) 82%, transparent);
+  border: 2px solid var(--cl-info-default, #1c6692);
+  border-radius: 0 0 12px 12px;
+  border-top: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
   box-sizing: border-box;
   color: var(--cl-text-primary, #333333);
   display: flex;
-  gap: var(--sp-12, 12px);
-  max-width: min(420px, calc(100vw - var(--sp-32, 32px)));
-  padding: var(--sp-16, 16px);
-  position: absolute;
-  width: max-content;
+  gap: 12px;
+  left: 0;
+  min-width: 280px;
+  padding: calc(env(safe-area-inset-top, 0px) + 14px) 18px 14px;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  width: 100%;
   z-index: var(--z-toast, 500);
 }
 
-.c-toast__panel--bottom-right {
-  --toast-enter-x: 24px;
-  --toast-enter-y: 8px;
-  bottom: var(--sp-16, 16px);
-  right: var(--sp-16, 16px);
+.c-toast__panel.is-persistent {
+  animation-name: c-toast-notification-hold;
 }
 
-.c-toast__panel--bottom-left {
-  --toast-enter-x: -24px;
-  --toast-enter-y: 8px;
-  bottom: var(--sp-16, 16px);
-  left: var(--sp-16, 16px);
-}
-
-.c-toast__panel--top-right {
-  --toast-enter-x: 24px;
-  --toast-enter-y: -8px;
-  right: var(--sp-16, 16px);
-  top: var(--sp-16, 16px);
-}
-
-.c-toast__panel--top-left {
-  --toast-enter-x: -24px;
-  --toast-enter-y: -8px;
-  left: var(--sp-16, 16px);
-  top: var(--sp-16, 16px);
-}
-
-.c-toast__panel--info {
-  border-left-color: var(--cl-info-default, #1c6692);
-}
-
-.c-toast__panel--success {
-  border-left-color: var(--cl-success-default, #259d63);
-}
-
-.c-toast__panel--warning {
-  border-left-color: var(--cl-warning-default, #8a5a00);
-}
-
-.c-toast__panel--error {
-  border-left-color: var(--cl-error-default, #ec0000);
-}
-
-.c-toast__icon {
-  display: inline-flex;
-  flex: none;
-  margin-top: 2px;
-}
-
-.c-toast__panel--info .c-toast__icon {
-  color: var(--cl-info-default, #1c6692);
-}
-
-.c-toast__panel--success .c-toast__icon {
-  color: var(--cl-success-default, #259d63);
-}
-
-.c-toast__panel--warning .c-toast__icon {
-  color: var(--cl-warning-default, #8a5a00);
-}
-
-.c-toast__panel--error .c-toast__icon {
-  color: var(--cl-error-default, #ec0000);
-}
-
-.c-toast__body {
-  flex: 1;
+.c-toast__text {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
   min-width: 0;
 }
 
-.c-toast__title {
-  font-size: 16px;
+.c-toast__icon {
+  align-items: center;
+  background-color: var(--cl-info-default, #1c6692);
+  border-radius: 50%;
+  color: #ffffff;
+  display: flex;
+  flex-shrink: 0;
   font-weight: 700;
-  line-height: 1.5;
+  height: 28px;
+  justify-content: center;
+  width: 28px;
 }
 
-.c-toast__message {
-  font-size: 16px;
-  line-height: 1.7;
-  margin-top: var(--sp-4, 4px);
+.c-toast__panel--info {
+  border-color: var(--cl-info-default, #1c6692);
 }
 
-.c-toast__action {
-  color: var(--cl-text-primary, #333333);
-  margin-left: calc(var(--sp-12, 12px) * -1);
-  min-height: 44px;
-  min-width: 44px;
-  padding: var(--sp-8, 8px) var(--sp-12, 12px);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.c-toast__panel--info .c-toast__icon {
+  background-color: var(--cl-info-default, #1c6692);
 }
 
-.c-toast__close {
-  color: var(--cl-text-primary, #333333);
-  flex: none;
-  margin: calc(var(--sp-8, 8px) * -1) calc(var(--sp-8, 8px) * -1) 0 0;
+.c-toast__panel--success {
+  border-color: #2e9e5b;
 }
 
-.c-toast__panel.is-closing {
-  pointer-events: none;
+.c-toast__panel--success .c-toast__icon {
+  background-color: #2e9e5b;
 }
 
-@keyframes c-toast-in {
-  from {
-    opacity: 0;
-    transform: translate(var(--toast-enter-x), var(--toast-enter-y));
-  }
-  to {
-    opacity: 1;
-    transform: none;
+.c-toast__panel--warning {
+  border-color: var(--cl-warning-default, #8a5a00);
+}
+
+.c-toast__panel--warning .c-toast__icon {
+  background-color: var(--cl-warning-default, #8a5a00);
+}
+
+.c-toast__panel--error {
+  border-color: #d64545;
+}
+
+.c-toast__panel--error .c-toast__icon {
+  background-color: #d64545;
+}
+
+@keyframes c-toast-notification-in {
+  0% { opacity: 0; transform: translateY(-12px); }
+  10% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-12px); }
+}
+
+@keyframes c-toast-notification-hold {
+  0% { opacity: 0; transform: translateY(-12px); }
+  10% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-color-scheme: dark) {
+  .c-toast__panel {
+    background: color-mix(in srgb, var(--cl-gray-900, #111111) 82%, transparent);
+    color: var(--cl-text-inverse, #ffffff);
   }
 }
 

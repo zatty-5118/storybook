@@ -15,16 +15,14 @@ const sansFamily =
   '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
 
 const componentDescription = [
-  "操作の結果を、画面の端に短い通知として示す部品です。",
+  "操作の結果を、画面上端に全幅の通知バナーとして示す部品です。",
   "保存や送信が終わったことなど、すぐに知らせたい結果に使います。",
   "",
   "種類はvariantで、情報と成功と警告とエラーから選びます。",
   "色だけに頼らず、アイコンと文言でも内容を伝えます。",
-  "表示する位置は、placementで四隅から選びます。",
-  "一定時間で閉じますが、マウスを重ねている間とフォーカスを受けている間は閉じません。",
-  "閉じるボタンでも閉じられます。",
-  "表示と消去は端からの短い滑り込みで示し、動きを減らす設定では即時に切り替えます。",
-  "押せる範囲は44px以上にします。",
+  "上端に固定し、すりガラスの面に下の角だけ丸みを付けます。",
+  "一定時間で自動的に消えます。閉じるボタンはありません。",
+  "表示と消去は上からの短い滑り込みとフェードで示し、動きを減らす設定では即時に切り替えます。",
   "",
   "入力の直し方など、読み返しが必要な内容はトーストだけに置きません。",
   "重要なエラーは、ページの中にも示します。",
@@ -38,24 +36,18 @@ const toastCode = ({
   title = "保存しました",
   message = "入力した内容を保存しました。",
   triggerLabel = "通知を表示",
-  actionLabel = "",
   variant = "success",
-  placement = "bottom-right",
-  duration = 5000,
+  duration = 3000,
   defaultOpen = false,
-  showCloseButton = true,
 } = {}) =>
   [
     "<Toast",
     `  title=${JSON.stringify(title)}`,
     `  message=${JSON.stringify(message)}`,
     `  triggerLabel=${JSON.stringify(triggerLabel)}`,
-    `  actionLabel=${JSON.stringify(actionLabel)}`,
     `  variant=${JSON.stringify(variant)}`,
-    `  placement=${JSON.stringify(placement)}`,
     `  duration={${duration}}`,
     `  defaultOpen={${defaultOpen}}`,
-    `  showCloseButton={${showCloseButton}}`,
     "/>",
   ].join("\n");
 
@@ -66,10 +58,14 @@ const sectionStyle = {
   gap: "32px",
 };
 
-/* Storybook preview only: the component itself carries no demo box,
- * so the height that shows the panel area lives here. */
+/* Storybook preview only: the banner is position: fixed in real use,
+ * so the story frame uses a transform to contain it at the frame's
+ * top edge instead of the viewport's. */
 const demoStyle = {
-  minHeight: "220px",
+  minHeight: "160px",
+  overflow: "hidden",
+  position: "relative",
+  transform: "translateZ(0)",
   width: "100%",
 };
 
@@ -107,19 +103,10 @@ const meta = {
     title: { control: "text", description: "通知の見出しです。" },
     message: { control: "text", description: "通知の本文です。" },
     triggerLabel: { control: "text", description: "通知を表示するボタンの文言です。" },
-    actionLabel: {
-      control: "text",
-      description: "通知の中の操作の文言です。空にすると表示しません。",
-    },
     variant: {
       control: "select",
       options: ["info", "success", "warning", "error"],
       description: "通知の種類です。",
-    },
-    placement: {
-      control: "select",
-      options: ["bottom-right", "bottom-left", "top-right", "top-left"],
-      description: "表示する位置です。",
     },
     duration: {
       control: { type: "number", min: 0, step: 1000 },
@@ -129,21 +116,14 @@ const meta = {
       control: "boolean",
       description: "最初から表示している状態です。",
     },
-    showCloseButton: {
-      control: "boolean",
-      description: "閉じるボタンを表示するかどうかです。",
-    },
   },
   args: {
     title: "保存しました",
     message: "入力した内容を保存しました。",
     triggerLabel: "通知を表示",
-    actionLabel: "",
     variant: "success",
-    placement: "bottom-right",
-    duration: 5000,
+    duration: 3000,
     defaultOpen: false,
-    showCloseButton: true,
   },
 };
 
@@ -155,7 +135,7 @@ export const Default = {
     docs: {
       description: {
         story:
-          "Controlsで文言と種類と表示する位置を切り替えて確認します。\nボタンを押すと通知を表示します。\nShow codeはControlsの値に連動します。",
+          "Controlsで文言と種類を切り替えて確認します。\nボタンを押すと上端に通知バナーを表示します。\nShow codeはControlsの値に連動します。",
       },
       source: {
         language: "jsx",
@@ -230,12 +210,8 @@ export const States = {
       <DemoToast
         title="削除しました"
         message="削除した項目は、元に戻すことができます。"
-        triggerLabel="操作付きの通知を表示"
-        actionLabel="元に戻す"
-      />
-      <DemoToast
-        triggerLabel="閉じるボタンなしの通知を表示"
-        showCloseButton={false}
+        triggerLabel="長めの通知を表示"
+        duration={6000}
       />
     </div>
   ),
@@ -243,7 +219,7 @@ export const States = {
     docs: {
       description: {
         story:
-          "一定時間で閉じますが、マウスを重ねている間とフォーカスを受けている間は閉じません。\n元に戻すなどの操作は、通知の中に1つまで置きます。\n閉じるボタンでも閉じられます。",
+          "一定時間で自動的に消えます。\ndurationを0にすると消えずに残ります。\n閉じるボタンはありません。",
       },
       source: {
         code: [
@@ -251,12 +227,8 @@ export const States = {
           toastCode({
             title: "削除しました",
             message: "削除した項目は、元に戻すことができます。",
-            triggerLabel: "操作付きの通知を表示",
-            actionLabel: "元に戻す",
-          }),
-          toastCode({
-            triggerLabel: "閉じるボタンなしの通知を表示",
-            showCloseButton: false,
+            triggerLabel: "長めの通知を表示",
+            duration: 6000,
           }),
         ].join("\n\n"),
         language: "jsx",
@@ -272,7 +244,6 @@ export const Usage = {
         title="送信しました"
         message="受け付けた内容は、確認のメールでもお知らせします。"
         triggerLabel="送信する"
-        placement="bottom-left"
       />
     </div>
   ),
@@ -287,7 +258,6 @@ export const Usage = {
           title: "送信しました",
           message: "受け付けた内容は、確認のメールでもお知らせします。",
           triggerLabel: "送信する",
-          placement: "bottom-left",
         }),
         language: "jsx",
       },

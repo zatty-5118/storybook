@@ -1,103 +1,49 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CircleAlert, CircleCheck, TriangleAlert } from "lucide-react";
 import { Button } from "../Button/Button.jsx";
 import { Icon } from "../Icon/Icon.jsx";
 import styles from "./Toast.module.css";
 
-const EXIT_DURATION_MS = 300;
-const EXIT_EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
-
-const exitOffsetFor = (placement) =>
-  ({
-    "bottom-left": "translate(-24px, 8px)",
-    "top-right": "translate(24px, -8px)",
-    "top-left": "translate(-24px, -8px)",
-  })[placement] ?? "translate(24px, 8px)";
-
-const exitDurationMs = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ? 0
-    : EXIT_DURATION_MS;
+/* Notification banner fixed to the top edge at full width, matching
+ * the Genshin admin app: frosted glass, rounded bottom corners only,
+ * a 28px round status icon, a 2px variant border with no top border,
+ * and the notification-in keyframes (fade/slide in, hold, fade out).
+ * The banner is pointer-events: none and dismisses itself, so there
+ * is no close button and no in-banner action. */
 
 const variantIcons = {
-  success: CircleCheck,
-  warning: TriangleAlert,
-  error: CircleAlert,
+  success: "check",
+  info: "info",
+  warning: "info",
+  error: "close",
 };
 
-export const Toast = ({
-  title = "保存しました",
-  message = "入力した内容を保存しました。",
-  triggerLabel = "通知を表示",
-  actionLabel = "",
-  variant = "success",
-  placement = "bottom-right",
-  duration = 5000,
-  defaultOpen = false,
-  showCloseButton = true,
-}) => {
-  const [phase, setPhase] = useState(defaultOpen ? "open" : "closed");
-  const isOpen = phase === "open";
-  const isMounted = phase !== "closed";
-  const [isPaused, setIsPaused] = useState(false);
+/* Deprecated props (actionLabel, placement, showCloseButton) are
+ * accepted for backward compatibility and ignored: the banner is
+ * always fixed to the top edge, dismisses itself, and has no
+ * in-banner action or close button. They are simply not read. */
+export const Toast = (props) => {
+  const {
+    title = "保存しました",
+    message = "入力した内容を保存しました。",
+    triggerLabel = "通知を表示",
+    variant = "success",
+    duration = 3000,
+    defaultOpen = false,
+  } = props;
+  const [isOpen, setIsOpen] = useState(defaultOpen);
+  const [openCount, setOpenCount] = useState(0);
   const timerRef = useRef(null);
-  const exitTimerRef = useRef(null);
-  const toastRef = useRef(null);
-  const exitAnimationsRef = useRef([]);
-  const phaseRef = useRef(phase);
-  phaseRef.current = phase;
 
   const open = useCallback(() => {
-    window.clearTimeout(exitTimerRef.current);
-    exitAnimationsRef.current.forEach((animation) => animation.cancel());
-    exitAnimationsRef.current = [];
-    setIsPaused(false);
-    setPhase("open");
+    window.clearTimeout(timerRef.current);
+    setOpenCount((count) => count + 1);
+    setIsOpen(true);
   }, []);
 
   const close = useCallback(() => {
-    if (phaseRef.current !== "open") return;
-    const duration = exitDurationMs();
-    if (duration > 0 && toastRef.current) {
-      exitAnimationsRef.current = [
-        toastRef.current.animate(
-          [
-            { opacity: 1, transform: "translate(0, 0)" },
-            { opacity: 0, transform: exitOffsetFor(placement) },
-          ],
-          { duration, easing: EXIT_EASING, fill: "forwards" },
-        ),
-      ];
-    }
-    setPhase("closing");
-    window.clearTimeout(exitTimerRef.current);
-    exitTimerRef.current = window.setTimeout(() => {
-      setIsPaused(false);
-      setPhase("closed");
-    }, exitDurationMs());
-  }, [placement]);
-
-  useEffect(
-    () => () => {
-      window.clearTimeout(exitTimerRef.current);
-      exitAnimationsRef.current.forEach((animation) => animation.cancel());
-    },
-    [],
-  );
-  const VariantIcon = variantIcons[variant];
-  const isUrgent = variant === "error" || variant === "warning";
-  const placementClass =
-    {
-      "bottom-left": styles["c-toast__panel--bottom-left"],
-      "top-right": styles["c-toast__panel--top-right"],
-      "top-left": styles["c-toast__panel--top-left"],
-    }[placement] ?? styles["c-toast__panel--bottom-right"];
-  const variantClass =
-    {
-      success: styles["c-toast__panel--success"],
-      warning: styles["c-toast__panel--warning"],
-      error: styles["c-toast__panel--error"],
-    }[variant] ?? styles["c-toast__panel--info"];
+    window.clearTimeout(timerRef.current);
+    setIsOpen(false);
+  }, []);
 
   const isFirstDefaultOpenRef = useRef(true);
   useEffect(() => {
@@ -112,60 +58,52 @@ export const Toast = ({
     }
   }, [defaultOpen, open, close]);
 
+  /* The keyframes themselves fade the banner out at 100%, so the
+   * unmount timer matches the animation duration. A duration of 0
+   * keeps the banner up (enter-and-hold keyframes). */
   useEffect(() => {
-    if (!isOpen || isPaused || duration <= 0) return undefined;
+    if (!isOpen || duration <= 0) return undefined;
     timerRef.current = window.setTimeout(close, duration);
     return () => window.clearTimeout(timerRef.current);
-  }, [duration, isOpen, isPaused, close]);
+  }, [duration, isOpen, openCount, close]);
+
+  const isUrgent = variant === "error" || variant === "warning";
+  const variantClass =
+    {
+      success: styles["c-toast__panel--success"],
+      warning: styles["c-toast__panel--warning"],
+      error: styles["c-toast__panel--error"],
+    }[variant] ?? styles["c-toast__panel--info"];
 
   return (
     <div className={styles["c-toast"]}>
-      <Button
-        variant="outline"
-        label={triggerLabel}
-        onClick={open}
-      />
-      {isMounted ? (
+      <Button variant="outline" label={triggerLabel} onClick={open} />
+      {isOpen ? (
         <div
-          ref={toastRef}
+          key={openCount}
           role={isUrgent ? "alert" : "status"}
           aria-live={isUrgent ? "assertive" : "polite"}
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          onFocus={() => setIsPaused(true)}
-          onBlur={() => setIsPaused(false)}
-          className={`${styles["c-toast__panel"]} ${variantClass} ${placementClass} ${phase === "closing" ? styles["is-closing"] : ""}`}
+          style={
+            duration > 0
+              ? { "--toast-duration": `${duration}ms` }
+              : undefined
+          }
+          className={`${styles["c-toast__panel"]} ${variantClass} ${
+            duration <= 0 ? styles["is-persistent"] : ""
+          }`}
         >
           <span className={styles["c-toast__icon"]} aria-hidden="true">
-            {VariantIcon ? (
-              <VariantIcon size={24} strokeWidth={2} />
-            ) : (
-              <Icon name="info" size={24} stroke={2} />
-            )}
-          </span>
-          <div className={styles["c-toast__body"]}>
-            <div className={styles["c-toast__title"]}>{title}</div>
-            {message ? <div className={styles["c-toast__message"]}>{message}</div> : null}
-            {actionLabel ? (
-              <Button
-                variant="ghost"
-                label={actionLabel}
-                className={styles["c-toast__action"]}
-                onClick={close}
-              />
-            ) : null}
-          </div>
-          {showCloseButton ? (
-            <Button
-              variant="ghost"
-              size="sm"
-              iconOnly
-              icon={<Icon name="close" size={20} stroke={2} />}
-              ariaLabel="通知を閉じる"
-              className={styles["c-toast__close"]}
-              onClick={close}
+            <Icon
+              name={variantIcons[variant] ?? "info"}
+              size={16}
+              stroke={3}
             />
-          ) : null}
+          </span>
+          <p className={styles["c-toast__text"]}>
+            {title ? <strong>{title}</strong> : null}
+            {title && message ? " " : null}
+            {message}
+          </p>
         </div>
       ) : null}
     </div>

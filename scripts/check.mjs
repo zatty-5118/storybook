@@ -789,38 +789,66 @@ summary.push(["normalization rules", normalizationRules]);
 summary.push(["input font sizes checked", inputFontSizes]);
 
 /* ------------------------------------------------------------------ */
-/* 10. Toast must not carry a Storybook demo box                       */
+/* 10. Toast is the top-edge notification banner                       */
 /* ------------------------------------------------------------------ */
 
-/* The panel is positioned against its container, so a fixed demo box
- * (640px wide, 220px tall) in the component collapses the panel when a
- * real site shrinks the container. The container follows its parent,
- * the panel caps itself against the viewport, and the demo height
- * lives in the stories wrapper instead. */
+/* The Toast matches the Genshin admin app notification banner: fixed
+ * to the top edge at full width, frosted glass (blur 12px), rounded
+ * bottom corners only (12px), soft shadow, a 28px round status icon,
+ * a 2px variant border with no top border, 14px/1.6 text, and the
+ * notification-in keyframes stretched by duration. No demo box, no
+ * corner placement, no close button. */
 const toastCssPath = join(componentsDir, "Toast", "Toast.module.css");
 const toastCss = read(toastCssPath);
 let toastGuards = 0;
-for (const banned of ["640px", "220px"]) {
+for (const banned of ["640px", "220px", "bottom-right", "420px"]) {
   toastGuards += 1;
   if (toastCss.includes(banned)) {
     fail(
-      "10. Toast demo box",
-      `Toast/Toast.module.css: contains ${banned} (Storybook demo box must stay in stories)`,
+      "10. Toast banner",
+      `Toast/Toast.module.css: contains ${banned} (banner form only, no demo box or corner panel)`,
     );
   }
 }
-toastGuards += 1;
-if (!/\.c-toast\s*\{[^}]*width:\s*100%/.test(toastCss)) {
-  fail("10. Toast demo box", "Toast/Toast.module.css: .c-toast must be width: 100%");
+const toastRequired = [
+  "position: fixed",
+  "top: 0",
+  "left: 0",
+  "width: 100%",
+  "min-width: 280px",
+  "backdrop-filter: blur(12px)",
+  "-webkit-backdrop-filter: blur(12px)",
+  "border-radius: 0 0 12px 12px",
+  "box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15)",
+  "border-top: none",
+  "pointer-events: none",
+  "padding: calc(env(safe-area-inset-top, 0px) + 14px) 18px 14px",
+  "font-size: 14px",
+  "line-height: 1.6",
+  "width: 28px",
+  "height: 28px",
+  "border-radius: 50%",
+  "color: #ffffff",
+  "font-weight: 700",
+  "#2e9e5b",
+  "#d64545",
+  "animation-name: c-toast-notification-in",
+  "--toast-duration: 3000ms",
+  "animation-duration: var(--toast-duration)",
+  "animation-timing-function: ease-in-out",
+  "animation-fill-mode: forwards",
+  "0% { opacity: 0; transform: translateY(-12px); }",
+  "10% { opacity: 1; transform: translateY(0); }",
+  "80% { opacity: 1; transform: translateY(0); }",
+  "100% { opacity: 0; transform: translateY(-12px); }",
+];
+for (const required of toastRequired) {
+  toastGuards += 1;
+  if (!toastCss.includes(required)) {
+    fail("10. Toast banner", `Toast/Toast.module.css: missing "${required}"`);
+  }
 }
-toastGuards += 1;
-if (!/max-width:\s*min\(420px,\s*calc\(100vw\s*-/.test(toastCss)) {
-  fail(
-    "10. Toast demo box",
-    "Toast/Toast.module.css: panel max-width must cap against 100vw, not the container",
-  );
-}
-summary.push(["toast demo-box guards", toastGuards]);
+summary.push(["toast banner guards", toastGuards]);
 
 /* ------------------------------------------------------------------ */
 /* 11. Operation-screen direction and horizontal-scroll ban            */
