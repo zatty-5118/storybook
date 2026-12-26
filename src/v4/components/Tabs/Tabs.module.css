@@ -1,0 +1,119 @@
+.root {
+  box-sizing: border-box;
+  color: var(--cl-text-primary, #333333);
+  font-family: var(
+    --ty-font-sans,
+    "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans",
+    "Noto Sans JP",
+    "Yu Gothic",
+    Meiryo,
+    sans-serif
+  );
+  max-width: 640px;
+  width: 92vw;
+}
+
+.list {
+  border-bottom: 1px solid var(--cl-border-default, #dddddd);
+  display: flex;
+  gap: var(--sp-4, 4px);
+  overflow-x: auto;
+}
+
+.listPill {
+  background: var(--cl-gray-50, #f7f7f7);
+  border: 1px solid var(--cl-border-default, #dddddd);
+  border-radius: var(--rd-pill, 9999px);
+  padding: var(--sp-4, 4px);
+}
+
+.tab {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  box-sizing: border-box;
+  color: var(--cl-text-secondary, #666666);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  gap: var(--sp-8, 8px);
+  justify-content: center;
+  line-height: 1.5;
+  margin-bottom: -1px;
+  min-height: 44px;
+  padding: var(--sp-8, 8px) var(--sp-16, 16px);
+  transition:
+    border-color var(--mo-response, 150ms)
+      var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
+    color var(--mo-response, 150ms)
+      var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color var(--mo-response, 150ms)
+      var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1));
+  white-space: nowrap;
+}
+
+.tab:hover:not(:disabled) {
+  color: var(--cl-text-primary, #333333);
+}
+
+.tabSelected {
+  border-bottom-color: var(--cl-focus-ring, #227fb4);
+  color: var(--cl-text-primary, #333333);
+  font-weight: 700;
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--cl-focus-ring, #227fb4);
+  outline-offset: 2px;
+}
+
+.tab:disabled {
+  color: var(--cl-text-disabled, #999999);
+  cursor: not-allowed;
+}
+
+.tabPill {
+  border-bottom: 0;
+  border-radius: var(--rd-pill, 9999px);
+  margin-bottom: 0;
+}
+
+.tabPillSelected {
+  background: var(--cl-white-50, #ffffff);
+  box-shadow: var(--sh-card, 0 1px 2px rgb(0 0 0 / 0.08));
+}
+
+.tabFullWidth {
+  flex: 1;
+}
+
+.badge {
+  background: var(--cl-gray-100, #eeeeee);
+  border-radius: var(--rd-pill, 9999px);
+  color: var(--cl-text-secondary, #666666);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  padding: 0 var(--sp-8, 8px);
+}
+
+.badgeSelected {
+  background: var(--cl-focus-ring, #227fb4);
+  color: var(--cl-text-inverse, #ffffff);
+}
+
+.panel {
+  font-size: 16px;
+  line-height: 1.7;
+  padding: var(--sp-24, 24px) 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab {
+    transition: none;
+  }
+}

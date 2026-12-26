@@ -1,0 +1,127 @@
+.root {
+  display: grid;
+  font-family: var(
+    --ty-font-sans,
+    "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans",
+    "Noto Sans JP",
+    "Yu Gothic",
+    Meiryo,
+    sans-serif
+  );
+  gap: var(--sp-8, 8px);
+  max-width: 360px;
+  width: 100%;
+}
+
+.label {
+  color: var(--cl-text-primary, #333333);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.required {
+  color: var(--cl-error-default, #ec0000);
+  font-weight: 700;
+  margin-left: var(--sp-4, 4px);
+}
+
+.control {
+  align-items: center;
+  background: var(--cl-white-50, #ffffff);
+  border: 1px solid var(--cl-border-strong, #999999);
+  border-radius: var(--rd-control, 8px);
+  box-sizing: border-box;
+  color: var(--cl-text-primary, #333333);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 16px;
+  font-weight: 700;
+  gap: var(--sp-8, 8px);
+  justify-content: center;
+  line-height: 1.5;
+  min-height: 44px;
+  padding: 9px var(--sp-16, 16px);
+  transition:
+    border-color var(--mo-response, 150ms)
+      var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
+    box-shadow var(--mo-response, 150ms)
+      var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1));
+  width: fit-content;
+}
+
+.control:hover {
+  border-color: var(--cl-text-secondary, #666666);
+}
+
+.rootError .control {
+  border-color: var(--cl-error-default, #ec0000);
+}
+
+.control:focus-within {
+  border-color: var(--cl-focus-ring, #227fb4);
+  box-shadow: 0 0 0 3px rgb(34 127 180 / 0.18);
+  outline: 2px solid var(--cl-focus-ring, #227fb4);
+  outline-offset: 1px;
+}
+
+.rootError .control:focus-within {
+  border-color: var(--cl-error-default, #ec0000);
+  box-shadow: 0 0 0 3px rgb(236 0 0 / 0.14);
+  outline-color: var(--cl-error-default, #ec0000);
+}
+
+.rootDisabled .control {
+  background: var(--cl-gray-50, #f7f7f7);
+  border-color: var(--cl-border-default, #dddddd);
+  color: var(--cl-text-disabled, #999999);
+  cursor: not-allowed;
+}
+
+.input {
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.names {
+  color: var(--cl-text-primary, #333333);
+  font-size: 14px;
+  line-height: 1.7;
+  list-style: none;
+  margin: 0;
+  overflow-wrap: anywhere;
+  padding: 0;
+}
+
+.empty {
+  color: var(--cl-text-secondary, #666666);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.hint {
+  color: var(--cl-text-secondary, #666666);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.error {
+  color: var(--cl-error-default, #ec0000);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.7;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control {
+    transition: none;
+  }
+}

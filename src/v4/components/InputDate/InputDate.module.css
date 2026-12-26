@@ -1,0 +1,151 @@
+.root {
+  display: grid;
+  font-family: var(
+    --ty-font-sans,
+    "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans",
+    "Noto Sans JP",
+    "Yu Gothic",
+    Meiryo,
+    sans-serif
+  );
+  gap: var(--sp-8, 8px);
+  max-width: 360px;
+  width: 100%;
+}
+
+.label {
+  color: var(--cl-text-primary, #333333);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.required {
+  color: var(--cl-error-default, #ec0000);
+  font-weight: 700;
+  margin-left: var(--sp-4, 4px);
+}
+
+.field {
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+}
+
+.control {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--cl-white-50, #ffffff);
+  border: 1px solid var(--cl-border-strong, #999999);
+  border-radius: var(--rd-control, 8px);
+  box-sizing: border-box;
+  color: var(--cl-text-primary, #333333);
+  display: block;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 44px;
+  padding: 9px 44px 9px var(--sp-12, 12px);
+  text-align: left;
+  transition:
+    border-color var(--mo-response, 150ms)
+      var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
+    box-shadow var(--mo-response, 150ms)
+      var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1));
+  width: 100%;
+}
+
+/* 標準ピッカーの印は隠し、右側44pxのボタンから開く */
+.control::-webkit-calendar-picker-indicator {
+  opacity: 0;
+}
+
+/* iOS Safariで日付文字が中央寄せ・全幅になるのを防ぐ */
+.control::-webkit-datetime-edit,
+.control::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+  text-align: left;
+}
+
+.iconButton {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  box-sizing: border-box;
+  color: var(--cl-text-secondary, #666666);
+  cursor: pointer;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 44px;
+  z-index: 1;
+}
+
+.iconButtonDisabled {
+  color: var(--cl-text-disabled, #999999);
+}
+
+.iconButtonNotAllowed {
+  cursor: not-allowed;
+}
+
+.control:hover:not(:disabled) {
+  border-color: var(--cl-text-secondary, #666666);
+}
+
+.rootError .control {
+  border-color: var(--cl-error-default, #ec0000);
+}
+
+.control:focus,
+.control.stateFocus {
+  border-color: var(--cl-focus-ring, #227fb4);
+  box-shadow: 0 0 0 3px rgb(34 127 180 / 0.18);
+  outline: 2px solid var(--cl-focus-ring, #227fb4);
+  outline-offset: 1px;
+}
+
+.rootError .control:focus,
+.rootError .control.stateFocus {
+  border-color: var(--cl-error-default, #ec0000);
+  box-shadow: 0 0 0 3px rgb(236 0 0 / 0.14);
+  outline-color: var(--cl-error-default, #ec0000);
+}
+
+.control:disabled {
+  background: var(--cl-gray-50, #f7f7f7);
+  border-color: var(--cl-border-default, #dddddd);
+  color: var(--cl-text-disabled, #999999);
+  cursor: not-allowed;
+}
+
+.control[readonly] {
+  background: var(--cl-gray-50, #f7f7f7);
+}
+
+.hint {
+  color: var(--cl-text-secondary, #666666);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.error {
+  color: var(--cl-error-default, #ec0000);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.7;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control {
+    transition: none;
+  }
+}

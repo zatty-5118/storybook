@@ -1,0 +1,24 @@
+.root {
+  color: currentColor;
+  flex: none;
+}
+
+.size16 {
+  height: var(--ic-16, 16px);
+  width: var(--ic-16, 16px);
+}
+
+.size20 {
+  height: var(--ic-20, 20px);
+  width: var(--ic-20, 20px);
+}
+
+.size24 {
+  height: var(--ic-24, 24px);
+  width: var(--ic-24, 24px);
+}
+
+.size32 {
+  height: var(--ic-32, 32px);
+  width: var(--ic-32, 32px);
+}

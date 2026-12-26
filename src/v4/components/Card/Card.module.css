@@ -1,0 +1,158 @@
+.root {
+  background: var(--cl-white-50, #ffffff);
+  border: 1px solid transparent;
+  border-radius: var(--rd-card, 12px);
+  box-sizing: border-box;
+  color: var(--cl-text-primary, #333333);
+  display: flex;
+  flex-direction: column;
+  font-family: var(
+    --ty-font-sans,
+    "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans",
+    "Noto Sans JP",
+    "Yu Gothic",
+    Meiryo,
+    sans-serif
+  );
+  max-width: 360px;
+  overflow: hidden;
+  position: relative;
+  text-decoration: none;
+  transition:
+    border-color var(--mo-response, 150ms)
+      var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
+    box-shadow var(--mo-response, 150ms)
+      var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform var(--mo-response, 150ms)
+      var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1));
+  width: 100%;
+}
+
+.root.horizontal {
+  flex-direction: row;
+  max-width: 560px;
+}
+
+.root.elevated {
+  box-shadow: var(
+    --sh-card,
+    0 1px 3px rgb(0 0 0 / 0.12),
+    0 4px 12px rgb(0 0 0 / 0.08)
+  );
+}
+
+.root.outlined {
+  border-color: var(--cl-border-default, #dddddd);
+}
+
+.root.filled {
+  background: var(--cl-gray-50, #f7f7f7);
+}
+
+.root.rootLink:hover,
+.root.stateHover {
+  box-shadow: var(
+    --sh-hover,
+    0 2px 6px rgb(0 0 0 / 0.14),
+    0 8px 20px rgb(0 0 0 / 0.1)
+  );
+  transform: translateY(-2px);
+}
+
+.root.rootLink:focus-visible,
+.root.stateFocus {
+  outline: 2px solid var(--cl-focus-ring, #227fb4);
+  outline-offset: 2px;
+}
+
+.root.stateSelected {
+  border-color: var(--cl-focus-ring, #227fb4);
+  box-shadow: 0 0 0 1px var(--cl-focus-ring, #227fb4);
+}
+
+.root.stateDisabled {
+  color: var(--cl-text-disabled, #999999);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.media {
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(
+    135deg,
+    var(--cl-blue-100, #d7e7f0),
+    var(--cl-blue-300, #7fb8d4)
+  );
+  flex: none;
+  width: 100%;
+}
+
+.media.mediaHorizontal {
+  aspect-ratio: auto;
+  flex: 0 0 40%;
+  min-height: 160px;
+  width: auto;
+}
+
+.body {
+  display: grid;
+  gap: var(--sp-8, 8px);
+  padding: var(--sp-24, 24px);
+}
+
+.meta {
+  color: var(--cl-text-secondary, #666666);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.description {
+  color: var(--cl-text-secondary, #666666);
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.action {
+  align-items: center;
+  color: var(--cl-link-default, #0b57d0);
+  display: inline-flex;
+  font-weight: 700;
+  gap: var(--sp-4, 4px);
+  line-height: 1.5;
+  margin-top: var(--sp-8, 8px);
+}
+
+.selectedMark {
+  align-items: center;
+  background: var(--cl-focus-ring, #227fb4);
+  border-radius: var(--rd-pill, 9999px);
+  color: var(--cl-text-inverse, #ffffff);
+  display: flex;
+  height: 24px;
+  justify-content: center;
+  position: absolute;
+  right: var(--sp-12, 12px);
+  top: var(--sp-12, 12px);
+  width: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition: none;
+  }
+
+  .root.rootLink:hover,
+  .root.stateHover {
+    transform: none;
+  }
+}

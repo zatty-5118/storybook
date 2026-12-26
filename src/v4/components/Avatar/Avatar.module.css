@@ -1,0 +1,105 @@
+.root {
+  align-items: center;
+  background: var(--cl-blue-100, #e4eef4);
+  border-radius: var(--rd-pill, 9999px);
+  box-sizing: border-box;
+  color: var(--cl-info-hover, #154e6f);
+  display: inline-flex;
+  flex: none;
+  font-family: var(
+    --ty-font-sans,
+    "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans",
+    "Noto Sans JP",
+    "Yu Gothic",
+    Meiryo,
+    sans-serif
+  );
+  font-weight: 700;
+  height: 40px;
+  justify-content: center;
+  line-height: 1;
+  position: relative;
+  width: 40px;
+}
+
+.sm {
+  font-size: 12px;
+  height: 32px;
+  width: 32px;
+}
+
+.md {
+  font-size: 14px;
+  height: 40px;
+  width: 40px;
+}
+
+.lg {
+  font-size: 16px;
+  height: 48px;
+  width: 48px;
+}
+
+.xl {
+  font-size: 20px;
+  height: 64px;
+  width: 64px;
+}
+
+.circle {
+  border-radius: var(--rd-pill, 9999px);
+}
+
+.rounded {
+  border-radius: var(--rd-card, 12px);
+}
+
+.square {
+  border-radius: var(--rd-4, 4px);
+}
+
+.image {
+  border-radius: inherit;
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.status {
+  border: 2px solid var(--cl-white-50, #ffffff);
+  border-radius: var(--rd-pill, 9999px);
+  bottom: 0;
+  box-sizing: border-box;
+  height: 12px;
+  position: absolute;
+  right: 0;
+  width: 12px;
+}
+
+.sm .status {
+  height: 10px;
+  width: 10px;
+}
+
+.xl .status {
+  height: 16px;
+  width: 16px;
+}
+
+.statusOnline {
+  background: var(--cl-success-default, #259d63);
+}
+
+.statusAway {
+  background: var(--cl-warning-default, #8a5a00);
+}
+
+.statusBusy {
+  background: var(--cl-error-default, #ec0000);
+}
+
+.statusOffline {
+  background: var(--cl-text-disabled, #999999);
+}

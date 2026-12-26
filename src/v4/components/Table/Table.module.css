@@ -1,0 +1,119 @@
+.wrap {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: auto;
+  width: min(760px, 90vw);
+}
+
+.table {
+  border-collapse: collapse;
+  color: var(--cl-text-primary, #333333);
+  font-family: var(--ty-font-sans, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  min-width: 640px;
+  width: 100%;
+}
+
+.caption {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  padding-bottom: var(--sp-12, 12px);
+  text-align: left;
+}
+
+.table th,
+.table td {
+  line-height: 1.5;
+  padding: var(--sp-12, 12px) var(--sp-16, 16px);
+  vertical-align: top;
+}
+
+.table td {
+  border-bottom: 1px solid var(--cl-border-default, #dddddd);
+}
+
+.table thead th {
+  background: var(--cl-gray-100, #f2f2f2);
+  border-bottom: 2px solid var(--cl-border-strong, #999999);
+  font-weight: 700;
+}
+
+.table tbody tr {
+  background: var(--cl-white-50, #ffffff);
+}
+
+.striped tbody tr:nth-child(even) {
+  background: var(--cl-gray-50, #f7f7f7);
+}
+
+.bordered th,
+.bordered td {
+  border: 1px solid var(--cl-border-default, #dddddd);
+}
+
+.bordered thead th {
+  border-bottom: 2px solid var(--cl-border-strong, #999999);
+}
+
+.compact th,
+.compact td {
+  padding: var(--sp-8, 8px) var(--sp-12, 12px);
+}
+
+.alignLeft {
+  text-align: left;
+}
+
+.alignCenter {
+  text-align: center;
+}
+
+.alignRight {
+  text-align: right;
+}
+
+.sort {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--rd-control, 8px);
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: row;
+  font: inherit;
+  font-weight: 700;
+  gap: var(--sp-4, 4px);
+  justify-content: flex-start;
+  min-height: 44px;
+  min-width: 44px;
+  padding: var(--sp-8, 8px);
+}
+
+.sortRight {
+  flex-direction: row-reverse;
+}
+
+.sortCenter {
+  justify-content: center;
+}
+
+.sort:focus-visible {
+  outline: 2px solid var(--cl-focus-ring, #227fb4);
+  outline-offset: 2px;
+}
+
+.stickyHeader thead th {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky, 200);
+}
+
+.table td.empty {
+  color: var(--cl-text-secondary, #666666);
+  line-height: 1.7;
+  padding: var(--sp-24, 24px) var(--sp-16, 16px);
+  text-align: center;
+}

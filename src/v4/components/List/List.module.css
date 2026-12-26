@@ -1,0 +1,111 @@
+.root {
+  background: var(--cl-white-50, #ffffff);
+  box-sizing: border-box;
+  color: var(--cl-text-primary, #333333);
+  font-family: var(--ty-font-sans, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif);
+  font-size: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: min(640px, 90vw);
+}
+
+.ordered {
+  list-style: decimal;
+  padding: 0 0 0 var(--sp-24, 24px);
+}
+
+.card {
+  border: 1px solid var(--cl-border-default, #dddddd);
+  border-radius: var(--rd-card, 12px);
+  overflow: hidden;
+}
+
+.item {
+  border-bottom: 1px solid var(--cl-border-default, #dddddd);
+}
+
+.plain .item,
+.item:last-child {
+  border-bottom: 0;
+}
+
+.content {
+  align-items: center;
+  background: transparent;
+  box-sizing: border-box;
+  color: inherit;
+  display: flex;
+  gap: var(--sp-12, 12px);
+  min-height: 44px;
+  padding: var(--sp-12, 12px) var(--sp-16, 16px);
+  text-decoration: none;
+}
+
+.compact .content {
+  padding: var(--sp-8, 8px) var(--sp-12, 12px);
+}
+
+.contentSelected {
+  background: var(--cl-gray-100, #f2f2f2);
+}
+
+.contentDisabled {
+  color: var(--cl-text-disabled, #999999);
+  pointer-events: none;
+}
+
+a.content:focus-visible {
+  outline: 2px solid var(--cl-focus-ring, #227fb4);
+  outline-offset: 2px;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  display: block;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.description {
+  color: var(--cl-text-secondary, #666666);
+  display: block;
+  line-height: 1.7;
+  margin-top: var(--sp-4, 4px);
+}
+
+.descriptionDisabled {
+  color: var(--cl-text-disabled, #999999);
+}
+
+.meta {
+  color: var(--cl-text-secondary, #666666);
+  flex-shrink: 0;
+  line-height: 1.5;
+}
+
+.metaDisabled {
+  color: var(--cl-text-disabled, #999999);
+}
+
+.selectedIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.chevron {
+  color: var(--cl-text-secondary, #666666);
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.empty {
+  color: var(--cl-text-secondary, #666666);
+  line-height: 1.7;
+  padding: var(--sp-24, 24px) var(--sp-16, 16px);
+  text-align: center;
+}

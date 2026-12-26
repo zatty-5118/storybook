@@ -1,0 +1,111 @@
+.root {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-sizing: border-box;
+  color: var(--cl-text-primary, #333333);
+  display: grid;
+  font-family: var(--ty-font-sans, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif);
+  font-size: 16px;
+  gap: var(--sp-12, 12px);
+  justify-items: center;
+  padding: var(--sp-32, 32px) var(--sp-24, 24px);
+  text-align: center;
+  width: min(560px, 90vw);
+}
+
+.card {
+  background: var(--cl-gray-50, #f7f7f7);
+  border: 1px solid var(--cl-border-default, #dddddd);
+  border-radius: var(--rd-card, 12px);
+}
+
+.left {
+  justify-items: start;
+  text-align: left;
+}
+
+.sm {
+  padding: var(--sp-24, 24px) var(--sp-16, 16px);
+}
+
+.lg {
+  padding: var(--sp-48, 48px) var(--sp-32, 32px);
+}
+
+.icon {
+  align-items: center;
+  background: var(--cl-gray-100, #eeeeee);
+  border-radius: 50%;
+  color: var(--cl-text-secondary, #666666);
+  display: flex;
+  height: 56px;
+  justify-content: center;
+  width: 56px;
+}
+
+.sm .icon {
+  height: 44px;
+  width: 44px;
+}
+
+.lg .icon {
+  height: 72px;
+  width: 72px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.sm .title {
+  font-size: 16px;
+}
+
+.lg .title {
+  font-size: 24px;
+}
+
+.description {
+  color: var(--cl-text-secondary, #666666);
+  line-height: 1.7;
+  margin: 0;
+  max-width: 36em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-12, 12px);
+  justify-content: center;
+  margin-top: var(--sp-8, 8px);
+}
+
+.left .actions {
+  justify-content: flex-start;
+}
+
+.action {
+  border-radius: var(--rd-control, 8px);
+  box-sizing: border-box;
+  font-weight: 700;
+  justify-content: center;
+  line-height: 1.5;
+  min-height: 44px;
+  padding: var(--sp-8, 8px) var(--sp-16, 16px);
+  text-decoration: none;
+}
+
+.actionPrimary {
+  background: var(--cl-blue-600, #227fb4);
+  color: var(--cl-text-inverse, #ffffff);
+}
+
+.actionSecondary {
+  background: var(--cl-white-50, #ffffff);
+  border: 1px solid var(--cl-border-strong, #999999);
+  color: var(--cl-text-primary, #333333);
+}

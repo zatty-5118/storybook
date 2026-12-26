@@ -1,0 +1,183 @@
+.root {
+  background: var(--cl-white-50, #ffffff);
+  border-bottom: 1px solid var(--cl-border-default, #dddddd);
+  box-sizing: border-box;
+  color: var(--cl-text-primary, #333333);
+  font-family: var(
+    --ty-font-sans,
+    "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans",
+    "Noto Sans JP",
+    "Yu Gothic",
+    Meiryo,
+    sans-serif
+  );
+  width: min(960px, 92vw);
+}
+
+.root.dark {
+  background: var(--cl-gray-900, #111111);
+  border-bottom-color: var(--cl-gray-700, #444444);
+  color: var(--cl-text-inverse, #ffffff);
+}
+
+.root.sticky {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky, 200);
+}
+
+.root.mobile {
+  width: 360px;
+}
+
+.inner {
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--sp-24, 24px);
+  min-height: 64px;
+  padding-inline: var(--sp-24, 24px);
+}
+
+.inner.innerMobile {
+  gap: var(--sp-12, 12px);
+  min-height: 56px;
+  padding-inline: var(--sp-16, 16px);
+}
+
+.root .logo {
+  color: inherit;
+  flex: none;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.nav {
+  margin-inline-start: auto;
+}
+
+.nav.navMobile {
+  display: none;
+  margin-inline-start: 0;
+}
+
+.nav.navMobile.navOpen {
+  border-top: 1px solid var(--cl-border-default, #dddddd);
+  display: block;
+  padding: var(--sp-8, 8px) var(--sp-16, 16px) var(--sp-16, 16px);
+}
+
+.dark .nav.navMobile.navOpen {
+  border-top-color: var(--cl-gray-700, #444444);
+}
+
+.list {
+  align-items: center;
+  display: flex;
+  gap: var(--sp-8, 8px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.list.listMobile {
+  align-items: stretch;
+  flex-direction: column;
+}
+
+.list .link {
+  align-items: center;
+  border-radius: var(--rd-control, 8px);
+  color: inherit;
+  display: flex;
+  min-height: 44px;
+  padding-inline: var(--sp-12, 12px);
+  text-decoration: none;
+}
+
+.list .link:hover {
+  background: var(--cl-gray-100, #eeeeee);
+  color: inherit;
+  text-decoration: none;
+}
+
+.list .link:active,
+.list .link:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+.dark .list .link:hover {
+  background: var(--cl-gray-800, #333333);
+}
+
+.list .link.linkCurrent {
+  box-shadow: inset 0 -3px 0 var(--cl-focus-ring, #227fb4);
+  font-weight: 700;
+}
+
+.actions {
+  align-items: center;
+  display: flex;
+  flex: none;
+  gap: var(--sp-8, 8px);
+  margin-inline-start: auto;
+}
+
+.actions .iconButton {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--rd-control, 8px);
+  color: inherit;
+  display: inline-flex;
+  height: 44px;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0;
+  width: 44px;
+}
+
+.actions .iconButton:hover:not(:disabled),
+.actions .iconButton:active:not(:disabled) {
+  background: transparent;
+  color: inherit;
+  transform: none;
+}
+
+.actions .action {
+  align-items: center;
+  background: var(--cl-focus-ring, #227fb4);
+  border-radius: var(--rd-control, 8px);
+  color: var(--cl-text-inverse, #ffffff);
+  display: inline-flex;
+  font-weight: 700;
+  line-height: 1.5;
+  min-height: 44px;
+  padding-inline: var(--sp-16, 16px);
+  text-decoration: none;
+}
+
+.actions .action:hover,
+.actions .action:active,
+.actions .action:visited {
+  color: var(--cl-text-inverse, #ffffff);
+  text-decoration: none;
+}
+
+.root .logo:active,
+.root .logo:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+.root .logo:focus-visible,
+.list .link:focus-visible,
+.actions .iconButton:focus-visible,
+.actions .action:focus-visible {
+  outline: 2px solid var(--cl-focus-ring, #227fb4);
+  outline-offset: 2px;
+}

@@ -1,0 +1,116 @@
+.root {
+  box-sizing: border-box;
+  font-family: var(--ty-font-sans, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif);
+  min-height: 220px;
+  position: relative;
+  width: min(640px, 90vw);
+}
+
+.toast {
+  align-items: flex-start;
+  background: var(--cl-white-50, #ffffff);
+  border: 1px solid var(--cl-border-default, #dddddd);
+  border-left: 4px solid var(--cl-info-default, #1c6692);
+  border-radius: var(--rd-card, 12px);
+  box-shadow: var(--sh-dropdown, 0 12px 24px rgb(0 0 0 / 0.12), 0 4px 8px rgb(0 0 0 / 0.08));
+  box-sizing: border-box;
+  color: var(--cl-text-primary, #333333);
+  display: flex;
+  gap: var(--sp-12, 12px);
+  max-width: min(420px, calc(100% - var(--sp-32, 32px)));
+  padding: var(--sp-16, 16px);
+  position: absolute;
+  width: max-content;
+  z-index: var(--z-toast, 500);
+}
+
+.bottomRight {
+  bottom: var(--sp-16, 16px);
+  right: var(--sp-16, 16px);
+}
+
+.bottomLeft {
+  bottom: var(--sp-16, 16px);
+  left: var(--sp-16, 16px);
+}
+
+.topRight {
+  right: var(--sp-16, 16px);
+  top: var(--sp-16, 16px);
+}
+
+.topLeft {
+  left: var(--sp-16, 16px);
+  top: var(--sp-16, 16px);
+}
+
+.info {
+  border-left-color: var(--cl-info-default, #1c6692);
+}
+
+.success {
+  border-left-color: var(--cl-success-default, #259d63);
+}
+
+.warning {
+  border-left-color: var(--cl-warning-default, #8a5a00);
+}
+
+.error {
+  border-left-color: var(--cl-error-default, #ec0000);
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  margin-top: 2px;
+}
+
+.info .icon {
+  color: var(--cl-info-default, #1c6692);
+}
+
+.success .icon {
+  color: var(--cl-success-default, #259d63);
+}
+
+.warning .icon {
+  color: var(--cl-warning-default, #8a5a00);
+}
+
+.error .icon {
+  color: var(--cl-error-default, #ec0000);
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.message {
+  font-size: 16px;
+  line-height: 1.7;
+  margin-top: var(--sp-4, 4px);
+}
+
+.action {
+  color: var(--cl-text-primary, #333333);
+  margin-left: calc(var(--sp-12, 12px) * -1);
+  min-height: 44px;
+  min-width: 44px;
+  padding: var(--sp-8, 8px) var(--sp-12, 12px);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.close {
+  color: var(--cl-text-primary, #333333);
+  flex: none;
+  margin: calc(var(--sp-8, 8px) * -1) calc(var(--sp-8, 8px) * -1) 0 0;
+}

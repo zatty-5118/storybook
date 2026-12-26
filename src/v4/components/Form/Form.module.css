@@ -1,0 +1,98 @@
+.root {
+  background: var(--cl-white-50, #ffffff);
+  box-sizing: border-box;
+  color: var(--cl-text-primary, #333333);
+  display: grid;
+  font-family: var(--ty-font-sans, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif);
+  font-size: 16px;
+  gap: var(--sp-24, 24px);
+  width: min(640px, 90vw);
+}
+
+.card {
+  border: 1px solid var(--cl-border-default, #dddddd);
+  border-radius: var(--rd-card, 12px);
+  padding: var(--sp-24, 24px);
+}
+
+.title {
+  font-size: 24px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.description,
+.requiredNote {
+  color: var(--cl-text-secondary, #666666);
+  line-height: 1.7;
+  margin: var(--sp-8, 8px) 0 0;
+}
+
+.summary {
+  background: var(--cl-red-100, #fdecec);
+  border: 1px solid var(--cl-error-default, #ec0000);
+  border-radius: var(--rd-card, 12px);
+  padding: var(--sp-16, 16px);
+}
+
+.summary:focus-visible {
+  outline: 2px solid var(--cl-focus-ring, #227fb4);
+  outline-offset: 2px;
+}
+
+.summaryTitle {
+  align-items: center;
+  color: var(--cl-error-default, #ec0000);
+  display: flex;
+  font-weight: 700;
+  gap: var(--sp-8, 8px);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.summaryList {
+  line-height: 1.7;
+  margin: var(--sp-8, 8px) 0 0;
+  padding-left: var(--sp-24, 24px);
+}
+
+.summaryLink {
+  color: var(--cl-error-default, #ec0000);
+  text-decoration-color: currentColor;
+}
+
+.success {
+  align-items: flex-start;
+  background: var(--cl-green-100, #e6f4ec);
+  border: 1px solid var(--cl-success-default, #259d63);
+  border-radius: var(--rd-card, 12px);
+  display: flex;
+  gap: var(--sp-8, 8px);
+  line-height: 1.7;
+  margin: 0;
+  padding: var(--sp-16, 16px);
+}
+
+.successIcon {
+  color: var(--cl-success-hover, #197a4b);
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.fields {
+  display: grid;
+  gap: var(--sp-24, 24px);
+}
+
+/* Input* 単体の最大幅を、フォームの幅いっぱいに広げる。 */
+.field > * {
+  max-width: none;
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-12, 12px);
+}

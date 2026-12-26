@@ -1,0 +1,139 @@
+.root {
+  align-items: flex-start;
+  border: 1px solid var(--cl-info-default, #1c6692);
+  border-left: 4px solid var(--cl-info-default, #1c6692);
+  border-radius: var(--rd-card, 12px);
+  box-sizing: border-box;
+  color: var(--cl-text-primary, #333333);
+  display: flex;
+  font-family: var(--ty-font-sans, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif);
+  gap: var(--sp-12, 12px);
+  padding: var(--sp-16, 16px);
+  width: min(640px, 90vw);
+}
+
+.info {
+  background: var(--cl-blue-100, #e4eef4);
+  border-color: var(--cl-info-default, #1c6692);
+}
+
+.success {
+  background: var(--cl-green-100, #e9f2e6);
+  border-color: var(--cl-success-default, #259d63);
+}
+
+.warning {
+  background: var(--cl-yellow-100, #fbf0c4);
+  border-color: var(--cl-warning-default, #8a5a00);
+}
+
+.error {
+  background: var(--cl-red-100, #f4e7e4);
+  border-color: var(--cl-error-default, #ec0000);
+}
+
+.outline {
+  background: var(--cl-white-50, #ffffff);
+}
+
+.solid {
+  border-color: transparent;
+  color: var(--cl-text-inverse, #ffffff);
+}
+
+.info.solid {
+  background: var(--cl-info-hover, #154e6f);
+}
+
+.success.solid {
+  background: var(--cl-success-hover, #197a4b);
+}
+
+.warning.solid {
+  background: var(--cl-warning-default, #8a5a00);
+}
+
+.error.solid {
+  background: var(--cl-error-hover, #ce0000);
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  margin-top: 2px;
+}
+
+.info .icon {
+  color: var(--cl-info-default, #1c6692);
+}
+
+.success .icon {
+  color: var(--cl-success-default, #259d63);
+}
+
+.warning .icon {
+  color: var(--cl-warning-default, #8a5a00);
+}
+
+.error .icon {
+  color: var(--cl-error-default, #ec0000);
+}
+
+.solid .icon {
+  color: currentColor;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.info .title {
+  color: var(--cl-info-hover, #154e6f);
+}
+
+.success .title {
+  color: var(--cl-success-hover, #197a4b);
+}
+
+.warning .title {
+  color: var(--cl-warning-hover, #6b4500);
+}
+
+.error .title {
+  color: var(--cl-error-hover, #ce0000);
+}
+
+.solid .title {
+  color: currentColor;
+}
+
+.message {
+  font-size: 16px;
+  line-height: 1.7;
+  margin-top: var(--sp-4, 4px);
+}
+
+.action {
+  color: inherit;
+  font-weight: 700;
+  justify-content: center;
+  line-height: 1.5;
+  margin-left: calc(var(--sp-12, 12px) * -1);
+  min-height: 44px;
+  min-width: 44px;
+  padding: var(--sp-8, 8px) var(--sp-12, 12px);
+  text-decoration-color: currentColor;
+}
+
+.close {
+  color: inherit;
+  flex: none;
+  margin: calc(var(--sp-8, 8px) * -1) calc(var(--sp-8, 8px) * -1) 0 0;
+}

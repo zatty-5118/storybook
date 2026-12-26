@@ -1,0 +1,87 @@
+.root {
+  display: grid;
+  font-family: var(
+    --ty-font-sans,
+    "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans",
+    "Noto Sans JP",
+    "Yu Gothic",
+    Meiryo,
+    sans-serif
+  );
+  gap: var(--sp-8, 8px);
+  max-width: 360px;
+  width: 100%;
+}
+
+.header {
+  align-items: baseline;
+  display: flex;
+  gap: var(--sp-12, 12px);
+  justify-content: space-between;
+}
+
+.label {
+  color: var(--cl-text-primary, #333333);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.value {
+  color: var(--cl-text-primary, #333333);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+.control {
+  accent-color: var(--cl-blue-600, #227fb4);
+  box-sizing: border-box;
+  cursor: pointer;
+  margin: 0;
+  min-height: 44px;
+  width: 100%;
+}
+
+.rootError .control {
+  accent-color: var(--cl-error-default, #ec0000);
+}
+
+.control:focus-visible {
+  border-radius: var(--rd-control, 8px);
+  outline: 2px solid var(--cl-focus-ring, #227fb4);
+  outline-offset: 2px;
+}
+
+.rootError .control:focus-visible {
+  outline-color: var(--cl-error-default, #ec0000);
+}
+
+.control:disabled {
+  cursor: not-allowed;
+}
+
+.scale {
+  color: var(--cl-text-secondary, #666666);
+  display: flex;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  justify-content: space-between;
+  line-height: 1.5;
+}
+
+.hint {
+  color: var(--cl-text-secondary, #666666);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.error {
+  color: var(--cl-error-default, #ec0000);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.7;
+  margin: 0;
+}
