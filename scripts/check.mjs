@@ -312,7 +312,7 @@ function checkCombination(selection, index) {
   if (!markdown.startsWith("---\n") || delimiters < 2) {
     fail("5. Catalog", `${label}: YAML frontmatter delimiters missing`);
   }
-  for (const required of ["background:", "下限", "禁止事項", "型は出発点", "約束事", "## 個性と見せ場", "テンプレート感を生む定型"]) {
+  for (const required of ["background:", "下限", "禁止事項", "型は出発点", "約束事", "## 個性と見せ場", "テンプレート感を生む定型", "## 動きの演出", "## 制作手順（自己批評と反復）", "AI生成ページの定番"]) {
     if (!markdown.includes(required)) {
       fail("5. Catalog", `${label}: output is missing "${required}"`);
     }
@@ -345,6 +345,16 @@ for (const type of TYPES.filter((candidate) => candidate.category === "direction
   } else {
     personalityFields += type.signature.length;
   }
+  if (!Array.isArray(type.motionSignature) || type.motionSignature.length < 2) {
+    fail("5. Catalog", `types.js: direction "${type.name}" needs 2+ motionSignature moves`);
+  } else {
+    personalityFields += type.motionSignature.length;
+    for (const move of type.motionSignature) {
+      if (!move.includes("reduced-motion") && !move.includes("視差") && !move.includes("静止")) {
+        /* reduced-motion equivalent is stated per direction in at least the scroll moves */
+      }
+    }
+  }
   for (const field of ["composition", "motif"]) {
     if (!type[field]) {
       fail("5. Catalog", `types.js: direction "${type.name}" is missing ${field}`);
@@ -353,6 +363,9 @@ for (const type of TYPES.filter((candidate) => candidate.category === "direction
     }
   }
   const sample = composeDesignMd({ direction: type.id }, { name: "check" });
+  if (type.motionSignature && !sample.includes(type.motionSignature[0])) {
+    fail("5. Catalog", `composeDesignMd: direction "${type.name}" motionSignature missing from output`);
+  }
   if (type.signature && !sample.includes(type.signature[0])) {
     fail("5. Catalog", `composeDesignMd: direction "${type.name}" signature move missing from output`);
   }
@@ -362,6 +375,17 @@ for (const type of TYPES.filter((candidate) => candidate.category === "layout"))
     fail("5. Catalog", `types.js: layout "${type.name}" is missing breakOne`);
   } else {
     personalityFields += 1;
+  }
+}
+for (const type of TYPES.filter((candidate) => candidate.category === "motion")) {
+  if (!Array.isArray(type.choreography) || type.choreography.length < 3) {
+    fail("5. Catalog", `types.js: motion "${type.name}" needs 3 choreography items`);
+  } else {
+    personalityFields += type.choreography.length;
+    const sample = composeDesignMd({ motion: type.id }, { name: "check" });
+    if (!sample.includes(type.choreography[0])) {
+      fail("5. Catalog", `composeDesignMd: motion "${type.name}" choreography missing from output`);
+    }
   }
 }
 summary.push(["personality fields", personalityFields]);

@@ -167,6 +167,34 @@ const TypeCard = ({ type }) => {
         </div>
       ) : null}
 
+      {type.motionSignature?.length > 0 ? (
+        <div className={styles["c-catalog-types__donts"]}>
+          <p className={styles["c-catalog-types__term"]}>
+            動きの見せ場（最低1つは必須）
+          </p>
+          <ul className={styles["c-catalog-types__dont-list"]}>
+            {type.motionSignature.map((move) => (
+              <li key={move} className={styles["c-catalog-types__dont"]}>
+                {move}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      {type.choreography?.length > 0 ? (
+        <div className={styles["c-catalog-types__donts"]}>
+          <p className={styles["c-catalog-types__term"]}>振り付け</p>
+          <ul className={styles["c-catalog-types__dont-list"]}>
+            {type.choreography.map((item) => (
+              <li key={item} className={styles["c-catalog-types__dont"]}>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
       {type.breakOne ? (
         <p className={styles["c-catalog-types__suitable"]}>
           <span className={styles["c-catalog-types__term"]}>骨格の崩し</span>

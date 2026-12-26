@@ -223,6 +223,10 @@ function typeSection(type) {
         `画面遷移${m.transition}ms。イージングは ${m.easing}。` +
         "tokens.css の `--mo-response` / `--mo-toggle` / `--mo-modal` / `--mo-transition` へこの値を入れる。",
     );
+    if (type.choreography) {
+      lines.push("", "振り付け（choreography）の指針は次のとおり。", "");
+      type.choreography.forEach((item) => lines.push(`- ${item}`));
+    }
   }
   return lines.join("\n");
 }
@@ -233,7 +237,7 @@ function typeSection(type) {
 const TYPE_AMPLITUDE = {
   "quiet-japanese": "最大の見出しは本文の4倍以上",
   "warm-handcraft": "主役の数字・品名は本文の3〜4倍、見出しは3倍以上",
-  "sharp-urban": "最大の英字・見出しは本文の6倍以上（画面の端で裁ち落とす大きさ）",
+  "sharp-urban": "最大の見出しは本文の4倍以上。意味のある言葉だけを大きくし、英字の裁ち落としは必然性がある場合だけ",
   "bright-pop": "最大の見出しは本文の4〜6倍、短い言葉を言い切る",
   "stately-classic": "最大の見出しは本文の4倍以上、字間を開けて静かに",
   "nature-breeze": "最大の見出しは本文の4倍以上、写真と重なる・はみ出す大きさ",
@@ -296,10 +300,77 @@ function personalitySection(picked) {
     "- アイコン＋見出し＋説明文の3列を、埋め草として並べる",
     "- 題材と関係のないグラデーションのblobや波形を背景に敷く",
     "",
+    "",
+    "次の演出は、AI生成ページの定番として定型化している。既定では使わず、題材から必然性を一文で言える場合だけ使う。",
+    "",
+    "- 巨大な英字ディスプレイ文字（意味のない英単語を面として裁ち落とす形）",
+    "- 輪郭だけの大きな数字（outline / stroke textのセクション番号）",
+    "- 緯度経度・座標の表示（題材が場所そのものの場合を除く）",
+    "- 縦書きの日本語（暖簾・看板など実在の形に由来する場合を除く）",
+    "- 横に流れ続けるマーキー文字",
+    "- グラデーションのblob、ガラス質カード（glassmorphism）、絵文字アイコン",
+    "",
+    "見せ場は一覧から選ぶものではない。題材の素材・場所・歴史・作り手の言葉から必然性を説明できるものだけを採用し、説明できない見せ場は外す。" +
+      "型の見せ場候補も、題材に合わなければ使わない。",
+    "",
     "禁止事項は、効果を消すためではなく、別の見せ場へ置き換えるためのもの。" +
       "禁止によって表現を一つ外したら、その分を見せ場・構図・モチーフのどれかで補い、平坦な無難さで埋めない。",
   );
   return lines.join("\n");
+}
+
+/* 動きの演出。速さの固定だけでは個性にならないため、
+ * スクロール連動・視差・振り付けを見せ場として必須にする。 */
+function motionDirectionSection(picked) {
+  const direction = picked.direction;
+  const lines = [
+    "## 動きの演出",
+    "",
+    "動きは反応の速さだけでなく、画面の個性を作る演出として設計する。" +
+      "静止画の構図だけでは定型に落ちるため、スクロール連動か操作への反応のどちらかに、題材らしい動きの見せ場を最低1つ入れる。",
+    "",
+  ];
+  if (direction && direction.motionSignature) {
+    lines.push(`方向性「${direction.name}」の動きの見せ場は次のとおり。題材に合わせて調整し、最低1つは実装する。`, "");
+    direction.motionSignature.forEach((move, index) => {
+      lines.push(`${index + 1}. ${move}`);
+    });
+    lines.push("");
+  } else {
+    lines.push(
+      "- スクロール連動（視差・sticky場面・clip出現）か、操作への反応（押下・開閉・並び替え）のどちらかに見せ場を1つ作る",
+      "- 視差を使う場合は速度比0.85〜1.05の範囲で、写真や面だけに付ける。文字と操作要素は等速に保つ",
+      "",
+    );
+  }
+  lines.push(
+    "実装の守りは次のとおり。",
+    "",
+    "- 動かすのは transform と opacity（必要な場合だけ clip-path）に限る。width・height・top・leftなどレイアウトを起こすプロパティをアニメーションしない",
+    "- スクロール連動は requestAnimationFrame で間引き、IntersectionObserver で出現を検知する。scrollイベントの中でレイアウト読み取りと書き込みを交互に行わない",
+    "- 外部アニメーションライブラリに頼らず、CSSのscroll-driven animations（対応ブラウザ）とIntersectionObserver＋transformのフォールバックで組む。対応していない環境でも内容が読める・操作できる状態を保つ",
+    "- prefers-reduced-motion では視差・sticky場面・clip出現・弾みを止め、即時表示か短いフェードに置き換える。動きを止めても情報と操作が欠けない形にする",
+    "- 動きの完了まで操作を塞がない。アニメーション中でも次の操作を受け付ける",
+  );
+  return lines.join("\n");
+}
+
+/* 自己批評の反復。一発生成は平均に寄るため、手順として固定する。 */
+function procedureSection() {
+  return [
+    "## 制作手順（自己批評と反復）",
+    "",
+    "一発で作って終わりにしない。初版を作ったら、次の自己批評を必ず1周行い、直した内容を報告する。",
+    "",
+    "1. テンプレートに見える箇所を3つ挙げる（均等グリッド、中央寄せヒーロー、定番演出、借り物の素材感など）。それぞれを、題材から引いた形へ置き換える",
+    "2. 見せ場が実際に読めるか確かめる。スクロールと操作を通して、見せ場の場所・大きさ・動きが意図どおり伝わるかを見る。伝わらなければ大きくするか、外す",
+    "3. 訪問者が覚えて帰る要素を1つ言えるか確かめる。言えなければ、モチーフ・写真・動きのどれか一つを強める",
+    "4. 装飾を1つ外す。外しても困らない要素は、個性ではなく水増しとして削る",
+    "5. 下限を再確認する。コントラスト4.5:1、タッチ領域44px、フォーカス輪郭、ラベル、prefers-reduced-motion、ネイティブ部品の正規化",
+    "",
+    "この1周を終えたら、もう一度だけ同じ手順を繰り返す。2周目で直した箇所も報告に含める。" +
+      "素材が借り物（ストック写真・装飾写真の流用）の場合は、その限界を報告に明記し、構図と動きで補った範囲を示す。",
+  ].join("\n");
 }
 
 function prioritySection() {
@@ -309,7 +380,7 @@ function prioritySection() {
     "- 下限が最優先。型の傾向と衝突したら、下限を優先する",
     "- 見出し書体はTypography型がDirection型より優先する",
     "- 色はColor型がDirection型の警告より優先する。Direction型の警告は、定型に落ちないための注意として読む",
-    "- 動きの数値はMotion型のms値が優先する。Direction型の動きの傾向は、質感の方向として読む",
+    "- 動きの数値はMotion型のms値が優先する。Direction型の動きの見せ場は演出の方向として読み、Motion型の振り付け指針と衝突したらMotion型を優先する",
   ].join("\n");
 }
 
@@ -501,6 +572,7 @@ export function composeDesignMd(selection, options) {
     }
   }
   sections.push(personalitySection(picked));
+  sections.push(motionDirectionSection(picked));
   sections.push(prioritySection());
   sections.push(floorSection());
   sections.push(conventionsSection());
@@ -509,6 +581,7 @@ export function composeDesignMd(selection, options) {
   sections.push(componentsSection(picked));
   sections.push(dontsSection(picked));
   sections.push(startingPointSection());
+  sections.push(procedureSection());
   sections.push(handoffSection());
 
   return `${sections.join("\n\n")}\n`;
