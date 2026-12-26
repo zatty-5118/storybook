@@ -64,6 +64,12 @@
   color: var(--cl-text-inverse, #ffffff);
 }
 
+/* 濃い面・primary面の上で使う反転primary */
+.c-button--inverse {
+  background: var(--cl-primary-inverse, #ffffff);
+  color: var(--cl-on-primary-inverse, #1c6692);
+}
+
 .c-button--primary:hover:not(:disabled),
 .c-button--primary.is-hover {
   background: var(--cl-primary-hover, #154e6f);
@@ -72,6 +78,11 @@
 .c-button--danger:hover:not(:disabled),
 .c-button--danger.is-hover {
   background: var(--cl-error-hover, #ce0000);
+}
+
+.c-button--inverse:hover:not(:disabled),
+.c-button--inverse.is-hover {
+  background: var(--cl-primary-soft, #e4eef4);
 }
 
 .c-button--secondary:hover:not(:disabled),
@@ -92,6 +103,12 @@
 .c-button--danger:active:not(:disabled),
 .c-button--danger.is-active {
   background: #b00000;
+  transform: translateY(1px);
+}
+
+.c-button--inverse:active:not(:disabled),
+.c-button--inverse.is-active {
+  background: var(--cl-primary-soft-active, #c5e0ef);
   transform: translateY(1px);
 }
 

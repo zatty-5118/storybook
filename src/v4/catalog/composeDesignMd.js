@@ -111,6 +111,8 @@ function frontmatter(name, description, primary, surface, fonts, motion) {
     `  primary-soft: ${yamlString(primary.soft)}`,
     `  primary-soft-hover: ${yamlString(primary.softHover)}`,
     `  primary-soft-active: ${yamlString(primary.softActive)}`,
+    `  primary-inverse: ${yamlString(primary.onPrimary)}`,
+    `  on-primary-inverse: ${yamlString(primary.primary)}`,
     `  background: ${yamlString(surface.background)}`,
     `  surface: ${yamlString(surface.surface)}`,
     `  text-primary: ${yamlString(surface.textPrimary)}`,
@@ -200,7 +202,7 @@ function typeSection(type) {
         ` \`--cl-primary\` は ${p.primary}、hover は ${p.hover}、active は ${p.active}、` +
         `\`--cl-on-primary\` は ${p.onPrimary}、soft は ${p.soft}、` +
         `soft-hover は ${p.softHover}、soft-active は ${p.softActive}。` +
-        "on-primary と primary のコントラストは4.5:1以上を保ち、色を変える時は7色を一組で見直す。",
+        "on-primary と primary のコントラストは4.5:1以上を保ち、色を変える時は9色を一組で見直す。",
     );
   }
   if (type.category === "typography" && type.fonts) {
@@ -238,6 +240,7 @@ function conventionsSection() {
     "## 約束事",
     "",
     "- ボタンを並べる場合は、プライマリーを一番左に置く",
+    "- 濃い面・primary面の上では、primaryボタンが沈むため反転primary（--cl-primary-inverse地に--cl-on-primary-inverse文字、Button variant=\"inverse\"）を使う。地と文字のコントラスト4.5:1以上を保ち、差し色を地にする場合も同じ下限を守る",
     "- フォームのラベルは入力欄の上に置き、常時表示する。プレースホルダーをラベルの代わりにしない",
     "- 入力欄の高さは48px、文字は16pxを基本にする",
     "- 必須項目は「必須」の文字で示す。色や記号だけで示さない",

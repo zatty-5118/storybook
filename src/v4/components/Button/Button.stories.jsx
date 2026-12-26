@@ -104,7 +104,7 @@ const meta = {
   argTypes: {
     variant: {
       control: "select",
-      options: ["primary", "secondary", "outline", "ghost", "danger"],
+      options: ["primary", "secondary", "outline", "ghost", "danger", "inverse"],
       description: "ボタンの種類です。",
     },
     size: {
@@ -192,13 +192,16 @@ export const Variants = {
       <Button variant="outline" label="キャンセル" />
       <Button variant="ghost" label="詳しく見る" />
       <Button variant="danger" label="削除する" />
+      <span style={{ background: "#1c2733", borderRadius: "8px", display: "inline-flex", padding: "8px" }}>
+        <Button variant="inverse" label="濃い面で使う" />
+      </span>
     </div>
   ),
   parameters: {
     docs: {
       description: {
         story:
-          "主役はPrimaryを1つだけ置きます。\nDangerは削除など、結果が重い操作だけに使います。",
+          "主役はPrimaryを1つだけ置きます。\nDangerは削除など、結果が重い操作だけに使います。\nInverseは濃い面・primary面の上でPrimaryが沈む場合に使う反転primaryです。",
       },
       source: {
         code: [
@@ -207,6 +210,7 @@ export const Variants = {
           buttonCode({ variant: "outline", label: "キャンセル" }),
           buttonCode({ variant: "ghost", label: "詳しく見る" }),
           buttonCode({ variant: "danger", label: "削除する" }),
+          buttonCode({ variant: "inverse", label: "濃い面で使う" }),
         ].join("\n\n"),
         language: "jsx",
       },

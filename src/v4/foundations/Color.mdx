@@ -18,7 +18,7 @@ export const primitiveGroups = [
 ];
 
 export const semanticGroups = [
-  ["Primary", "primary", [["primary", "#1c6692"], ["primary-hover", "#154e6f"], ["primary-active", "#0f384f"], ["on-primary", "#ffffff"], ["primary-soft", "#e4eef4"], ["primary-soft-hover", "#d7e7f0"], ["primary-soft-active", "#c5e0ef"]]],
+  ["Primary", "primary", [["primary", "#1c6692"], ["primary-hover", "#154e6f"], ["primary-active", "#0f384f"], ["on-primary", "#ffffff"], ["primary-soft", "#e4eef4"], ["primary-soft-hover", "#d7e7f0"], ["primary-soft-active", "#c5e0ef"], ["primary-inverse", "#ffffff"], ["on-primary-inverse", "#1c6692"]]],
   ["Success", "success", [["success-default", "#259d63"], ["success-hover", "#197a4b"]]],
   ["Error", "error", [["error-default", "#ec0000"], ["error-hover", "#ce0000"]]],
   ["Warning", "warning", [["warning-default", "#8a5a00"], ["warning-hover", "#6b4500"]]],
@@ -148,7 +148,8 @@ export const SemanticColorSection = () => (
       状態を表す色と、文字・枠線・フォーカス・リンクの役割色を持ちます。<br />
       Primary以外は、どのサイトでも共通で固定して使います。<br />
       Primaryはサイトごとに決める色で、ここに載せる青は既定値の例です。<br />
-      サイトの色に変える場合は、tokens.cssの--cl-primaryから始まる7件をまとめて差し替えます。<br />
+      サイトの色に変える場合は、tokens.cssの--cl-primaryから始まる9件をまとめて差し替えます。<br />
+      primary-inverseとon-primary-inverseは、濃い面・primary面の上で使う反転primaryです。<br />
       on-primaryはprimaryとのコントラスト4.5:1以上を保ちます。<br />
       フォーカス輪郭は既定でprimaryに追従します。
     </p>

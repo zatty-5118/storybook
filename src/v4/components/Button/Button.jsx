@@ -7,6 +7,7 @@ const variantClasses = {
   outline: styles["c-button--outline"],
   ghost: styles["c-button--ghost"],
   danger: styles["c-button--danger"],
+  inverse: styles["c-button--inverse"],
 };
 
 const sizeClasses = {
