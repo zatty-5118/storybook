@@ -40,7 +40,7 @@ const labelStyle = {
 
 const colorCode = ({
   label = "テーマカラー",
-  defaultValue = "#227fb4",
+  defaultValue = "#1c6692",
   showValue = true,
   required = false,
   disabled = false,
@@ -67,10 +67,10 @@ const sectionStyle = {
   width: "100%",
 };
 
-const presetColors = ["#227fb4", "#008a5a", "#b35c00", "#c2185b", "#333333"];
+const presetColors = ["#1c6692", "#008a5a", "#b35c00", "#c2185b", "#333333"];
 
 const SwatchesExample = () => {
-  const [value, setValue] = useState("#227fb4");
+  const [value, setValue] = useState("#1c6692");
 
   return (
     <div style={sectionStyle}>
@@ -93,7 +93,7 @@ const SwatchesExample = () => {
                 background: preset,
                 border:
                   value.toLowerCase() === preset
-                    ? "2px solid #227fb4"
+                    ? "2px solid #1c6692"
                     : "1px solid #999999",
                 borderRadius: "8px",
                 boxSizing: "border-box",
@@ -101,7 +101,7 @@ const SwatchesExample = () => {
                 height: "44px",
                 outline:
                   value.toLowerCase() === preset
-                    ? "2px solid #227fb4"
+                    ? "2px solid #1c6692"
                     : "none",
                 outlineOffset: "2px",
                 width: "44px",
@@ -194,7 +194,7 @@ const meta = {
   },
   args: {
     label: "テーマカラー",
-    defaultValue: "#227fb4",
+    defaultValue: "#1c6692",
     showValue: true,
     required: false,
     disabled: false,
@@ -254,7 +254,7 @@ export const Swatches = {
       },
       source: {
         code: [
-          colorCode({ label: "テーマカラー", defaultValue: "#227fb4" }),
+          colorCode({ label: "テーマカラー", defaultValue: "#1c6692" }),
           "",
           "// プリセットのボタンで、選択する色を設定します。",
         ].join("\n"),

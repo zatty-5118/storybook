@@ -69,9 +69,9 @@
 .c-input-text__control:focus,
 .c-input-text__control:focus-visible,
 .c-input-text__control.is-focused {
-  border-color: var(--cl-focus-ring, #227fb4);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cl-focus-ring, #227fb4) 18%, transparent);
-  outline: 2px solid var(--cl-focus-ring, #227fb4);
+  border-color: var(--cl-focus-ring, #1c6692);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cl-focus-ring, #1c6692) 18%, transparent);
+  outline: 2px solid var(--cl-focus-ring, #1c6692);
   outline-offset: 1px;
 }
 

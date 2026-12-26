@@ -64,8 +64,8 @@
 }
 
 .c-input-checkbox__box.is-checked {
-  background: var(--cl-primary, #227fb4);
-  border-color: var(--cl-primary, #227fb4);
+  background: var(--cl-primary, #1c6692);
+  border-color: var(--cl-primary, #1c6692);
 }
 
 .c-input-checkbox__box.is-checked.is-disabled {
@@ -75,8 +75,8 @@
 
 .c-input-checkbox__box.is-focused,
 .c-input-checkbox__input:focus-visible + .c-input-checkbox__box {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cl-focus-ring, #227fb4) 18%, transparent);
-  outline: 2px solid var(--cl-focus-ring, #227fb4);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cl-focus-ring, #1c6692) 18%, transparent);
+  outline: 2px solid var(--cl-focus-ring, #1c6692);
   outline-offset: 1px;
 }
 

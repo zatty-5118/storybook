@@ -39,7 +39,7 @@
 }
 
 .c-badge--primary.c-badge--solid {
-  background: var(--cl-primary-hover, #1c6692);
+  background: var(--cl-primary-hover, #154e6f);
   color: var(--cl-on-primary, #ffffff);
 }
 
@@ -70,7 +70,7 @@
 
 .c-badge--primary.c-badge--soft {
   background: var(--cl-primary-soft, #e4eef4);
-  color: var(--cl-primary-active, #154e6f);
+  color: var(--cl-primary-active, #0f384f);
 }
 
 .c-badge--info.c-badge--soft {
@@ -103,8 +103,8 @@
 }
 
 .c-badge--primary.c-badge--outline {
-  border-color: var(--cl-primary-hover, #1c6692);
-  color: var(--cl-primary-active, #154e6f);
+  border-color: var(--cl-primary-hover, #154e6f);
+  color: var(--cl-primary-active, #0f384f);
 }
 
 .c-badge--info.c-badge--outline {

@@ -211,6 +211,6 @@
 .c-footer__list .c-footer__link:focus-visible,
 .c-footer__legal .c-footer__link:focus-visible,
 .c-footer__social .c-footer__icon-link:focus-visible {
-  outline: 2px solid var(--cl-focus-ring, #227fb4);
+  outline: 2px solid var(--cl-focus-ring, #1c6692);
   outline-offset: 2px;
 }

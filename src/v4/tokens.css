@@ -134,9 +134,9 @@
   /* Primary（サイトごとに決める差し替え口。既定値は青の例）
    * サイトの色に変える場合は、この7件をまとめて差し替える。
    * --cl-on-primary は --cl-primary とのコントラスト4.5:1以上を保つ。 */
-  --cl-primary: var(--cl-blue-600);
-  --cl-primary-hover: var(--cl-blue-700);
-  --cl-primary-active: var(--cl-blue-800);
+  --cl-primary: var(--cl-blue-700);
+  --cl-primary-hover: var(--cl-blue-800);
+  --cl-primary-active: var(--cl-blue-900);
   --cl-on-primary: #ffffff;
   --cl-primary-soft: var(--cl-blue-100);
   --cl-primary-soft-hover: #d7e7f0;

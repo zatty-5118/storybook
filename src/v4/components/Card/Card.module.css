@@ -62,13 +62,13 @@
 
 .c-card.c-card--link:focus-visible,
 .c-card.is-focused {
-  outline: 2px solid var(--cl-focus-ring, #227fb4);
+  outline: 2px solid var(--cl-focus-ring, #1c6692);
   outline-offset: 2px;
 }
 
 .c-card.is-selected {
-  border-color: var(--cl-primary, #227fb4);
-  box-shadow: 0 0 0 1px var(--cl-primary, #227fb4);
+  border-color: var(--cl-primary, #1c6692);
+  box-shadow: 0 0 0 1px var(--cl-primary, #1c6692);
 }
 
 .c-card.is-disabled {
@@ -134,7 +134,7 @@
 
 .c-card__selected-mark {
   align-items: center;
-  background: var(--cl-primary, #227fb4);
+  background: var(--cl-primary, #1c6692);
   border-radius: var(--rd-pill, 9999px);
   color: var(--cl-on-primary, #ffffff);
   display: flex;

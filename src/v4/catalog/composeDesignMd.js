@@ -13,9 +13,9 @@ import { CATEGORIES, getType } from "./types.js";
 
 /* tokens.css の既定値（Primary役割トークンの青の例） */
 const DEFAULT_PRIMARY = {
-  primary: "#227fb4",
-  hover: "#1c6692",
-  active: "#154e6f",
+  primary: "#1c6692",
+  hover: "#154e6f",
+  active: "#0f384f",
   onPrimary: "#ffffff",
   soft: "#e4eef4",
   softHover: "#d7e7f0",
@@ -29,7 +29,7 @@ const DEFAULT_SURFACE = {
   textPrimary: "#333333",
   textSecondary: "#666666",
   border: "#dddddd",
-  accent: "#227fb4",
+  accent: "#1c6692",
 };
 
 /* 成功・エラーはどの型でも共通の固定セマンティック（tokens.css） */

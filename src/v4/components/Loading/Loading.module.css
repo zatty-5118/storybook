@@ -45,7 +45,7 @@
   animation: c-loading-spin 800ms linear infinite;
   border: 3px solid var(--cl-primary-soft, #e4eef4);
   border-radius: 50%;
-  border-top-color: var(--cl-primary, #227fb4);
+  border-top-color: var(--cl-primary, #1c6692);
   box-sizing: border-box;
   display: block;
   height: 32px;
@@ -233,7 +233,7 @@
 }
 
 .c-loading__bar {
-  background: var(--cl-primary, #227fb4);
+  background: var(--cl-primary, #1c6692);
   border-radius: 9999px;
   display: block;
   height: 100%;

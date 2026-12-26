@@ -104,12 +104,12 @@
 
 .c-catalog__option.is-selected {
   background: var(--cl-primary-soft, #e4eef4);
-  border-color: var(--cl-primary, #227fb4);
-  box-shadow: 0 0 0 1px var(--cl-primary, #227fb4);
+  border-color: var(--cl-primary, #1c6692);
+  box-shadow: 0 0 0 1px var(--cl-primary, #1c6692);
 }
 
 .c-catalog__option:has(.c-catalog__option-input:focus-visible) {
-  outline: 2px solid var(--cl-focus-ring, #227fb4);
+  outline: 2px solid var(--cl-focus-ring, #1c6692);
   outline-offset: 2px;
 }
 
@@ -146,8 +146,8 @@
 }
 
 .c-catalog__option.is-selected .c-catalog__option-mark {
-  background: var(--cl-primary, #227fb4);
-  border-color: var(--cl-primary, #227fb4);
+  background: var(--cl-primary, #1c6692);
+  border-color: var(--cl-primary, #1c6692);
 }
 
 .c-catalog__option-name {
@@ -242,7 +242,7 @@
 }
 
 .c-catalog__code:focus-visible {
-  outline: 2px solid var(--cl-focus-ring, #227fb4);
+  outline: 2px solid var(--cl-focus-ring, #1c6692);
   outline-offset: 2px;
 }
 

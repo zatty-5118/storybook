@@ -63,12 +63,12 @@
 }
 
 .c-pagination__list .c-pagination__link:focus-visible {
-  outline: 2px solid var(--cl-focus-ring, #227fb4);
+  outline: 2px solid var(--cl-focus-ring, #1c6692);
   outline-offset: 2px;
 }
 
 .c-pagination__item.is-current {
-  background: var(--cl-primary, #227fb4);
+  background: var(--cl-primary, #1c6692);
   color: var(--cl-on-primary, #ffffff);
   font-weight: 700;
 }

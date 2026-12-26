@@ -49,7 +49,7 @@
 
 .c-tag--primary {
   background: var(--cl-primary-soft, #e4eef4);
-  color: var(--cl-primary-active, #154e6f);
+  color: var(--cl-primary-active, #0f384f);
 }
 
 .c-tag--outline {
@@ -73,18 +73,18 @@ button.c-tag--primary:hover:not(:disabled) {
 }
 
 .c-tag.is-selected {
-  background: var(--cl-primary-hover, #1c6692);
-  border-color: var(--cl-primary-hover, #1c6692);
+  background: var(--cl-primary-hover, #154e6f);
+  border-color: var(--cl-primary-hover, #154e6f);
   color: var(--cl-on-primary, #ffffff);
 }
 
 a.c-tag.is-selected:hover:not(.is-disabled),
 button.c-tag.is-selected:hover:not(:disabled) {
-  background: var(--cl-primary-active, #154e6f);
+  background: var(--cl-primary-active, #0f384f);
 }
 
 .c-tag:focus-visible {
-  outline: 2px solid var(--cl-focus-ring, #227fb4);
+  outline: 2px solid var(--cl-focus-ring, #1c6692);
   outline-offset: 2px;
 }
 
@@ -118,7 +118,7 @@ button.c-tag.is-selected:hover:not(:disabled) {
 }
 
 .c-tag__remove:focus-visible {
-  outline: 2px solid var(--cl-focus-ring, #227fb4);
+  outline: 2px solid var(--cl-focus-ring, #1c6692);
   outline-offset: 1px;
 }
 

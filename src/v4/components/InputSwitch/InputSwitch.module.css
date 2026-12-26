@@ -97,8 +97,8 @@
 }
 
 .c-input-switch__control:checked {
-  background: var(--cl-primary, #227fb4);
-  border-color: var(--cl-primary, #227fb4);
+  background: var(--cl-primary, #1c6692);
+  border-color: var(--cl-primary, #1c6692);
 }
 
 .c-input-switch__control:checked::after {
@@ -111,7 +111,7 @@
 }
 
 .c-input-switch__control:focus {
-  outline: 2px solid var(--cl-focus-ring, #227fb4);
+  outline: 2px solid var(--cl-focus-ring, #1c6692);
   outline-offset: 2px;
 }
 

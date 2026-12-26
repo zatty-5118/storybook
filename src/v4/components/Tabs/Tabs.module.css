@@ -61,13 +61,13 @@
 }
 
 .c-tabs__tab.is-selected {
-  border-bottom-color: var(--cl-primary, #227fb4);
+  border-bottom-color: var(--cl-primary, #1c6692);
   color: var(--cl-text-primary, #333333);
   font-weight: 700;
 }
 
 .c-tabs__tab:focus-visible {
-  outline: 2px solid var(--cl-focus-ring, #227fb4);
+  outline: 2px solid var(--cl-focus-ring, #1c6692);
   outline-offset: 2px;
 }
 
@@ -107,7 +107,7 @@
 }
 
 .c-tabs__badge.is-selected {
-  background: var(--cl-primary, #227fb4);
+  background: var(--cl-primary, #1c6692);
   color: var(--cl-on-primary, #ffffff);
 }
 

@@ -1,0 +1,502 @@
+/*
+ * zatty Design System v4 — automated checks (no extra packages).
+ *
+ * Run: npm run check
+ *
+ * This is a static guardrail, not a browser test. It checks the rules that
+ * can be decided from source alone: component structure, FLOCSS naming,
+ * token coverage, WCAG contrast of documented color pairs, Catalog
+ * composition, reduced-motion coverage, a touch-target heuristic, and the
+ * local JS/CSS conventions (no `var`, quoted data URIs).
+ * Visual regression and axe-in-browser checks need new packages
+ * (Playwright / @storybook/test-runner) and are intentionally not here.
+ */
+
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { CATEGORIES, TYPES } from "../src/v4/catalog/types.js";
+import { composeDesignMd } from "../src/v4/catalog/composeDesignMd.js";
+
+const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const srcDir = join(rootDir, "src", "v4");
+const componentsDir = join(srcDir, "components");
+const catalogDir = join(srcDir, "catalog");
+const tokensPath = join(srcDir, "tokens.css");
+
+const failures = new Map();
+const summary = [];
+
+function fail(group, message) {
+  if (!failures.has(group)) failures.set(group, []);
+  failures.get(group).push(message);
+}
+
+function rel(path) {
+  return relative(rootDir, path);
+}
+
+function read(path) {
+  return readFileSync(path, "utf8");
+}
+
+function walk(dir, predicate) {
+  const found = [];
+  for (const entry of readdirSync(dir)) {
+    const path = join(dir, entry);
+    if (statSync(path).isDirectory()) {
+      found.push(...walk(path, predicate));
+    } else if (predicate(path)) {
+      found.push(path);
+    }
+  }
+  return found.sort();
+}
+
+function stripCssComments(css) {
+  return css.replace(/\/\*[\s\S]*?\*\//g, "");
+}
+
+/* Leaf rules of a stylesheet: [{ selector, body }].
+ * @media / @supports blocks are recursed into; @keyframes are skipped. */
+function parseCssRules(css) {
+  const rules = [];
+  const text = stripCssComments(css);
+
+  function scan(chunk) {
+    let index = 0;
+    while (index < chunk.length) {
+      const open = chunk.indexOf("{", index);
+      if (open === -1) break;
+      const prelude = chunk.slice(index, open).trim();
+      let depth = 1;
+      let cursor = open + 1;
+      while (cursor < chunk.length && depth > 0) {
+        if (chunk[cursor] === "{") depth += 1;
+        if (chunk[cursor] === "}") depth -= 1;
+        cursor += 1;
+      }
+      const body = chunk.slice(open + 1, cursor - 1);
+      if (/^@(media|supports|layer)\b/.test(prelude)) {
+        scan(body);
+      } else if (!prelude.startsWith("@")) {
+        rules.push({ selector: prelude, body });
+      }
+      index = cursor;
+    }
+  }
+
+  scan(text);
+  return rules;
+}
+
+/* ------------------------------------------------------------------ */
+/* 1. Component structure                                              */
+/* ------------------------------------------------------------------ */
+
+const componentNames = readdirSync(componentsDir)
+  .filter((entry) => statSync(join(componentsDir, entry)).isDirectory())
+  .sort();
+
+for (const name of componentNames) {
+  const dir = join(componentsDir, name);
+  for (const file of [`${name}.jsx`, `${name}.module.css`, `${name}.stories.jsx`]) {
+    if (!existsSync(join(dir, file))) {
+      fail("1. Component structure", `${rel(join(dir, file))}: missing`);
+    }
+  }
+  const storiesPath = join(dir, `${name}.stories.jsx`);
+  if (existsSync(storiesPath)) {
+    const stories = read(storiesPath);
+    if (!/tags:\s*\[[^\]]*"autodocs"/.test(stories)) {
+      fail("1. Component structure", `${rel(storiesPath)}: tags does not include "autodocs"`);
+    }
+    if (!/export const Default\b/.test(stories)) {
+      fail("1. Component structure", `${rel(storiesPath)}: no Default story`);
+    }
+  }
+}
+summary.push(["components", componentNames.length]);
+
+/* ------------------------------------------------------------------ */
+/* Shared CSS inventory                                                */
+/* ------------------------------------------------------------------ */
+
+const cssFiles = [
+  ...walk(componentsDir, (path) => path.endsWith(".module.css")),
+  ...walk(catalogDir, (path) => path.endsWith(".module.css")),
+];
+const cssByFile = new Map(cssFiles.map((path) => [path, read(path)]));
+const rulesByFile = new Map(
+  cssFiles.map((path) => [path, parseCssRules(cssByFile.get(path))]),
+);
+
+/* ------------------------------------------------------------------ */
+/* 2. FLOCSS class naming                                              */
+/* ------------------------------------------------------------------ */
+
+const flocssPattern =
+  /^(?:c-[a-z0-9]+(?:-[a-z0-9]+)*(?:__[a-z0-9]+(?:-[a-z0-9]+)*)?(?:--[a-z0-9]+(?:-[a-z0-9]+)*)?|is-[a-z0-9]+(?:-[a-z0-9]+)*)$/;
+
+let classTokens = 0;
+for (const [path, rules] of rulesByFile) {
+  for (const rule of rules) {
+    const classes = rule.selector.match(/\.(-?[_a-zA-Z][_a-zA-Z0-9-]*)/g) ?? [];
+    for (const token of classes) {
+      classTokens += 1;
+      const className = token.slice(1);
+      if (!flocssPattern.test(className)) {
+        fail(
+          "2. FLOCSS",
+          `${rel(path)}: .${className} is not c-block(__element)?(--modifier)? or is-state`,
+        );
+      }
+    }
+  }
+}
+summary.push(["FLOCSS class tokens", classTokens]);
+
+/* ------------------------------------------------------------------ */
+/* 3. Token coverage                                                   */
+/* ------------------------------------------------------------------ */
+
+const tokensCss = read(tokensPath);
+const tokenValues = new Map();
+for (const match of stripCssComments(tokensCss).matchAll(/(--[a-zA-Z0-9-]+)\s*:\s*([^;]+);/g)) {
+  /* First definition wins: later blocks are dark / reduced-motion overrides. */
+  if (!tokenValues.has(match[1])) tokenValues.set(match[1], match[2].trim());
+}
+
+let tokenReferences = 0;
+const referencedTokens = new Set();
+for (const [path, css] of cssByFile) {
+  const localDefinitions = new Set(
+    [...stripCssComments(css).matchAll(/(--[a-zA-Z0-9-]+)\s*:/g)].map((m) => m[1]),
+  );
+  const reported = new Set();
+  for (const match of stripCssComments(css).matchAll(/var\(\s*(--[a-zA-Z0-9-]+)/g)) {
+    tokenReferences += 1;
+    referencedTokens.add(match[1]);
+    if (
+      !tokenValues.has(match[1]) &&
+      !localDefinitions.has(match[1]) &&
+      !reported.has(match[1])
+    ) {
+      reported.add(match[1]);
+      fail(
+        "3. Token coverage",
+        `${rel(path)}: var(${match[1]}) is defined neither in tokens.css nor in this file`,
+      );
+    }
+  }
+}
+summary.push(["tokens defined", tokenValues.size]);
+summary.push(["token references", `${tokenReferences} (${referencedTokens.size} unique)`]);
+
+/* ------------------------------------------------------------------ */
+/* 4. Contrast (WCAG relative luminance)                               */
+/* ------------------------------------------------------------------ */
+
+function resolveToken(name, seen = new Set()) {
+  const value = tokenValues.get(name);
+  if (value === undefined) return undefined;
+  const reference = value.match(/^var\(\s*(--[a-zA-Z0-9-]+)\s*(?:,\s*([^)]+))?\)$/);
+  if (!reference) return value;
+  if (seen.has(name)) return undefined;
+  seen.add(name);
+  return resolveToken(reference[1], seen) ?? reference[2]?.trim();
+}
+
+function parseHex(color) {
+  const match = String(color).trim().match(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/);
+  if (!match) return undefined;
+  let hex = match[1];
+  if (hex.length === 3) hex = [...hex].map((digit) => digit + digit).join("");
+  return [0, 2, 4].map((offset) => parseInt(hex.slice(offset, offset + 2), 16) / 255);
+}
+
+function luminance(color) {
+  const rgb = parseHex(color);
+  if (!rgb) return undefined;
+  const linear = rgb.map((channel) =>
+    channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4,
+  );
+  return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+}
+
+function contrastRatio(foreground, background) {
+  const a = luminance(foreground);
+  const b = luminance(background);
+  if (a === undefined || b === undefined) return undefined;
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
+let contrastPairs = 0;
+function checkContrast(label, foreground, background, minimum = 4.5) {
+  contrastPairs += 1;
+  const ratio = contrastRatio(foreground, background);
+  if (ratio === undefined) {
+    fail("4. Contrast", `${label}: cannot parse ${foreground} on ${background}`);
+  } else if (ratio < minimum) {
+    fail(
+      "4. Contrast",
+      `${label}: ${foreground} on ${background} is ${ratio.toFixed(2)}:1 (< ${minimum}:1)`,
+    );
+  }
+}
+
+const token = (name) => resolveToken(name);
+const white = "#ffffff";
+
+/* Documented semantic pairs. Text and solid fills use the darker step
+ * (success-hover / error-hover / info-hover); success-default is a
+ * border/icon color, so it is held to the 3:1 UI-component floor. */
+checkContrast("text-primary on white", token("--cl-text-primary"), white);
+checkContrast("text-secondary on white", token("--cl-text-secondary"), white);
+for (const step of ["--cl-primary", "--cl-primary-hover", "--cl-primary-active"]) {
+  checkContrast(`on-primary on ${step}`, token("--cl-on-primary"), token(step));
+}
+checkContrast("success-hover text on white", token("--cl-success-hover"), white);
+checkContrast("white on success-hover", white, token("--cl-success-hover"));
+checkContrast("success-default UI on white", token("--cl-success-default"), white, 3);
+checkContrast("error-default text on white", token("--cl-error-default"), white);
+checkContrast("white on error-hover", white, token("--cl-error-hover"));
+checkContrast("warning-default text on white", token("--cl-warning-default"), white);
+checkContrast("white on warning-default", white, token("--cl-warning-default"));
+checkContrast("info-default text on white", token("--cl-info-default"), white);
+checkContrast("white on info-hover", white, token("--cl-info-hover"));
+checkContrast("link-default on white", token("--cl-link-default"), white);
+checkContrast("link-hover on white", token("--cl-link-hover"), white);
+checkContrast("link-visited on white", token("--cl-link-visited"), white);
+checkContrast("focus-ring UI on white", token("--cl-focus-ring"), white, 3);
+
+const colorTypes = TYPES.filter((type) => type.category === "color");
+for (const type of colorTypes) {
+  const label = `Catalog color "${type.name}"`;
+  checkContrast(`${label} textPrimary/background`, type.surface.textPrimary, type.surface.background);
+  checkContrast(`${label} textPrimary/surface`, type.surface.textPrimary, type.surface.surface);
+  checkContrast(`${label} textSecondary/background`, type.surface.textSecondary, type.surface.background);
+  checkContrast(`${label} textSecondary/surface`, type.surface.textSecondary, type.surface.surface);
+  checkContrast(`${label} onPrimary/primary`, type.primary.onPrimary, type.primary.primary);
+  checkContrast(`${label} onPrimary/hover`, type.primary.onPrimary, type.primary.hover);
+  checkContrast(`${label} onPrimary/active`, type.primary.onPrimary, type.primary.active);
+  checkContrast(`${label} accent/background`, type.surface.accent, type.surface.background);
+}
+summary.push(["contrast pairs", contrastPairs]);
+
+/* ------------------------------------------------------------------ */
+/* 5. Catalog composition                                              */
+/* ------------------------------------------------------------------ */
+
+const typesByCategory = CATEGORIES.map((category) =>
+  TYPES.filter((type) => type.category === category.id),
+);
+let combinations = 0;
+
+function checkCombination(selection, index) {
+  combinations += 1;
+  const label = Object.values(selection).join(" x ");
+  let markdown;
+  try {
+    markdown = composeDesignMd(selection, {
+      name: "check",
+      description: "automated check",
+    });
+  } catch (error) {
+    fail("5. Catalog", `${label}: composeDesignMd threw ${error.message}`);
+    return;
+  }
+  const lines = markdown.split("\n");
+  const delimiters = lines.filter((line) => line === "---").length;
+  if (!markdown.startsWith("---\n") || delimiters < 2) {
+    fail("5. Catalog", `${label}: YAML frontmatter delimiters missing`);
+  }
+  for (const required of ["background:", "下限", "禁止事項", "型は出発点", "約束事"]) {
+    if (!markdown.includes(required)) {
+      fail("5. Catalog", `${label}: output is missing "${required}"`);
+    }
+  }
+  void index;
+}
+
+function visitCombinations(categoryIndex, selection) {
+  if (categoryIndex === CATEGORIES.length) {
+    checkCombination(selection, combinations);
+    return;
+  }
+  for (const type of typesByCategory[categoryIndex]) {
+    selection[CATEGORIES[categoryIndex].id] = type.id;
+    visitCombinations(categoryIndex + 1, selection);
+  }
+  delete selection[CATEGORIES[categoryIndex].id];
+}
+visitCombinations(0, {});
+
+let suggestedReferences = 0;
+for (const type of TYPES) {
+  for (const component of type.suggestedComponents ?? []) {
+    suggestedReferences += 1;
+    if (!componentNames.includes(component)) {
+      fail(
+        "5. Catalog",
+        `types.js: "${type.name}" suggests unknown component "${component}"`,
+      );
+    }
+  }
+}
+summary.push(["catalog types", TYPES.length]);
+summary.push(["catalog combinations", combinations]);
+summary.push(["suggested component refs", suggestedReferences]);
+
+/* ------------------------------------------------------------------ */
+/* 6. Motion safety                                                    */
+/* ------------------------------------------------------------------ */
+
+/* Files that animate only through a parent component's CSS would be
+ * listed here with a reason. Currently there are none: every file with
+ * a transition/animation carries its own reduced-motion block. */
+const motionExceptions = new Map();
+
+let motionFiles = 0;
+for (const [path, css] of cssByFile) {
+  const animates = /(?:^|[;{])\s*(?:transition|animation)\s*:/m.test(stripCssComments(css));
+  if (!animates) continue;
+  motionFiles += 1;
+  if (!css.includes("prefers-reduced-motion") && !motionExceptions.has(rel(path))) {
+    fail(
+      "6. Motion safety",
+      `${rel(path)}: has transition/animation but no prefers-reduced-motion block`,
+    );
+  }
+}
+summary.push(["files with motion", motionFiles]);
+
+/* ------------------------------------------------------------------ */
+/* 7. Touch targets (static heuristic)                                 */
+/* ------------------------------------------------------------------ */
+
+/* Known small elements. Each entry is a deliberate exception: the
+ * interactive row around it is 44px, or the element is a compact chip /
+ * decorative part. Anything new below 44px must be fixed or justified
+ * here. */
+const touchAllowlist = [
+  ["Tag/Tag.module.css", ".c-tag", "compact classification chip (36px); known exception"],
+  ["Tag/Tag.module.css", ".c-tag--sm", "compact classification chip (28px); known exception"],
+  ["Tag/Tag.module.css", ".c-tag--md", "compact classification chip (36px); known exception"],
+  ["Tag/Tag.module.css", ".c-tag__remove", "remove button nested in the chip (24px); known exception"],
+  ["InputCheckbox/InputCheckbox.module.css", ".c-input-checkbox__input", "visual box inside a 44px label row"],
+  ["InputRadio/InputRadio.module.css", ".c-input-radio__control-wrap", "visual control inside a 44px label row"],
+  ["InputRadio/InputRadio.module.css", ".c-input-radio__control", "visual control inside a 44px label row"],
+  ["InputRadio/InputRadio.module.css", ".c-input-radio__control:checked::after", "inner dot of the visual control"],
+  ["InputSwitch/InputSwitch.module.css", ".c-input-switch__control", "visual track (32px) inside a 44px label row"],
+  ["InputSwitch/InputSwitch.module.css", ".c-input-switch__control::after", "thumb of the visual track"],
+  ["InputFile/InputFile.module.css", ".c-input-file__input", "visually hidden native input; the label button is 44px"],
+  ["Composer.module.css", ".c-catalog__option-head", "inner row of a 44px option label"],
+];
+
+const buttonLikePattern =
+  /(?:^|[-_])(button|link|trigger|close|remove|tab|option|control|input|switch|checkbox|radio|select|tag|chip|action)(?:$|[-_])/;
+
+let touchCandidates = 0;
+let touchAllowlisted = 0;
+const usedAllowlistEntries = new Set();
+for (const [path, rules] of rulesByFile) {
+  for (const rule of rules) {
+    const selector = rule.selector.replace(/\s+/g, " ").trim();
+    const classes = (selector.match(/\.(-?[_a-zA-Z][_a-zA-Z0-9-]*)/g) ?? []).map((t) =>
+      t.slice(1),
+    );
+    /* Judge by the element part (after __), so decorative children of
+     * input-like blocks (icons, dots, swatches) are not candidates. */
+    const elementParts = classes.map((className) => {
+      const element = className.includes("__")
+        ? className.split("__").at(-1)
+        : className.replace(/^c-/, "");
+      return element.replace(/--.*$/, "");
+    });
+    const buttonLike =
+      elementParts.some(
+        (part) =>
+          buttonLikePattern.test(part) &&
+          !/(?:^|[-_])(icon|dot|mark|swatch|spinner|sr-only)(?:$|[-_])/.test(part),
+      ) ||
+      /(?:^|[\s>+~,])(?:button|a|input|select|textarea)(?:[\s.:#[]|$)/.test(selector);
+    if (!buttonLike) continue;
+    for (const match of rule.body.matchAll(
+      /(?<![-\w])(min-height|height)\s*:\s*([0-9]+(?:\.[0-9]+)?)px/g,
+    )) {
+      const value = Number(match[2]);
+      if (value >= 44) continue;
+      touchCandidates += 1;
+      const allowedIndex = touchAllowlist.findIndex(
+        ([fileSuffix, allowedSelector]) =>
+          rel(path).endsWith(fileSuffix) && selector === allowedSelector,
+      );
+      if (allowedIndex !== -1) {
+        touchAllowlisted += 1;
+        usedAllowlistEntries.add(allowedIndex);
+      } else {
+        fail(
+          "7. Touch targets",
+          `${rel(path)}: ${selector} has ${match[1]} ${value}px (< 44px)`,
+        );
+      }
+    }
+  }
+}
+touchAllowlist.forEach(([fileSuffix, selector], index) => {
+  if (!usedAllowlistEntries.has(index)) {
+    fail("7. Touch targets", `allowlist entry is unused: ${fileSuffix} ${selector}`);
+  }
+});
+summary.push(["touch candidates <44px", `${touchCandidates} (${touchAllowlisted} allowlisted)`]);
+
+/* ------------------------------------------------------------------ */
+/* 8. Local conventions: no var keyword, quoted data URIs              */
+/* ------------------------------------------------------------------ */
+
+const scriptFiles = walk(srcDir, (path) => /\.(js|jsx)$/.test(path));
+for (const path of scriptFiles) {
+  const lines = read(path).split("\n");
+  lines.forEach((line, index) => {
+    /* Declaration position only, so var(--token) and prose stay legal. */
+    if (/(?:^|[;{}])\s*var\s+[A-Za-z_$]/.test(line)) {
+      fail("8. Conventions", `${rel(path)}:${index + 1}: var declaration (use const/let)`);
+    }
+  });
+}
+summary.push(["JS/JSX files scanned", scriptFiles.length]);
+
+const urlFiles = walk(srcDir, (path) => /\.(css|js|jsx)$/.test(path));
+let dataUris = 0;
+for (const path of urlFiles) {
+  const text = read(path);
+  for (const match of text.matchAll(/url\(\s*(["']?)data:/g)) {
+    dataUris += 1;
+    if (!match[1]) {
+      fail("8. Conventions", `${rel(path)}: unquoted data URI in url()`);
+    }
+  }
+}
+summary.push(["data URIs", dataUris]);
+
+/* ------------------------------------------------------------------ */
+/* Report                                                              */
+/* ------------------------------------------------------------------ */
+
+const failureCount = [...failures.values()].reduce((sum, list) => sum + list.length, 0);
+
+if (failureCount > 0) {
+  console.error(`check: ${failureCount} failure(s)\n`);
+  for (const [group, messages] of failures) {
+    console.error(`## ${group} (${messages.length})`);
+    for (const message of messages) console.error(`  - ${message}`);
+    console.error("");
+  }
+  process.exit(1);
+}
+
+console.log("check: all checks passed");
+for (const [label, value] of summary) {
+  console.log(`  ${label}: ${value}`);
+}

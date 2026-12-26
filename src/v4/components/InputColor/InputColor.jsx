@@ -3,7 +3,7 @@ import styles from "./InputColor.module.css";
 
 export const InputColor = ({
   label = "テーマカラー",
-  defaultValue = "#227fb4",
+  defaultValue = "#1c6692",
   showValue = true,
   required = false,
   disabled = false,
