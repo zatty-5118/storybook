@@ -19,50 +19,50 @@
 }
 
 .backdrop {
-  font-family: var(--ty-font-sans, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif);
-  background: var(--cl-white-50, #ffffff);
+  align-items: center;
+  background: rgb(0 0 0 / 0.56);
   box-sizing: border-box;
   display: flex;
+  font-family: var(
+    --ty-font-sans,
+    "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans",
+    "Noto Sans JP",
+    "Yu Gothic",
+    Meiryo,
+    sans-serif
+  );
   inset: 0;
+  justify-content: center;
+  padding: var(--sp-16, 16px);
   position: fixed;
   z-index: var(--z-modal, 400);
 }
 
 .dialog {
   background: var(--cl-white-50, #ffffff);
+  border-radius: var(--rd-modal, 16px);
+  box-shadow: var(--sh-modal, 0 24px 64px rgb(0 0 0 / 0.32));
   box-sizing: border-box;
   color: var(--cl-text-primary, #333333);
   display: flex;
   flex-direction: column;
-  height: 100dvh;
+  max-height: calc(100dvh - var(--sp-32, 32px));
   overflow: hidden;
-  padding:
-    calc(var(--sp-24, 24px) + env(safe-area-inset-top, 0px))
-    calc(var(--sp-24, 24px) + env(safe-area-inset-right, 0px))
-    calc(var(--sp-24, 24px) + env(safe-area-inset-bottom, 0px))
-    calc(var(--sp-24, 24px) + env(safe-area-inset-left, 0px));
+  padding: var(--sp-24, 24px);
   width: 100%;
 }
 
 .dialogSm {
-  --modal-content-width: 400px;
+  max-width: 320px;
 }
 
 .dialogMd {
-  --modal-content-width: 560px;
+  max-width: 400px;
 }
 
 .dialogLg {
-  --modal-content-width: 720px;
-}
-
-.header,
-.body,
-.actions {
-  box-sizing: border-box;
-  margin-inline: auto;
-  max-width: var(--modal-content-width, 560px);
-  width: 100%;
+  max-width: 520px;
 }
 
 .header {
