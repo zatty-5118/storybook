@@ -18,7 +18,7 @@
 
 .c-navigation.c-navigation--vertical {
   max-width: 100%;
-  width: min(240px, 100%);
+  width: 100%;
 }
 
 .c-navigation.c-navigation--bottom {
@@ -27,7 +27,7 @@
   border-radius: var(--rd-card, 12px);
   padding: var(--sp-4, 4px) var(--sp-8, 8px);
   max-width: 100%;
-  width: min(360px, 100%);
+  width: 100%;
 }
 
 .c-navigation__list {

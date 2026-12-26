@@ -2,8 +2,8 @@
   display: grid;
   font-family: var(--ty-font-sans, "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif);
   gap: var(--sp-8, 8px);
-  max-width: 640px;
-  width: min(640px, 90vw);
+  min-width: 0;
+  width: 100%;
 }
 
 .c-input-textarea__label {

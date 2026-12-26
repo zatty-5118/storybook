@@ -13,7 +13,8 @@
     Meiryo,
     sans-serif
   );
-  width: min(960px, 92vw);
+  min-width: 0;
+  width: 100%;
 }
 
 .c-footer.c-footer--dark {
@@ -23,7 +24,7 @@
 }
 
 .c-footer.c-footer--mobile {
-  width: 360px;
+  width: 100%;
 }
 
 .c-footer__inner {

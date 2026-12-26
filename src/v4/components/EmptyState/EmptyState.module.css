@@ -11,7 +11,8 @@
   justify-items: center;
   padding: var(--sp-32, 32px) var(--sp-24, 24px);
   text-align: center;
-  width: min(560px, 90vw);
+  min-width: 0;
+  width: 100%;
 }
 
 .c-empty-state--card {

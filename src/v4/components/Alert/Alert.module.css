@@ -9,7 +9,8 @@
   font-family: var(--ty-font-sans, "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif);
   gap: var(--sp-12, 12px);
   padding: var(--sp-16, 16px);
-  width: min(640px, 90vw);
+  min-width: 0;
+  width: 100%;
 }
 
 .c-alert--info {

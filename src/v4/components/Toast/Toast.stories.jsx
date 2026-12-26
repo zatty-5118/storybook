@@ -70,7 +70,7 @@ const sectionStyle = {
  * so the height that shows the panel area lives here. */
 const demoStyle = {
   minHeight: "220px",
-  width: "min(640px, 90vw)",
+  width: "100%",
 };
 
 const DemoToast = (props) => (

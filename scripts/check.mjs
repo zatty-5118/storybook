@@ -854,6 +854,31 @@ for (const [relPath, keywords] of qualityGuards) {
 }
 summary.push(["operation-screen guards", qualityGuardCount]);
 
+
+/* ------------------------------------------------------------------ */
+/* 12. Components follow parent width (no display fixed widths)       */
+/* ------------------------------------------------------------------ */
+
+/* Component roots must follow their parent: viewport-relative widths
+ * ignore container padding and clip on mobile, and fixed display
+ * widths belong in stories wrappers. Only overlay panels
+ * (Modal/Drawer/Toast) may cap against the viewport. */
+let widthGuards = 0;
+for (const name of componentNames) {
+  const css = read(join(componentsDir, name, `${name}.module.css`));
+  widthGuards += 1;
+  if (!["Modal", "Drawer", "Toast"].includes(name) && /\d(?:\.\d+)?vw/.test(css)) {
+    fail("12. Parent-following widths", `${name}: vw-based width in component CSS (use width: 100%)`);
+  }
+  for (const match of css.matchAll(/(?:^|[;{]\s*)width:\s*(\d+)px/g)) {
+    widthGuards += 1;
+    if (Number(match[1]) > 360) {
+      fail("12. Parent-following widths", `${name}: fixed width ${match[1]}px > 360px`);
+    }
+  }
+}
+summary.push(["parent-following width guards", widthGuards]);
+
 /* ------------------------------------------------------------------ */
 /* Report                                                              */
 /* ------------------------------------------------------------------ */

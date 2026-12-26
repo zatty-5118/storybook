@@ -16,7 +16,6 @@
     Meiryo,
     sans-serif
   );
-  max-width: 360px;
   overflow: hidden;
   position: relative;
   text-decoration: none;
@@ -27,12 +26,12 @@
       var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
     transform var(--mo-response, 150ms)
       var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1));
+  min-width: 0;
   width: 100%;
 }
 
 .c-card.c-card--horizontal {
   flex-direction: row;
-  max-width: 560px;
 }
 
 .c-card.c-card--elevated {

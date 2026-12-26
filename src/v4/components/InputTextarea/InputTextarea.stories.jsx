@@ -64,7 +64,7 @@ const sectionStyle = {
   fontFamily: sansFamily,
   gap: "24px",
   maxWidth: "640px",
-  width: "min(640px, 90vw)",
+  width: "100%",
 };
 
 const meta = {

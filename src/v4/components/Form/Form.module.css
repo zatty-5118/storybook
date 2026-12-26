@@ -6,7 +6,8 @@
   font-family: var(--ty-font-sans, "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif);
   font-size: 16px;
   gap: var(--sp-24, 24px);
-  width: min(640px, 90vw);
+  min-width: 0;
+  width: 100%;
 }
 
 .c-form--card {

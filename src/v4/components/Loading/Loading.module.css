@@ -8,7 +8,8 @@
   gap: var(--sp-12, 12px);
   justify-items: start;
   text-align: left;
-  width: min(480px, 90vw);
+  min-width: 0;
+  width: 100%;
 }
 
 .c-loading--center {
