@@ -178,10 +178,13 @@ function typeSection(type) {
     }
   }
   if (type.category === "layout" && type.skeleton) {
-    lines.push("", "ページの骨格は次の順序を基本にする。");
+    lines.push("", "ページの骨格は次の順序を基本にする。ただし骨格は出発点であり、完成形の固定ではない。");
     type.skeleton.forEach((item, index) => {
       lines.push(`${index + 1}. ${item}`);
     });
+    if (type.breakOne) {
+      lines.push("", type.breakOne + "。");
+    }
   }
   if (type.category === "color" && type.surface) {
     const sf = type.surface;
@@ -221,6 +224,81 @@ function typeSection(type) {
         "tokens.css の `--mo-response` / `--mo-toggle` / `--mo-modal` / `--mo-transition` へこの値を入れる。",
     );
   }
+  return lines.join("\n");
+}
+
+
+/* 個性の層。下限と約束事だけでは無個性な定型になるため、
+ * 見せ場・構図・モチーフを必須として明記する。 */
+const TYPE_AMPLITUDE = {
+  "quiet-japanese": "最大の見出しは本文の4倍以上",
+  "warm-handcraft": "主役の数字・品名は本文の3〜4倍、見出しは3倍以上",
+  "sharp-urban": "最大の英字・見出しは本文の6倍以上（画面の端で裁ち落とす大きさ）",
+  "bright-pop": "最大の見出しは本文の4〜6倍、短い言葉を言い切る",
+  "stately-classic": "最大の見出しは本文の4倍以上、字間を開けて静かに",
+  "nature-breeze": "最大の見出しは本文の4倍以上、写真と重なる・はみ出す大きさ",
+};
+
+function personalitySection(picked) {
+  const direction = picked.direction;
+  const layout = picked.layout;
+  const lines = [
+    "## 個性と見せ場",
+    "",
+    "下限と約束事を守るだけでは、どの題材でも同じ無個性な定型になる。" +
+      "個性は部品ではなく、構図・文字の大きさの振り幅・写真の扱い・余白の偏り・モチーフで作る。" +
+      "次は任意の演出ではなく、必須の設計として扱う。",
+    "",
+  ];
+  if (direction && direction.signature) {
+    lines.push(
+      `方向性「${direction.name}」の見せ場は次の3つ。題材に合わせて拡大・縮小し、最低1つは必ず実装する。どれを、どこに、どの大きさで入れたかを制作側で言える状態にすること。`,
+      "",
+    );
+    direction.signature.forEach((move, index) => {
+      lines.push(`${index + 1}. ${move}`);
+    });
+    lines.push("");
+    if (direction.composition) {
+      lines.push(`- 構図：${direction.composition}`);
+    }
+    if (direction.motif) {
+      lines.push(`- モチーフ：${direction.motif}`);
+    }
+  } else {
+    lines.push(
+      "- 見せ場を最低1つ決める。画面幅を破る写真、本文の4倍以上の見出し、特大の数字、色面の帯など、題材から引いた大きな一手を置く",
+      "- モチーフを題材から一つ引く。素材・場所・歴史・作り手の言葉から形や一語を取り、区切りや見出しに繰り返す",
+    );
+  }
+  const amplitude =
+    (direction && TYPE_AMPLITUDE[direction.id]) ||
+    "最大の表示文字は本文の4倍以上";
+  lines.push(
+    `- 文字の振り幅：${amplitude}にする。見出しと本文の落差を意図的に作り、全部を同じくらいの大きさに揃えない。太さの差だけに頼らず、大きさで主役を立てる`,
+    "- 余白の偏り：少なくとも一つのセクションで、余白を意図的に非対称・過大にする（左右比2:1以上、またはセクション間96px以上）。全セクションを同じ最大幅・同じ間隔で中央に揃えない",
+    "- モチーフの反復：題材から引いた一つのモチーフ（線・形・数字・一語）を、見出し脇・区切り・フッターなど3箇所以上に繰り返して、そのサイトの顔にする",
+  );
+  if (layout && layout.breakOne) {
+    lines.push(`- 骨格の崩し：${layout.breakOne}`);
+  } else {
+    lines.push(
+      "- 骨格の崩し：ページの骨格は出発点。順序・幅・寄せのうち一つだけ意図的に崩し、下限（コントラスト・44px・フォーカス・ラベル）は崩さない",
+    );
+  }
+  lines.push(
+    "",
+    "テンプレート感を生む定型は、次の形では使わない。",
+    "",
+    "- 全てを均等な大きさのカードグリッドに並べる",
+    "- 中央寄せのヒーローにボタン2つ、を既定の形にする（題材に理由がある場合だけ）",
+    "- 全セクションを同じ最大幅で中央に揃え、等間隔で積む",
+    "- アイコン＋見出し＋説明文の3列を、埋め草として並べる",
+    "- 題材と関係のないグラデーションのblobや波形を背景に敷く",
+    "",
+    "禁止事項は、効果を消すためではなく、別の見せ場へ置き換えるためのもの。" +
+      "禁止によって表現を一つ外したら、その分を見せ場・構図・モチーフのどれかで補い、平坦な無難さで埋めない。",
+  );
   return lines.join("\n");
 }
 
@@ -280,7 +358,7 @@ function layoutSkeletonSection() {
   return [
     "## レイアウトの骨格",
     "",
-    "- 最大幅は、コンテンツ1200px、読み物720pxを基本にする",
+    "- 最大幅は、コンテンツ1200px、読み物720pxを基本にする。ただし写真・色面・大きな見出しは、この幅を破ってよい。破る場所が個性になる",
     "- ブレークポイントは768px / 992px / 1200px / 1400px。768px未満はスマートフォン、992px以上でタブレット横・小さいノートPC、1200px以上でデスクトップとして組む",
     "- 画面の縁の余白は、スマートフォンで16px、768px以上で24px以上を確保する",
     "- セクション間は spacing の section トークン（clamp(48px, 6vw, 64px)）を基本にする",
@@ -422,6 +500,7 @@ export function composeDesignMd(selection, options) {
       sections.push(typeSection(type));
     }
   }
+  sections.push(personalitySection(picked));
   sections.push(prioritySection());
   sections.push(floorSection());
   sections.push(conventionsSection());

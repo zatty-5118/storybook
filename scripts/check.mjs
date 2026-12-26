@@ -312,7 +312,7 @@ function checkCombination(selection, index) {
   if (!markdown.startsWith("---\n") || delimiters < 2) {
     fail("5. Catalog", `${label}: YAML frontmatter delimiters missing`);
   }
-  for (const required of ["background:", "下限", "禁止事項", "型は出発点", "約束事"]) {
+  for (const required of ["background:", "下限", "禁止事項", "型は出発点", "約束事", "## 個性と見せ場", "テンプレート感を生む定型"]) {
     if (!markdown.includes(required)) {
       fail("5. Catalog", `${label}: output is missing "${required}"`);
     }
@@ -332,6 +332,39 @@ function visitCombinations(categoryIndex, selection) {
   delete selection[CATEGORIES[categoryIndex].id];
 }
 visitCombinations(0, {});
+
+/* Personality layer: every Direction type carries concrete signature
+ * moves, composition guidance and a motif prompt; every Layout type
+ * states how to break its skeleton exactly once. Generated DESIGN.md
+ * must contain the personality section (checked per combination above)
+ * and the chosen direction's first signature move. */
+let personalityFields = 0;
+for (const type of TYPES.filter((candidate) => candidate.category === "direction")) {
+  if (!Array.isArray(type.signature) || type.signature.length < 3) {
+    fail("5. Catalog", `types.js: direction "${type.name}" needs 3 signature moves`);
+  } else {
+    personalityFields += type.signature.length;
+  }
+  for (const field of ["composition", "motif"]) {
+    if (!type[field]) {
+      fail("5. Catalog", `types.js: direction "${type.name}" is missing ${field}`);
+    } else {
+      personalityFields += 1;
+    }
+  }
+  const sample = composeDesignMd({ direction: type.id }, { name: "check" });
+  if (type.signature && !sample.includes(type.signature[0])) {
+    fail("5. Catalog", `composeDesignMd: direction "${type.name}" signature move missing from output`);
+  }
+}
+for (const type of TYPES.filter((candidate) => candidate.category === "layout")) {
+  if (!type.breakOne) {
+    fail("5. Catalog", `types.js: layout "${type.name}" is missing breakOne`);
+  } else {
+    personalityFields += 1;
+  }
+}
+summary.push(["personality fields", personalityFields]);
 
 let suggestedReferences = 0;
 for (const type of TYPES) {

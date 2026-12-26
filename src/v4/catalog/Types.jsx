@@ -140,6 +140,40 @@ const TypeCard = ({ type }) => {
         </div>
       ) : null}
 
+      {type.signature?.length > 0 ? (
+        <div className={styles["c-catalog-types__donts"]}>
+          <p className={styles["c-catalog-types__term"]}>
+            見せ場（最低1つは必須）
+          </p>
+          <ul className={styles["c-catalog-types__dont-list"]}>
+            {type.signature.map((move) => (
+              <li key={move} className={styles["c-catalog-types__dont"]}>
+                {move}
+              </li>
+            ))}
+          </ul>
+          {type.composition ? (
+            <p className={styles["c-catalog-types__suitable"]}>
+              <span className={styles["c-catalog-types__term"]}>構図</span>
+              {type.composition}
+            </p>
+          ) : null}
+          {type.motif ? (
+            <p className={styles["c-catalog-types__suitable"]}>
+              <span className={styles["c-catalog-types__term"]}>モチーフ</span>
+              {type.motif}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+
+      {type.breakOne ? (
+        <p className={styles["c-catalog-types__suitable"]}>
+          <span className={styles["c-catalog-types__term"]}>骨格の崩し</span>
+          {type.breakOne}
+        </p>
+      ) : null}
+
       {type.donts?.length > 0 ? (
         <div className={styles["c-catalog-types__donts"]}>
           <p className={styles["c-catalog-types__term"]}>避けること</p>
