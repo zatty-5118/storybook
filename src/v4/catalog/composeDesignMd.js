@@ -1,12 +1,16 @@
 /*
- * zatty Design System v4 — Catalog の選択から DESIGN.md を組み立てる。
+ * zatty Design System v4 — コンセプトを主、型を補助として DESIGN.md を組み立てる。
  *
- * selection = { direction, layout, color, typography, motion }（型id）。
- * どのカテゴリも省略できる。省略したカテゴリの節は出さず、
- * YAMLの値は tokens.css の既定値で埋める。
+ * 制作の順序は本物のデザインと同じにする。
+ * コンセプト → 参考・反参考 → 素材 → ヒーローの見せ場 →
+ * トークンの導出 → 部品の適用 → 下限の検査 → 自己批評と反復。
+ * Storybookの役割は、下限の保証・部品の材料・トークンの差し替え口の3つ。
+ * 構図・演出・素材はシステムの外（コンセプト側）で決める。
  *
- * 型は「方向性と禁止事項」であって固定テンプレートではない。
- * 出力の末尾「型は出発点」で、その扱いを必ず明記する。
+ * selection = { direction, layout, color, typography, motion }（型id、任意）。
+ * options = { name, description, concept, audience, feeling,
+ *             reference, antiReference, material }。
+ * 型は任意の補助語彙であり、処方ではない。逸脱は記録すれば許される。
  */
 
 import { CATEGORIES, getType } from "./types.js";
@@ -162,7 +166,7 @@ function frontmatter(name, description, primary, surface, fonts, motion) {
 
 function typeSection(type) {
   const lines = [
-    `## ${SECTION_TITLES[type.category]}`,
+    `### ${SECTION_TITLES[type.category]}`,
     "",
     `**${type.name}。** ${type.direction}`,
     "",
@@ -231,6 +235,93 @@ function typeSection(type) {
   return lines.join("\n");
 }
 
+
+/* コンセプト。型より上に置き、制作の出発点にする。 */
+function conceptSection(opts) {
+  const fields = [
+    ["コンセプト", opts.concept],
+    ["誰に届けるか", opts.audience],
+    ["感じてほしいこと", opts.feeling],
+    ["参考", opts.reference],
+    ["反参考（これは違う）", opts.antiReference],
+    ["素材", opts.material],
+  ];
+  const lines = [
+    "## コンセプト",
+    "",
+    "この節が制作の出発点であり、型の指示より優先する。" +
+      "下限（コントラスト・タッチ領域・フォーカス・reduced-motion）だけはコンセプトより優先する。" +
+      "構図・演出・素材はコンセプトから決め、システムは下限の保証・部品の材料・トークンの差し替え口として使う。",
+    "",
+  ];
+  const filled = fields.filter(([, value]) => value && String(value).trim());
+  if (filled.length > 0) {
+    for (const [label, value] of filled) {
+      lines.push(`- ${label}：${String(value).trim()}`);
+    }
+    const missing = fields.filter(([, value]) => !(value && String(value).trim()));
+    if (missing.length > 0) {
+      lines.push(
+        "",
+        `未記入の項目（${missing.map(([label]) => label).join("、")}）は、題材から推測して制作前に一文で明示する。`,
+      );
+    }
+  } else {
+    lines.push(
+      "コンセプトが未記入のため、制作を始める前に次を題材から決めて一文ずつ明示すること。",
+      "",
+      "- コンセプト：誰の、何のためのサイトで、何を見せるか",
+      "- 誰に届けるか：主な訪問者と、その人が判断・行動すること",
+      "- 感じてほしいこと：見た直後に残る感情を一語で",
+      "- 参考：近い空気のサイト・作品と、借りるのは原理か見た目か",
+      "- 反参考：これは違う、という形を具体的に",
+      "- 素材：写真・文章・実績など、実際に使える素材の棚卸し",
+      "",
+      "型のメニューから選ぶことから始めない。コンセプトを決めてから、必要な場合だけ型を補助として参照する。",
+    );
+  }
+  lines.push(
+    "",
+    "参考はコピーではなく原理を借りる。反参考に挙がった形は、型や見せ場の候補に含まれていても使わない。",
+  );
+  return lines.join("\n");
+}
+
+/* 制作の順序。ヒーローの見せ場を先に作り、方向が合わなければ捨てる。 */
+function orderSection() {
+  return [
+    "## 制作の順序",
+    "",
+    "次の順序で作る。順序を入れ替えて、部品や型から組み立て始めない。",
+    "",
+    "1. コンセプトを決める。参考と反参考、素材の棚卸しまで含める",
+    "2. 素材を揃える。写真・文章・実績。素材が借り物だと顔も借り物になるため、使える素材の範囲で見せ場を設計する",
+    "3. ヒーローの見せ場だけを先に作る。部品もトークンも気にせず1画面だけ作り、方向が合っているか確かめる。合わなければ全体を作る前に捨てて作り直す（ヒーローの関門）",
+    "4. 決まった見た目からトークンを導く。色・文字の振り幅・角丸・余白のリズム・動きの速さをコンセプト側から決め、tokens.css の差し替え口（primary 9色など）へ流し込む。システムの既定値に合わせにいかない",
+    "5. 部品を適用する。ボタン・入力欄・モーダルなどは既存コンポーネントを使い、見た目はトークンで寄せる。合わない部品は無理に使わず、プロジェクト層（FLOCSSの `p-`）として作り、逸脱として記録する",
+    "6. 下限を検査する。コントラスト4.5:1、タッチ領域44px、フォーカス輪郭、ラベル、prefers-reduced-motion、ネイティブ部品の正規化。ここだけはコンセプトより優先する",
+    "7. 自己批評と反復を行う（後述の制作手順）。見せ場の段階と全体の段階で回す",
+    "",
+    "Storybookの役割は、下限の保証、部品の材料、トークンの差し替え口の3つに絞る。" +
+      "構図・演出・素材はStorybookの外で決める。部品を並べただけのページにしない。",
+  ].join("\n");
+}
+
+/* 逸脱の記録。型からの逸脱は、記録すれば設計判断として扱う。 */
+function deviationSection() {
+  return [
+    "## 逸脱の記録",
+    "",
+    "型・骨格・部品の既定から外れた判断は、ここに記録する。記録された逸脱は違反ではなく設計判断として扱う。" +
+      "下限からの逸脱は記録しても許されない。",
+    "",
+    "| 何を外したか | なぜか（コンセプトとの関係） | 下限は保てているか |",
+    "| --- | --- | --- |",
+    "| （例）作品一覧を均等グリッドではなく段差配置にした | 旅行アルバムの重なりをモチーフにするため | コントラスト・44px・フォーカス確認済み |",
+    "",
+    "制作の報告では、この表の行を実際に外した分だけ埋めて示す。外していない場合は「逸脱なし」と明記する。",
+  ].join("\n");
+}
 
 /* 個性の層。下限と約束事だけでは無個性な定型になるため、
  * 見せ場・構図・モチーフを必須として明記する。 */
@@ -377,7 +468,8 @@ function prioritySection() {
   return [
     "## 衝突したときの優先順位",
     "",
-    "- 下限が最優先。型の傾向と衝突したら、下限を優先する",
+    "- 下限が最優先。コンセプトや型の傾向と衝突したら、下限を優先する",
+    "- 次にコンセプトが優先する。型・骨格・見せ場候補・部品の既定と衝突したら、コンセプトを優先し、逸脱として記録する",
     "- 見出し書体はTypography型がDirection型より優先する",
     "- 色はColor型がDirection型の警告より優先する。Direction型の警告は、定型に落ちないための注意として読む",
     "- 動きの数値はMotion型のms値が優先する。Direction型の動きの見せ場は演出の方向として読み、Motion型の振り付け指針と衝突したらMotion型を優先する",
@@ -441,8 +533,8 @@ function handoffSection() {
     "## 渡し方",
     "",
     "このDESIGN.mdは、tokens.css、common.css（ネイティブ部品の正規化）とコンポーネントのコード（src/v4/components）と一緒に渡す。" +
-      "DESIGN.mdは方向性とトークンを固定し、common.cssはデバイス・OS・ブラウザごとの差分を消し、コンポーネントは正確な寸法と振る舞いを固定する。" +
-      "DESIGN.mdだけでも方向性は再現できるが、部品の実寸は推測になる。",
+      "DESIGN.mdはコンセプトと下限と約束事を固定し、common.cssはデバイス・OS・ブラウザごとの差分を消し、コンポーネントは正確な寸法と振る舞いを提供する。" +
+      "素材（写真・文章・実績）も一緒に渡す。素材が無い場合は、その限界を制作側が報告する。",
   ].join("\n");
 }
 
@@ -522,11 +614,11 @@ function dontsSection(picked) {
 
 function startingPointSection() {
   return [
-    "## 型は出発点",
+    "## 型は補助の語彙（型は出発点）",
     "",
-    "ここに書いた型は出発点であり、固定のテンプレートではない。" +
-      "型は方向性と禁止事項を示すもので、組み合わせを変えても、型からはみ出す判断をしてもよい。" +
-      "型の組み合わせを超えた表現を禁じない。",
+    "型は任意の補助語彙であり、処方ではない。コンセプトを言葉にする手がかりとして参照し、" +
+      "合わなければ使わない。組み合わせを変えても、型からはみ出す判断をしてもよい。" +
+      "型の組み合わせを超えた表現を禁じない。外れた判断は逸脱の記録に残す。",
     "",
     "判断に迷ったら、題材から引く。題材の素材・場所・歴史・作り手の言葉の中に、そのサイトだけの色と形の理由がある。" +
       "型の傾向と題材が衝突したら題材を優先し、ただし禁止事項と下限は守る。" +
@@ -564,10 +656,21 @@ export function composeDesignMd(selection, options) {
   const sections = [
     frontmatter(name, description, primary, surface, fonts, motion),
     `# ${name}`,
+    conceptSection(opts),
+    orderSection(),
   ];
-  for (const category of CATEGORIES) {
-    const type = picked[category.id];
-    if (type) {
+  const pickedList = CATEGORIES.map((category) => picked[category.id]).filter(Boolean);
+  if (pickedList.length > 0) {
+    sections.push(
+      [
+        "## 型（補助・任意）",
+        "",
+        "次の型は、コンセプトを言葉にするための補助語彙として選ばれたもの。" +
+          "処方ではないため、コンセプトと衝突する部分は使わず、逸脱として記録する。" +
+          "型に無い組み合わせも、型を使わない判断も禁じない。",
+      ].join("\n"),
+    );
+    for (const type of pickedList) {
       sections.push(typeSection(type));
     }
   }
@@ -582,6 +685,7 @@ export function composeDesignMd(selection, options) {
   sections.push(dontsSection(picked));
   sections.push(startingPointSection());
   sections.push(procedureSection());
+  sections.push(deviationSection());
   sections.push(handoffSection());
 
   return `${sections.join("\n\n")}\n`;

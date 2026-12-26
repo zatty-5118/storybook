@@ -46,11 +46,23 @@ const copyWithFallback = async (text) => {
 export const Composer = ({
   defaultName = "サンプルサイト",
   defaultDescription = "読みやすく、落ち着いた印象のサイトです。",
+  defaultConcept = "",
+  defaultAudience = "",
+  defaultFeeling = "",
+  defaultReference = "",
+  defaultAntiReference = "",
+  defaultMaterial = "",
   defaultSelection,
 }) => {
   const generatedId = useId().replaceAll(":", "");
   const [name, setName] = useState(defaultName);
   const [description, setDescription] = useState(defaultDescription);
+  const [concept, setConcept] = useState(defaultConcept);
+  const [audience, setAudience] = useState(defaultAudience);
+  const [feeling, setFeeling] = useState(defaultFeeling);
+  const [reference, setReference] = useState(defaultReference);
+  const [antiReference, setAntiReference] = useState(defaultAntiReference);
+  const [material, setMaterial] = useState(defaultMaterial);
   const [selection, setSelection] = useState(() =>
     initialSelection(defaultSelection),
   );
@@ -63,6 +75,24 @@ export const Composer = ({
   useEffect(() => {
     setDescription(defaultDescription);
   }, [defaultDescription]);
+  useEffect(() => {
+    setConcept(defaultConcept);
+  }, [defaultConcept]);
+  useEffect(() => {
+    setAudience(defaultAudience);
+  }, [defaultAudience]);
+  useEffect(() => {
+    setFeeling(defaultFeeling);
+  }, [defaultFeeling]);
+  useEffect(() => {
+    setReference(defaultReference);
+  }, [defaultReference]);
+  useEffect(() => {
+    setAntiReference(defaultAntiReference);
+  }, [defaultAntiReference]);
+  useEffect(() => {
+    setMaterial(defaultMaterial);
+  }, [defaultMaterial]);
   const defaultSelectionKey = JSON.stringify(defaultSelection ?? null);
   useEffect(() => {
     setSelection(initialSelection(JSON.parse(defaultSelectionKey)));
@@ -82,11 +112,30 @@ export const Composer = ({
       Object.entries(selection).filter(([, typeId]) => typeId !== NONE_VALUE),
     );
     try {
-      return composeDesignMd(chosen, { name, description });
+      return composeDesignMd(chosen, {
+        name,
+        description,
+        concept,
+        audience,
+        feeling,
+        reference,
+        antiReference,
+        material,
+      });
     } catch {
       return "DESIGN.mdを生成できませんでした。選択を確認してください。";
     }
-  }, [selection, name, description]);
+  }, [
+    selection,
+    name,
+    description,
+    concept,
+    audience,
+    feeling,
+    reference,
+    antiReference,
+    material,
+  ]);
 
   const selectedCount = Object.values(selection).filter(
     (typeId) => typeId !== NONE_VALUE,
@@ -180,13 +229,84 @@ export const Composer = ({
       <div className={styles["c-catalog__intro"]}>
         <h2 className={styles["c-catalog__title"]}>DESIGN.mdを作る</h2>
         <p className={styles["c-catalog__lead"]}>
-          分類ごとに型を1つずつ選ぶと、選んだ内容からDESIGN.mdを組み立てます。
-          指定しない分類は「なし」を選んでください。
+          まずコンセプトを決めます。型の選択は任意の補助で、コンセプトが主です。
+          コンセプトが未記入の場合は、制作側が題材から決めて明示する指示が入ります。
         </p>
       </div>
 
       <div className={styles["c-catalog__layout"]}>
         <div className={styles["c-catalog__controls"]}>
+          <section
+            className={styles["c-catalog__section"]}
+            aria-labelledby={`c-catalog-${generatedId}-concept`}
+          >
+            <h3
+              id={`c-catalog-${generatedId}-concept`}
+              className={styles["c-catalog__section-title"]}
+            >
+              コンセプト
+            </h3>
+            <div className={styles["c-catalog__fields"]}>
+              <InputText
+                label="コンセプト（一文）"
+                placeholder="例）旅の途中で拾った光を、奥行きのある海に沈めて見せる"
+                value={concept}
+                onChange={(event) => {
+                  setConcept(event.target.value);
+                  setCopyStatus("");
+                }}
+              />
+              <InputText
+                label="誰に届けるか"
+                placeholder="例）採用・依頼を検討する人"
+                value={audience}
+                onChange={(event) => {
+                  setAudience(event.target.value);
+                  setCopyStatus("");
+                }}
+              />
+              <InputText
+                label="感じてほしいこと"
+                placeholder="例）静かな高揚と、技術への信頼"
+                value={feeling}
+                onChange={(event) => {
+                  setFeeling(event.target.value);
+                  setCopyStatus("");
+                }}
+              />
+              <InputTextarea
+                label="参考"
+                placeholder="近い空気のサイト・作品と、借りる原理を書きます"
+                rows={2}
+                value={reference}
+                onChange={(event) => {
+                  setReference(event.target.value);
+                  setCopyStatus("");
+                }}
+              />
+              <InputTextarea
+                label="反参考（これは違う）"
+                placeholder="避けたい形を具体的に書きます"
+                rows={2}
+                value={antiReference}
+                onChange={(event) => {
+                  setAntiReference(event.target.value);
+                  setCopyStatus("");
+                }}
+              />
+              <InputTextarea
+                label="素材"
+                placeholder="使える写真・文章・実績を書きます"
+                rows={2}
+                value={material}
+                onChange={(event) => {
+                  setMaterial(event.target.value);
+                  setCopyStatus("");
+                }}
+              />
+            </div>
+          </section>
+
           <section
             className={styles["c-catalog__section"]}
             aria-labelledby={`c-catalog-${generatedId}-site`}
@@ -219,6 +339,16 @@ export const Composer = ({
               />
             </div>
           </section>
+
+          <div className={styles["c-catalog__intro"]}>
+            <h3 className={styles["c-catalog__section-title"]}>
+              型（補助・任意）
+            </h3>
+            <p className={styles["c-catalog__lead"]}>
+              型はコンセプトを言葉にするための補助語彙です。処方ではないため、
+              合わない分類は「なし」を選んでください。
+            </p>
+          </div>
 
           {CATEGORIES.map((category) => (
             <fieldset
@@ -260,7 +390,7 @@ export const Composer = ({
               プレビュー
             </h3>
             <p className={styles["c-catalog__preview-count"]}>
-              {CATEGORIES.length}分類中{selectedCount}分類を選択中
+              補助の型：{CATEGORIES.length}分類中{selectedCount}分類を選択中
             </p>
           </div>
           <div className={styles["c-catalog__actions"]}>

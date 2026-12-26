@@ -312,7 +312,7 @@ function checkCombination(selection, index) {
   if (!markdown.startsWith("---\n") || delimiters < 2) {
     fail("5. Catalog", `${label}: YAML frontmatter delimiters missing`);
   }
-  for (const required of ["background:", "下限", "禁止事項", "型は出発点", "約束事", "## 個性と見せ場", "テンプレート感を生む定型", "## 動きの演出", "## 制作手順（自己批評と反復）", "AI生成ページの定番"]) {
+  for (const required of ["background:", "下限", "禁止事項", "型は出発点", "約束事", "## コンセプト", "## 制作の順序", "## 逸脱の記録", "ヒーローの関門", "## 個性と見せ場", "テンプレート感を生む定型", "## 動きの演出", "## 制作手順（自己批評と反復）", "AI生成ページの定番"]) {
     if (!markdown.includes(required)) {
       fail("5. Catalog", `${label}: output is missing "${required}"`);
     }
@@ -389,6 +389,57 @@ for (const type of TYPES.filter((candidate) => candidate.category === "motion"))
   }
 }
 summary.push(["personality fields", personalityFields]);
+
+/* Concept-first: generated DESIGN.md must carry concept, order and
+ * deviation sections both with and without concept inputs. With inputs,
+ * the values must appear; without, the AI must be told to decide the
+ * concept first and never start from the type menu. */
+const conceptSample = composeDesignMd(
+  { direction: "nature-breeze" },
+  {
+    name: "check",
+    concept: "海に沈めて見せる",
+    audience: "採用・依頼を検討する人",
+    feeling: "静かな高揚",
+    reference: "奥行きの原理",
+    antiReference: "均等なカードグリッド",
+    material: "装飾写真9枚",
+  },
+);
+for (const required of [
+  "## コンセプト",
+  "海に沈めて見せる",
+  "採用・依頼を検討する人",
+  "静かな高揚",
+  "奥行きの原理",
+  "均等なカードグリッド",
+  "装飾写真9枚",
+  "## 制作の順序",
+  "## 型（補助・任意）",
+  "## 逸脱の記録",
+]) {
+  if (!conceptSample.includes(required)) {
+    fail("5. Catalog", `composeDesignMd with concept: output is missing "${required}"`);
+  }
+}
+if (
+  conceptSample.indexOf("## コンセプト") >
+  conceptSample.indexOf("## 型（補助・任意）")
+) {
+  fail("5. Catalog", "composeDesignMd: concept section must precede auxiliary types");
+}
+const noConceptSample = composeDesignMd({}, { name: "check" });
+for (const required of [
+  "## コンセプト",
+  "型のメニューから選ぶことから始めない",
+  "## 制作の順序",
+  "## 逸脱の記録",
+]) {
+  if (!noConceptSample.includes(required)) {
+    fail("5. Catalog", `composeDesignMd without concept: output is missing "${required}"`);
+  }
+}
+summary.push(["concept-first sections", 2]);
 
 let suggestedReferences = 0;
 for (const type of TYPES) {

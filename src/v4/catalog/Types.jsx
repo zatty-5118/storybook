@@ -229,8 +229,8 @@ export const Types = ({ category = "all" }) => {
       <div className={styles["c-catalog-types__intro"]}>
         <h2 className={styles["c-catalog-types__title"]}>型の一覧</h2>
         <p className={styles["c-catalog-types__lead"]}>
-          分類ごとに用意した型をすべて示します。
-          Composerでは、分類ごとにこの中から1つずつ選びます。
+          型は任意の補助語彙です。まずコンセプトを決め、言葉にする手がかりとして参照します。
+          処方ではないため、コンセプトと合わない型は使わず、外れた判断は逸脱として記録します。
         </p>
       </div>
 
