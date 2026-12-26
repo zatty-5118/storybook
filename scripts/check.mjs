@@ -312,7 +312,7 @@ function checkCombination(selection, index) {
   if (!markdown.startsWith("---\n") || delimiters < 2) {
     fail("5. Catalog", `${label}: YAML frontmatter delimiters missing`);
   }
-  for (const required of ["background:", "## コンセプト", "## 制作の順序", "ヒーローの関門", "## 下限", "## 約束事", "## 正規化", "showPicker()", "## 自由と禁止", "フォントは特に指定がない限り", "Noto Sans JP", "Zen Kaku Gothic New", "Inter", "Archivo", "## 型（補助・任意）", "## 逸脱の記録", "## 渡し方", "tokens.css と common.css は実物のまま必須", "機能部品は実物の実装・CSS", "見せ場まで部品CSSを逐語で強制しない", "トークン上書きとテーマ層", "オリジナリティはコンセプトと素材から出す", "定型の構成から始めない", "覚えて帰る仕掛け1つ", "承認を得てから全体へ進み", "ヒーロー→カード一覧→由来→FAQ→ニュースレターを既定の組み合わせ・順序にせず", "骨格を変える", "皮だけ替えた状態なので構成から作り直す"]) {
+  for (const required of ["background:", "## コンセプト", "## 制作の順序", "ヒーローの関門", "## 下限", "## 約束事", "## 正規化", "showPicker()", "## 自由と禁止", "フォントは特に指定がない限り", "Noto Sans JP", "Zen Kaku Gothic New", "Inter", "Archivo", "## 型（補助・任意）", "## 逸脱の記録", "## 渡し方", "tokens.css と common.css は実物のまま必須", "機能部品は実物の実装・CSS", "見せ場まで部品CSSを逐語で強制しない", "トークン上書きとテーマ層", "オリジナリティはコンセプトと素材から出す", "定型の構成から始めない", "覚えて帰る仕掛け1つ", "承認を得てから全体へ進み", "ヒーロー→カード一覧→由来→FAQ→ニュースレターを既定の組み合わせ・順序にせず", "骨格を変える", "皮だけ替えた状態なので構成から作り直す", "参考と反参考は必須", "素材、文章の声をレイアウトより先に決める", "ヒーローと動きの試作の承認を得てから全体へ進み", "直近の制作と重なっていたら", "写真が必要な場所をSVGイラストで代用せず", "ページ遷移・奥行き", "共有要素", "60fpsを保てない動きは減らすかやめる"]) {
     if (!markdown.includes(required)) {
       fail("5. Catalog", `${label}: output is missing "${required}"`);
     }
@@ -789,6 +789,32 @@ if (!/max-width:\s*min\(420px,\s*calc\(100vw\s*-/.test(toastCss)) {
   );
 }
 summary.push(["toast demo-box guards", toastGuards]);
+
+/* ------------------------------------------------------------------ */
+/* 11. Design-quality layers: material, choreography, process gates  */
+/* ------------------------------------------------------------------ */
+
+/* Portfolio-level quality comes from material, motion choreography and
+ * process gates, not from more components. These keyword guards keep
+ * the three layers present in the guidelines and introduction. */
+const qualityGuards = [
+  ["guidelines/design/ImagesAndIcons.mdx", ["素材はレイアウトより先に決める", "SVGイラストや図形で代用しません", "切り取り", "色味", "質感と粒子", "画像の最適化と比率"]],
+  ["guidelines/design/Motion.mdx", ["動きの振り付け（材料）", "ページ遷移・奥行き", "スクロール出現", "ヒーロー入場", "共有要素", "視差（パララックス）", "60fps"]],
+  ["guidelines/coding/MotionForms.mdx", ["動きの振り付け", "Guidelines/Design/モーション"]],
+  ["documents/Introduction.mdx", ["参考と反参考は必須の入力です", "素材と文章の声はレイアウトより先に決めます", "ヒーローと動きの試作の承認", "直近の制作と重なっていたら"]],
+  ["catalog/Composer.jsx", ["参考（必須）", "反参考（必須・これは違う）", "素材と文章の声"]],
+];
+let qualityGuardCount = 0;
+for (const [relPath, keywords] of qualityGuards) {
+  const text = read(join(srcDir, relPath));
+  for (const keyword of keywords) {
+    qualityGuardCount += 1;
+    if (!text.includes(keyword)) {
+      fail("11. Design-quality layers", `${relPath}: missing "${keyword}"`);
+    }
+  }
+}
+summary.push(["design-quality guards", qualityGuardCount]);
 
 /* ------------------------------------------------------------------ */
 /* Report                                                              */

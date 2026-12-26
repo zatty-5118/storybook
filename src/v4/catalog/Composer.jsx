@@ -233,6 +233,8 @@ export const Composer = ({
           コンセプトが未記入の場合は、制作側が題材から決めて明示する指示が入ります。
           渡す時はtokens.cssとcommon.cssが実物のまま必須で、機能部品は実物を材料として使い、見せ場はコンセプトから自由に決める運用です。
           ページ構成は定型のセクション順にせず、コンセプトから決める指示が入ります。
+          参考と反参考は必須の入力で、素材と文章の声はレイアウトより先に決めます。
+          対話しながら作る場合は、ヒーローと動きの試作の承認を得てから全体へ進む指示が入ります。
         </p>
       </div>
 
@@ -277,8 +279,8 @@ export const Composer = ({
                 }}
               />
               <InputTextarea
-                label="参考"
-                placeholder="近い空気のサイト・作品と、借りる原理を書きます"
+                label="参考（必須）"
+                placeholder="近い空気のサイト・作品と、借りる原理を書きます。形はコピーしません"
                 rows={2}
                 value={reference}
                 onChange={(event) => {
@@ -287,7 +289,7 @@ export const Composer = ({
                 }}
               />
               <InputTextarea
-                label="反参考（これは違う）"
+                label="反参考（必須・これは違う）"
                 placeholder="避けたい形を具体的に書きます"
                 rows={2}
                 value={antiReference}
@@ -297,8 +299,8 @@ export const Composer = ({
                 }}
               />
               <InputTextarea
-                label="素材"
-                placeholder="使える写真・文章・実績を書きます"
+                label="素材と文章の声"
+                placeholder="使える写真・文章・実績と、文章の声を書きます。レイアウトより先に決めます"
                 rows={2}
                 value={material}
                 onChange={(event) => {
