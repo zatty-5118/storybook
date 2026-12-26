@@ -115,6 +115,9 @@ export const Modal = ({
             aria-labelledby={titleId}
             aria-describedby={bodyId}
             tabIndex={-1}
+            onMouseDown={(event) => {
+              if (closeOnBackdrop && event.target === event.currentTarget) close();
+            }}
             className={dialogClassName}
           >
             <div className={styles.header}>
