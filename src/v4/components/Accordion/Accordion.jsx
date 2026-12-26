@@ -99,16 +99,20 @@ export const Accordion = ({
                 </span>
               </button>
             </h3>
-            {isOpen ? (
-              <div
-                id={panelId}
-                role="region"
-                aria-labelledby={buttonId}
-                className={styles["c-accordion__panel"]}
-              >
-                {item.content}
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={buttonId}
+              aria-hidden={!isOpen}
+              inert={!isOpen}
+              className={styles["c-accordion__panel"]}
+            >
+              <div className={styles["c-accordion__panel-inner"]}>
+                <div className={styles["c-accordion__panel-content"]}>
+                  {item.content}
+                </div>
               </div>
-            ) : null}
+            </div>
           </div>
         );
       })}

@@ -99,6 +99,11 @@
   font-variant-numeric: tabular-nums;
   line-height: 1.5;
   padding: 0 var(--sp-8, 8px);
+  transition:
+    background-color var(--mo-response, 150ms)
+      var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
+    color var(--mo-response, 150ms)
+      var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .c-tabs__badge.is-selected {
@@ -107,13 +112,32 @@
 }
 
 .c-tabs__panel {
+  animation: c-tabs-panel-in var(--mo-toggle, 250ms)
+    var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1));
   font-size: 16px;
   line-height: 1.7;
   padding: var(--sp-24, 24px) 0;
 }
 
+@keyframes c-tabs-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .c-tabs__tab {
+  .c-tabs__tab,
+  .c-tabs__badge {
     transition: none;
+  }
+
+  .c-tabs__panel {
+    animation: none;
   }
 }

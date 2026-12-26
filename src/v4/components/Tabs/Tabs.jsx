@@ -136,6 +136,7 @@ export const Tabs = ({
       </div>
       {active ? (
         <div
+          key={active.id}
           id={`c-tabs-${generatedId}-panel-${active.id}`}
           role="tabpanel"
           aria-labelledby={`c-tabs-${generatedId}-tab-${active.id}`}
