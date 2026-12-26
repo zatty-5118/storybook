@@ -1,9 +1,8 @@
 .c-toast {
   box-sizing: border-box;
   font-family: var(--ty-font-sans, "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif);
-  min-height: 220px;
   position: relative;
-  width: min(640px, 90vw);
+  width: 100%;
 }
 
 .c-toast__panel {
@@ -21,7 +20,7 @@
   color: var(--cl-text-primary, #333333);
   display: flex;
   gap: var(--sp-12, 12px);
-  max-width: min(420px, calc(100% - var(--sp-32, 32px)));
+  max-width: min(420px, calc(100vw - var(--sp-32, 32px)));
   padding: var(--sp-16, 16px);
   position: absolute;
   width: max-content;

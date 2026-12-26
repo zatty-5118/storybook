@@ -757,6 +757,40 @@ summary.push(["normalization rules", normalizationRules]);
 summary.push(["input font sizes checked", inputFontSizes]);
 
 /* ------------------------------------------------------------------ */
+/* 10. Toast must not carry a Storybook demo box                       */
+/* ------------------------------------------------------------------ */
+
+/* The panel is positioned against its container, so a fixed demo box
+ * (640px wide, 220px tall) in the component collapses the panel when a
+ * real site shrinks the container. The container follows its parent,
+ * the panel caps itself against the viewport, and the demo height
+ * lives in the stories wrapper instead. */
+const toastCssPath = join(componentsDir, "Toast", "Toast.module.css");
+const toastCss = read(toastCssPath);
+let toastGuards = 0;
+for (const banned of ["640px", "220px"]) {
+  toastGuards += 1;
+  if (toastCss.includes(banned)) {
+    fail(
+      "10. Toast demo box",
+      `Toast/Toast.module.css: contains ${banned} (Storybook demo box must stay in stories)`,
+    );
+  }
+}
+toastGuards += 1;
+if (!/\.c-toast\s*\{[^}]*width:\s*100%/.test(toastCss)) {
+  fail("10. Toast demo box", "Toast/Toast.module.css: .c-toast must be width: 100%");
+}
+toastGuards += 1;
+if (!/max-width:\s*min\(420px,\s*calc\(100vw\s*-/.test(toastCss)) {
+  fail(
+    "10. Toast demo box",
+    "Toast/Toast.module.css: panel max-width must cap against 100vw, not the container",
+  );
+}
+summary.push(["toast demo-box guards", toastGuards]);
+
+/* ------------------------------------------------------------------ */
 /* Report                                                              */
 /* ------------------------------------------------------------------ */
 

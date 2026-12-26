@@ -66,6 +66,19 @@ const sectionStyle = {
   gap: "32px",
 };
 
+/* Storybook preview only: the component itself carries no demo box,
+ * so the height that shows the panel area lives here. */
+const demoStyle = {
+  minHeight: "220px",
+  width: "min(640px, 90vw)",
+};
+
+const DemoToast = (props) => (
+  <div style={demoStyle}>
+    <Toast {...props} />
+  </div>
+);
+
 const meta = {
   title: "Components/Toast",
   component: Toast,
@@ -137,6 +150,7 @@ const meta = {
 export default meta;
 
 export const Default = {
+  render: (args) => <DemoToast {...args} />,
   parameters: {
     docs: {
       description: {
@@ -154,20 +168,20 @@ export const Default = {
 export const Variants = {
   render: () => (
     <div style={sectionStyle}>
-      <Toast
+      <DemoToast
         title="新しいお知らせがあります"
         message="内容を確認してください。"
         triggerLabel="情報の通知を表示"
         variant="info"
       />
-      <Toast triggerLabel="成功の通知を表示" variant="success" />
-      <Toast
+      <DemoToast triggerLabel="成功の通知を表示" variant="success" />
+      <DemoToast
         title="入力内容を確認してください"
         message="未入力の項目があります。"
         triggerLabel="警告の通知を表示"
         variant="warning"
       />
-      <Toast
+      <DemoToast
         title="保存できませんでした"
         message="時間をおいて、もう一度お試しください。"
         triggerLabel="エラーの通知を表示"
@@ -212,14 +226,14 @@ export const Variants = {
 export const States = {
   render: () => (
     <div style={sectionStyle}>
-      <Toast triggerLabel="最初から表示" defaultOpen duration={0} />
-      <Toast
+      <DemoToast triggerLabel="最初から表示" defaultOpen duration={0} />
+      <DemoToast
         title="削除しました"
         message="削除した項目は、元に戻すことができます。"
         triggerLabel="操作付きの通知を表示"
         actionLabel="元に戻す"
       />
-      <Toast
+      <DemoToast
         triggerLabel="閉じるボタンなしの通知を表示"
         showCloseButton={false}
       />
@@ -254,7 +268,7 @@ export const States = {
 export const Usage = {
   render: () => (
     <div style={sectionStyle}>
-      <Toast
+      <DemoToast
         title="送信しました"
         message="受け付けた内容は、確認のメールでもお知らせします。"
         triggerLabel="送信する"
