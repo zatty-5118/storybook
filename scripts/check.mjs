@@ -312,7 +312,7 @@ function checkCombination(selection, index) {
   if (!markdown.startsWith("---\n") || delimiters < 2) {
     fail("5. Catalog", `${label}: YAML frontmatter delimiters missing`);
   }
-  for (const required of ["background:", "## コンセプト", "## 制作の順序", "ヒーローの関門", "## 下限", "## 約束事", "## 正規化", "showPicker()", "## 自由と禁止", "フォントは特に指定がない限り", "Noto Sans JP", "Zen Kaku Gothic New", "Inter", "Archivo", "## 型（補助・任意）", "## 逸脱の記録", "## 渡し方", "tokens.css と common.css は実物のまま必須", "機能部品は実物の実装・CSS", "見せ場まで部品CSSを逐語で強制しない", "トークン上書きとテーマ層", "オリジナリティはコンセプトと素材から出す", "定型の構成から始めない", "覚えて帰る仕掛け1つ", "承認を得てから全体へ進み", "ヒーロー→カード一覧→由来→FAQ→ニュースレターを既定の組み合わせ・順序にせず", "骨格を変える", "皮だけ替えた状態なので構成から作り直す", "参考と反参考は必須", "素材、文章の声をレイアウトより先に決める", "ヒーローと動きの試作の承認を得てから全体へ進み", "直近の制作と重なっていたら", "写真が必要な場所をSVGイラストで代用せず", "ページ遷移・奥行き", "共有要素", "60fpsを保てない動きは減らすかやめる"]) {
+  for (const required of ["background:", "## 目的と利用者", "対象は操作画面・プロダクトUIである", "成功はタスク完了・一貫性・デバイスをまたいで崩れないことで測る", "## 制作の順序", "代表画面の関門", "## 下限", "横スクロール禁止", "ページ全体が横スクロールする状態はNG", "## 約束事", "## 正規化", "overflow-x: clip", "showPicker()", "## 状態と密度", "状態を網羅する", "密度は画面種別で固定する", "フォントは特に指定がない限り", "Noto Sans JP", "Zen Kaku Gothic New", "Inter", "Archivo", "## 型（補助・任意）", "## 逸脱の記録", "## 渡し方", "tokens.css と common.css と一緒に渡し", "部品は実物の実装・CSS", "状態までそろえる", "トークン上書きとテーマ層", "同じ役割は同じ見た目と振る舞いにそろえる", "承認を得てから全体へ進み"]) {
     if (!markdown.includes(required)) {
       fail("5. Catalog", `${label}: output is missing "${required}"`);
     }
@@ -330,8 +330,8 @@ function checkCombination(selection, index) {
     if (type && !markdown.includes(`「${type.name}」：${type.direction}`)) {
       fail("5. Catalog", `${label}: type "${type.name}" one-liner missing`);
     }
-    if (type && type.signature && markdown.includes(type.signature[0])) {
-      fail("5. Catalog", `${label}: signature detail leaked into DESIGN.md`);
+    if (type && type.statePoints && markdown.includes(type.statePoints[0])) {
+      fail("5. Catalog", `${label}: state detail leaked into DESIGN.md`);
     }
   }
   void index;
@@ -350,97 +350,88 @@ function visitCombinations(categoryIndex, selection) {
 }
 visitCombinations(0, {});
 
-/* Personality layer lives in types.js / Types page as reference
- * vocabulary. Generated DESIGN.md intentionally does not embed it
- * (checked per combination above: one-liners only, line cap). */
-let personalityFields = 0;
+/* Tone / screen-kind / state-motion fields live in types.js and the
+ * Types page as reference vocabulary. Generated DESIGN.md intentionally
+ * does not embed them (checked per combination above). */
+let toneFields = 0;
 for (const type of TYPES.filter((candidate) => candidate.category === "direction")) {
-  if (!Array.isArray(type.signature) || type.signature.length < 3) {
-    fail("5. Catalog", `types.js: direction "${type.name}" needs 3 signature moves`);
+  if (!Array.isArray(type.statePoints) || type.statePoints.length < 3) {
+    fail("5. Catalog", `types.js: direction "${type.name}" needs 3 statePoints`);
   } else {
-    personalityFields += type.signature.length;
+    toneFields += type.statePoints.length;
   }
-  if (!Array.isArray(type.motionSignature) || type.motionSignature.length < 2) {
-    fail("5. Catalog", `types.js: direction "${type.name}" needs 2+ motionSignature moves`);
+  if (!type.density) {
+    fail("5. Catalog", `types.js: direction "${type.name}" is missing density`);
   } else {
-    personalityFields += type.motionSignature.length;
-    for (const move of type.motionSignature) {
-      if (!move.includes("reduced-motion") && !move.includes("視差") && !move.includes("静止")) {
-        /* reduced-motion equivalent is stated per direction in at least the scroll moves */
-      }
-    }
-  }
-  for (const field of ["composition", "motif"]) {
-    if (!type[field]) {
-      fail("5. Catalog", `types.js: direction "${type.name}" is missing ${field}`);
-    } else {
-      personalityFields += 1;
-    }
+    toneFields += 1;
   }
 }
 for (const type of TYPES.filter((candidate) => candidate.category === "layout")) {
-  if (!type.breakOne) {
-    fail("5. Catalog", `types.js: layout "${type.name}" is missing breakOne`);
+  if (!Array.isArray(type.skeleton) || type.skeleton.length < 4) {
+    fail("5. Catalog", `types.js: layout "${type.name}" needs a skeleton`);
   } else {
-    personalityFields += 1;
+    toneFields += type.skeleton.length;
+  }
+  if (!type.responsiveRule || !type.responsiveRule.includes("横スクロールを禁止")) {
+    fail("5. Catalog", `types.js: layout "${type.name}" responsiveRule must ban page horizontal scroll`);
+  } else {
+    toneFields += 1;
   }
 }
 for (const type of TYPES.filter((candidate) => candidate.category === "motion")) {
-  if (!Array.isArray(type.choreography) || type.choreography.length < 3) {
-    fail("5. Catalog", `types.js: motion "${type.name}" needs 3 choreography items`);
+  if (!Array.isArray(type.stateMotion) || type.stateMotion.length < 3) {
+    fail("5. Catalog", `types.js: motion "${type.name}" needs 3 stateMotion items`);
   } else {
-    personalityFields += type.choreography.length;
+    toneFields += type.stateMotion.length;
   }
 }
-summary.push(["personality fields", personalityFields]);
+summary.push(["tone/state fields", toneFields]);
 
-/* Concept-first: generated DESIGN.md must carry concept, order and
- * deviation sections both with and without concept inputs. With inputs,
- * the values must appear; without, the AI must be told to decide the
- * concept first and never start from the type menu. */
-const conceptSample = composeDesignMd(
-  { direction: "nature-breeze" },
+/* Purpose-first: generated DESIGN.md must carry purpose, order and
+ * deviation sections both with and without purpose inputs. With inputs,
+ * the values must appear; without, the maker must be told to decide the
+ * purpose first and never start from the type menu. */
+const purposeSample = composeDesignMd(
+  { direction: "calm-precise", layout: "admin-list" },
   {
     name: "check",
-    concept: "海に沈めて見せる",
-    audience: "採用・依頼を検討する人",
-    feeling: "静かな高揚",
-    reference: "奥行きの原理",
-    antiReference: "均等なカードグリッド",
-    material: "装飾写真9枚",
+    purpose: "予約の確認と変更を終えられる",
+    users: "受付スタッフ",
+    tasks: "検索する、絞り込む、保存する",
+    states: "空・エラー・完了",
+    constraints: "権限は受付のみ",
   },
 );
 for (const required of [
-  "## コンセプト",
-  "海に沈めて見せる",
-  "採用・依頼を検討する人",
-  "静かな高揚",
-  "奥行きの原理",
-  "均等なカードグリッド",
-  "装飾写真9枚",
+  "## 目的と利用者",
+  "予約の確認と変更を終えられる",
+  "受付スタッフ",
+  "検索する、絞り込む、保存する",
+  "空・エラー・完了",
+  "権限は受付のみ",
   "## 制作の順序",
   "## 型（補助・任意）",
   "## 逸脱の記録",
 ]) {
-  if (!conceptSample.includes(required)) {
-    fail("5. Catalog", `composeDesignMd with concept: output is missing "${required}"`);
+  if (!purposeSample.includes(required)) {
+    fail("5. Catalog", `composeDesignMd with purpose: output is missing "${required}"`);
   }
 }
 if (
-  conceptSample.indexOf("## コンセプト") >
-  conceptSample.indexOf("## 型（補助・任意）")
+  purposeSample.indexOf("## 目的と利用者") >
+  purposeSample.indexOf("## 型（補助・任意）")
 ) {
-  fail("5. Catalog", "composeDesignMd: concept section must precede auxiliary types");
+  fail("5. Catalog", "composeDesignMd: purpose section must precede auxiliary types");
 }
-const noConceptSample = composeDesignMd({}, { name: "check" });
+const noPurposeSample = composeDesignMd({}, { name: "check" });
 for (const required of [
-  "## コンセプト",
+  "## 目的と利用者",
   "型のメニューから選ぶことから始めない",
   "## 制作の順序",
   "## 逸脱の記録",
 ]) {
-  if (!noConceptSample.includes(required)) {
-    fail("5. Catalog", `composeDesignMd without concept: output is missing "${required}"`);
+  if (!noPurposeSample.includes(required)) {
+    fail("5. Catalog", `composeDesignMd without purpose: output is missing "${required}"`);
   }
 }
 const countLines = (text) => text.replace(/\n$/, "").split("\n").length;
@@ -450,94 +441,67 @@ const allTypesSelection = Object.fromEntries(
     TYPES.find((type) => type.category === category.id).id,
   ]),
 );
-const conceptOptions = {
+const purposeOptions = {
   name: "check",
-  concept: "c",
-  audience: "a",
-  feeling: "f",
-  reference: "r",
-  antiReference: "x",
-  material: "m",
+  purpose: "p",
+  users: "u",
+  tasks: "t",
+  states: "s",
+  constraints: "c",
 };
 const lineCounts = {
-  allConcept: countLines(composeDesignMd(allTypesSelection, conceptOptions)),
-  noneConcept: countLines(composeDesignMd({}, conceptOptions)),
-  allNoConcept: countLines(composeDesignMd(allTypesSelection, { name: "check" })),
+  allPurpose: countLines(composeDesignMd(allTypesSelection, purposeOptions)),
+  nonePurpose: countLines(composeDesignMd({}, purposeOptions)),
+  allNoPurpose: countLines(composeDesignMd(allTypesSelection, { name: "check" })),
 };
-if (lineCounts.allConcept > 120) {
-  fail("5. Catalog", `DESIGN.md all types + concept is ${lineCounts.allConcept} lines (> 120)`);
+if (lineCounts.allPurpose > 120) {
+  fail("5. Catalog", `DESIGN.md all types + purpose is ${lineCounts.allPurpose} lines (> 120)`);
 }
-if (lineCounts.allNoConcept > 110) {
-  fail("5. Catalog", `DESIGN.md all types, no concept is ${lineCounts.allNoConcept} lines (> 110)`);
+if (lineCounts.allNoPurpose > 120) {
+  fail("5. Catalog", `DESIGN.md all types, no purpose is ${lineCounts.allNoPurpose} lines (> 120)`);
 }
-summary.push(["concept-first sections", 2]);
+summary.push(["purpose-first sections", 2]);
 
-/* Two modes: showcase (lower bound only) and product (full use).
- * Mode is chosen first; it changes Storybook usage depth and the
- * success measure stated in the generated DESIGN.md. Default and
- * unknown values fall back to showcase for backward compatibility. */
-const modeExpectations = {
-  showcase: [
-    "モード：見せ場（Showcase）",
-    "Storybookは下限だけに留める",
-    "部品の再利用率では評価しない",
-    "ヒーローの関門",
-    "見せ場まで部品CSSを逐語で強制しない",
-  ],
-  product: [
-    "モード：プロダクト（Product）",
-    "Storybookを全面的に使う",
-    "タスク完了・一貫性・デバイスをまたいで崩れないこと",
-    "代表画面の関門",
-    "状態までそろえる",
-    "個性はシステムの中で出す",
-  ],
-};
-let modeGuards = 0;
-const modeLineCounts = {};
-for (const [mode, requiredList] of Object.entries(modeExpectations)) {
-  const viaSelection = composeDesignMd(
-    { ...allTypesSelection, mode },
-    conceptOptions,
-  );
-  const viaOptions = composeDesignMd(allTypesSelection, {
-    ...conceptOptions,
-    mode,
-  });
-  modeLineCounts[mode] = countLines(viaSelection);
-  if (modeLineCounts[mode] > 120) {
-    fail("5. Catalog", `DESIGN.md ${mode} mode is ${modeLineCounts[mode]} lines (> 120)`);
-  }
-  for (const required of requiredList) {
-    modeGuards += 1;
-    if (!viaSelection.includes(required)) {
-      fail("5. Catalog", `composeDesignMd ${mode} (selection.mode): missing "${required}"`);
-    }
-    modeGuards += 1;
-    if (!viaOptions.includes(required)) {
-      fail("5. Catalog", `composeDesignMd ${mode} (options.mode): missing "${required}"`);
+/* Product-only direction: the old two-mode vocabulary must not return,
+ * and the generated DESIGN.md must state the operation-screen purpose,
+ * representative-screen gate, state coverage and horizontal-scroll ban. */
+const bannedWords = [
+  "プロダクト" + "モード",
+  "見せ場" + "モード",
+  "Show" + "case",
+  "Product" + " mode",
+];
+let bannedGuards = 0;
+const scanFiles = [
+  ...walk(srcDir, (path) => /\.(mdx|js|jsx|css)$/.test(path)),
+  join(rootDir, "scripts", "check.mjs"),
+];
+for (const path of scanFiles) {
+  const text = read(path);
+  for (const word of bannedWords) {
+    bannedGuards += 1;
+    if (text.includes(word)) {
+      fail("5. Catalog", `${rel(path)}: banned word "${word}" must be removed`);
     }
   }
 }
-const defaultModeSample = composeDesignMd(allTypesSelection, conceptOptions);
-const unknownModeSample = composeDesignMd(
-  { ...allTypesSelection, mode: "unknown" },
-  conceptOptions,
-);
-for (const [label, sample] of [
-  ["default", defaultModeSample],
-  ["unknown", unknownModeSample],
+const productSample = composeDesignMd(allTypesSelection, purposeOptions);
+for (const required of [
+  "対象は操作画面・プロダクトUIである",
+  "成功はタスク完了・一貫性・デバイスをまたいで崩れないことで測る",
+  "代表画面の関門",
+  "状態を網羅する",
+  "密度は画面種別で固定する",
+  "ページ全体が横スクロールする状態はNG",
+  "overflow-x: clip",
 ]) {
-  modeGuards += 1;
-  if (!sample.includes("モード：見せ場（Showcase）")) {
-    fail("5. Catalog", `composeDesignMd ${label} mode must fall back to showcase`);
+  bannedGuards += 1;
+  if (!productSample.includes(required)) {
+    fail("5. Catalog", `composeDesignMd product direction: missing "${required}"`);
   }
 }
-summary.push(["mode guards", modeGuards]);
-summary.push([
-  "DESIGN.md lines by mode (showcase / product)",
-  `${modeLineCounts.showcase} / ${modeLineCounts.product}`,
-]);
+summary.push(["banned-word / product guards", bannedGuards]);
+summary.push(["DESIGN.md lines (all types + purpose)", lineCounts.allPurpose]);
 /* Font rules: Japanese fixed to Noto Sans JP / Zen Kaku Gothic New,
  * latin fixed to Inter (body/UI) and Archivo (display/headings),
  * unless explicitly specified (mincho only on explicit concept). */
@@ -553,8 +517,8 @@ if (!tokensCssForFont.includes("--ty-font-display: var(--ty-family-display)")) {
 }
 summary.push(["font rules", "Inter/Archivo + Noto Sans JP / Zen Kaku Gothic New"]);
 summary.push([
-  "DESIGN.md lines (all+concept / none+concept / all, no concept)",
-  `${lineCounts.allConcept} / ${lineCounts.noneConcept} / ${lineCounts.allNoConcept}`,
+  "DESIGN.md lines (all+purpose / none+purpose / all, no purpose)",
+  `${lineCounts.allPurpose} / ${lineCounts.nonePurpose} / ${lineCounts.allNoPurpose}`,
 ]);
 
 let suggestedReferences = 0;
@@ -734,6 +698,7 @@ if (!existsSync(commonPath)) {
     "::-webkit-color-swatch",
     "::-moz-color-swatch",
     "-webkit-text-fill-color: currentColor",
+    "overflow-x: clip",
   ];
   for (const snippet of requiredSnippets) {
     normalizationRules += 1;
@@ -858,21 +823,24 @@ if (!/max-width:\s*min\(420px,\s*calc\(100vw\s*-/.test(toastCss)) {
 summary.push(["toast demo-box guards", toastGuards]);
 
 /* ------------------------------------------------------------------ */
-/* 11. Design-quality layers: material, choreography, process gates  */
+/* 11. Operation-screen direction and horizontal-scroll ban            */
 /* ------------------------------------------------------------------ */
 
-/* Portfolio-level quality comes from material, motion choreography and
- * process gates, not from more components. These keyword guards keep
- * the three layers present in the guidelines and introduction. */
+/* The system targets operation screens only: representative-screen
+ * gate, state coverage, density, and the page-level horizontal-scroll
+ * ban (NG) must stay present across introduction and guidelines. */
 const qualityGuards = [
-  ["guidelines/design/ImagesAndIcons.mdx", ["素材はレイアウトより先に決める", "SVGイラストや図形で代用しません", "切り取り", "色味", "質感と粒子", "画像の最適化と比率"]],
-  ["guidelines/design/Motion.mdx", ["動きの振り付け（材料）", "ページ遷移・奥行き", "スクロール出現", "ヒーロー入場", "共有要素", "視差（パララックス）", "60fps"]],
-  ["guidelines/coding/MotionForms.mdx", ["動きの振り付け", "Guidelines/Design/モーション"]],
-  ["documents/Introduction.mdx", ["参考と反参考は必須の入力です", "素材と文章の声はレイアウトより先に決めます", "ヒーローと動きの試作の承認", "直近の制作と重なっていたら"]],
-  ["catalog/Composer.jsx", ["参考（必須）", "反参考（必須・これは違う）", "素材と文章の声", "モード（最初に選ぶ）", "見せ場（Showcase）", "プロダクト（Product）"]],
-  ["documents/Introduction.mdx", ["## 2つのモード", "見せ場（Showcase）", "プロダクト（Product）", "部品の再利用率では評価しない", "ページや領域ごとにモードを分けます"]],
-  ["guidelines/design/Principles.mdx", ["## モードの選択", "見せ場（Showcase）", "プロダクト（Product）"]],
-  ["guidelines/design/ComponentGuidelines.mdx", ["見せ場（Showcase）モード", "プロダクト（Product）モードでは"]],
+  ["documents/Introduction.mdx", ["AIに操作画面・プロダクトUIを作らせるためのデザインシステム", "代表画面と主要フローの試作の承認", "状態は網羅します", "密度は画面種別で固定します", "ページ全体が横スクロールする状態はNG"]],
+  ["guidelines/design/Layout.mdx", ["代表画面と主要フローの試作", "状態は網羅します", "ページ全体が横スクロールする状態はNG", "min-width: 0"]],
+  ["guidelines/coding/Responsive.mdx", ["横スクロールの回避（NG事項）", "overflow-x: clip", "stickyを壊さない", "内部だけを横スクロール"]],
+  ["guidelines/design/Motion.mdx", ["状態変化の動き", "装飾のための常時アニメーション", "60fps"]],
+  ["guidelines/coding/MotionForms.mdx", ["状態変化の動き", "Guidelines/Design/モーション"]],
+  ["guidelines/design/ImagesAndIcons.mdx", ["画像の役割", "情報を持つ場所だけ", "切り取り", "色味", "画像の最適化と比率"]],
+  ["catalog/Composer.jsx", ["画面の目的（一文）", "利用者", "主要タスク", "状態と例外", "制約", "密度と文章の声", "ページ全体が横スクロールする状態はNG"]],
+  ["guidelines/design/Principles.mdx", ["対象と成功の物差し", "タスク完了・一貫性", "横スクロールする状態はNG"]],
+  ["guidelines/design/ComponentGuidelines.mdx", ["部品・トークン・パターン・状態を全面的に使い", "横スクロールする状態はNG"]],
+  ["common.css", ["overflow-x: clip", "ページ全体の横スクロールは禁止（NG）"]],
+  ["components/Table/Table.module.css", ["overflow-x: auto", "min-width: 0", "width: 100%"]],
 ];
 let qualityGuardCount = 0;
 for (const [relPath, keywords] of qualityGuards) {
@@ -880,11 +848,11 @@ for (const [relPath, keywords] of qualityGuards) {
   for (const keyword of keywords) {
     qualityGuardCount += 1;
     if (!text.includes(keyword)) {
-      fail("11. Design-quality layers", `${relPath}: missing "${keyword}"`);
+      fail("11. Operation-screen direction", `${relPath}: missing "${keyword}"`);
     }
   }
 }
-summary.push(["design-quality guards", qualityGuardCount]);
+summary.push(["operation-screen guards", qualityGuardCount]);
 
 /* ------------------------------------------------------------------ */
 /* Report                                                              */

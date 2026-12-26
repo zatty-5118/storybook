@@ -186,11 +186,11 @@
   /* Font Family
    * 日本語フォントは、特に指定がない限り Noto Sans JP か
    * Zen Kaku Gothic New に固定する。Noto Sans JP は中立・UI向き、
-   * Zen Kaku Gothic New は柔らかく和の表情向きで、コンセプトで選ぶ。
+   * Zen Kaku Gothic New は柔らかく和の表情向きで、画面のトーンで選ぶ。
    * それ以外の日本語フォントは、明示の指定か逸脱の記録がある場合だけ。
-   * 明朝（serif）は「明朝見出し」などコンセプトで明示した場合だけ使う。
+   * 明朝（serif）は「明朝見出し」など明示の指定がある場合だけ使う。
    * アルファベットは、特に指定がない限り本文・UIが Inter、
-   * 見出し・英字の見せ場が Archivo に固定する。
+   * 見出し・大きな数値が Archivo に固定する。
    * 読み込む太さは必要な分だけに絞る（Inter 400/500/700、
    * Archivo 500/700/800/900 が上限の目安）。 */
   --ty-family-sans: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;

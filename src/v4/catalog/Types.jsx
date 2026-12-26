@@ -140,40 +140,34 @@ const TypeCard = ({ type }) => {
         </div>
       ) : null}
 
-      {type.signature?.length > 0 ? (
+      {type.statePoints?.length > 0 ? (
         <div className={styles["c-catalog-types__donts"]}>
           <p className={styles["c-catalog-types__term"]}>
-            見せ場（最低1つは必須）
+            状態の網羅（最低1つは必須）
           </p>
           <ul className={styles["c-catalog-types__dont-list"]}>
-            {type.signature.map((move) => (
+            {type.statePoints.map((move) => (
               <li key={move} className={styles["c-catalog-types__dont"]}>
                 {move}
               </li>
             ))}
           </ul>
-          {type.composition ? (
+          {type.density ? (
             <p className={styles["c-catalog-types__suitable"]}>
-              <span className={styles["c-catalog-types__term"]}>構図</span>
-              {type.composition}
+              <span className={styles["c-catalog-types__term"]}>密度</span>
+              {type.density}
             </p>
           ) : null}
-          {type.motif ? (
-            <p className={styles["c-catalog-types__suitable"]}>
-              <span className={styles["c-catalog-types__term"]}>モチーフ</span>
-              {type.motif}
-            </p>
-          ) : null}
-        </div>
+                  </div>
       ) : null}
 
-      {type.motionSignature?.length > 0 ? (
+      {type.stateMotion?.length > 0 ? (
         <div className={styles["c-catalog-types__donts"]}>
           <p className={styles["c-catalog-types__term"]}>
-            動きの見せ場（最低1つは必須）
+            状態変化の動き（最低1つは必須）
           </p>
           <ul className={styles["c-catalog-types__dont-list"]}>
-            {type.motionSignature.map((move) => (
+            {type.stateMotion.map((move) => (
               <li key={move} className={styles["c-catalog-types__dont"]}>
                 {move}
               </li>
@@ -184,7 +178,7 @@ const TypeCard = ({ type }) => {
 
       {type.choreography?.length > 0 ? (
         <div className={styles["c-catalog-types__donts"]}>
-          <p className={styles["c-catalog-types__term"]}>振り付け</p>
+          <p className={styles["c-catalog-types__term"]}>状態変化の動き</p>
           <ul className={styles["c-catalog-types__dont-list"]}>
             {type.choreography.map((item) => (
               <li key={item} className={styles["c-catalog-types__dont"]}>
@@ -195,10 +189,10 @@ const TypeCard = ({ type }) => {
         </div>
       ) : null}
 
-      {type.breakOne ? (
+      {type.responsiveRule ? (
         <p className={styles["c-catalog-types__suitable"]}>
-          <span className={styles["c-catalog-types__term"]}>骨格の崩し</span>
-          {type.breakOne}
+          <span className={styles["c-catalog-types__term"]}>狭い画面の規則</span>
+          {type.responsiveRule}
         </p>
       ) : null}
 
@@ -229,8 +223,8 @@ export const Types = ({ category = "all" }) => {
       <div className={styles["c-catalog-types__intro"]}>
         <h2 className={styles["c-catalog-types__title"]}>型の一覧</h2>
         <p className={styles["c-catalog-types__lead"]}>
-          型は任意の補助語彙です。まずコンセプトを決め、言葉にする手がかりとして参照します。
-          処方ではないため、コンセプトと合わない型は使わず、外れた判断は逸脱として記録します。
+          型は任意の補助語彙です。まず目的・利用者・主要タスクを決め、画面のトーンと種別を言葉にする手がかりとして参照します。
+          処方ではないため、タスクと合わない型は使わず、外れた判断は逸脱として記録します。
         </p>
       </div>
 

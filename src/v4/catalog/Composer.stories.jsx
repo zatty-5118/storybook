@@ -13,7 +13,7 @@ import { CATEGORIES, TYPES } from "./types.js";
 import cssText from "./Composer.module.css?raw";
 
 const componentDescription = [
-  "まずモード（見せ場／プロダクト）を選び、コンセプトを書き、分類ごとに型を1つずつ選んでDESIGN.mdを組み立てるための画面です。",
+  "画面の目的・利用者・主要タスク・状態を書き、分類ごとに型を1つずつ選んで、操作画面・プロダクトUI向けのDESIGN.mdを組み立てるための画面です。",
   "選んだ内容は、その場でプレビューへ反映されます。",
   "",
   "型の選択は本物のradioで表し、キーボードでも選べます。",
@@ -50,14 +50,12 @@ const selectionCode = (selection = {}) => [
 const composerCode = ({
   defaultName = "サンプルサイト",
   defaultDescription = "読みやすく、落ち着いた印象のサイトです。",
-  defaultMode = "showcase",
   defaultSelection = firstSelection,
 } = {}) =>
   [
     "<Composer",
     `  defaultName=${JSON.stringify(defaultName)}`,
     `  defaultDescription=${JSON.stringify(defaultDescription)}`,
-    `  defaultMode=${JSON.stringify(defaultMode)}`,
     ...selectionCode(defaultSelection),
     "/>",
   ].join("\n");
@@ -95,12 +93,6 @@ const meta = {
       control: "text",
       description: "サイトの説明の初期値です。",
     },
-    defaultMode: {
-      control: "select",
-      options: ["showcase", "product"],
-      description:
-        "モードの初期値です。showcaseは見せ場（Storybookは下限だけ）、productはプロダクト（全面的に使う）です。",
-    },
     defaultSelection: {
       control: "object",
       description:
@@ -109,8 +101,7 @@ const meta = {
   },
   args: {
     defaultName: "サンプルサイト",
-    defaultDescription: "読みやすく、落ち着いた印象のサイトです。",
-    defaultMode: "showcase",
+    defaultDescription: "操作画面・プロダクトUIのデザイン方針です。",
     defaultSelection: firstSelection,
   },
 };
@@ -136,7 +127,7 @@ export const NoSelection = {
   name: "No Selection",
   args: {
     defaultName: "サンプルサイト",
-    defaultDescription: "読みやすく、落ち着いた印象のサイトです。",
+    defaultDescription: "操作画面・プロダクトUIのデザイン方針です。",
     defaultSelection: noneSelection,
   },
   parameters: {
@@ -147,8 +138,7 @@ export const NoSelection = {
       },
       source: {
         code: composerCode({
-          defaultMode: "showcase",
-          defaultSelection: noneSelection,
+                defaultSelection: noneSelection,
         }),
         language: "jsx",
       },

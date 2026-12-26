@@ -1,8 +1,9 @@
 .c-table {
   box-sizing: border-box;
   max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
-  width: min(760px, 90vw);
+  width: 100%;
 }
 
 .c-table__table {

@@ -4,7 +4,7 @@ import { Icon } from "../components/Icon/Icon.jsx";
 import { InputText } from "../components/InputText/InputText.jsx";
 import { InputTextarea } from "../components/InputTextarea/InputTextarea.jsx";
 import { CATEGORIES, TYPES } from "./types.js";
-import { composeDesignMd, MODES } from "./composeDesignMd.js";
+import { composeDesignMd } from "./composeDesignMd.js";
 import styles from "./Composer.module.css";
 
 const NONE_VALUE = "";
@@ -45,28 +45,24 @@ const copyWithFallback = async (text) => {
 
 export const Composer = ({
   defaultName = "サンプルサイト",
-  defaultDescription = "読みやすく、落ち着いた印象のサイトです。",
-  defaultConcept = "",
-  defaultAudience = "",
-  defaultFeeling = "",
-  defaultReference = "",
-  defaultAntiReference = "",
-  defaultMaterial = "",
-  defaultMode = "showcase",
+  defaultDescription = "操作画面・プロダクトUIのデザイン方針です。",
+  defaultPurpose = "",
+  defaultUsers = "",
+  defaultTasks = "",
+  defaultStates = "",
+  defaultConstraints = "",
+  defaultDensity = "",
   defaultSelection,
 }) => {
   const generatedId = useId().replaceAll(":", "");
   const [name, setName] = useState(defaultName);
   const [description, setDescription] = useState(defaultDescription);
-  const [concept, setConcept] = useState(defaultConcept);
-  const [audience, setAudience] = useState(defaultAudience);
-  const [feeling, setFeeling] = useState(defaultFeeling);
-  const [reference, setReference] = useState(defaultReference);
-  const [antiReference, setAntiReference] = useState(defaultAntiReference);
-  const [material, setMaterial] = useState(defaultMaterial);
-  const [mode, setMode] = useState(
-    MODES[defaultMode] ? defaultMode : "showcase",
-  );
+  const [purpose, setPurpose] = useState(defaultPurpose);
+  const [users, setUsers] = useState(defaultUsers);
+  const [tasks, setTasks] = useState(defaultTasks);
+  const [states, setStates] = useState(defaultStates);
+  const [constraints, setConstraints] = useState(defaultConstraints);
+  const [density, setDensity] = useState(defaultDensity);
   const [selection, setSelection] = useState(() =>
     initialSelection(defaultSelection),
   );
@@ -80,26 +76,23 @@ export const Composer = ({
     setDescription(defaultDescription);
   }, [defaultDescription]);
   useEffect(() => {
-    setConcept(defaultConcept);
-  }, [defaultConcept]);
+    setPurpose(defaultPurpose);
+  }, [defaultPurpose]);
   useEffect(() => {
-    setAudience(defaultAudience);
-  }, [defaultAudience]);
+    setUsers(defaultUsers);
+  }, [defaultUsers]);
   useEffect(() => {
-    setFeeling(defaultFeeling);
-  }, [defaultFeeling]);
+    setTasks(defaultTasks);
+  }, [defaultTasks]);
   useEffect(() => {
-    setReference(defaultReference);
-  }, [defaultReference]);
+    setStates(defaultStates);
+  }, [defaultStates]);
   useEffect(() => {
-    setAntiReference(defaultAntiReference);
-  }, [defaultAntiReference]);
+    setConstraints(defaultConstraints);
+  }, [defaultConstraints]);
   useEffect(() => {
-    setMaterial(defaultMaterial);
-  }, [defaultMaterial]);
-  useEffect(() => {
-    setMode(MODES[defaultMode] ? defaultMode : "showcase");
-  }, [defaultMode]);
+    setDensity(defaultDensity);
+  }, [defaultDensity]);
   const defaultSelectionKey = JSON.stringify(defaultSelection ?? null);
   useEffect(() => {
     setSelection(initialSelection(JSON.parse(defaultSelectionKey)));
@@ -122,13 +115,11 @@ export const Composer = ({
       return composeDesignMd(chosen, {
         name,
         description,
-        concept,
-        audience,
-        feeling,
-        reference,
-        antiReference,
-        material,
-        mode,
+        purpose,
+        users,
+        tasks,
+        states,
+        constraints: [constraints, density].filter(Boolean).join("／"),
       });
     } catch {
       return "DESIGN.mdを生成できませんでした。選択を確認してください。";
@@ -137,13 +128,12 @@ export const Composer = ({
     selection,
     name,
     description,
-    concept,
-    audience,
-    feeling,
-    reference,
-    antiReference,
-    material,
-    mode,
+    purpose,
+    users,
+    tasks,
+    states,
+    constraints,
+    density,
   ]);
 
   const selectedCount = Object.values(selection).filter(
@@ -233,154 +223,88 @@ export const Composer = ({
     );
   };
 
-  const MODE_OPTIONS = [
-    {
-      value: "showcase",
-      name: "見せ場（Showcase）",
-      direction:
-        "ポートフォリオ・ブランド・ラグジュアリーなど、デザイン・動き・素材が主役のサイト。Storybookは下限だけに留め、成功は記憶に残ることとオリジナリティで測ります。",
-    },
-    {
-      value: "product",
-      name: "プロダクト（Product）",
-      direction:
-        "アプリ・管理画面・予約・ECの操作画面など、使いやすさ・一貫性・速さが主役の画面。Storybookを全面的に使い、成功はタスク完了と崩れなさで測ります。",
-    },
-  ];
-
-  const renderModeOption = (option) => {
-    const checked = mode === option.value;
-    const inputId = `c-catalog-${generatedId}-mode-${option.value}`;
-    return (
-      <label
-        key={option.value}
-        htmlFor={inputId}
-        className={[
-          styles["c-catalog__option"],
-          checked ? styles["is-selected"] : "",
-        ]
-          .filter(Boolean)
-          .join(" ")}
-      >
-        <input
-          id={inputId}
-          type="radio"
-          name={`c-catalog-${generatedId}-mode`}
-          value={option.value}
-          checked={checked}
-          onChange={() => {
-            setMode(option.value);
-            setCopyStatus("");
-          }}
-          className={styles["c-catalog__option-input"]}
-        />
-        <span className={styles["c-catalog__option-head"]}>
-          <span
-            aria-hidden="true"
-            className={styles["c-catalog__option-mark"]}
-          >
-            {checked ? <Icon name="check" size={16} stroke={2} /> : null}
-          </span>
-          <span className={styles["c-catalog__option-name"]}>{option.name}</span>
-        </span>
-        <span className={styles["c-catalog__option-direction"]}>
-          {option.direction}
-        </span>
-      </label>
-    );
-  };
 
   return (
     <div className={styles["c-catalog"]}>
       <div className={styles["c-catalog__intro"]}>
         <h2 className={styles["c-catalog__title"]}>DESIGN.mdを作る</h2>
         <p className={styles["c-catalog__lead"]}>
-          まずモードを選びます。見せ場は下限だけ、プロダクトは全面的に使う形で、成功の物差しが変わります。
-          次にコンセプトを決めます。型の選択は任意の補助で、コンセプトが主です。
-          コンセプトが未記入の場合は、制作側が題材から決めて明示する指示が入ります。
-          渡す時はtokens.cssとcommon.cssが実物のまま必須で、機能部品は実物を材料として使い、見せ場はコンセプトから自由に決める運用です。
-          ページ構成は定型のセクション順にせず、コンセプトから決める指示が入ります。
-          参考と反参考は必須の入力で、素材と文章の声はレイアウトより先に決めます。
-          対話しながら作る場合は、ヒーローと動きの試作の承認を得てから全体へ進む指示が入ります。
+          対象は操作画面・プロダクトUIです。まず画面の目的、利用者、主要タスク、状態と例外を決めます。
+          型の選択は任意の補助で、目的とタスクが主です。
+          未記入の場合は、制作側が題材から決めて明示する指示が入ります。
+          渡す時はtokens.cssとcommon.cssが実物のまま必須で、部品・トークン・パターン・状態を全面的に使う運用です。
+          対話しながら作る場合は、代表画面と主要フローの試作の承認を得てから全体へ進む指示が入ります。
+          スマートフォンでページ全体が横スクロールする状態はNGです。
         </p>
       </div>
 
       <div className={styles["c-catalog__layout"]}>
         <div className={styles["c-catalog__controls"]}>
-          <fieldset className={styles["c-catalog__section"]}>
-            <legend className={styles["c-catalog__section-title"]}>
-              モード（最初に選ぶ）
-            </legend>
-            <div className={styles["c-catalog__options"]}>
-              {MODE_OPTIONS.map(renderModeOption)}
-            </div>
-          </fieldset>
-
           <section
             className={styles["c-catalog__section"]}
-            aria-labelledby={`c-catalog-${generatedId}-concept`}
+            aria-labelledby={`c-catalog-${generatedId}-purpose`}
           >
             <h3
-              id={`c-catalog-${generatedId}-concept`}
+              id={`c-catalog-${generatedId}-purpose`}
               className={styles["c-catalog__section-title"]}
             >
-              コンセプト
+              目的と利用者
             </h3>
             <div className={styles["c-catalog__fields"]}>
               <InputText
-                label="コンセプト（一文）"
-                placeholder="例）旅の途中で拾った光を、奥行きのある海に沈めて見せる"
-                value={concept}
+                label="画面の目的（一文）"
+                placeholder="例）予約の確認と変更を、受付スタッフが迷わず終えられる"
+                value={purpose}
                 onChange={(event) => {
-                  setConcept(event.target.value);
+                  setPurpose(event.target.value);
                   setCopyStatus("");
                 }}
               />
               <InputText
-                label="誰に届けるか"
-                placeholder="例）採用・依頼を検討する人"
-                value={audience}
+                label="利用者"
+                placeholder="例）受付スタッフ、毎日使う管理者"
+                value={users}
                 onChange={(event) => {
-                  setAudience(event.target.value);
+                  setUsers(event.target.value);
                   setCopyStatus("");
                 }}
               />
               <InputText
-                label="感じてほしいこと"
-                placeholder="例）静かな高揚と、技術への信頼"
-                value={feeling}
+                label="主要タスク"
+                placeholder="例）検索する、絞り込む、詳細を開く、保存する"
+                value={tasks}
                 onChange={(event) => {
-                  setFeeling(event.target.value);
+                  setTasks(event.target.value);
                   setCopyStatus("");
                 }}
               />
               <InputTextarea
-                label="参考（必須）"
-                placeholder="近い空気のサイト・作品と、借りる原理を書きます。形はコピーしません"
+                label="状態と例外"
+                placeholder="読み込み中・空・エラー・権限なし・完了で何を示すか書きます"
                 rows={2}
-                value={reference}
+                value={states}
                 onChange={(event) => {
-                  setReference(event.target.value);
+                  setStates(event.target.value);
                   setCopyStatus("");
                 }}
               />
               <InputTextarea
-                label="反参考（必須・これは違う）"
-                placeholder="避けたい形を具体的に書きます"
+                label="制約"
+                placeholder="件数、権限、既存データ、対応デバイスなどを書きます"
                 rows={2}
-                value={antiReference}
+                value={constraints}
                 onChange={(event) => {
-                  setAntiReference(event.target.value);
+                  setConstraints(event.target.value);
                   setCopyStatus("");
                 }}
               />
               <InputTextarea
-                label="素材と文章の声"
-                placeholder="使える写真・文章・実績と、文章の声を書きます。レイアウトより先に決めます"
+                label="密度と文章の声"
+                placeholder="高密度か中密度か、ラベルやエラー文の声を書きます"
                 rows={2}
-                value={material}
+                value={density}
                 onChange={(event) => {
-                  setMaterial(event.target.value);
+                  setDensity(event.target.value);
                   setCopyStatus("");
                 }}
               />
@@ -399,7 +323,7 @@ export const Composer = ({
             </h3>
             <div className={styles["c-catalog__fields"]}>
               <InputText
-                label="サイト名"
+                label="画面・サービス名"
                 placeholder="サンプルサイト"
                 value={name}
                 onChange={(event) => {
@@ -409,7 +333,7 @@ export const Composer = ({
               />
               <InputTextarea
                 label="説明"
-                placeholder="サイトの目的や雰囲気を書きます"
+                placeholder="画面の目的や利用場面を書きます"
                 rows={3}
                 value={description}
                 onChange={(event) => {
@@ -425,7 +349,7 @@ export const Composer = ({
               型（補助・任意）
             </h3>
             <p className={styles["c-catalog__lead"]}>
-              型はコンセプトを言葉にするための補助語彙です。処方ではないため、
+              型は画面のトーンと種別を言葉にするための補助語彙です。処方ではないため、
               合わない分類は「なし」を選んでください。
             </p>
           </div>
@@ -470,7 +394,7 @@ export const Composer = ({
               プレビュー
             </h3>
             <p className={styles["c-catalog__preview-count"]}>
-              モード：{MODES[mode].label}／補助の型：{CATEGORIES.length}
+              補助の型：{CATEGORIES.length}
               分類中{selectedCount}分類を選択中
             </p>
           </div>

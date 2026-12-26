@@ -11,11 +11,14 @@
     Meiryo,
     sans-serif
   );
-  width: min(640px, 92vw);
+  max-width: 100%;
+  min-width: 0;
+  width: 100%;
 }
 
 .c-navigation.c-navigation--vertical {
-  width: 240px;
+  max-width: 100%;
+  width: min(240px, 100%);
 }
 
 .c-navigation.c-navigation--bottom {
@@ -23,7 +26,8 @@
   border: 1px solid var(--cl-border-default, #dddddd);
   border-radius: var(--rd-card, 12px);
   padding: var(--sp-4, 4px) var(--sp-8, 8px);
-  width: 360px;
+  max-width: 100%;
+  width: min(360px, 100%);
 }
 
 .c-navigation__list {

@@ -45,8 +45,9 @@ DESIGN.mdで `colors.primary` と書かれた値は、CSSでは `--color-primary
 トークンの上書きは、テーマや型の切り替えの単位で行います。<br />
 部品の内部でトークンを個別に書き換えると、どこで値が決まっているか追えなくなります。<br />
 tokens.cssとcommon.cssは実物のまま必須で組み込み、読み込み順はtokens.css、common.css、機能部品のCSS、テーマ層の順です。<br />
-機能部品（フォーム・入力、モーダル、ドロワー、トースト、アラート、表、アコーディオン、タブ、ページネーション、パンくず）は実物の実装とCSSを材料として使います。<br />
-見せ場（ヒーロー、カードの見た目、レイアウト、動き、モチーフ）まで部品CSSを逐語で強制せず、プロジェクト層（p-）でコンセプトから作ります。<br />
+部品・トークン・パターン・状態は全面的に使い、実物の実装とCSSで適用します。同じ役割は同じ見た目と振る舞いにそろえます。<br />
+合わない部品はプロジェクト層（p-）で作り、逸脱として記録します。<br />
+スマートフォンでページ全体が横スクロールする状態はNGです。`html, body { overflow-x: clip; }` を土台にしつつ、溢れの原因自体も直します。<br />
 部品の見た目の変更は、primary・角丸・影・余白などのトークン上書きとテーマ層で行い、既定から外れた判断は逸脱として記録します。
 
 ## 命名規則（FLOCSS）
@@ -64,7 +65,7 @@ tokens.cssとcommon.cssは実物のまま必須で組み込み、読み込み順
       <tr><td>Foundation</td><td>なし</td><td>リセットと土台。要素セレクタと `:root` のトークン定義</td></tr>
       <tr><td>Layout</td><td>l-</td><td>ページの大枠。`l-header`、`l-main`、`l-footer`</td></tr>
       <tr><td>Object / Component</td><td>c-</td><td>再利用する部品。`c-button`、`c-card`、`c-form`</td></tr>
-      <tr><td>Object / Project</td><td>p-</td><td>そのページ固有の組み合わせ。`p-hero`、`p-article-list`</td></tr>
+      <tr><td>Object / Project</td><td>p-</td><td>そのページ固有の組み合わせ。`p-reservation-list`、`p-settings-form`</td></tr>
       <tr><td>Object / Utility</td><td>u-</td><td>単一目的の微調整。`u-mt-16`、`u-text-center`。最小限にとどめる</td></tr>
     </tbody>
   </table>
