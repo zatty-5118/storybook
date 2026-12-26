@@ -1,0 +1,211 @@
+.c-catalog-types {
+  box-sizing: border-box;
+  color: var(--cl-text-primary, #333333);
+  display: grid;
+  font-family: var(
+    --ty-font-sans,
+    "Hiragino Kaku Gothic ProN",
+    "Hiragino Sans",
+    "Noto Sans JP",
+    "Yu Gothic",
+    Meiryo,
+    sans-serif
+  );
+  gap: var(--sp-48, 48px);
+  margin-inline: auto;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.c-catalog-types__intro {
+  display: grid;
+  gap: var(--sp-8, 8px);
+}
+
+.c-catalog-types__title {
+  font-size: var(--ty-size-24, 24px);
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.c-catalog-types__lead {
+  color: var(--cl-text-secondary, #666666);
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 720px;
+}
+
+.c-catalog-types__section {
+  display: grid;
+  gap: var(--sp-16, 16px);
+}
+
+.c-catalog-types__section-head {
+  align-items: baseline;
+  display: flex;
+  gap: var(--sp-16, 16px);
+  justify-content: space-between;
+}
+
+.c-catalog-types__section-title {
+  font-size: var(--ty-size-20, 20px);
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.c-catalog-types__count {
+  color: var(--cl-text-secondary, #666666);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.c-catalog-types__grid {
+  display: grid;
+  gap: var(--sp-16, 16px);
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+}
+
+.c-catalog-types__card {
+  background: var(--cl-white-50, #ffffff);
+  border: 1px solid var(--cl-border-default, #dddddd);
+  border-radius: var(--rd-card, 12px);
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--sp-16, 16px);
+  align-content: start;
+  padding: var(--sp-24, 24px);
+}
+
+.c-catalog-types__name {
+  font-size: var(--ty-size-18, 18px);
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.c-catalog-types__direction {
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.c-catalog-types__suitable {
+  color: var(--cl-text-secondary, #666666);
+  display: grid;
+  font-size: 14px;
+  gap: var(--sp-4, 4px);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.c-catalog-types__term {
+  color: var(--cl-text-primary, #333333);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.c-catalog-types__tendencies {
+  display: grid;
+  gap: var(--sp-8, 8px);
+  margin: 0;
+}
+
+.c-catalog-types__tendency {
+  display: grid;
+  gap: var(--sp-4, 4px);
+  grid-template-columns: 48px minmax(0, 1fr);
+}
+
+.c-catalog-types__tendency-value {
+  color: var(--cl-text-secondary, #666666);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.c-catalog-types__swatches,
+.c-catalog-types__components,
+.c-catalog-types__donts {
+  display: grid;
+  gap: var(--sp-8, 8px);
+}
+
+.c-catalog-types__swatch-list {
+  display: grid;
+  gap: var(--sp-8, 8px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.c-catalog-types__swatch {
+  align-items: center;
+  display: flex;
+  font-size: 14px;
+  gap: var(--sp-8, 8px);
+  line-height: 1.5;
+  min-height: 24px;
+}
+
+.c-catalog-types__swatch-chip {
+  border: 1px solid var(--cl-border-default, #dddddd);
+  border-radius: var(--rd-4, 4px);
+  box-sizing: border-box;
+  flex: none;
+  height: 24px;
+  width: 40px;
+}
+
+.c-catalog-types__swatch-label {
+  min-width: 88px;
+}
+
+.c-catalog-types__swatch-hex {
+  color: var(--cl-text-secondary, #666666);
+  font-family: var(
+    --ty-family-mono,
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace
+  );
+}
+
+.c-catalog-types__component-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-8, 8px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.c-catalog-types__component {
+  background: var(--cl-primary-soft, #e4eef4);
+  border-radius: var(--rd-pill, 9999px);
+  color: var(--cl-primary-active, #154e6f);
+  font-size: 14px;
+  line-height: 1.5;
+  padding: var(--sp-4, 4px) var(--sp-12, 12px);
+}
+
+.c-catalog-types__dont-list {
+  color: var(--cl-text-secondary, #666666);
+  display: grid;
+  font-size: 14px;
+  gap: var(--sp-4, 4px);
+  line-height: 1.7;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.c-catalog-types__dont {
+  margin: 0;
+}

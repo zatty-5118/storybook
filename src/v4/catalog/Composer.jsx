@@ -1,0 +1,290 @@
+import { useEffect, useId, useMemo, useState } from "react";
+import { Button } from "../components/Button/Button.jsx";
+import { Icon } from "../components/Icon/Icon.jsx";
+import { InputText } from "../components/InputText/InputText.jsx";
+import { InputTextarea } from "../components/InputTextarea/InputTextarea.jsx";
+import { CATEGORIES, TYPES } from "./types.js";
+import { composeDesignMd } from "./composeDesignMd.js";
+import styles from "./Composer.module.css";
+
+const NONE_VALUE = "";
+
+const typesByCategory = (categoryId) =>
+  TYPES.filter((type) => type.category === categoryId);
+
+// defaultSelection が渡されなければ、各分類の先頭の型を選んだ状態から始めます。
+// 渡された場合はその内容をそのまま使い、書かれていない分類は「なし」にします。
+const initialSelection = (defaultSelection) =>
+  Object.fromEntries(
+    CATEGORIES.map((category) => {
+      if (defaultSelection == null) {
+        return [category.id, typesByCategory(category.id)[0]?.id ?? NONE_VALUE];
+      }
+      return [category.id, defaultSelection[category.id] ?? NONE_VALUE];
+    }),
+  );
+
+const copyWithFallback = async (text) => {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
+  textarea.select();
+  try {
+    document.execCommand("copy");
+  } finally {
+    document.body.removeChild(textarea);
+  }
+};
+
+export const Composer = ({
+  defaultName = "サンプルサイト",
+  defaultDescription = "読みやすく、落ち着いた印象のサイトです。",
+  defaultSelection,
+}) => {
+  const generatedId = useId().replaceAll(":", "");
+  const [name, setName] = useState(defaultName);
+  const [description, setDescription] = useState(defaultDescription);
+  const [selection, setSelection] = useState(() =>
+    initialSelection(defaultSelection),
+  );
+  const [copyStatus, setCopyStatus] = useState("");
+
+  // StorybookのControlsなど、外から初期値を変えた時に追従します。
+  useEffect(() => {
+    setName(defaultName);
+  }, [defaultName]);
+  useEffect(() => {
+    setDescription(defaultDescription);
+  }, [defaultDescription]);
+  const defaultSelectionKey = JSON.stringify(defaultSelection ?? null);
+  useEffect(() => {
+    setSelection(initialSelection(JSON.parse(defaultSelectionKey)));
+  }, [defaultSelectionKey]);
+
+  // コピーの知らせは少し置いて消します。
+  useEffect(() => {
+    if (!copyStatus) {
+      return undefined;
+    }
+    const timer = setTimeout(() => setCopyStatus(""), 3000);
+    return () => clearTimeout(timer);
+  }, [copyStatus]);
+
+  const markdown = useMemo(() => {
+    const chosen = Object.fromEntries(
+      Object.entries(selection).filter(([, typeId]) => typeId !== NONE_VALUE),
+    );
+    try {
+      return composeDesignMd(chosen, { name, description });
+    } catch {
+      return "DESIGN.mdを生成できませんでした。選択を確認してください。";
+    }
+  }, [selection, name, description]);
+
+  const selectedCount = Object.values(selection).filter(
+    (typeId) => typeId !== NONE_VALUE,
+  ).length;
+
+  const handleSelect = (categoryId, typeId) => {
+    setSelection((current) => ({ ...current, [categoryId]: typeId }));
+    setCopyStatus("");
+  };
+
+  const handleCopy = async () => {
+    try {
+      await copyWithFallback(markdown);
+      setCopyStatus("コピーしました。");
+    } catch {
+      setCopyStatus(
+        "コピーできませんでした。プレビューを選んでコピーしてください。",
+      );
+    }
+  };
+
+  const handleDownload = () => {
+    const blob = new Blob([markdown], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "DESIGN.md";
+    document.body.appendChild(anchor);
+    anchor.click();
+    document.body.removeChild(anchor);
+    URL.revokeObjectURL(url);
+  };
+
+  const renderOption = (category, option) => {
+    const checked = selection[category.id] === option.value;
+    const inputId = `c-catalog-${generatedId}-${category.id}-${option.value || "none"}`;
+    return (
+      <label
+        key={option.value || "none"}
+        htmlFor={inputId}
+        className={[
+          styles["c-catalog__option"],
+          checked ? styles["is-selected"] : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
+        <input
+          id={inputId}
+          type="radio"
+          name={`c-catalog-${generatedId}-${category.id}`}
+          value={option.value}
+          checked={checked}
+          onChange={() => handleSelect(category.id, option.value)}
+          className={styles["c-catalog__option-input"]}
+        />
+        <span className={styles["c-catalog__option-head"]}>
+          <span
+            aria-hidden="true"
+            className={styles["c-catalog__option-mark"]}
+          >
+            {checked ? <Icon name="check" size={16} stroke={2} /> : null}
+          </span>
+          <span className={styles["c-catalog__option-name"]}>{option.name}</span>
+          {option.swatch ? (
+            <span
+              aria-hidden="true"
+              className={styles["c-catalog__option-swatch"]}
+              style={{ background: option.swatch }}
+            />
+          ) : null}
+        </span>
+        {option.direction ? (
+          <span className={styles["c-catalog__option-direction"]}>
+            {option.direction}
+          </span>
+        ) : null}
+        {option.suitable ? (
+          <span className={styles["c-catalog__option-suitable"]}>
+            {Array.isArray(option.suitable)
+              ? option.suitable.join("、")
+              : option.suitable}
+          </span>
+        ) : null}
+      </label>
+    );
+  };
+
+  return (
+    <div className={styles["c-catalog"]}>
+      <div className={styles["c-catalog__intro"]}>
+        <h2 className={styles["c-catalog__title"]}>DESIGN.mdを作る</h2>
+        <p className={styles["c-catalog__lead"]}>
+          分類ごとに型を1つずつ選ぶと、選んだ内容からDESIGN.mdを組み立てます。
+          指定しない分類は「なし」を選んでください。
+        </p>
+      </div>
+
+      <div className={styles["c-catalog__layout"]}>
+        <div className={styles["c-catalog__controls"]}>
+          <section
+            className={styles["c-catalog__section"]}
+            aria-labelledby={`c-catalog-${generatedId}-site`}
+          >
+            <h3
+              id={`c-catalog-${generatedId}-site`}
+              className={styles["c-catalog__section-title"]}
+            >
+              サイト情報
+            </h3>
+            <div className={styles["c-catalog__fields"]}>
+              <InputText
+                label="サイト名"
+                placeholder="サンプルサイト"
+                value={name}
+                onChange={(event) => {
+                  setName(event.target.value);
+                  setCopyStatus("");
+                }}
+              />
+              <InputTextarea
+                label="説明"
+                placeholder="サイトの目的や雰囲気を書きます"
+                rows={3}
+                value={description}
+                onChange={(event) => {
+                  setDescription(event.target.value);
+                  setCopyStatus("");
+                }}
+              />
+            </div>
+          </section>
+
+          {CATEGORIES.map((category) => (
+            <fieldset
+              key={category.id}
+              className={styles["c-catalog__section"]}
+            >
+              <legend className={styles["c-catalog__section-title"]}>
+                {category.label}
+              </legend>
+              <div className={styles["c-catalog__options"]}>
+                {typesByCategory(category.id).map((type) =>
+                  renderOption(category, {
+                    value: type.id,
+                    name: type.name,
+                    direction: type.direction,
+                    suitable: type.suitable,
+                    swatch: type.primary?.primary,
+                  }),
+                )}
+                {renderOption(category, {
+                  value: NONE_VALUE,
+                  name: "なし",
+                  direction: "この分類は指定しません。",
+                })}
+              </div>
+            </fieldset>
+          ))}
+        </div>
+
+        <section
+          className={styles["c-catalog__preview"]}
+          aria-labelledby={`c-catalog-${generatedId}-preview`}
+        >
+          <div className={styles["c-catalog__preview-head"]}>
+            <h3
+              id={`c-catalog-${generatedId}-preview`}
+              className={styles["c-catalog__section-title"]}
+            >
+              プレビュー
+            </h3>
+            <p className={styles["c-catalog__preview-count"]}>
+              {CATEGORIES.length}分類中{selectedCount}分類を選択中
+            </p>
+          </div>
+          <div className={styles["c-catalog__actions"]}>
+            <Button variant="primary" label="コピーする" onClick={handleCopy} />
+            <Button
+              variant="outline"
+              label="DESIGN.mdをダウンロード"
+              onClick={handleDownload}
+            />
+          </div>
+          <p aria-live="polite" className={styles["c-catalog__copy-status"]}>
+            {copyStatus}
+          </p>
+          <pre
+            tabIndex={0}
+            aria-label="生成されたDESIGN.md"
+            className={styles["c-catalog__code"]}
+          >
+            {markdown}
+          </pre>
+        </section>
+      </div>
+    </div>
+  );
+};
+
+export default Composer;
