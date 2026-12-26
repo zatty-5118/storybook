@@ -13,7 +13,7 @@ import { InputColor } from "./InputColor.jsx";
 import cssText from "./InputColor.module.css?raw";
 
 const sansFamily =
-  '"Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
 
 const componentDescription = [
   "色を選ぶための部品です。",

@@ -21,7 +21,9 @@ export const CATEGORIES = [
 ];
 
 const FONT_SANS =
-  '"Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+const FONT_DISPLAY =
+  '"Archivo", "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
 const FONT_SERIF =
   '"Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif';
 const FONT_MONO =
@@ -747,7 +749,7 @@ export const TYPES = [
       "見出しを色で目立たせようとしない。大きさと余白で立てる",
     ],
     primary: null,
-    fonts: { heading: FONT_SANS, body: FONT_SANS, mono: FONT_MONO },
+    fonts: { heading: FONT_DISPLAY, body: FONT_SANS, mono: FONT_MONO },
     suggestedComponents: ["Header", "Navigation", "Button", "Table", "Form"],
   },
   {
@@ -770,7 +772,7 @@ export const TYPES = [
       "文字を画像化して大きく見せない。文字は文字として置き、読める・選べる状態を守る",
     ],
     primary: null,
-    fonts: { heading: FONT_SANS, body: FONT_SANS, mono: FONT_MONO },
+    fonts: { heading: FONT_DISPLAY, body: FONT_SANS, mono: FONT_MONO },
     suggestedComponents: ["Header", "Button", "Badge", "Card", "Footer"],
   },
   {
@@ -794,7 +796,7 @@ export const TYPES = [
     ],
     primary: null,
     fonts: {
-      heading: FONT_SANS,
+      heading: FONT_DISPLAY,
       body: FONT_SANS,
       mono: '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
     },

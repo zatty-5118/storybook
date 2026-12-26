@@ -12,7 +12,7 @@ import { Tag } from "./Tag.jsx";
 import cssText from "./Tag.module.css?raw";
 
 const sansFamily =
-  '"Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
 
 const componentDescription = [
   "分類やキーワードを示し、絞り込みや移動の手がかりにするための部品です。",

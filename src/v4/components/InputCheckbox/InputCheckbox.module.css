@@ -1,6 +1,6 @@
 .c-input-checkbox {
   display: grid;
-  font-family: var(--ty-font-sans, "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif);
+  font-family: var(--ty-font-sans, "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif);
   gap: var(--sp-8, 8px);
   max-width: 420px;
   width: 100%;

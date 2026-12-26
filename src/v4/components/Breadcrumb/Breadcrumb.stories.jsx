@@ -12,7 +12,7 @@ import { Breadcrumb } from "./Breadcrumb.jsx";
 import cssText from "./Breadcrumb.module.css?raw";
 
 const sansFamily =
-  '"Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
 
 const componentDescription = [
   "現在のページが、サイトの階層のどこにあるかを示すための部品です。",

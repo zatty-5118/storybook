@@ -12,7 +12,7 @@ import { Avatar } from "./Avatar.jsx";
 import cssText from "./Avatar.module.css?raw";
 
 const sansFamily =
-  '"Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
 
 const sampleImage =
   "data:image/svg+xml;utf8," +

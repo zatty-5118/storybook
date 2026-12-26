@@ -12,7 +12,7 @@ import { Pagination } from "./Pagination.jsx";
 import cssText from "./Pagination.module.css?raw";
 
 const sansFamily =
-  '"Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
 
 const componentDescription = [
   "一覧や記事を複数のページに分けたときに、ページの移動先を示すための部品です。",

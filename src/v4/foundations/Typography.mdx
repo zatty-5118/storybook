@@ -3,12 +3,14 @@ import { useState } from "react";
 
 <Meta title="Foundations/Typography" />
 
-export const sansFamily = '"Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+export const sansFamily = '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+export const displayFamily = '"Archivo", "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
 export const serifFamily = '"Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif';
 export const monoFamily = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
 export const fontFamilies = [
-  ["Sans", "family-sans", sansFamily, "日本語ゴシックを基本とします。", "本文とUIの標準です。"],
+  ["Sans", "family-sans", sansFamily, "アルファベットはInter、日本語はゴシックを基本とします。", "本文とUIの標準です。"],
+  ["Display", "family-display", displayFamily, "アルファベットはArchivoを基本とします。", "見出しと英字の見せ場用です。"],
   ["Serif", "family-serif", serifFamily, "明朝は見出し用とします。", "本文には使いません。"],
   ["Mono", "family-mono", monoFamily, "等幅はコードと数値用とします。", "桁を揃える場所に使います。"],
 ];
@@ -28,9 +30,9 @@ export const fontWeights = [
 ];
 
 export const roleTokens = [
-  ["Display", "display", 56, 700, "1.3", sansFamily, 32],
-  ["Heading 1", "heading-1", 40, 700, "1.3", sansFamily, 28],
-  ["Heading 2", "heading-2", 32, 700, "1.3", sansFamily, 24],
+  ["Display", "display", 56, 700, "1.3", displayFamily, 32],
+  ["Heading 1", "heading-1", 40, 700, "1.3", displayFamily, 28],
+  ["Heading 2", "heading-2", 32, 700, "1.3", displayFamily, 24],
   ["Heading 3", "heading-3", 24, 700, "1.3", sansFamily],
   ["Heading 4", "heading-4", 20, 700, "1.5", sansFamily],
   ["Body Large", "body-large", 18, 400, "1.7", sansFamily],
@@ -139,8 +141,9 @@ export const FontFamilySection = () => (
   <>
     <h2 style={h2Style}>Font Family</h2>
     <p style={{ margin: 0 }}>
-      日本語ゴシックを基本とし、明朝は見出し用、等幅はコードと数値用とします。<br />
-      具体的な書体はサイトごとに選べます。
+      フォントは、特に指定がない限り固定の組み合わせを使います。<br />
+      日本語はNoto Sans JPかZen Kaku Gothic New、アルファベットは本文・UIがInter、見出し・英字の見せ場がArchivoです。<br />
+      明朝はコンセプトで明示した場合だけ見出しに使い、等幅はコードと数値用とします。
     </p>
     {fontFamilies.map(([name, token, family, note, use]) => (
       <section key={token}>
@@ -162,16 +165,23 @@ export const FontFamilySection = () => (
 
 export const FontCandidateSection = () => (
   <>
-    <h2 style={h2Style}>Font Candidates</h2>
+    <h2 style={h2Style}>Fixed Families</h2>
     <p style={{ margin: 0 }}>
       日本語フォントは、特に指定がない限りNoto Sans JPかZen Kaku Gothic Newに固定します。<br />
       Noto Sans JPは中立でUI向き、Zen Kaku Gothic Newは柔らかく和の表情向きです。コンセプトでどちらか選びます。<br />
       それ以外の日本語フォントは、明示の指定か逸脱の記録がある場合だけ使います。<br />
-      明朝は「明朝見出し」などコンセプトで明示した場合だけ、見出しに使います。
+      明朝は「明朝見出し」などコンセプトで明示した場合だけ、見出しに使います。<br />
+      アルファベットは、特に指定がない限り本文・UIがInter、見出し・英字の見せ場がArchivoに固定します。<br />
+      読み込む太さは必要な分だけに絞ります（Interは400/500/700、Archivoは500/700/800/900が上限の目安です）。
     </p>
     <div style={{ ...specimenStyle, marginTop: "24px" }}>
       <p style={{ fontSize: "16px", lineHeight: 1.7, margin: "0 0 12px" }}>
-        Sans（固定）：Noto Sans JP（中立・UI）／Zen Kaku Gothic New（柔らかい・和の表情）
+        Sans（固定）：Inter（本文・UIのアルファベット、400/500/700）／Noto Sans JP（中立・UI）／Zen Kaku Gothic New（柔らかい・和の表情）<br />
+        日本語はコンセプトでどちらか一方を選び、読み込むのは選んだ方だけにします。
+      </p>
+      <p style={{ fontFamily: displayFamily, fontSize: "16px", lineHeight: 1.7, margin: "0 0 12px" }}>
+        Display（固定）：Archivo（見出し・英字の見せ場、500/700/800/900）<br />
+        Archivo ABC abc 0123456789 見出しの見本です
       </p>
       <p style={{ fontFamily: serifFamily, fontSize: "16px", lineHeight: 1.7, margin: "0 0 12px" }}>
         Serif（明示指定時のみ）：Noto Serif JP、Zen Old Mincho
@@ -350,20 +360,22 @@ export const FontLoadingSection = () => (
   <>
     <h2 style={h2Style}>Font Loading</h2>
     <p style={{ margin: 0 }}>
-      Webフォントは、読み込み中も代替フォントで文字を表示します。<br />
-      代替フォントは、字幅の近いものを指定します。
+      Webフォントは、読み込み中も代替フォントで文字を表示します（font-display: swap）。<br />
+      読み込む太さは必要な分だけに絞り、日本語は選んだ一方だけを読み込みます。<br />
+      下はNoto Sans JPを選んだ場合の例です。Zen Kaku Gothic Newの場合はfamilyを置き換えます。
     </p>
-    <pre style={{ ...codeStyle, marginTop: "24px" }}>{`@font-face {
-  font-family: "Site Sans";
-  src: url("/fonts/site-sans.woff2") format("woff2");
-  font-weight: 400 700;
-  font-display: swap;
-}
+    <pre style={{ ...codeStyle, marginTop: "24px" }}>{`<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 
-body {
-  font-family: "Site Sans", "Hiragino Kaku Gothic ProN",
-    "Noto Sans JP", sans-serif;
-}`}</pre>
+<style>
+  :root {
+    --ty-family-sans: "Inter", "Noto Sans JP", "Zen Kaku Gothic New",
+      "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+    --ty-family-display: "Archivo", "Inter", "Noto Sans JP",
+      "Zen Kaku Gothic New", sans-serif;
+  }
+</style>`}</pre>
   </>
 );
 

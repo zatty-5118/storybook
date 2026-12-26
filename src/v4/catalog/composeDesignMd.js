@@ -46,9 +46,9 @@ const SEMANTIC = {
 
 const DEFAULT_FONTS = {
   heading:
-    '"Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif',
+    '"Archivo", "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif',
   body:
-    '"Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif',
+    '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif',
   mono: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
 };
 
@@ -196,7 +196,7 @@ function conventionsSection() {
     "- 完了は status / alert として画面に残る形で示す。Toastは一時的な通知だけに使う",
     "- 選択中・現在地は色だけで示さず、太さ・下線・チェック印など形でも示す",
     "- クラス名はFLOCSS（`c-block__element--modifier`、状態は `is-`）。色・余白・角丸・動きは tokens.css の役割トークンを参照する",
-    "- 日本語フォントは特に指定がない限り Noto Sans JP（中立・UI）か Zen Kaku Gothic New（柔らかい・和の表情）に固定し、コンセプトで選ぶ。それ以外や明朝は明示の指定か逸脱の記録がある場合だけ使う",
+    "- フォントは特に指定がない限り、日本語は Noto Sans JP（中立・UI）か Zen Kaku Gothic New（柔らかい・和の表情）をコンセプトで選び、アルファベットは本文・UIが Inter、見出し・英字の見せ場が Archivo に固定する。読み込む太さは必要な分だけに絞る（Inter 400/500/700、Archivo 500/700/800/900 が上限）。それ以外や明朝は明示の指定か逸脱の記録がある場合だけ使う",
   ].join("\n");
 }
 

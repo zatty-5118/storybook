@@ -12,7 +12,7 @@ import { EmptyState } from "./EmptyState.jsx";
 import cssText from "./EmptyState.module.css?raw";
 
 const sansFamily =
-  '"Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
 
 const componentDescription = [
   "表示する内容がまだない状態や、条件に合う内容が見つからない状態を示すための部品です。",

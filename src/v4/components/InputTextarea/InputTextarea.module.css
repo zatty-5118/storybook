@@ -1,6 +1,6 @@
 .c-input-textarea {
   display: grid;
-  font-family: var(--ty-font-sans, "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif);
+  font-family: var(--ty-font-sans, "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif);
   gap: var(--sp-8, 8px);
   max-width: 640px;
   width: min(640px, 90vw);
@@ -27,7 +27,7 @@
   border-radius: var(--rd-control, 8px);
   box-sizing: border-box;
   color: var(--cl-text-primary, #333333);
-  font-family: var(--ty-font-sans, "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif);
+  font-family: var(--ty-font-sans, "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif);
   font-size: 16px;
   line-height: 1.5;
   margin: 0;

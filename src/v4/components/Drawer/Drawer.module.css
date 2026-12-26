@@ -22,7 +22,7 @@
 .c-drawer__backdrop {
   animation: c-drawer-backdrop-in var(--mo-response, 150ms)
     var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) both;
-  font-family: var(--ty-font-sans, "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif);
+  font-family: var(--ty-font-sans, "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif);
   background: rgb(0 0 0 / 0.48);
   box-sizing: border-box;
   inset: 0;
