@@ -34,12 +34,16 @@
 }
 
 .c-input-color__control {
+  -webkit-appearance: none;
+  appearance: none;
   background: var(--cl-white-50, #ffffff);
   border: 1px solid var(--cl-border-strong, #999999);
   border-radius: var(--rd-control, 8px);
   box-sizing: border-box;
   cursor: pointer;
+  flex: none;
   height: 44px;
+  margin: 0;
   min-height: 44px;
   padding: var(--sp-4, 4px);
   transition:
@@ -116,4 +120,19 @@
   .c-input-color__control {
     transition: none;
   }
+}
+
+/* 色の見本の内側余白と枠線はブラウザごとに違うためそろえる */
+.c-input-color__control::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.c-input-color__control::-webkit-color-swatch {
+  border: 0;
+  border-radius: 4px;
+}
+
+.c-input-color__control::-moz-color-swatch {
+  border: 0;
+  border-radius: 4px;
 }

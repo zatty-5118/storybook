@@ -245,6 +245,20 @@ function conventionsSection() {
     "- 予約や取り消せない操作は、実行前に確認モーダルを挟む",
     "- 完了は status / alert として画面に残る形で示す。Toastは一時的な通知だけに使う",
     "- 選択中・現在地の状態は色だけで示さず、太さ・下線・チェック印など形でも示す",
+    "",
+    "ネイティブ部品の正規化は、デバイス・OS・ブラウザごとの差分を消すために必ず行う。" +
+      "common.css を tokens.css の後、コンポーネントのCSSの前に読み込む。" +
+      "部品を自前で再現する場合も、次の指定を欠かさない。",
+    "",
+    "- 全要素に `box-sizing: border-box`。`html` に `-webkit-text-size-adjust: 100%`（iOSの横向き拡大防止）",
+    "- button / input / select / textarea は `font: inherit`、`color: inherit`、`margin: 0`、`min-width: 0`。入力欄の文字は16px以上（iOS Safariのフォーカス時拡大防止）",
+    "- 文字入力系と select / textarea は `appearance: none` でOS既定の影・角丸・矢印を消し、枠線と余白は部品側で決める。selectの矢印は部品側で描き、長い選択肢は `text-overflow: ellipsis` で省略する",
+    "- 日付・時刻系（date / time / datetime-local / month）は `appearance: none`、`text-align: left`、`min-width: 0` に加え、`::-webkit-datetime-edit` と `::-webkit-datetime-edit-fields-wrapper` を `padding: 0; text-align: left` にする。iOS Safariの中央寄せと固有の最小幅による崩れを防ぐためで、省略しない",
+    "- checkbox / radio / switch / range / color は `appearance: none` で形を自前に統一する（rangeは溝とつまみを `::-webkit-slider-thumb` と `::-moz-range-thumb` の両方で描く）。colorの見本は `::-webkit-color-swatch` と `::-moz-color-swatch` の枠線と内側余白をそろえる",
+    "- 数値入力の上下ボタンと検索入力の消去ボタンは、ブラウザごとに形が違うため隠す。textareaは `resize: vertical` のみ",
+    "- 無効状態は `opacity: 1` と `-webkit-text-fill-color: currentColor` で、iOS Safariが勝手に薄くするのを止める。プレースホルダーは `opacity: 1`",
+    "- fieldsetは `border: 0; margin: 0; padding: 0; min-width: 0`。img / svg は `display: block; max-width: 100%`",
+    "- ピッカーのポップアップ、スクロールバー、書体の描画はOS標準のまま残る。そろえるのは寸法・色・文字の寄せ方までで、ポップアップ自体は自前実装しない",
   ].join("\n");
 }
 
@@ -274,8 +288,8 @@ function handoffSection() {
   return [
     "## 渡し方",
     "",
-    "このDESIGN.mdは、tokens.css とコンポーネントのコード（src/v4/components）と一緒に渡す。" +
-      "DESIGN.mdは方向性とトークンを固定し、コンポーネントは正確な寸法と振る舞いを固定する。" +
+    "このDESIGN.mdは、tokens.css、common.css（ネイティブ部品の正規化）とコンポーネントのコード（src/v4/components）と一緒に渡す。" +
+      "DESIGN.mdは方向性とトークンを固定し、common.cssはデバイス・OS・ブラウザごとの差分を消し、コンポーネントは正確な寸法と振る舞いを固定する。" +
       "DESIGN.mdだけでも方向性は再現できるが、部品の実寸は推測になる。",
   ].join("\n");
 }

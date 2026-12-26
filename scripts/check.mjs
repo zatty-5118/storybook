@@ -7,7 +7,8 @@
  * can be decided from source alone: component structure, FLOCSS naming,
  * token coverage, WCAG contrast of documented color pairs, Catalog
  * composition, reduced-motion coverage, a touch-target heuristic, and the
- * local JS/CSS conventions (no `var`, quoted data URIs).
+ * local JS/CSS conventions (no `var`, quoted data URIs), and the
+ * cross-browser normalization layer (common.css).
  * Visual regression and axe-in-browser checks need new packages
  * (Playwright / @storybook/test-runner) and are intentionally not here.
  */
@@ -392,6 +393,11 @@ const touchAllowlist = [
   ["InputSwitch/InputSwitch.module.css", ".c-input-switch__control::after", "thumb of the visual track"],
   ["InputFile/InputFile.module.css", ".c-input-file__input", "visually hidden native input; the label button is 44px"],
   ["Composer.module.css", ".c-catalog__option-head", "inner row of a 44px option label"],
+  ["InputRange/InputRange.module.css", ".c-input-range__control::-webkit-slider-runnable-track", "visual track inside a 44px range control"],
+  ["InputRange/InputRange.module.css", ".c-input-range__control::-webkit-slider-thumb", "visual thumb inside a 44px range control"],
+  ["InputRange/InputRange.module.css", ".c-input-range__control::-moz-range-track", "visual track inside a 44px range control"],
+  ["InputRange/InputRange.module.css", ".c-input-range__control::-moz-range-progress", "visual progress inside a 44px range control"],
+  ["InputRange/InputRange.module.css", ".c-input-range__control::-moz-range-thumb", "visual thumb inside a 44px range control"],
 ];
 
 const buttonLikePattern =
@@ -479,6 +485,119 @@ for (const path of urlFiles) {
   }
 }
 summary.push(["data URIs", dataUris]);
+
+/* ------------------------------------------------------------------ */
+/* 9. Cross-browser normalization (common.css)                         */
+/* ------------------------------------------------------------------ */
+
+const commonPath = join(srcDir, "common.css");
+const previewPath = join(rootDir, ".storybook", "preview.js");
+let normalizationRules = 0;
+
+if (!existsSync(commonPath)) {
+  fail("9. Normalization", "src/v4/common.css: missing");
+} else {
+  const commonCss = read(commonPath);
+  const requiredSnippets = [
+    "box-sizing: border-box",
+    "-webkit-text-size-adjust: 100%",
+    "font: inherit",
+    "min-width: 0",
+    "appearance: none",
+    "::-webkit-datetime-edit",
+    "::-webkit-calendar-picker-indicator",
+    "text-align: left",
+    "::-webkit-color-swatch",
+    "::-moz-color-swatch",
+    "-webkit-text-fill-color: currentColor",
+  ];
+  for (const snippet of requiredSnippets) {
+    normalizationRules += 1;
+    if (!commonCss.includes(snippet)) {
+      fail("9. Normalization", `src/v4/common.css: missing "${snippet}"`);
+    }
+  }
+}
+
+const previewJs = read(previewPath);
+const tokensImport = previewJs.indexOf('import "../src/v4/tokens.css"');
+const commonImport = previewJs.indexOf('import "../src/v4/common.css"');
+normalizationRules += 1;
+if (commonImport === -1) {
+  fail("9. Normalization", ".storybook/preview.js: does not import src/v4/common.css");
+} else if (tokensImport === -1 || commonImport < tokensImport) {
+  fail(
+    "9. Normalization",
+    ".storybook/preview.js: common.css must be imported after tokens.css",
+  );
+}
+
+/* Native controls styled by components must normalize themselves too,
+ * so a component used without common.css does not break per-browser. */
+const normalizedControls = [
+  ["Button/Button.module.css", ".c-button"],
+  ["Tabs/Tabs.module.css", ".c-tabs__tab"],
+  ["Accordion/Accordion.module.css", ".c-accordion__button"],
+  ["Tag/Tag.module.css", ".c-tag__remove"],
+  ["Table/Table.module.css", ".c-table__sort-button"],
+  ["Header/Header.module.css", ".c-header__actions .c-header__icon-button"],
+  ["InputText/InputText.module.css", ".c-input-text__control"],
+  ["InputSelect/InputSelect.module.css", ".c-input-select__control"],
+  ["InputTextarea/InputTextarea.module.css", ".c-input-textarea__control"],
+  ["InputDate/InputDate.module.css", ".c-input-date__control"],
+  ["InputDate/InputDate.module.css", ".c-input-date__icon-button"],
+  ["InputCheckbox/InputCheckbox.module.css", ".c-input-checkbox__input"],
+  ["InputRadio/InputRadio.module.css", ".c-input-radio__control"],
+  ["InputSwitch/InputSwitch.module.css", ".c-input-switch__control"],
+  ["InputRange/InputRange.module.css", ".c-input-range__control"],
+  ["InputColor/InputColor.module.css", ".c-input-color__control"],
+];
+
+for (const [fileSuffix, selector] of normalizedControls) {
+  normalizationRules += 1;
+  const entry = [...rulesByFile].find(([path]) => rel(path).endsWith(fileSuffix));
+  const rule = entry?.[1].find(
+    (candidate) => candidate.selector.replace(/\s+/g, " ").trim() === selector,
+  );
+  if (!rule) {
+    fail("9. Normalization", `${fileSuffix}: ${selector} rule not found`);
+  } else if (!/appearance:\s*none/.test(rule.body)) {
+    fail(
+      "9. Normalization",
+      `${fileSuffix}: ${selector} must set appearance: none (native rendering differs per browser)`,
+    );
+  }
+}
+
+/* Date/time controls need the iOS Safari datetime-edit fix in-module. */
+const dateCssPath = join(componentsDir, "InputDate", "InputDate.module.css");
+normalizationRules += 1;
+if (!read(dateCssPath).includes("::-webkit-datetime-edit")) {
+  fail(
+    "9. Normalization",
+    "InputDate/InputDate.module.css: missing ::-webkit-datetime-edit rule (iOS Safari centering)",
+  );
+}
+
+/* Input font-size below 16px makes iOS Safari zoom on focus. */
+let inputFontSizes = 0;
+for (const [path, rules] of rulesByFile) {
+  for (const rule of rules) {
+    const selector = rule.selector.replace(/\s+/g, " ").trim();
+    if (!/__(control|input)\b/.test(selector)) continue;
+    for (const match of rule.body.matchAll(/font-size:\s*([0-9]+(?:\.[0-9]+)?)px/g)) {
+      inputFontSizes += 1;
+      if (Number(match[1]) < 16) {
+        fail(
+          "9. Normalization",
+          `${rel(path)}: ${selector} font-size ${match[1]}px (< 16px, iOS Safari zooms on focus)`,
+        );
+      }
+    }
+  }
+}
+summary.push(["normalization rules", normalizationRules]);
+summary.push(["input font sizes checked", inputFontSizes]);
 
 /* ------------------------------------------------------------------ */
 /* Report                                                              */

@@ -45,7 +45,9 @@
   font-family: inherit;
   font-size: 16px;
   line-height: 1.5;
+  margin: 0;
   min-height: 44px;
+  min-width: 0;
   padding: 9px 44px 9px var(--sp-12, 12px);
   text-align: left;
   transition:
@@ -69,6 +71,8 @@
 }
 
 .c-input-date__icon-button {
+  -webkit-appearance: none;
+  appearance: none;
   align-items: center;
   background: transparent;
   border: 0;
@@ -77,7 +81,9 @@
   cursor: pointer;
   display: flex;
   height: 100%;
+  font: inherit;
   justify-content: center;
+  margin: 0;
   min-height: 44px;
   padding: 0;
   position: absolute;

@@ -35,17 +35,83 @@
   line-height: 1.5;
 }
 
+/*
+ * つまみと溝の形はブラウザごとに大きく違うため、標準の描画を消して
+ * 自前で描く。進んだ分は --c-input-range-fill（JSXが現在値から計算）で示す。
+ */
 .c-input-range__control {
-  accent-color: var(--cl-primary, #1c6692);
+  --c-input-range-fill: 50%;
+  --c-input-range-track: var(--cl-gray-200, #dddddd);
+  --c-input-range-thumb: var(--cl-primary, #1c6692);
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
   box-sizing: border-box;
   cursor: pointer;
+  display: block;
+  height: 44px;
   margin: 0;
   min-height: 44px;
+  min-width: 0;
   width: 100%;
 }
 
 .c-input-range__control.is-error {
-  accent-color: var(--cl-error-default, #ec0000);
+  --c-input-range-thumb: var(--cl-error-default, #ec0000);
+}
+
+.c-input-range__control::-webkit-slider-runnable-track {
+  background:
+    linear-gradient(
+      to right,
+      var(--c-input-range-thumb) 0 var(--c-input-range-fill),
+      var(--c-input-range-track) var(--c-input-range-fill) 100%
+    );
+  border-radius: var(--rd-pill, 9999px);
+  height: 4px;
+}
+
+.c-input-range__control::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--c-input-range-thumb);
+  border: 2px solid var(--cl-white-50, #ffffff);
+  border-radius: var(--rd-pill, 9999px);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.24);
+  box-sizing: border-box;
+  height: 20px;
+  margin-top: -8px;
+  width: 20px;
+}
+
+.c-input-range__control::-moz-range-track {
+  background: var(--c-input-range-track);
+  border-radius: var(--rd-pill, 9999px);
+  height: 4px;
+}
+
+.c-input-range__control::-moz-range-progress {
+  background: var(--c-input-range-thumb);
+  border-radius: var(--rd-pill, 9999px);
+  height: 4px;
+}
+
+.c-input-range__control::-moz-range-thumb {
+  background: var(--c-input-range-thumb);
+  border: 2px solid var(--cl-white-50, #ffffff);
+  border-radius: var(--rd-pill, 9999px);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.24);
+  box-sizing: border-box;
+  height: 20px;
+  width: 20px;
+}
+
+.c-input-range__control:disabled::-webkit-slider-thumb {
+  background: var(--cl-text-disabled, #999999);
+}
+
+.c-input-range__control:disabled::-moz-range-thumb {
+  background: var(--cl-text-disabled, #999999);
 }
 
 .c-input-range__control:focus-visible {
@@ -59,6 +125,7 @@
 }
 
 .c-input-range__control:disabled {
+  --c-input-range-thumb: var(--cl-text-disabled, #999999);
   cursor: not-allowed;
 }
 

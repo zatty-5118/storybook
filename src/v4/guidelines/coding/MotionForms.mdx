@@ -102,6 +102,33 @@ import { Meta } from "@storybook/addon-docs/blocks";
 - 成功した場合は完了したことを伝え、同じ内容を再送させない形にします
 - 失敗した場合は入力内容を保持したまま、再送信できる状態に戻します
 
+## ネイティブ部品の正規化
+
+入力欄やボタンなどのネイティブ部品は、デバイス・OS・ブラウザごとに既定の見た目が違います。<br />
+そのまま使うと、寸法・文字の寄せ方・影や角丸が環境ごとにずれ、特にiOS Safariの日付入力は文字が中央寄せになって固有の最小幅ではみ出します。<br />
+差分は `src/v4/common.css` の正規化レイヤーで共通に消し、部品ごとに場当たりな対策を書かないようにします。<br />
+読み込み順は `tokens.css`、`common.css`、コンポーネントのCSSの順です。
+
+- 全要素に `box-sizing: border-box` を付け、寸法の数え方をそろえます
+- `html` に `-webkit-text-size-adjust: 100%` を付け、iOS Safariで横向きにした時の文字の勝手な拡大を防ぎます
+- button / input / select / textarea は `font: inherit`、`color: inherit`、`margin: 0`、`min-width: 0` とし、入力欄の文字は16px以上にしてiOS Safariのフォーカス時拡大を防ぎます
+- 文字入力系と select / textarea は `appearance: none` でOS既定の内側の影・角丸・矢印を消し、枠線と余白は部品側で決めます
+- 日付・時刻系は `text-align: left` と `min-width: 0` に加え、`::-webkit-datetime-edit` と `::-webkit-datetime-edit-fields-wrapper` を左寄せ・余白なしにします
+- checkbox / radio / switch / range / color は `appearance: none` で形を自前に統一します。rangeの溝とつまみはWebKit系とFirefoxの両方の疑似要素で描き、colorの見本は両方の疑似要素で枠線と内側余白をそろえます
+- 数値入力の上下ボタンと検索入力の消去ボタンは、形が環境ごとに違うため隠します。キーボードでの増減や通常の編集はそのまま使えます
+- 無効状態の文字は `opacity: 1` と `-webkit-text-fill-color: currentColor` で、iOS Safariが勝手に薄くするのを止めます
+- fieldsetの既定の枠線と余白を消し、`min-width: 0` で内容幅より縮めるようにします
+- img / svg は `display: block` と `max-width: 100%` で、行内の余白と親からののはみ出しを防ぎます
+
+属性セレクタは `:where()` で詳細度を0にし、コンポーネントのクラス指定が常に勝つようにします。<br />
+common.cssは下地であって、部品の見た目を上書きするものではありません。<br />
+部品を単体で使う場合に備え、各コンポーネントのCSSにも同じ正規化の要点（`appearance: none`、`margin: 0`、`min-width: 0` など）を持たせます。
+
+そろえられないものもあります。<br />
+日付・時刻・色・ファイルのピッカーのポップアップ、スクロールバーの形、書体の描画はOS標準のまま残ります。<br />
+これらは利用者の操作の慣れを優先し、自前実装で置き換えません。<br />
+統一するのは寸法・色・文字の寄せ方までです。
+
 ## 具体例
 
 見た目と、その見た目を作るコードをセットで示します。

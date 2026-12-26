@@ -81,6 +81,7 @@
 
 .c-input-file__input {
   height: 1px;
+  margin: 0;
   opacity: 0;
   overflow: hidden;
   position: absolute;

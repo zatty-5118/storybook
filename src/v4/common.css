@@ -1,0 +1,262 @@
+/*
+ * zatty Design System v4 — 共通の正規化レイヤー（common.css）
+ *
+ * 目的は、デバイス・OS・ブラウザごとのネイティブ部品の差分を消し、
+ * 寸法・色・文字の寄せ方をどの環境でも同じにすること。
+ * 破壊的なリセットはしない。余白や見出しの大きさなど、
+ * ページ側の設計判断に属するものはここでは決めない。
+ *
+ * 渡し方は DESIGN.md + tokens.css + common.css + コンポーネント。
+ * 読み込み順は tokens.css の後、コンポーネントのCSSの前。
+ * 対象は Chrome / Edge / Firefox / Safari 最新2バージョン、
+ * iOS Safari 直近2世代、Android Chrome 最新版。
+ *
+ * 属性セレクタは :where() で詳細度を0にし、コンポーネントの
+ * クラス指定が常に勝つようにしている。ここは下地であって上書きではない。
+ *
+ * そろえられないもの（OS標準のまま残る）:
+ * - 日付・時刻・色・ファイルのピッカーのポップアップ自体
+ * - スクロールバーの形
+ * - 書体の描画（アンチエイリアスや字形の微差）
+ * これらは操作の慣れを優先し、無理に自前実装しない。
+ */
+
+/* 寸法の数え方を全要素でそろえる。paddingとborderを含めた幅で設計する。 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* iOS Safariで横向きにした時に文字だけ勝手に拡大するのを防ぐ。 */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/*
+ * フォーム部品はブラウザ既定の書体・色・余白を持ち込むため、
+ * 親の指定を継承させる。文字が16px未満だとiOS Safariが
+ * フォーカス時に画面を拡大するため、下限を16pxにする。
+ */
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+  margin: 0;
+  min-width: 0;
+}
+
+input,
+select,
+textarea {
+  font-size: max(16px, 1em);
+}
+
+/*
+ * タップ時の灰色のフラッシュはOSごとに色も濃さも違うため消す。
+ * 押した反応は各コンポーネントのhover / active / focusで示す。
+ */
+a,
+button,
+input,
+select,
+textarea,
+label,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ボタンはOS既定のグラデーションや角丸を持ち込まない。見た目は部品側で決める。 */
+button {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  text-align: center;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/*
+ * 文字入力系はOS既定の内側の影・角丸・余白を消し、
+ * 枠線と余白はコンポーネント側の指定だけで決まるようにする。
+ * checkbox / radio / range / color / file はここに含めない。
+ * それぞれの部品CSSが形を決めているため、ここで消すと壊れる。
+ */
+:where(
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="number"],
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  input[type="month"],
+  input[type="week"],
+  select,
+  textarea
+) {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/*
+ * 日付・時刻系はiOS Safariで文字が中央寄せになり、
+ * 固有の最小幅ではみ出す。左寄せと最小幅0で他の入力欄とそろえる。
+ */
+:where(
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  input[type="month"],
+  input[type="week"]
+) {
+  min-width: 0;
+  text-align: left;
+}
+
+input[type="date"]::-webkit-datetime-edit,
+input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+input[type="time"]::-webkit-datetime-edit,
+input[type="time"]::-webkit-datetime-edit-fields-wrapper,
+input[type="datetime-local"]::-webkit-datetime-edit,
+input[type="datetime-local"]::-webkit-datetime-edit-fields-wrapper,
+input[type="month"]::-webkit-datetime-edit,
+input[type="month"]::-webkit-datetime-edit-fields-wrapper,
+input[type="week"]::-webkit-datetime-edit,
+input[type="week"]::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+  text-align: left;
+}
+
+/*
+ * 標準ピッカーの印は、部品側で用意したアイコンと二重にならないよう隠す。
+ * 入力欄自体を押せば標準ピッカーは開くため、操作は失われない。
+ */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+input[type="month"]::-webkit-calendar-picker-indicator,
+input[type="week"]::-webkit-calendar-picker-indicator {
+  opacity: 0;
+}
+
+/* selectの矢印は部品側で描く。長い選択肢ははみ出さず省略する。 */
+select {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* textareaは縦方向だけ伸ばせるようにし、横へ広げて配置を壊さない。 */
+textarea {
+  resize: vertical;
+  vertical-align: top;
+}
+
+/*
+ * 数値入力の上下ボタンは小さく、ブラウザごとに形も位置も違うため隠す。
+ * キーボードの上下キーでの増減はそのまま使える。
+ */
+:where(input[type="number"]) {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+/* 検索入力の消去ボタンはブラウザごとに有無が違うため隠し、消去は通常の編集で行う。 */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/*
+ * 色入力の見本は、内側の余白と枠線がブラウザごとに違うためそろえる。
+ * 外側の枠と余白は部品側で決める。
+ */
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch {
+  border: 0;
+  border-radius: 4px;
+}
+
+input[type="color"]::-moz-color-swatch {
+  border: 0;
+  border-radius: 4px;
+}
+
+/* ファイル選択ボタンも親の書体を継承させる。 */
+input[type="file"]::file-selector-button {
+  color: inherit;
+  font: inherit;
+}
+
+/*
+ * 無効状態の文字はiOS Safariが勝手に薄くする。
+ * 薄さは部品側の色指定だけで決まるようにする。
+ */
+input:disabled,
+select:disabled,
+textarea:disabled {
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+}
+
+/* プレースホルダーの薄さはFirefoxだけ二重に薄くなるため、色指定だけで決める。 */
+::placeholder {
+  opacity: 1;
+}
+
+/*
+ * fieldsetはFirefoxで内容幅より縮まず、既定の枠線と余白も残る。
+ * グループの見た目は部品側で決める。
+ */
+fieldset {
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+/* 画像と図形は行内の余白を持ち込まず、親の幅を超えない。 */
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}

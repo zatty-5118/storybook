@@ -98,6 +98,8 @@ button.c-tag.is-selected:hover:not(:disabled) {
 }
 
 .c-tag__remove {
+  -webkit-appearance: none;
+  appearance: none;
   align-items: center;
   background: transparent;
   border: 0;
@@ -108,6 +110,8 @@ button.c-tag.is-selected:hover:not(:disabled) {
   flex: none;
   height: 24px;
   justify-content: center;
+  font: inherit;
+  margin: 0;
   margin-right: calc(var(--sp-4, 4px) * -1);
   padding: 0;
   width: 24px;

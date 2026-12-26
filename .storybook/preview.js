@@ -1,4 +1,5 @@
 import "../src/v4/tokens.css";
+import "../src/v4/common.css";
 
 /** @type { import('@storybook/react-vite').Preview } */
 const preview = {

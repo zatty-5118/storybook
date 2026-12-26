@@ -27,6 +27,9 @@ export const InputRange = ({
     [hintId, errorId, ariaDescribedBy].filter(Boolean).join(" ") || undefined;
   const [internalValue, setInternalValue] = useState(defaultValue);
   const value = valueProp !== undefined ? valueProp : internalValue;
+  /* 溝の進んだ分を全ブラウザで同じ見た目にするための割合 */
+  const fillPercent =
+    max > min ? Math.min(100, Math.max(0, ((value - min) / (max - min)) * 100)) : 0;
 
   useEffect(() => {
     setInternalValue(defaultValue);
@@ -70,6 +73,7 @@ export const InputRange = ({
         aria-invalid={error ? "true" : undefined}
         aria-describedby={describedBy}
         aria-valuetext={unit ? `${value}${unit}` : undefined}
+        style={{ "--c-input-range-fill": `${fillPercent}%` }}
         onChange={handleChange}
       />
       {showScale ? (
