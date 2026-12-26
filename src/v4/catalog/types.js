@@ -78,7 +78,7 @@ export const TYPES = [
       color:
         "素材そのものの色（焼き色、木の色、土の色）から引く。生成り地に茶系は定型に落ちやすいので、墨色の文字と一色の深い差し色で締める。",
       typography:
-        "ゴシックで素直に、見出しは太さより大きさで立てる。手書き風フォントに頼らず、言葉の選び方で温かさを出す。",
+        "見出しの書体はTypography型に委ね、太さより大きさで立てる。本文は素直に読みやすくし、手書き風フォントに頼らず、言葉の選び方で温かさを出す。",
       spacing:
         "詰めすぎず、写真と文字の間に呼吸を置く。整列は揃えるが、機械的な等間隔にしない。",
       motion:
@@ -268,6 +268,13 @@ export const TYPES = [
       "行間を詰めて情報を詰め込まない。読み物では余白が速度になる",
     ],
     primary: null,
+    skeleton: [
+      "Header（サイト名と主要な導線）",
+      "記事タイトルと日付・著者",
+      "本文（720px幅、見出しと段落のリズム）",
+      "関連記事のList",
+      "Footer",
+    ],
     suggestedComponents: ["Header", "Footer", "Breadcrumb", "Link", "List", "Pagination"],
   },
   {
@@ -293,6 +300,14 @@ export const TYPES = [
       "メニューや料金を画像だけで載せない。文字で読める形にする",
     ],
     primary: null,
+    skeleton: [
+      "Header（店名と予約ボタン）",
+      "ヒーロー（店名・一文・予約導線）",
+      "おすすめ・メニュー（Card）",
+      "店舗情報（営業時間・定休日・場所・価格）",
+      "予約フォーム（Form）",
+      "Footer",
+    ],
     suggestedComponents: [
       "Header",
       "Button",
@@ -327,6 +342,13 @@ export const TYPES = [
       "サムネイルの縦横比を無理に揃えて作品を切り取らない",
     ],
     primary: null,
+    skeleton: [
+      "Header（名前と分類の導線）",
+      "作品一覧（大きな画像とキャプション）",
+      "作品詳細（Modalまたは詳細ページ）",
+      "作家・店舗の短い紹介",
+      "Footer",
+    ],
     suggestedComponents: ["Header", "Footer", "Modal", "Link", "Tabs", "Loading"],
   },
   {
@@ -352,6 +374,16 @@ export const TYPES = [
       "証拠のない数値（導入実績・満足度）を大きく見せない",
     ],
     primary: null,
+    skeleton: [
+      "Header（サービス名と申し込み導線）",
+      "ヒーロー（何ができて誰のためか、主役のCTA）",
+      "主役機能の大きな紹介",
+      "使い方・証拠（画面・数値・事例）",
+      "料金",
+      "よくある質問（Accordion）",
+      "申し込みCTA",
+      "Footer",
+    ],
     suggestedComponents: ["Header", "Button", "Card", "Accordion", "Tabs", "Footer"],
   },
   {
@@ -379,6 +411,13 @@ export const TYPES = [
       "空の状態を白紙にしない。次に何をすればいいかを示す",
     ],
     primary: null,
+    skeleton: [
+      "Header（画面名と主要操作）",
+      "検索・絞り込み（InputText・InputSelect）",
+      "一覧（Table、状態はBadge）",
+      "Pagination",
+      "空の状態（EmptyState）",
+    ],
     suggestedComponents: [
       "Table",
       "InputText",
@@ -422,6 +461,14 @@ export const TYPES = [
       softHover: "#d8e3ef",
       softActive: "#c4d5e7",
     },
+    surface: {
+      background: "#ffffff",
+      surface: "#f4f7fa",
+      textPrimary: "#1c2733",
+      textSecondary: "#4d5b68",
+      border: "#d3dde6",
+      accent: "#8a5a2b",
+    },
     suggestedComponents: ["Button", "Link", "Header", "Badge", "Tabs"],
   },
   {
@@ -451,6 +498,14 @@ export const TYPES = [
       soft: "#f3ead9",
       softHover: "#ecdfc6",
       softActive: "#e0cda6",
+    },
+    surface: {
+      background: "#faf6ee",
+      surface: "#fffdf8",
+      textPrimary: "#2b2620",
+      textSecondary: "#5d5347",
+      border: "#e0d5c0",
+      accent: "#3f5a3a",
     },
     suggestedComponents: ["Button", "Card", "Badge", "Header", "Link"],
   },
@@ -482,6 +537,14 @@ export const TYPES = [
       softHover: "#d8e6d2",
       softActive: "#c3d9ba",
     },
+    surface: {
+      background: "#f7f5ee",
+      surface: "#ffffff",
+      textPrimary: "#232b22",
+      textSecondary: "#52604f",
+      border: "#d8ddcb",
+      accent: "#8a5a2b",
+    },
     suggestedComponents: ["Button", "Tag", "Card", "Badge", "Header"],
   },
   {
@@ -512,6 +575,14 @@ export const TYPES = [
       softHover: "#ede0c0",
       softActive: "#e3d0a0",
     },
+    surface: {
+      background: "#faf8f2",
+      surface: "#ffffff",
+      textPrimary: "#1a1a1a",
+      textSecondary: "#5a5548",
+      border: "#ddd5c0",
+      accent: "#7d641c",
+    },
     suggestedComponents: ["Button", "Header", "Footer", "Link", "Modal"],
   },
   {
@@ -541,6 +612,14 @@ export const TYPES = [
       soft: "#fdf0f3",
       softHover: "#fae2e8",
       softActive: "#f5cfd9",
+    },
+    surface: {
+      background: "#fffafb",
+      surface: "#ffffff",
+      textPrimary: "#3d2430",
+      textSecondary: "#6b4a58",
+      border: "#ecd3da",
+      accent: "#7a4a6b",
     },
     suggestedComponents: ["Button", "Badge", "Tag", "Card", "Toast"],
   },

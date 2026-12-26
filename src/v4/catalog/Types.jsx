@@ -18,6 +18,15 @@ const primaryLabels = [
   ["softActive", "Soft active"],
 ];
 
+const surfaceLabels = [
+  ["background", "Background"],
+  ["surface", "Surface"],
+  ["textPrimary", "Text primary"],
+  ["textSecondary", "Text secondary"],
+  ["border", "Border"],
+  ["accent", "Accent"],
+];
+
 const asText = (value) =>
   Array.isArray(value) ? value.join("、") : value;
 
@@ -25,6 +34,11 @@ const TypeCard = ({ type }) => {
   const tendencies = tendencyLabels
     .map(([key, label]) => ({ key, label, value: type.tendencies?.[key] }))
     .filter((tendency) => tendency.value);
+  const surfaceSwatches = type.surface
+    ? surfaceLabels
+        .map(([key, label]) => ({ key, label, value: type.surface[key] }))
+        .filter((swatch) => swatch.value)
+    : [];
   const swatches = type.primary
     ? primaryLabels
         .map(([key, label]) => ({ key, label, value: type.primary[key] }))
@@ -67,6 +81,29 @@ const TypeCard = ({ type }) => {
           <p className={styles["c-catalog-types__term"]}>Primaryの色</p>
           <ul className={styles["c-catalog-types__swatch-list"]}>
             {swatches.map((swatch) => (
+              <li key={swatch.key} className={styles["c-catalog-types__swatch"]}>
+                <span
+                  aria-hidden="true"
+                  className={styles["c-catalog-types__swatch-chip"]}
+                  style={{ background: swatch.value }}
+                />
+                <span className={styles["c-catalog-types__swatch-label"]}>
+                  {swatch.label}
+                </span>
+                <span className={styles["c-catalog-types__swatch-hex"]}>
+                  {swatch.value}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      {surfaceSwatches.length > 0 ? (
+        <div className={styles["c-catalog-types__swatches"]}>
+          <p className={styles["c-catalog-types__term"]}>地と面の色</p>
+          <ul className={styles["c-catalog-types__swatch-list"]}>
+            {surfaceSwatches.map((swatch) => (
               <li key={swatch.key} className={styles["c-catalog-types__swatch"]}>
                 <span
                   aria-hidden="true"

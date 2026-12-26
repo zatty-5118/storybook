@@ -22,6 +22,24 @@ const DEFAULT_PRIMARY = {
   softActive: "#c5e0ef",
 };
 
+/* Color型未選択時の地・面・文字（tokens.css の既定値） */
+const DEFAULT_SURFACE = {
+  background: "#ffffff",
+  surface: "#ffffff",
+  textPrimary: "#333333",
+  textSecondary: "#666666",
+  border: "#dddddd",
+  accent: "#227fb4",
+};
+
+/* 成功・エラーはどの型でも共通の固定セマンティック（tokens.css） */
+const SEMANTIC = {
+  error: "#ec0000",
+  errorHover: "#ce0000",
+  success: "#259d63",
+  successHover: "#197a4b",
+};
+
 const DEFAULT_FONTS = {
   heading:
     '"Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif',
@@ -80,7 +98,7 @@ function selectedTypes(selection) {
   return picked;
 }
 
-function frontmatter(name, description, primary, fonts, motion) {
+function frontmatter(name, description, primary, surface, fonts, motion) {
   const lines = [
     "---",
     `name: ${yamlString(name)}`,
@@ -93,6 +111,16 @@ function frontmatter(name, description, primary, fonts, motion) {
     `  primary-soft: ${yamlString(primary.soft)}`,
     `  primary-soft-hover: ${yamlString(primary.softHover)}`,
     `  primary-soft-active: ${yamlString(primary.softActive)}`,
+    `  background: ${yamlString(surface.background)}`,
+    `  surface: ${yamlString(surface.surface)}`,
+    `  text-primary: ${yamlString(surface.textPrimary)}`,
+    `  text-secondary: ${yamlString(surface.textSecondary)}`,
+    `  border: ${yamlString(surface.border)}`,
+    `  accent: ${yamlString(surface.accent)}`,
+    `  error: ${yamlString(SEMANTIC.error)}`,
+    `  error-hover: ${yamlString(SEMANTIC.errorHover)}`,
+    `  success: ${yamlString(SEMANTIC.success)}`,
+    `  success-hover: ${yamlString(SEMANTIC.successHover)}`,
     "typography:",
     "  heading:",
     `    fontFamily: ${yamlString(fonts.heading)}`,
@@ -147,6 +175,23 @@ function typeSection(type) {
       lines.push(`- ${TENDENCY_LABELS[key]}：${type.tendencies[key]}`);
     }
   }
+  if (type.category === "layout" && type.skeleton) {
+    lines.push("", "ページの骨格は次の順序を基本にする。");
+    type.skeleton.forEach((item, index) => {
+      lines.push(`${index + 1}. ${item}`);
+    });
+  }
+  if (type.category === "color" && type.surface) {
+    const sf = type.surface;
+    lines.push(
+      "",
+      `地（background）は ${sf.background}、面（surface）は ${sf.surface}、` +
+        `文字は text-primary ${sf.textPrimary} と text-secondary ${sf.textSecondary}、` +
+        `境界線（border）は ${sf.border}、差し色（accent）は ${sf.accent}。` +
+        "差し色は題材から引いた一色で、要所だけに使う。" +
+        `エラーは ${SEMANTIC.error}、成功は ${SEMANTIC.success} で、どの型でも共通の固定色として使う。`,
+    );
+  }
   if (type.category === "color" && type.primary) {
     const p = type.primary;
     lines.push(
@@ -175,6 +220,64 @@ function typeSection(type) {
     );
   }
   return lines.join("\n");
+}
+
+function prioritySection() {
+  return [
+    "## 衝突したときの優先順位",
+    "",
+    "- 下限が最優先。型の傾向と衝突したら、下限を優先する",
+    "- 見出し書体はTypography型がDirection型より優先する",
+    "- 色はColor型がDirection型の警告より優先する。Direction型の警告は、定型に落ちないための注意として読む",
+    "- 動きの数値はMotion型のms値が優先する。Direction型の動きの傾向は、質感の方向として読む",
+  ].join("\n");
+}
+
+function conventionsSection() {
+  return [
+    "## 約束事",
+    "",
+    "- ボタンを並べる場合は、プライマリーを一番左に置く",
+    "- フォームのラベルは入力欄の上に置き、常時表示する。プレースホルダーをラベルの代わりにしない",
+    "- 入力欄の高さは48px、文字は16pxを基本にする",
+    "- 必須項目は「必須」の文字で示す。色や記号だけで示さない",
+    "- エラーは場所・理由・直し方を示す。複数ある場合は、フォーム上部にまとめを置き、各項目へ移動できるようにする",
+    "- 予約や取り消せない操作は、実行前に確認モーダルを挟む",
+    "- 完了は status / alert として画面に残る形で示す。Toastは一時的な通知だけに使う",
+    "- 選択中・現在地の状態は色だけで示さず、太さ・下線・チェック印など形でも示す",
+  ].join("\n");
+}
+
+function imagesSection() {
+  return [
+    "## 画像",
+    "",
+    "- カードの画像は16:9を基本にする。ヒーロー画像は横長の比率（16:9〜21:9）を基本にし、題材が主役の場合は大きく見せる",
+    "- 写真素材が無い場合は、色面とタイポグラフィで構成する。型が許す場合を除き、グラデーションで誤魔化さない",
+    "- 写真の上に文字を重ねない。重ねる必要がある場合は、スクリムを敷いてコントラスト4.5:1以上を確保する例外として扱う",
+    "- 代替テキストは、画像が伝える内容を書く。装飾だけの画像は空の代替テキストにする",
+  ].join("\n");
+}
+
+function layoutSkeletonSection() {
+  return [
+    "## レイアウトの骨格",
+    "",
+    "- 最大幅は、コンテンツ1200px、読み物720pxを基本にする",
+    "- ブレークポイントは768px / 992px / 1200px / 1400px。768px未満はスマートフォン、992px以上でタブレット横・小さいノートPC、1200px以上でデスクトップとして組む",
+    "- 画面の縁の余白は、スマートフォンで16px、768px以上で24px以上を確保する",
+    "- セクション間は spacing の section トークン（clamp(48px, 6vw, 64px)）を基本にする",
+  ].join("\n");
+}
+
+function handoffSection() {
+  return [
+    "## 渡し方",
+    "",
+    "このDESIGN.mdは、tokens.css とコンポーネントのコード（src/v4/components）と一緒に渡す。" +
+      "DESIGN.mdは方向性とトークンを固定し、コンポーネントは正確な寸法と振る舞いを固定する。" +
+      "DESIGN.mdだけでも方向性は再現できるが、部品の実寸は推測になる。",
+  ].join("\n");
 }
 
 function floorSection() {
@@ -283,6 +386,8 @@ export function composeDesignMd(selection, options) {
 
   const primary =
     picked.color && picked.color.primary ? picked.color.primary : DEFAULT_PRIMARY;
+  const surface =
+    picked.color && picked.color.surface ? picked.color.surface : DEFAULT_SURFACE;
   const fonts =
     picked.typography && picked.typography.fonts
       ? picked.typography.fonts
@@ -291,7 +396,7 @@ export function composeDesignMd(selection, options) {
     picked.motion && picked.motion.motion ? picked.motion.motion : DEFAULT_MOTION;
 
   const sections = [
-    frontmatter(name, description, primary, fonts, motion),
+    frontmatter(name, description, primary, surface, fonts, motion),
     `# ${name}`,
   ];
   for (const category of CATEGORIES) {
@@ -300,10 +405,15 @@ export function composeDesignMd(selection, options) {
       sections.push(typeSection(type));
     }
   }
+  sections.push(prioritySection());
   sections.push(floorSection());
+  sections.push(conventionsSection());
+  sections.push(imagesSection());
+  sections.push(layoutSkeletonSection());
   sections.push(componentsSection(picked));
   sections.push(dontsSection(picked));
   sections.push(startingPointSection());
+  sections.push(handoffSection());
 
   return `${sections.join("\n\n")}\n`;
 }
