@@ -4,6 +4,13 @@ import { Button } from "../Button/Button.jsx";
 import { Icon } from "../Icon/Icon.jsx";
 import styles from "./Modal.module.css";
 
+const EXIT_DURATION_MS = 250;
+
+const exitDurationMs = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? 0
+    : EXIT_DURATION_MS;
+
 const sizeClassNames = {
   sm: styles.dialogSm,
   md: styles.dialogMd,
@@ -25,20 +32,54 @@ export const Modal = ({
   const generatedId = useId().replaceAll(":", "");
   const titleId = `c-modal-${generatedId}-title`;
   const bodyId = `c-modal-${generatedId}-body`;
-  const [isOpen, setIsOpen] = useState(defaultOpen);
+  const [phase, setPhase] = useState(defaultOpen ? "open" : "closed");
+  const isOpen = phase === "open";
+  const isMounted = phase !== "closed";
   const [portalTarget, setPortalTarget] = useState(null);
   const triggerRef = useRef(null);
   const dialogRef = useRef(null);
   const wasOpenRef = useRef(false);
+  const exitTimerRef = useRef(null);
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
 
+  const open = () => {
+    window.clearTimeout(exitTimerRef.current);
+    setPhase("open");
+  };
+
+  const close = () => {
+    if (phaseRef.current !== "open") return;
+    setPhase("closing");
+    window.clearTimeout(exitTimerRef.current);
+    exitTimerRef.current = window.setTimeout(
+      () => setPhase("closed"),
+      exitDurationMs(),
+    );
+  };
+
+  useEffect(
+    () => () => window.clearTimeout(exitTimerRef.current),
+    [],
+  );
+
+  const isFirstDefaultOpenRef = useRef(true);
   useEffect(() => {
-    setIsOpen(defaultOpen);
+    if (isFirstDefaultOpenRef.current) {
+      isFirstDefaultOpenRef.current = false;
+      return;
+    }
+    if (defaultOpen) {
+      open();
+    } else {
+      close();
+    }
   }, [defaultOpen]);
 
   // iframeの中で開いても、デバイス全体に表示する。
   // 同一オリジンの親ウィンドウがあれば、そのbodyへポータルで描画する。
   useEffect(() => {
-    if (!isOpen) {
+    if (!isMounted) {
       setPortalTarget(null);
       return undefined;
     }
@@ -69,10 +110,10 @@ export const Modal = ({
     return () => {
       host?.remove();
     };
-  }, [isOpen]);
+  }, [isMounted]);
 
   useEffect(() => {
-    if (!isOpen) {
+    if (!isMounted) {
       if (wasOpenRef.current) {
         const triggerButton =
           triggerRef.current?.querySelector("button") ?? triggerRef.current;
@@ -96,14 +137,16 @@ export const Modal = ({
       topDocument = null;
     }
     const dialog = dialogRef.current;
-    const focusable = dialog?.querySelectorAll(
-      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
-    );
-    (focusable?.[0] ?? dialog)?.focus();
+    if (phase === "open") {
+      const focusable = dialog?.querySelectorAll(
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+      (focusable?.[0] ?? dialog)?.focus();
+    }
 
     const onKeyDown = (event) => {
       if (event.key === "Escape") {
-        setIsOpen(false);
+        close();
         return;
       }
       if (event.key !== "Tab" || !dialog) return;
@@ -133,21 +176,19 @@ export const Modal = ({
       document.removeEventListener("keydown", onKeyDown);
       topDocument?.removeEventListener("keydown", onKeyDown);
     };
-  }, [isOpen, portalTarget]);
-
-  const close = () => setIsOpen(false);
+  }, [isMounted, phase, portalTarget]);
   const primaryVariant = variant === "danger" ? "danger" : "primary";
   const dialogClassName = [
     styles.dialog,
     sizeClassNames[size] ?? sizeClassNames.md,
   ].join(" ");
 
-  const modalNode = isOpen ? (
+  const modalNode = isMounted ? (
         <div
           onMouseDown={(event) => {
             if (closeOnBackdrop && event.target === event.currentTarget) close();
           }}
-          className={styles.backdrop}
+          className={`${styles.backdrop} ${phase === "closing" ? styles.backdropClosing : ""}`}
         >
           <div
             ref={dialogRef}
@@ -159,7 +200,7 @@ export const Modal = ({
             onMouseDown={(event) => {
               if (closeOnBackdrop && event.target === event.currentTarget) close();
             }}
-            className={dialogClassName}
+            className={`${dialogClassName} ${phase === "closing" ? styles.dialogClosing : ""}`}
           >
             <div className={styles.header}>
               <h2 id={titleId} className={styles.title}>
@@ -211,7 +252,7 @@ export const Modal = ({
           variant="primary"
           aria-haspopup="dialog"
           aria-expanded={isOpen}
-          onClick={() => setIsOpen(true)}
+          onClick={open}
           className={styles.actionButton}
         >
           {triggerLabel}

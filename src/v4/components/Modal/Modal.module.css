@@ -19,6 +19,8 @@
 }
 
 .backdrop {
+  animation: backdrop-in var(--mo-response, 150ms)
+    var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) both;
   align-items: center;
   background: rgb(0 0 0 / 0.56);
   box-sizing: border-box;
@@ -40,6 +42,8 @@
 }
 
 .dialog {
+  animation: dialog-in var(--mo-toggle, 250ms)
+    var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) both;
   background: var(--cl-white-50, #ffffff);
   border-radius: var(--rd-modal, 16px);
   box-shadow: var(--sh-modal, 0 24px 64px rgb(0 0 0 / 0.32));
@@ -107,8 +111,62 @@
   margin-top: var(--sp-24, 24px);
 }
 
+.backdropClosing {
+  animation: backdrop-out var(--mo-response, 150ms)
+    var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  pointer-events: none;
+}
+
+.dialogClosing {
+  animation: dialog-out var(--mo-toggle, 250ms)
+    var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes backdrop-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dialog-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .dialog {
-    transition: none;
+  .backdrop,
+  .backdropClosing,
+  .dialog,
+  .dialogClosing {
+    animation: none;
   }
 }

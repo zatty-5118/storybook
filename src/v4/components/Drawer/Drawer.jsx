@@ -4,6 +4,13 @@ import { Button } from "../Button/Button.jsx";
 import { Icon } from "../Icon/Icon.jsx";
 import styles from "./Drawer.module.css";
 
+const EXIT_DURATION_MS = 250;
+
+const exitDurationMs = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? 0
+    : EXIT_DURATION_MS;
+
 const sizeClassNames = {
   sm: styles.panelSm,
   md: styles.panelMd,
@@ -31,20 +38,54 @@ export const Drawer = ({
   const generatedId = useId().replaceAll(":", "");
   const titleId = `c-drawer-${generatedId}-title`;
   const bodyId = `c-drawer-${generatedId}-body`;
-  const [isOpen, setIsOpen] = useState(defaultOpen);
+  const [phase, setPhase] = useState(defaultOpen ? "open" : "closed");
+  const isOpen = phase === "open";
+  const isMounted = phase !== "closed";
   const [portalTarget, setPortalTarget] = useState(null);
   const triggerRef = useRef(null);
   const panelRef = useRef(null);
   const wasOpenRef = useRef(false);
+  const exitTimerRef = useRef(null);
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
 
+  const open = () => {
+    window.clearTimeout(exitTimerRef.current);
+    setPhase("open");
+  };
+
+  const close = () => {
+    if (phaseRef.current !== "open") return;
+    setPhase("closing");
+    window.clearTimeout(exitTimerRef.current);
+    exitTimerRef.current = window.setTimeout(
+      () => setPhase("closed"),
+      exitDurationMs(),
+    );
+  };
+
+  useEffect(
+    () => () => window.clearTimeout(exitTimerRef.current),
+    [],
+  );
+
+  const isFirstDefaultOpenRef = useRef(true);
   useEffect(() => {
-    setIsOpen(defaultOpen);
+    if (isFirstDefaultOpenRef.current) {
+      isFirstDefaultOpenRef.current = false;
+      return;
+    }
+    if (defaultOpen) {
+      open();
+    } else {
+      close();
+    }
   }, [defaultOpen]);
 
   // iframeの中で開いても、デバイス全体に表示する。
   // 同一オリジンの親ウィンドウがあれば、そのbodyへポータルで描画する。
   useEffect(() => {
-    if (!isOpen) {
+    if (!isMounted) {
       setPortalTarget(null);
       return undefined;
     }
@@ -75,10 +116,10 @@ export const Drawer = ({
     return () => {
       host?.remove();
     };
-  }, [isOpen]);
+  }, [isMounted]);
 
   useEffect(() => {
-    if (!isOpen) {
+    if (!isMounted) {
       if (wasOpenRef.current) {
         const triggerButton =
           triggerRef.current?.querySelector("button") ?? triggerRef.current;
@@ -102,14 +143,16 @@ export const Drawer = ({
       topDocument = null;
     }
     const panel = panelRef.current;
-    const focusable = panel?.querySelectorAll(
-      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
-    );
-    (focusable?.[0] ?? panel)?.focus();
+    if (phase === "open") {
+      const focusable = panel?.querySelectorAll(
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+      (focusable?.[0] ?? panel)?.focus();
+    }
 
     const onKeyDown = (event) => {
       if (event.key === "Escape") {
-        setIsOpen(false);
+        close();
         return;
       }
       if (event.key !== "Tab" || !panel) return;
@@ -139,9 +182,7 @@ export const Drawer = ({
       document.removeEventListener("keydown", onKeyDown);
       topDocument?.removeEventListener("keydown", onKeyDown);
     };
-  }, [isOpen, portalTarget]);
-
-  const close = () => setIsOpen(false);
+  }, [isMounted, phase, portalTarget]);
   const panelClassName = [
     styles.panel,
     placementClassNames[placement] ?? placementClassNames.right,
@@ -152,12 +193,12 @@ export const Drawer = ({
     .filter(Boolean)
     .join(" ");
 
-  const drawerNode = isOpen ? (
+  const drawerNode = isMounted ? (
         <div
           onMouseDown={(event) => {
             if (closeOnBackdrop && event.target === event.currentTarget) close();
           }}
-          className={styles.backdrop}
+          className={`${styles.backdrop} ${phase === "closing" ? styles.backdropClosing : ""}`}
         >
           <div
             ref={panelRef}
@@ -166,7 +207,7 @@ export const Drawer = ({
             aria-labelledby={titleId}
             aria-describedby={bodyId}
             tabIndex={-1}
-            className={panelClassName}
+            className={`${panelClassName} ${phase === "closing" ? styles.panelClosing : ""}`}
           >
             <div className={styles.header}>
               <h2 id={titleId} className={styles.title}>
@@ -218,7 +259,7 @@ export const Drawer = ({
           variant="primary"
           aria-haspopup="dialog"
           aria-expanded={isOpen}
-          onClick={() => setIsOpen(true)}
+          onClick={open}
           className={styles.actionButton}
         >
           {triggerLabel}

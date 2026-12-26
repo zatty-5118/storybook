@@ -7,7 +7,11 @@
 }
 
 .toast {
+  --toast-enter-x: 24px;
+  --toast-enter-y: 8px;
   align-items: flex-start;
+  animation: toast-in var(--mo-response, 150ms)
+    var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) both;
   background: var(--cl-white-50, #ffffff);
   border: 1px solid var(--cl-border-default, #dddddd);
   border-left: 4px solid var(--cl-info-default, #1c6692);
@@ -25,21 +29,29 @@
 }
 
 .bottomRight {
+  --toast-enter-x: 24px;
+  --toast-enter-y: 8px;
   bottom: var(--sp-16, 16px);
   right: var(--sp-16, 16px);
 }
 
 .bottomLeft {
+  --toast-enter-x: -24px;
+  --toast-enter-y: 8px;
   bottom: var(--sp-16, 16px);
   left: var(--sp-16, 16px);
 }
 
 .topRight {
+  --toast-enter-x: 24px;
+  --toast-enter-y: -8px;
   right: var(--sp-16, 16px);
   top: var(--sp-16, 16px);
 }
 
 .topLeft {
+  --toast-enter-x: -24px;
+  --toast-enter-y: -8px;
   left: var(--sp-16, 16px);
   top: var(--sp-16, 16px);
 }
@@ -113,4 +125,39 @@
   color: var(--cl-text-primary, #333333);
   flex: none;
   margin: calc(var(--sp-8, 8px) * -1) calc(var(--sp-8, 8px) * -1) 0 0;
+}
+
+.toastClosing {
+  animation: toast-out var(--mo-response, 150ms)
+    var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  pointer-events: none;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--toast-enter-x), var(--toast-enter-y));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toast-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--toast-enter-x), var(--toast-enter-y));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .toastClosing {
+    animation: none;
+  }
 }
