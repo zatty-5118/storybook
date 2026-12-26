@@ -12,7 +12,9 @@
  * notification-in keyframes (fade in while sliding from -12px, hold,
  * fade back out); duration stretches the same keyframes. The glass
  * fill is the surface token made translucent so the text stays
- * readable in light and dark. */
+ * readable in light and dark. Plain portable CSS: fixed against
+ * the device viewport, with no host-specific selectors, so
+ * it displays the same in any host page. */
 .c-toast__panel {
   --toast-duration: 3000ms;
   align-items: center;
@@ -32,10 +34,10 @@
   display: flex;
   gap: 12px;
   left: 0;
-  min-width: 280px;
-  padding: calc(env(safe-area-inset-top, 0px) + 14px) 18px 14px;
+  padding: calc(env(safe-area-inset-top, 0px) + 14px) calc(env(safe-area-inset-right, 0px) + 18px) 14px calc(env(safe-area-inset-left, 0px) + 18px);
   pointer-events: none;
   position: fixed;
+  right: 0;
   top: 0;
   width: 100%;
   z-index: var(--z-toast, 500);

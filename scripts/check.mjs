@@ -814,15 +814,16 @@ const toastRequired = [
   "position: fixed",
   "top: 0",
   "left: 0",
+  "right: 0",
   "width: 100%",
-  "min-width: 280px",
+  "z-index: var(--z-toast, 500)",
   "backdrop-filter: blur(12px)",
   "-webkit-backdrop-filter: blur(12px)",
   "border-radius: 0 0 12px 12px",
   "box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15)",
   "border-top: none",
   "pointer-events: none",
-  "padding: calc(env(safe-area-inset-top, 0px) + 14px) 18px 14px",
+  "padding: calc(env(safe-area-inset-top, 0px) + 14px) calc(env(safe-area-inset-right, 0px) + 18px) 14px calc(env(safe-area-inset-left, 0px) + 18px)",
   "font-size: 14px",
   "line-height: 1.6",
   "width: 28px",
@@ -846,6 +847,29 @@ for (const required of toastRequired) {
   toastGuards += 1;
   if (!toastCss.includes(required)) {
     fail("10. Toast banner", `Toast/Toast.module.css: missing "${required}"`);
+  }
+}
+/* No Storybook containment: stories must not wrap the toast in a
+ * transformed frame (which would make position: fixed relative to
+ * the preview frame instead of the device viewport), and the CSS
+ * must stay portable with no Storybook-specific selectors. */
+const toastStories = read(join(componentsDir, "Toast", "Toast.stories.jsx"));
+for (const banned of ["translateZ", "demoStyle", "DemoToast", "transform: \""]) {
+  toastGuards += 1;
+  if (toastStories.includes(banned)) {
+    fail(
+      "10. Toast banner",
+      `Toast/Toast.stories.jsx: contains ${banned} (no preview-frame containment; fixed is against the device viewport)`,
+    );
+  }
+}
+for (const banned of ["storybook", "sb-", "#storybook"]) {
+  toastGuards += 1;
+  if (toastCss.toLowerCase().includes(banned)) {
+    fail(
+      "10. Toast banner",
+      `Toast/Toast.module.css: contains ${banned} (portable CSS only, no Storybook-specific selectors)`,
+    );
   }
 }
 summary.push(["toast banner guards", toastGuards]);

@@ -20,7 +20,9 @@ const componentDescription = [
   "",
   "種類はvariantで、情報と成功と警告とエラーから選びます。",
   "色だけに頼らず、アイコンと文言でも内容を伝えます。",
-  "上端に固定し、すりガラスの面に下の角だけ丸みを付けます。",
+  "デバイスの画面上端に固定し、すりガラスの面に下の角だけ丸みを付けます。",
+  "Storybookのプレビュー枠ではなく、画面そのものを基準に表示します。",
+  "Storybookの外へそのまま持ち出しても、同じ位置に表示されます。",
   "一定時間で自動的に消えます。閉じるボタンはありません。",
   "表示と消去は上からの短い滑り込みとフェードで示し、動きを減らす設定では即時に切り替えます。",
   "",
@@ -57,23 +59,6 @@ const sectionStyle = {
   fontFamily: sansFamily,
   gap: "32px",
 };
-
-/* Storybook preview only: the banner is position: fixed in real use,
- * so the story frame uses a transform to contain it at the frame's
- * top edge instead of the viewport's. */
-const demoStyle = {
-  minHeight: "160px",
-  overflow: "hidden",
-  position: "relative",
-  transform: "translateZ(0)",
-  width: "100%",
-};
-
-const DemoToast = (props) => (
-  <div style={demoStyle}>
-    <Toast {...props} />
-  </div>
-);
 
 const meta = {
   title: "Components/Toast",
@@ -130,7 +115,7 @@ const meta = {
 export default meta;
 
 export const Default = {
-  render: (args) => <DemoToast {...args} />,
+  render: (args) => <Toast {...args} />,
   parameters: {
     docs: {
       description: {
@@ -148,20 +133,20 @@ export const Default = {
 export const Variants = {
   render: () => (
     <div style={sectionStyle}>
-      <DemoToast
+      <Toast
         title="新しいお知らせがあります"
         message="内容を確認してください。"
         triggerLabel="情報の通知を表示"
         variant="info"
       />
-      <DemoToast triggerLabel="成功の通知を表示" variant="success" />
-      <DemoToast
+      <Toast triggerLabel="成功の通知を表示" variant="success" />
+      <Toast
         title="入力内容を確認してください"
         message="未入力の項目があります。"
         triggerLabel="警告の通知を表示"
         variant="warning"
       />
-      <DemoToast
+      <Toast
         title="保存できませんでした"
         message="時間をおいて、もう一度お試しください。"
         triggerLabel="エラーの通知を表示"
@@ -206,8 +191,8 @@ export const Variants = {
 export const States = {
   render: () => (
     <div style={sectionStyle}>
-      <DemoToast triggerLabel="最初から表示" defaultOpen duration={0} />
-      <DemoToast
+      <Toast triggerLabel="最初から表示" defaultOpen duration={6000} />
+      <Toast
         title="削除しました"
         message="削除した項目は、元に戻すことができます。"
         triggerLabel="長めの通知を表示"
@@ -219,11 +204,11 @@ export const States = {
     docs: {
       description: {
         story:
-          "一定時間で自動的に消えます。\ndurationを0にすると消えずに残ります。\n閉じるボタンはありません。",
+          "一定時間で自動的に消えます。\ndurationを0にすると消えずに残るため、実使用では画面を覆い続けます。\n閉じるボタンはありません。",
       },
       source: {
         code: [
-          toastCode({ triggerLabel: "最初から表示", defaultOpen: true, duration: 0 }),
+          toastCode({ triggerLabel: "最初から表示", defaultOpen: true, duration: 6000 }),
           toastCode({
             title: "削除しました",
             message: "削除した項目は、元に戻すことができます。",
@@ -240,7 +225,7 @@ export const States = {
 export const Usage = {
   render: () => (
     <div style={sectionStyle}>
-      <DemoToast
+      <Toast
         title="送信しました"
         message="受け付けた内容は、確認のメールでもお知らせします。"
         triggerLabel="送信する"
