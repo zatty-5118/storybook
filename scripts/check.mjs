@@ -312,7 +312,7 @@ function checkCombination(selection, index) {
   if (!markdown.startsWith("---\n") || delimiters < 2) {
     fail("5. Catalog", `${label}: YAML frontmatter delimiters missing`);
   }
-  for (const required of ["background:", "## コンセプト", "## 制作の順序", "ヒーローの関門", "## 下限", "## 約束事", "## 正規化", "showPicker()", "## 自由と禁止", "フォントは特に指定がない限り", "Noto Sans JP", "Zen Kaku Gothic New", "Inter", "Archivo", "## 型（補助・任意）", "## 逸脱の記録", "## 渡し方"]) {
+  for (const required of ["background:", "## コンセプト", "## 制作の順序", "ヒーローの関門", "## 下限", "## 約束事", "## 正規化", "showPicker()", "## 自由と禁止", "フォントは特に指定がない限り", "Noto Sans JP", "Zen Kaku Gothic New", "Inter", "Archivo", "## 型（補助・任意）", "## 逸脱の記録", "## 渡し方", "tokens.css と common.css は実物のまま必須", "機能部品は実物の実装・CSS", "見せ場まで部品CSSを逐語で強制しない", "トークン上書きとテーマ層", "オリジナリティはコンセプトと素材から出す"]) {
     if (!markdown.includes(required)) {
       fail("5. Catalog", `${label}: output is missing "${required}"`);
     }
