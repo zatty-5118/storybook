@@ -312,9 +312,26 @@ function checkCombination(selection, index) {
   if (!markdown.startsWith("---\n") || delimiters < 2) {
     fail("5. Catalog", `${label}: YAML frontmatter delimiters missing`);
   }
-  for (const required of ["background:", "下限", "禁止事項", "型は出発点", "約束事", "## コンセプト", "## 制作の順序", "## 逸脱の記録", "ヒーローの関門", "## 個性と見せ場", "テンプレート感を生む定型", "## 動きの演出", "## 制作手順（自己批評と反復）", "AI生成ページの定番"]) {
+  for (const required of ["background:", "## コンセプト", "## 制作の順序", "ヒーローの関門", "## 下限", "## 約束事", "## 正規化", "showPicker()", "## 自由と禁止", "## 型（補助・任意）", "## 逸脱の記録", "## 渡し方"]) {
     if (!markdown.includes(required)) {
       fail("5. Catalog", `${label}: output is missing "${required}"`);
+    }
+  }
+  /* Generated DESIGN.md stays compact (~100 lines) so the maker spends
+   * effort on design, not compliance. Detail lives in Storybook. */
+  const lineCount = markdown.replace(/\n$/, "").split("\n").length;
+  if (lineCount > 120) {
+    fail("5. Catalog", `${label}: DESIGN.md is ${lineCount} lines (> 120 cap)`);
+  }
+  /* Selected types appear as one line each (name + direction sentence);
+   * signature lists / skeletons / prohibition lists stay in Types page. */
+  for (const category of CATEGORIES) {
+    const type = TYPES.find((candidate) => candidate.id === selection[category.id]);
+    if (type && !markdown.includes(`「${type.name}」：${type.direction}`)) {
+      fail("5. Catalog", `${label}: type "${type.name}" one-liner missing`);
+    }
+    if (type && type.signature && markdown.includes(type.signature[0])) {
+      fail("5. Catalog", `${label}: signature detail leaked into DESIGN.md`);
     }
   }
   void index;
@@ -333,11 +350,9 @@ function visitCombinations(categoryIndex, selection) {
 }
 visitCombinations(0, {});
 
-/* Personality layer: every Direction type carries concrete signature
- * moves, composition guidance and a motif prompt; every Layout type
- * states how to break its skeleton exactly once. Generated DESIGN.md
- * must contain the personality section (checked per combination above)
- * and the chosen direction's first signature move. */
+/* Personality layer lives in types.js / Types page as reference
+ * vocabulary. Generated DESIGN.md intentionally does not embed it
+ * (checked per combination above: one-liners only, line cap). */
 let personalityFields = 0;
 for (const type of TYPES.filter((candidate) => candidate.category === "direction")) {
   if (!Array.isArray(type.signature) || type.signature.length < 3) {
@@ -362,13 +377,6 @@ for (const type of TYPES.filter((candidate) => candidate.category === "direction
       personalityFields += 1;
     }
   }
-  const sample = composeDesignMd({ direction: type.id }, { name: "check" });
-  if (type.motionSignature && !sample.includes(type.motionSignature[0])) {
-    fail("5. Catalog", `composeDesignMd: direction "${type.name}" motionSignature missing from output`);
-  }
-  if (type.signature && !sample.includes(type.signature[0])) {
-    fail("5. Catalog", `composeDesignMd: direction "${type.name}" signature move missing from output`);
-  }
 }
 for (const type of TYPES.filter((candidate) => candidate.category === "layout")) {
   if (!type.breakOne) {
@@ -382,10 +390,6 @@ for (const type of TYPES.filter((candidate) => candidate.category === "motion"))
     fail("5. Catalog", `types.js: motion "${type.name}" needs 3 choreography items`);
   } else {
     personalityFields += type.choreography.length;
-    const sample = composeDesignMd({ motion: type.id }, { name: "check" });
-    if (!sample.includes(type.choreography[0])) {
-      fail("5. Catalog", `composeDesignMd: motion "${type.name}" choreography missing from output`);
-    }
   }
 }
 summary.push(["personality fields", personalityFields]);
@@ -439,7 +443,38 @@ for (const required of [
     fail("5. Catalog", `composeDesignMd without concept: output is missing "${required}"`);
   }
 }
+const countLines = (text) => text.replace(/\n$/, "").split("\n").length;
+const allTypesSelection = Object.fromEntries(
+  CATEGORIES.map((category) => [
+    category.id,
+    TYPES.find((type) => type.category === category.id).id,
+  ]),
+);
+const conceptOptions = {
+  name: "check",
+  concept: "c",
+  audience: "a",
+  feeling: "f",
+  reference: "r",
+  antiReference: "x",
+  material: "m",
+};
+const lineCounts = {
+  allConcept: countLines(composeDesignMd(allTypesSelection, conceptOptions)),
+  noneConcept: countLines(composeDesignMd({}, conceptOptions)),
+  allNoConcept: countLines(composeDesignMd(allTypesSelection, { name: "check" })),
+};
+if (lineCounts.allConcept > 120) {
+  fail("5. Catalog", `DESIGN.md all types + concept is ${lineCounts.allConcept} lines (> 120)`);
+}
+if (lineCounts.allNoConcept > 110) {
+  fail("5. Catalog", `DESIGN.md all types, no concept is ${lineCounts.allNoConcept} lines (> 110)`);
+}
 summary.push(["concept-first sections", 2]);
+summary.push([
+  "DESIGN.md lines (all+concept / none+concept / all, no concept)",
+  `${lineCounts.allConcept} / ${lineCounts.noneConcept} / ${lineCounts.allNoConcept}`,
+]);
 
 let suggestedReferences = 0;
 for (const type of TYPES) {
