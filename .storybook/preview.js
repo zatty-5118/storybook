@@ -1,3 +1,5 @@
+import "../src/v4/tokens.css";
+
 /** @type { import('@storybook/react-vite').Preview } */
 const preview = {
   parameters: {

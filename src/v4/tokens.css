@@ -1,0 +1,346 @@
+/*
+ * zatty Design System — design tokens
+ *
+ * Foundations（Color / Typography / Spacing / Radius / Shadow / Motion /
+ * Icon / Grid / Z-Index）に記載されたトークンの実体。
+ * 値を変えると、var() で参照する全コンポーネントへ伝わる。
+ *
+ * 使い方（利用側）:
+ *   import "zatty-design-system/src/v4/tokens.css";
+ *   （パスは配置に合わせて読み替える）
+ *
+ * Breakpoints（768 / 992 / 1200 / 1400px）はCSS変数を
+ * メディアクエリの条件に使えないため、ここには含めない。
+ * SCSSでは $bp-sm / $bp-md / $bp-lg / $bp-xl として定義する。
+ */
+
+:root {
+  /* ============================================================
+   * Color — Primitive（9グループ × 10段階）
+   * ============================================================ */
+
+  /* White */
+  --cl-white-50: #ffffff;
+  --cl-white-100: #fefefe;
+  --cl-white-200: #fdfdfd;
+  --cl-white-300: #fcfcfc;
+  --cl-white-400: #fafafa;
+  --cl-white-500: #f8f8f8;
+  --cl-white-600: #f5f5f5;
+  --cl-white-700: #f2f2f2;
+  --cl-white-800: #eeeeee;
+  --cl-white-900: #e8e8e8;
+
+  /* Black */
+  --cl-black-50: #666666;
+  --cl-black-100: #595959;
+  --cl-black-200: #4d4d4d;
+  --cl-black-300: #404040;
+  --cl-black-400: #333333;
+  --cl-black-500: #262626;
+  --cl-black-600: #1a1a1a;
+  --cl-black-700: #111111;
+  --cl-black-800: #080808;
+  --cl-black-900: #000000;
+
+  /* Gray */
+  --cl-gray-50: #f7f7f7;
+  --cl-gray-100: #eeeeee;
+  --cl-gray-200: #dddddd;
+  --cl-gray-300: #cccccc;
+  --cl-gray-400: #bbbbbb;
+  --cl-gray-500: #999999;
+  --cl-gray-600: #777777;
+  --cl-gray-700: #555555;
+  --cl-gray-800: #333333;
+  --cl-gray-900: #111111;
+
+  /* Red */
+  --cl-red-50: #faf4f2;
+  --cl-red-100: #f4e7e4;
+  --cl-red-200: #f1cec3;
+  --cl-red-300: #eea994;
+  --cl-red-400: #e57e5f;
+  --cl-red-500: #dc542a;
+  --cl-red-600: #b8421e;
+  --cl-red-700: #953518;
+  --cl-red-800: #722913;
+  --cl-red-900: #511d0d;
+
+  /* Blue */
+  --cl-blue-50: #f2f7fa;
+  --cl-blue-100: #e4eef4;
+  --cl-blue-200: #c5e0ef;
+  --cl-blue-300: #96cceb;
+  --cl-blue-400: #63b3e1;
+  --cl-blue-500: #2f9ad7;
+  --cl-blue-600: #227fb4;
+  --cl-blue-700: #1c6692;
+  --cl-blue-800: #154e6f;
+  --cl-blue-900: #0f384f;
+
+  /* Green */
+  --cl-green-50: #f5f9f3;
+  --cl-green-100: #e9f2e6;
+  --cl-green-200: #d3eaca;
+  --cl-green-300: #b4e1a0;
+  --cl-green-400: #8fd272;
+  --cl-green-500: #6ac443;
+  --cl-green-600: #55a333;
+  --cl-green-700: #45842a;
+  --cl-green-800: #356520;
+  --cl-green-900: #254817;
+
+  /* Yellow */
+  --cl-yellow-50: #fdf9e7;
+  --cl-yellow-100: #fbf0c4;
+  --cl-yellow-200: #f9e28a;
+  --cl-yellow-300: #f6d24d;
+  --cl-yellow-400: #f2c21c;
+  --cl-yellow-500: #e6ad08;
+  --cl-yellow-600: #c48d06;
+  --cl-yellow-700: #9e7005;
+  --cl-yellow-800: #785504;
+  --cl-yellow-900: #523a03;
+
+  /* Orange */
+  --cl-orange-50: #fdf4ec;
+  --cl-orange-100: #fbe5d3;
+  --cl-orange-200: #f8c9a3;
+  --cl-orange-300: #f4a66b;
+  --cl-orange-400: #ef8136;
+  --cl-orange-500: #e65f12;
+  --cl-orange-600: #c24d0e;
+  --cl-orange-700: #9c3d0c;
+  --cl-orange-800: #752e09;
+  --cl-orange-900: #4f1f06;
+
+  /* Purple */
+  --cl-purple-50: #f8f4f5;
+  --cl-purple-100: #f1e7eb;
+  --cl-purple-200: #e7cdd7;
+  --cl-purple-300: #dba6ba;
+  --cl-purple-400: #c97b98;
+  --cl-purple-500: #b74f75;
+  --cl-purple-600: #983e5f;
+  --cl-purple-700: #7b324d;
+  --cl-purple-800: #5e263b;
+  --cl-purple-900: #431b2a;
+
+  /* ============================================================
+   * Color — Semantic（役割名）
+   * プライマリーはサイトごとに決めるため、ここには含めない。
+   * ============================================================ */
+
+  /* Success */
+  --cl-success-default: #259d63;
+  --cl-success-hover: #197a4b;
+
+  /* Error */
+  --cl-error-default: #ec0000;
+  --cl-error-hover: #ce0000;
+
+  /* Warning */
+  --cl-warning-default: #8a5a00;
+  --cl-warning-hover: #6b4500;
+
+  /* Info */
+  --cl-info-default: #1c6692;
+  --cl-info-hover: #154e6f;
+
+  /* Text */
+  --cl-text-primary: #333333;
+  --cl-text-secondary: #666666;
+  --cl-text-disabled: #999999;
+  --cl-text-inverse: #ffffff;
+
+  /* Border */
+  --cl-border-default: #dddddd;
+  --cl-border-strong: #999999;
+
+  /* Focus Ring */
+  --cl-focus-ring: #227fb4;
+
+  /* Link */
+  --cl-link-default: #0b57d0;
+  --cl-link-hover: #0842a0;
+  --cl-link-visited: #681da8;
+
+  /* ============================================================
+   * Typography
+   * ============================================================ */
+
+  /* Font Family */
+  --ty-family-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  --ty-family-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  --ty-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* コンポーネント側の参照名（--ty-family-sans の別名） */
+  --ty-font-sans: var(--ty-family-sans);
+
+  /* Font Size */
+  --ty-size-12: 12px;
+  --ty-size-14: 14px;
+  --ty-size-16: 16px;
+  --ty-size-18: 18px;
+  --ty-size-20: 20px;
+  --ty-size-24: 24px;
+  --ty-size-32: 32px;
+  --ty-size-40: 40px;
+  --ty-size-56: 56px;
+
+  /* Line Height */
+  --ty-leading-heading: 1.3;
+  --ty-leading-body: 1.7;
+  --ty-leading-min: 1.5;
+
+  /* Font Weight */
+  --ty-weight-regular: 400;
+  --ty-weight-medium: 500;
+  --ty-weight-bold: 700;
+
+  /* Letter Spacing */
+  --ty-tracking-heading: -0.02em;
+  --ty-tracking-body: 0;
+  --ty-tracking-caption: 0.04em;
+
+  /* Role（文字サイズ。太さ・行間・書体はFoundationsの表を参照） */
+  --ty-display: clamp(32px, 8vw, 56px);
+  --ty-heading-1: clamp(28px, 6vw, 40px);
+  --ty-heading-2: clamp(24px, 5vw, 32px);
+  --ty-heading-3: var(--ty-size-24);
+  --ty-heading-4: var(--ty-size-20);
+  --ty-heading-5: var(--ty-size-18);
+  --ty-heading-6: var(--ty-size-16);
+  --ty-body-large: 18px;
+  --ty-body: clamp(14px, 2vw, 16px);
+  --ty-body-small: 14px;
+  --ty-caption: var(--ty-size-12);
+  --ty-code: 14px;
+
+  /* ============================================================
+   * Spacing（4px刻み）
+   * ============================================================ */
+  --sp-0: 0;
+  --sp-4: 4px;
+  --sp-8: 8px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --sp-48: 48px;
+  --sp-64: 64px;
+  --sp-96: 96px;
+
+  /* Role */
+  --sp-inset: clamp(12px, 2vw, 24px);
+  --sp-gap-tight: clamp(4px, 1vw, 8px);
+  --sp-gap: clamp(16px, 2vw, 24px);
+  --sp-section: clamp(48px, 6vw, 64px);
+  --sp-page-edge: clamp(16px, 4vw, 24px);
+
+  /* ============================================================
+   * Radius
+   * ============================================================ */
+  --rd-0: 0;
+  --rd-4: 4px;
+  --rd-8: 8px;
+  --rd-12: 12px;
+  --rd-16: 16px;
+  --rd-24: 24px;
+  --rd-pill: 9999px;
+
+  /* Role */
+  --rd-control: 8px;
+  --rd-card: 12px;
+  --rd-modal: 16px;
+
+  /* ============================================================
+   * Shadow
+   * ============================================================ */
+  --sh-none: none;
+  --sh-sm: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.10);
+  --sh-md: 0 4px 8px rgb(0 0 0 / 0.08), 0 2px 4px rgb(0 0 0 / 0.06);
+  --sh-lg: 0 12px 24px rgb(0 0 0 / 0.12), 0 4px 8px rgb(0 0 0 / 0.08);
+  --sh-xl: 0 24px 48px rgb(0 0 0 / 0.16), 0 8px 16px rgb(0 0 0 / 0.10);
+
+  /* Role */
+  --sh-card: var(--sh-sm);
+  --sh-hover: var(--sh-md);
+  --sh-dropdown: var(--sh-lg);
+  --sh-modal: var(--sh-xl);
+
+  /* Text Shadow */
+  --sh-text-on-image: 0 1px 2px rgb(0 0 0 / 0.55), 0 2px 12px rgb(0 0 0 / 0.45);
+  --sh-text-heading: 0 2px 0 rgb(0 0 0 / 0.08);
+
+  /* ============================================================
+   * Motion
+   * ============================================================ */
+  --mo-150: 150ms;
+  --mo-250: 250ms;
+  --mo-400: 400ms;
+  --mo-600: 600ms;
+
+  /* Role */
+  --mo-response: var(--mo-150);
+  --mo-toggle: var(--mo-250);
+  --mo-modal: var(--mo-400);
+  --mo-transition: var(--mo-600);
+
+  /* Easing */
+  --mo-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --mo-ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --mo-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --mo-ease-linear: linear;
+
+  /* ============================================================
+   * Icon
+   * ============================================================ */
+  --ic-16: 16px;
+  --ic-20: 20px;
+  --ic-24: 24px;
+  --ic-32: 32px;
+  --ic-stroke-thin: 1.5;
+  --ic-stroke-regular: 2;
+
+  /* ============================================================
+   * Grid
+   * 列数は画面幅で変わるため変数にはしない（Foundations参照）。
+   * ============================================================ */
+  --gr-gap: 16px;
+  --gr-gap-wide: 24px;
+  --gr-max-reading: 720px;
+  --gr-max-content: 1200px;
+  --gr-margin: 16px;
+  --gr-margin-wide: 24px;
+
+  /* ============================================================
+   * Z-Index
+   * ============================================================ */
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+}
+
+/* ダークモードでは影の濃さを上げる（Shadow） */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sh-sm: 0 1px 2px rgb(0 0 0 / 0.32), 0 1px 3px rgb(0 0 0 / 0.40);
+    --sh-md: 0 4px 8px rgb(0 0 0 / 0.36), 0 2px 4px rgb(0 0 0 / 0.28);
+    --sh-lg: 0 12px 24px rgb(0 0 0 / 0.48), 0 4px 8px rgb(0 0 0 / 0.32);
+    --sh-xl: 0 24px 48px rgb(0 0 0 / 0.56), 0 8px 16px rgb(0 0 0 / 0.40);
+  }
+}
+
+/* 動きを減らす設定では、役割トークンの時間をほぼ0にする（Motion） */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --mo-response: 0.01ms;
+    --mo-toggle: 0.01ms;
+    --mo-modal: 0.01ms;
+    --mo-transition: 0.01ms;
+  }
+}
