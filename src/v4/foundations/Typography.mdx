@@ -5,14 +5,13 @@ import { useState } from "react";
 
 export const sansFamily = '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
 export const displayFamily = '"Archivo", "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
-export const serifFamily = '"Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif';
 export const monoFamily = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
-export const fontFamilies = [
-  ["Sans", "family-sans", sansFamily, "アルファベットはInter、日本語はゴシックを基本とします。", "本文とUIの標準です。"],
-  ["Display", "family-display", displayFamily, "アルファベットはArchivoを基本とします。", "見出しと英字の見せ場用です。"],
-  ["Serif", "family-serif", serifFamily, "明朝は見出し用とします。", "本文には使いません。"],
-  ["Mono", "family-mono", monoFamily, "等幅はコードと数値用とします。", "桁を揃える場所に使います。"],
+export const fixedFonts = [
+  ["Inter", "本文・UIのアルファベット", '"Inter", sans-serif', [400, 500, 700], "AaBbCcDdEeFfGg", "The quick brown fox jumps over the lazy dog. 0123456789"],
+  ["Archivo", "見出し・英字の見せ場", '"Archivo", sans-serif', [500, 700, 800, 900], "AaBbCcDdEeFfGg", "DESIGN IN EVERY DETAIL 0123456789"],
+  ["Noto Sans JP", "日本語（中立・UI向き）", '"Noto Sans JP", sans-serif', [400, 500, 700], "あいうえお アイウエオ 漢字", "読みやすさを支える、中立な日本語の文字です。0123456789"],
+  ["Zen Kaku Gothic New", "日本語（柔らかい・和の表情）", '"Zen Kaku Gothic New", sans-serif', [400, 500, 700], "あいうえお アイウエオ 漢字", "柔らかく和の表情を持つ、日本語の文字です。0123456789"],
 ];
 
 export const fontSizes = [12, 14, 16, 18, 20, 24, 32, 40, 56];
@@ -39,7 +38,6 @@ export const roleTokens = [
   ["Body", "body", 16, 400, "1.7", sansFamily, 14],
   ["Body Small", "body-small", 14, 400, "1.7", sansFamily],
   ["Caption", "caption", 12, 400, "1.5", sansFamily],
-  ["Code", "code", 14, 400, "1.5", monoFamily],
 ];
 
 export const letterSpacings = [
@@ -137,59 +135,32 @@ export const TokenTable = ({ rows }) => (
   </div>
 );
 
-export const FontFamilySection = () => (
+export const FontSpecimenSection = () => (
   <>
-    <h2 style={h2Style}>Font Family</h2>
+    <h2 style={h2Style}>Fixed Fonts</h2>
     <p style={{ margin: 0 }}>
-      フォントは、特に指定がない限り固定の組み合わせを使います。<br />
-      日本語はNoto Sans JPかZen Kaku Gothic New、アルファベットは本文・UIがInter、見出し・英字の見せ場がArchivoです。<br />
-      明朝はコンセプトで明示した場合だけ見出しに使い、等幅はコードと数値用とします。
+      フォントは、特に指定がない限り下の4書体に固定します。<br />
+      日本語はNoto Sans JPかZen Kaku Gothic Newをコンセプトで選び、読み込むのは選んだ一方だけにします（この見本ページだけ両方読み込みます）。<br />
+      明朝はコンセプトで明示した場合だけ見出しに使います。
     </p>
-    {fontFamilies.map(([name, token, family, note, use]) => (
-      <section key={token}>
+    {fixedFonts.map(([name, role, family, weights, large, sentence]) => (
+      <section key={name}>
         <h3 style={h3Style}>{name}</h3>
-        <p style={subtitleStyle}>{name} の Font Family</p>
+        <p style={subtitleStyle}>{role} / 太さ {weights.join("・")}</p>
         <div style={{ ...specimenStyle, fontFamily: family }}>
-          <p style={{ fontSize: "32px", fontWeight: 700, lineHeight: 1.3, margin: "0 0 12px" }}>文字の見本です</p>
-          <p style={{ fontSize: "16px", lineHeight: 1.7, margin: 0 }}>
-            {note}<br />
-            {use}
-          </p>
-          <p style={{ fontSize: "16px", lineHeight: 1.7, margin: "12px 0 0" }}>あいうえお アイウエオ 漢字 ABC abc 0123456789</p>
+          <p style={{ fontSize: "48px", fontWeight: 700, lineHeight: 1.3, margin: "0 0 12px", overflowWrap: "break-word" }}>{large}</p>
+          <p style={{ fontSize: "20px", lineHeight: 1.7, margin: "0 0 16px", overflowWrap: "break-word" }}>{sentence}</p>
+          {weights.map((weight) => (
+            <p key={weight} style={{ fontSize: "24px", fontWeight: weight, lineHeight: 1.5, margin: "0 0 8px", overflowWrap: "break-word" }}>
+              {weight} {name} 文字の見本 Aa 0123
+            </p>
+          ))}
         </div>
-        <TokenTable rows={[[token, family]]} />
       </section>
     ))}
-  </>
-);
-
-export const FontCandidateSection = () => (
-  <>
-    <h2 style={h2Style}>Fixed Families</h2>
-    <p style={{ margin: 0 }}>
-      日本語フォントは、特に指定がない限りNoto Sans JPかZen Kaku Gothic Newに固定します。<br />
-      Noto Sans JPは中立でUI向き、Zen Kaku Gothic Newは柔らかく和の表情向きです。コンセプトでどちらか選びます。<br />
-      それ以外の日本語フォントは、明示の指定か逸脱の記録がある場合だけ使います。<br />
-      明朝は「明朝見出し」などコンセプトで明示した場合だけ、見出しに使います。<br />
-      アルファベットは、特に指定がない限り本文・UIがInter、見出し・英字の見せ場がArchivoに固定します。<br />
-      読み込む太さは必要な分だけに絞ります（Interは400/500/700、Archivoは500/700/800/900が上限の目安です）。
-    </p>
-    <div style={{ ...specimenStyle, marginTop: "24px" }}>
-      <p style={{ fontSize: "16px", lineHeight: 1.7, margin: "0 0 12px" }}>
-        Sans（固定）：Inter（本文・UIのアルファベット、400/500/700）／Noto Sans JP（中立・UI）／Zen Kaku Gothic New（柔らかい・和の表情）<br />
-        日本語はコンセプトでどちらか一方を選び、読み込むのは選んだ方だけにします。
-      </p>
-      <p style={{ fontFamily: displayFamily, fontSize: "16px", lineHeight: 1.7, margin: "0 0 12px" }}>
-        Display（固定）：Archivo（見出し・英字の見せ場、500/700/800/900）<br />
-        Archivo ABC abc 0123456789 見出しの見本です
-      </p>
-      <p style={{ fontFamily: serifFamily, fontSize: "16px", lineHeight: 1.7, margin: "0 0 12px" }}>
-        Serif（明示指定時のみ）：Noto Serif JP、Zen Old Mincho
-      </p>
-      <p style={{ fontFamily: monoFamily, fontSize: "16px", lineHeight: 1.7, margin: 0 }}>
-        Mono候補：JetBrains Mono、IBM Plex Mono
-      </p>
-    </div>
+    <h3 style={h3Style}>Font Stacks</h3>
+    <p style={subtitleStyle}>部品が参照するスタックです。日本語は選んだ一方だけ読み込みます。</p>
+    <TokenTable rows={[["family-sans", sansFamily], ["family-display", displayFamily]]} />
   </>
 );
 
@@ -407,8 +378,7 @@ export const CodeSection = () => (
     </p>
     <pre style={{ ...codeStyle, marginTop: "24px" }}>{`:root {
   --ty-family-sans: ${sansFamily};
-  --ty-family-serif: ${serifFamily};
-  --ty-family-mono: ${monoFamily};
+  --ty-family-display: ${displayFamily};
 
   --ty-size-12: 12px;
   --ty-size-14: 14px;
@@ -455,7 +425,7 @@ export const FixedAndFreeSection = () => (
     </p>
     <h3 style={h3Style}>Free</h3>
     <p style={{ margin: 0 }}>
-      具体的な書体、明朝を見出しに使うかどうか、役割へ割り当てる段階はサイトごとに決めます。<br />
+      日本語2書体のどちらを使うか、役割へ割り当てる段階はサイトごとに決めます。書体そのものは特に指定がない限り固定です。<br />
       固定した下限を下回る変更はしません。
     </p>
   </>
@@ -467,8 +437,7 @@ export const FixedAndFreeSection = () => (
     文字はフォントファミリー、サイズ、行間、太さの段階で持ちます。<br />
     部品は役割名のトークンを参照します。
   </p>
-  <FontFamilySection />
-  <FontCandidateSection />
+  <FontSpecimenSection />
   <FontSizeSection />
   <LineHeightSection />
   <FontWeightSection />
