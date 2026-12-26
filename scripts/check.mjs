@@ -883,6 +883,15 @@ for (const required of [
   "data-toast-banner-style",
   "data-toast-banner-host",
   "setPortalTarget(document.body)",
+  /* Critical positioning must not depend on the copied stylesheet
+   * reaching the portal document. */
+  'position: "fixed"',
+  'width: "100%"',
+  "zIndex: 2147483647",
+  'pointerEvents: "none"',
+  "buildFallbackCss",
+  "c-toast-notification-in-fallback",
+  "transform:none",
 ]) {
   toastGuards += 1;
   if (!toastJsx.includes(required)) {
