@@ -115,7 +115,7 @@
 }
 
 .c-header__list .c-header__link.is-current {
-  box-shadow: inset 0 -3px 0 var(--cl-focus-ring, #227fb4);
+  box-shadow: inset 0 -3px 0 var(--cl-primary, #227fb4);
   font-weight: 700;
 }
 
@@ -150,9 +150,9 @@
 
 .c-header__actions .c-header__action {
   align-items: center;
-  background: var(--cl-focus-ring, #227fb4);
+  background: var(--cl-primary, #227fb4);
   border-radius: var(--rd-control, 8px);
-  color: var(--cl-text-inverse, #ffffff);
+  color: var(--cl-on-primary, #ffffff);
   display: inline-flex;
   font-weight: 700;
   line-height: 1.5;

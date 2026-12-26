@@ -61,7 +61,7 @@
 }
 
 .c-tabs__tab.is-selected {
-  border-bottom-color: var(--cl-focus-ring, #227fb4);
+  border-bottom-color: var(--cl-primary, #227fb4);
   color: var(--cl-text-primary, #333333);
   font-weight: 700;
 }
@@ -107,8 +107,8 @@
 }
 
 .c-tabs__badge.is-selected {
-  background: var(--cl-focus-ring, #227fb4);
-  color: var(--cl-text-inverse, #ffffff);
+  background: var(--cl-primary, #227fb4);
+  color: var(--cl-on-primary, #ffffff);
 }
 
 .c-tabs__panel {

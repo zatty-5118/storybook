@@ -129,8 +129,18 @@
 
   /* ============================================================
    * Color — Semantic（役割名）
-   * プライマリーはサイトごとに決めるため、ここには含めない。
    * ============================================================ */
+
+  /* Primary（サイトごとに決める差し替え口。既定値は青の例）
+   * サイトの色に変える場合は、この7件をまとめて差し替える。
+   * --cl-on-primary は --cl-primary とのコントラスト4.5:1以上を保つ。 */
+  --cl-primary: var(--cl-blue-600);
+  --cl-primary-hover: var(--cl-blue-700);
+  --cl-primary-active: var(--cl-blue-800);
+  --cl-on-primary: #ffffff;
+  --cl-primary-soft: var(--cl-blue-100);
+  --cl-primary-soft-hover: #d7e7f0;
+  --cl-primary-soft-active: var(--cl-blue-200);
 
   /* Success */
   --cl-success-default: #259d63;
@@ -158,8 +168,8 @@
   --cl-border-default: #dddddd;
   --cl-border-strong: #999999;
 
-  /* Focus Ring */
-  --cl-focus-ring: #227fb4;
+  /* Focus Ring（既定ではprimaryに追従する） */
+  --cl-focus-ring: var(--cl-primary);
 
   /* Link */
   --cl-link-default: #0b57d0;

@@ -100,8 +100,8 @@
 }
 
 .c-empty-state__action--primary {
-  background: var(--cl-blue-600, #227fb4);
-  color: var(--cl-text-inverse, #ffffff);
+  background: var(--cl-primary, #227fb4);
+  color: var(--cl-on-primary, #ffffff);
 }
 
 .c-empty-state__action--secondary {

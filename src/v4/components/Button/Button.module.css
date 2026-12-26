@@ -36,13 +36,13 @@
 }
 
 .c-button--primary {
-  background: var(--cl-blue-600, #227fb4);
-  color: var(--cl-text-inverse, #ffffff);
+  background: var(--cl-primary, #227fb4);
+  color: var(--cl-on-primary, #ffffff);
 }
 
 .c-button--secondary {
-  background: var(--cl-blue-100, #e4eef4);
-  color: var(--cl-blue-800, #154e6f);
+  background: var(--cl-primary-soft, #e4eef4);
+  color: var(--cl-primary-active, #154e6f);
 }
 
 .c-button--outline {
@@ -53,7 +53,7 @@
 
 .c-button--ghost {
   background: transparent;
-  color: var(--cl-blue-800, #154e6f);
+  color: var(--cl-primary-active, #154e6f);
 }
 
 .c-button--danger {
@@ -63,7 +63,7 @@
 
 .c-button--primary:hover:not(:disabled),
 .c-button--primary.is-hover {
-  background: var(--cl-blue-700, #1c6692);
+  background: var(--cl-primary-hover, #1c6692);
 }
 
 .c-button--danger:hover:not(:disabled),
@@ -77,12 +77,12 @@
 .c-button--outline.is-hover,
 .c-button--ghost:hover:not(:disabled),
 .c-button--ghost.is-hover {
-  background: #d7e7f0;
+  background: var(--cl-primary-soft-hover, #d7e7f0);
 }
 
 .c-button--primary:active:not(:disabled),
 .c-button--primary.is-active {
-  background: var(--cl-blue-800, #154e6f);
+  background: var(--cl-primary-active, #154e6f);
   transform: translateY(1px);
 }
 
@@ -98,7 +98,7 @@
 .c-button--outline.is-active,
 .c-button--ghost:active:not(:disabled),
 .c-button--ghost.is-active {
-  background: var(--cl-blue-200, #c5e0ef);
+  background: var(--cl-primary-soft-active, #c5e0ef);
   transform: translateY(1px);
 }
 

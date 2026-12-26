@@ -18,6 +18,7 @@ export const primitiveGroups = [
 ];
 
 export const semanticGroups = [
+  ["Primary", "primary", [["primary", "#227fb4"], ["primary-hover", "#1c6692"], ["primary-active", "#154e6f"], ["on-primary", "#ffffff"], ["primary-soft", "#e4eef4"], ["primary-soft-hover", "#d7e7f0"], ["primary-soft-active", "#c5e0ef"]]],
   ["Success", "success", [["success-default", "#259d63"], ["success-hover", "#197a4b"]]],
   ["Error", "error", [["error-default", "#ec0000"], ["error-hover", "#ce0000"]]],
   ["Warning", "warning", [["warning-default", "#8a5a00"], ["warning-hover", "#6b4500"]]],
@@ -145,7 +146,11 @@ export const SemanticColorSection = () => (
     <h2 style={h2Style}>Semantic Color</h2>
     <p style={{ margin: 0 }}>
       状態を表す色と、文字・枠線・フォーカス・リンクの役割色を持ちます。<br />
-      ここに載せる色は、どのサイトでも共通で固定して使います。
+      Primary以外は、どのサイトでも共通で固定して使います。<br />
+      Primaryはサイトごとに決める色で、ここに載せる青は既定値の例です。<br />
+      サイトの色に変える場合は、tokens.cssの--cl-primaryから始まる7件をまとめて差し替えます。<br />
+      on-primaryはprimaryとのコントラスト4.5:1以上を保ちます。<br />
+      フォーカス輪郭は既定でprimaryに追従します。
     </p>
     {semanticGroups.map(([name, slug, colors]) => (
       <ColorGroup key={slug} name={name} slug={slug} kind="Semantic" items={colors} />
@@ -158,7 +163,7 @@ export const SemanticColorSection = () => (
   <p style={{ margin: 0 }}>
     色はPrimitive ColorとSemantic Colorの2層で持ちます。
     <br />
-    プライマリーカラーはサイトごとに決めるため、ここには主要な色の見本だけを載せます。<br />
+    プライマリーカラーはサイトごとに決めるため、固定の色ではなく差し替え口として持ちます。<br />
     色相を絞り、彩度を高めた温かみのあるトーンで統一します。
   </p>
   <PrimitiveColorSection />

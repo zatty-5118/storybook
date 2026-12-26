@@ -85,11 +85,11 @@
 
 .c-input-radio__control.is-checked,
 .c-input-radio__control:checked {
-  border-color: var(--cl-blue-600, #227fb4);
+  border-color: var(--cl-primary, #227fb4);
 }
 
 .c-input-radio__control:checked::after {
-  background: var(--cl-blue-600, #227fb4);
+  background: var(--cl-primary, #227fb4);
   border-radius: var(--rd-pill, 9999px);
   content: "";
   height: 12px;
@@ -129,7 +129,7 @@
 }
 
 .c-input-radio__dot {
-  background: var(--cl-blue-600, #227fb4);
+  background: var(--cl-primary, #227fb4);
   border-radius: var(--rd-pill, 9999px);
   height: 12px;
   left: 50%;

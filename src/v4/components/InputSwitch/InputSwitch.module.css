@@ -97,8 +97,8 @@
 }
 
 .c-input-switch__control:checked {
-  background: var(--cl-blue-600, #227fb4);
-  border-color: var(--cl-blue-600, #227fb4);
+  background: var(--cl-primary, #227fb4);
+  border-color: var(--cl-primary, #227fb4);
 }
 
 .c-input-switch__control:checked::after {
@@ -125,7 +125,7 @@
 }
 
 .c-input-switch__control:checked:disabled {
-  background: var(--cl-blue-200, #c5e0ef);
+  background: var(--cl-primary-soft-active, #c5e0ef);
   border-color: var(--cl-border-default, #dddddd);
 }
 

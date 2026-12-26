@@ -48,8 +48,8 @@
 }
 
 .c-tag--primary {
-  background: var(--cl-blue-100, #e4eef4);
-  color: var(--cl-info-hover, #154e6f);
+  background: var(--cl-primary-soft, #e4eef4);
+  color: var(--cl-primary-active, #154e6f);
 }
 
 .c-tag--outline {
@@ -69,18 +69,18 @@ button.c-tag:hover:not(:disabled) {
 
 a.c-tag--primary:hover:not(.is-disabled),
 button.c-tag--primary:hover:not(:disabled) {
-  background: var(--cl-blue-200, #c5e0ef);
+  background: var(--cl-primary-soft-active, #c5e0ef);
 }
 
 .c-tag.is-selected {
-  background: var(--cl-info-default, #1c6692);
-  border-color: var(--cl-info-default, #1c6692);
-  color: var(--cl-text-inverse, #ffffff);
+  background: var(--cl-primary-hover, #1c6692);
+  border-color: var(--cl-primary-hover, #1c6692);
+  color: var(--cl-on-primary, #ffffff);
 }
 
 a.c-tag.is-selected:hover:not(.is-disabled),
 button.c-tag.is-selected:hover:not(:disabled) {
-  background: var(--cl-info-hover, #154e6f);
+  background: var(--cl-primary-active, #154e6f);
 }
 
 .c-tag:focus-visible {

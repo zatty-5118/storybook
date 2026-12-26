@@ -61,7 +61,7 @@
 }
 
 .c-accordion__button:hover:not(:disabled) {
-  color: var(--cl-focus-ring, #227fb4);
+  color: var(--cl-primary, #227fb4);
 }
 
 .c-accordion__item.is-open .c-accordion__button {

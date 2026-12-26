@@ -68,8 +68,8 @@
 }
 
 .c-pagination__item.is-current {
-  background: var(--cl-focus-ring, #227fb4);
-  color: var(--cl-text-inverse, #ffffff);
+  background: var(--cl-primary, #227fb4);
+  color: var(--cl-on-primary, #ffffff);
   font-weight: 700;
 }
 

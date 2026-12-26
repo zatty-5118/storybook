@@ -67,8 +67,8 @@
 }
 
 .c-card.is-selected {
-  border-color: var(--cl-focus-ring, #227fb4);
-  box-shadow: 0 0 0 1px var(--cl-focus-ring, #227fb4);
+  border-color: var(--cl-primary, #227fb4);
+  box-shadow: 0 0 0 1px var(--cl-primary, #227fb4);
 }
 
 .c-card.is-disabled {
@@ -134,9 +134,9 @@
 
 .c-card__selected-mark {
   align-items: center;
-  background: var(--cl-focus-ring, #227fb4);
+  background: var(--cl-primary, #227fb4);
   border-radius: var(--rd-pill, 9999px);
-  color: var(--cl-text-inverse, #ffffff);
+  color: var(--cl-on-primary, #ffffff);
   display: flex;
   height: 24px;
   justify-content: center;
