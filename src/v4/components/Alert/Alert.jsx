@@ -27,14 +27,14 @@ export const Alert = ({
   const isUrgent = variant === "error" || variant === "warning";
   const variantClass =
     {
-      success: styles.success,
-      warning: styles.warning,
-      error: styles.error,
-    }[variant] ?? styles.info;
+      success: styles["c-alert--success"],
+      warning: styles["c-alert--warning"],
+      error: styles["c-alert--error"],
+    }[variant] ?? styles["c-alert--info"];
   const appearanceClass =
     {
-      solid: styles.solid,
-      outline: styles.outline,
+      solid: styles["c-alert--solid"],
+      outline: styles["c-alert--outline"],
     }[appearance] ?? "";
 
   useEffect(() => {
@@ -46,10 +46,10 @@ export const Alert = ({
   return (
     <div
       role={isUrgent ? "alert" : "status"}
-      className={`${styles.root} ${variantClass} ${appearanceClass}`}
+      className={`${styles["c-alert"]} ${variantClass} ${appearanceClass}`}
     >
       {showIcon ? (
-        <span className={styles.icon} aria-hidden="true">
+        <span className={styles["c-alert__icon"]} aria-hidden="true">
           {VariantIcon ? (
             <VariantIcon size={24} strokeWidth={2} />
           ) : (
@@ -57,15 +57,15 @@ export const Alert = ({
           )}
         </span>
       ) : null}
-      <div className={styles.body}>
-        <div className={styles.title}>{title}</div>
-        {message ? <div className={styles.message}>{message}</div> : null}
+      <div className={styles["c-alert__body"]}>
+        <div className={styles["c-alert__title"]}>{title}</div>
+        {message ? <div className={styles["c-alert__message"]}>{message}</div> : null}
         {actionLabel ? (
           <Link
             variant={isSolid ? "inverse" : "subtle"}
             href={actionHref}
             label={actionLabel}
-            className={styles.action}
+            className={styles["c-alert__action"]}
             onClick={(event) => event.preventDefault()}
           />
         ) : null}
@@ -77,7 +77,7 @@ export const Alert = ({
           iconOnly
           icon={<Icon name="close" size={20} stroke={2} />}
           ariaLabel={`「${title}」を閉じる`}
-          className={styles.close}
+          className={styles["c-alert__close"]}
           onClick={() => setIsVisible(false)}
         />
       ) : null}

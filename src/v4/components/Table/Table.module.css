@@ -1,11 +1,11 @@
-.wrap {
+.c-table {
   box-sizing: border-box;
   max-width: 100%;
   overflow-x: auto;
   width: min(760px, 90vw);
 }
 
-.table {
+.c-table__table {
   border-collapse: collapse;
   color: var(--cl-text-primary, #333333);
   font-family: var(--ty-font-sans, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif);
@@ -15,7 +15,7 @@
   width: 100%;
 }
 
-.caption {
+.c-table__caption {
   font-size: 16px;
   font-weight: 700;
   line-height: 1.5;
@@ -23,58 +23,58 @@
   text-align: left;
 }
 
-.table th,
-.table td {
+.c-table__table th,
+.c-table__table td {
   line-height: 1.5;
   padding: var(--sp-12, 12px) var(--sp-16, 16px);
   vertical-align: top;
 }
 
-.table td {
+.c-table__table td {
   border-bottom: 1px solid var(--cl-border-default, #dddddd);
 }
 
-.table thead th {
+.c-table__table thead th {
   background: var(--cl-gray-100, #f2f2f2);
   border-bottom: 2px solid var(--cl-border-strong, #999999);
   font-weight: 700;
 }
 
-.table tbody tr {
+.c-table__table tbody tr {
   background: var(--cl-white-50, #ffffff);
 }
 
-.striped tbody tr:nth-child(even) {
+.c-table--striped tbody tr:nth-child(even) {
   background: var(--cl-gray-50, #f7f7f7);
 }
 
-.bordered th,
-.bordered td {
+.c-table--bordered th,
+.c-table--bordered td {
   border: 1px solid var(--cl-border-default, #dddddd);
 }
 
-.bordered thead th {
+.c-table--bordered thead th {
   border-bottom: 2px solid var(--cl-border-strong, #999999);
 }
 
-.compact th,
-.compact td {
+.c-table--compact th,
+.c-table--compact td {
   padding: var(--sp-8, 8px) var(--sp-12, 12px);
 }
 
-.alignLeft {
+.c-table__cell--left {
   text-align: left;
 }
 
-.alignCenter {
+.c-table__cell--center {
   text-align: center;
 }
 
-.alignRight {
+.c-table__cell--right {
   text-align: right;
 }
 
-.sort {
+.c-table__sort-button {
   align-items: center;
   background: transparent;
   border: 0;
@@ -92,26 +92,26 @@
   padding: var(--sp-8, 8px);
 }
 
-.sortRight {
+.c-table__sort-button--right {
   flex-direction: row-reverse;
 }
 
-.sortCenter {
+.c-table__sort-button--center {
   justify-content: center;
 }
 
-.sort:focus-visible {
+.c-table__sort-button:focus-visible {
   outline: 2px solid var(--cl-focus-ring, #227fb4);
   outline-offset: 2px;
 }
 
-.stickyHeader thead th {
+.c-table--sticky-header thead th {
   position: sticky;
   top: 0;
   z-index: var(--z-sticky, 200);
 }
 
-.table td.empty {
+.c-table__table td.c-table__empty {
   color: var(--cl-text-secondary, #666666);
   line-height: 1.7;
   padding: var(--sp-24, 24px) var(--sp-16, 16px);

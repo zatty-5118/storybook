@@ -61,22 +61,22 @@ export const Footer = ({
   return (
     <footer
       className={[
-        styles.root,
-        dark ? styles.dark : "",
-        mobile ? styles.mobile : "",
+        styles["c-footer"],
+        dark ? styles["c-footer--dark"] : "",
+        mobile ? styles["c-footer--mobile"] : "",
       ]
         .filter(Boolean)
         .join(" ")}
     >
       <div
-        className={[styles.inner, mobile ? styles.innerMobile : ""]
+        className={[styles["c-footer__inner"], mobile ? styles["c-footer__inner--mobile"] : ""]
           .filter(Boolean)
           .join(" ")}
       >
         <div
           className={[
-            styles.main,
-            mobile || !showNav ? styles.mainSingle : "",
+            styles["c-footer__main"],
+            mobile || !showNav ? styles["c-footer__main--single"] : "",
           ]
             .filter(Boolean)
             .join(" ")}
@@ -86,15 +86,15 @@ export const Footer = ({
               variant={linkVariant}
               href="/"
               onClick={(event) => event.preventDefault()}
-              className={styles.logo}
+              className={styles["c-footer__logo"]}
             >
               {siteName}
             </Link>
             {description ? (
-              <p className={styles.description}>{description}</p>
+              <p className={styles["c-footer__description"]}>{description}</p>
             ) : null}
             {showSocial ? (
-              <ul aria-label="外部リンク" className={styles.social}>
+              <ul aria-label="外部リンク" className={styles["c-footer__social"]}>
                 {socialItems.map(({ label, href, icon }) => (
                   <li key={label}>
                     <Link
@@ -102,7 +102,7 @@ export const Footer = ({
                       href={href}
                       ariaLabel={label}
                       onClick={(event) => event.preventDefault()}
-                      className={styles.iconLink}
+                      className={styles["c-footer__icon-link"]}
                     >
                       {icon}
                     </Link>
@@ -115,21 +115,21 @@ export const Footer = ({
           {showNav ? (
             <nav
               aria-label="補助的な移動先"
-              className={[styles.nav, mobile ? styles.navMobile : ""]
+              className={[styles["c-footer__nav"], mobile ? styles["c-footer__nav--mobile"] : ""]
                 .filter(Boolean)
                 .join(" ")}
             >
               {navGroups.map((group) => (
                 <div key={group.heading}>
-                  <h2 className={styles.heading}>{group.heading}</h2>
-                  <ul className={styles.list}>
+                  <h2 className={styles["c-footer__heading"]}>{group.heading}</h2>
+                  <ul className={styles["c-footer__list"]}>
                     {group.items.map((item) => (
                       <li key={item.label}>
                         <Link
                           variant={linkVariant}
                           href={item.href}
                           onClick={(event) => event.preventDefault()}
-                          className={styles.link}
+                          className={styles["c-footer__link"]}
                         >
                           {item.label}
                         </Link>
@@ -143,20 +143,20 @@ export const Footer = ({
         </div>
 
         <div
-          className={[styles.bottom, mobile ? styles.bottomMobile : ""]
+          className={[styles["c-footer__bottom"], mobile ? styles["c-footer__bottom--mobile"] : ""]
             .filter(Boolean)
             .join(" ")}
         >
-          <p className={styles.copyright}>{copyright}</p>
+          <p className={styles["c-footer__copyright"]}>{copyright}</p>
           {showLegal ? (
-            <ul aria-label="規約" className={styles.legal}>
+            <ul aria-label="規約" className={styles["c-footer__legal"]}>
               {legalItems.map((item) => (
                 <li key={item.label}>
                   <Link
                     variant={linkVariant}
                     href={item.href}
                     onClick={(event) => event.preventDefault()}
-                    className={`${styles.link} ${styles.legalLink}`}
+                    className={`${styles["c-footer__link"]} ${styles["c-footer__legal-link"]}`}
                   >
                     {item.label}
                   </Link>

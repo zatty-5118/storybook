@@ -1,4 +1,4 @@
-.root {
+.c-avatar {
   align-items: center;
   background: var(--cl-blue-100, #e4eef4);
   border-radius: var(--rd-pill, 9999px);
@@ -23,43 +23,43 @@
   width: 40px;
 }
 
-.sm {
+.c-avatar--sm {
   font-size: 12px;
   height: 32px;
   width: 32px;
 }
 
-.md {
+.c-avatar--md {
   font-size: 14px;
   height: 40px;
   width: 40px;
 }
 
-.lg {
+.c-avatar--lg {
   font-size: 16px;
   height: 48px;
   width: 48px;
 }
 
-.xl {
+.c-avatar--xl {
   font-size: 20px;
   height: 64px;
   width: 64px;
 }
 
-.circle {
+.c-avatar--circle {
   border-radius: var(--rd-pill, 9999px);
 }
 
-.rounded {
+.c-avatar--rounded {
   border-radius: var(--rd-card, 12px);
 }
 
-.square {
+.c-avatar--square {
   border-radius: var(--rd-4, 4px);
 }
 
-.image {
+.c-avatar__image {
   border-radius: inherit;
   display: block;
   height: 100%;
@@ -67,7 +67,7 @@
   width: 100%;
 }
 
-.status {
+.c-avatar__status {
   border: 2px solid var(--cl-white-50, #ffffff);
   border-radius: var(--rd-pill, 9999px);
   bottom: 0;
@@ -78,28 +78,28 @@
   width: 12px;
 }
 
-.sm .status {
+.c-avatar--sm .c-avatar__status {
   height: 10px;
   width: 10px;
 }
 
-.xl .status {
+.c-avatar--xl .c-avatar__status {
   height: 16px;
   width: 16px;
 }
 
-.statusOnline {
+.c-avatar__status--online {
   background: var(--cl-success-default, #259d63);
 }
 
-.statusAway {
+.c-avatar__status--away {
   background: var(--cl-warning-default, #8a5a00);
 }
 
-.statusBusy {
+.c-avatar__status--busy {
   background: var(--cl-error-default, #ec0000);
 }
 
-.statusOffline {
+.c-avatar__status--offline {
   background: var(--cl-text-disabled, #999999);
 }

@@ -23,10 +23,10 @@ const formatValue = (value) => {
 
 const alignClass = (align) =>
   align === "right"
-    ? styles.alignRight
+    ? styles["c-table__cell--right"]
     : align === "center"
-      ? styles.alignCenter
-      : styles.alignLeft;
+      ? styles["c-table__cell--center"]
+      : styles["c-table__cell--left"];
 
 export const Table = ({
   caption = "商品の価格と在庫",
@@ -74,21 +74,21 @@ export const Table = ({
     setSortDirection("asc");
   };
 
-  const tableClass = [
-    styles.table,
-    variant === "striped" ? styles.striped : "",
-    variant === "bordered" ? styles.bordered : "",
-    density === "compact" ? styles.compact : "",
-    stickyHeader ? styles.stickyHeader : "",
+  const rootClass = [
+    styles["c-table"],
+    variant === "striped" ? styles["c-table--striped"] : "",
+    variant === "bordered" ? styles["c-table--bordered"] : "",
+    density === "compact" ? styles["c-table--compact"] : "",
+    stickyHeader ? styles["c-table--sticky-header"] : "",
   ]
     .filter(Boolean)
     .join(" ");
 
   return (
-    <div className={styles.wrap}>
-      <table className={tableClass}>
+    <div className={rootClass}>
+      <table className={styles["c-table__table"]}>
         {showCaption && caption ? (
-          <caption className={styles.caption}>{caption}</caption>
+          <caption className={styles["c-table__caption"]}>{caption}</caption>
         ) : null}
         <thead>
           <tr>
@@ -117,11 +117,11 @@ export const Table = ({
                       type="button"
                       onClick={() => changeSort(column.key)}
                       aria-label={`${column.label}で並び替える`}
-                      className={`${styles.sort} ${
+                      className={`${styles["c-table__sort-button"]} ${
                         column.align === "right"
-                          ? styles.sortRight
+                          ? styles["c-table__sort-button--right"]
                           : column.align === "center"
-                            ? styles.sortCenter
+                            ? styles["c-table__sort-button--center"]
                             : ""
                       }`}
                     >
@@ -149,7 +149,7 @@ export const Table = ({
             ))
           ) : (
             <tr>
-              <td colSpan={Math.max(columns.length, 1)} className={styles.empty}>
+              <td colSpan={Math.max(columns.length, 1)} className={styles["c-table__empty"]}>
                 {emptyMessage}
               </td>
             </tr>

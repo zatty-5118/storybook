@@ -2,10 +2,10 @@ import { Icon } from "../Icon/Icon.jsx";
 import styles from "./Avatar.module.css";
 
 const sizeClasses = {
-  sm: styles.sm,
-  md: styles.md,
-  lg: styles.lg,
-  xl: styles.xl,
+  sm: styles["c-avatar--sm"],
+  md: styles["c-avatar--md"],
+  lg: styles["c-avatar--lg"],
+  xl: styles["c-avatar--xl"],
 };
 
 const iconSizes = {
@@ -16,16 +16,16 @@ const iconSizes = {
 };
 
 const shapeClasses = {
-  circle: styles.circle,
-  rounded: styles.rounded,
-  square: styles.square,
+  circle: styles["c-avatar--circle"],
+  rounded: styles["c-avatar--rounded"],
+  square: styles["c-avatar--square"],
 };
 
 const statusClasses = {
-  online: styles.statusOnline,
-  away: styles.statusAway,
-  busy: styles.statusBusy,
-  offline: styles.statusOffline,
+  online: styles["c-avatar__status--online"],
+  away: styles["c-avatar__status--away"],
+  busy: styles["c-avatar__status--busy"],
+  offline: styles["c-avatar__status--offline"],
 };
 
 const statusLabels = {
@@ -61,9 +61,9 @@ export const Avatar = ({
   const statusLabel = statusLabels[status];
   const label = statusLabel ? `${name}、${statusLabel}` : name;
   const classNames = [
-    styles.root,
-    sizeClasses[size] ?? styles.md,
-    shapeClasses[shape] ?? styles.circle,
+    styles["c-avatar"],
+    sizeClasses[size] ?? styles["c-avatar--md"],
+    shapeClasses[shape] ?? styles["c-avatar--circle"],
   ]
     .filter(Boolean)
     .join(" ");
@@ -71,7 +71,7 @@ export const Avatar = ({
   return (
     <span role="img" aria-label={label} className={classNames}>
       {src ? (
-        <img src={src} alt="" className={styles.image} />
+        <img src={src} alt="" className={styles["c-avatar__image"]} />
       ) : showIcon ? (
         <Icon name="user" size={iconSizes[size] ?? 20} stroke={2} />
       ) : (
@@ -80,7 +80,7 @@ export const Avatar = ({
       {statusLabel ? (
         <span
           aria-hidden="true"
-          className={`${styles.status} ${statusClasses[status]}`}
+          className={`${styles["c-avatar__status"]} ${statusClasses[status]}`}
         />
       ) : null}
     </span>

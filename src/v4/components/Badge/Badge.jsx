@@ -3,18 +3,18 @@ import { Icon } from "../Icon/Icon.jsx";
 import styles from "./Badge.module.css";
 
 const variantClasses = {
-  neutral: styles.neutral,
-  primary: styles.primary,
-  success: styles.success,
-  warning: styles.warning,
-  error: styles.error,
-  info: styles.info,
+  neutral: styles["c-badge--neutral"],
+  primary: styles["c-badge--primary"],
+  success: styles["c-badge--success"],
+  warning: styles["c-badge--warning"],
+  error: styles["c-badge--error"],
+  info: styles["c-badge--info"],
 };
 
 const appearanceClasses = {
-  solid: styles.solid,
-  soft: styles.soft,
-  outline: styles.outline,
+  solid: styles["c-badge--solid"],
+  soft: styles["c-badge--soft"],
+  outline: styles["c-badge--outline"],
 };
 
 const directIcons = {
@@ -40,23 +40,23 @@ export const Badge = ({
   const small = size === "sm";
   const DirectIcon = directIcons[variant];
   const classNames = [
-    styles.root,
-    variantClasses[variant] ?? styles.neutral,
-    appearanceClasses[appearance] ?? styles.soft,
-    small ? styles.sm : styles.md,
+    styles["c-badge"],
+    variantClasses[variant] ?? styles["c-badge--neutral"],
+    appearanceClasses[appearance] ?? styles["c-badge--soft"],
+    small ? styles["c-badge--sm"] : styles["c-badge--md"],
   ]
     .filter(Boolean)
     .join(" ");
   return (
     <span className={classNames}>
-      {showDot ? <span aria-hidden="true" className={styles.dot} /> : null}
+      {showDot ? <span aria-hidden="true" className={styles["c-badge__dot"]} /> : null}
       {showIcon ? (
         DirectIcon ? (
           <DirectIcon
             aria-hidden="true"
             size={small ? 14 : 16}
             strokeWidth={2}
-            className={styles.icon}
+            className={styles["c-badge__icon"]}
           />
         ) : (
           <Icon

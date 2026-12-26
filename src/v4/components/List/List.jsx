@@ -42,11 +42,11 @@ export const List = ({
 }) => {
   const ListTag = ordered ? "ol" : "ul";
   const rootClass = [
-    styles.root,
-    variant === "card" ? styles.card : "",
-    variant === "plain" ? styles.plain : "",
-    density === "compact" ? styles.compact : "",
-    ordered ? styles.ordered : "",
+    styles["c-list"],
+    variant === "card" ? styles["c-list--card"] : "",
+    variant === "plain" ? styles["c-list--plain"] : "",
+    density === "compact" ? styles["c-list--compact"] : "",
+    ordered ? styles["c-list--ordered"] : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -57,24 +57,16 @@ export const List = ({
         items.map((item, index) => {
           const content = (
             <>
-              <span className={styles.body}>
-                <span className={styles.title}>{item.title}</span>
+              <span className={styles["c-list__body"]}>
+                <span className={styles["c-list__title"]}>{item.title}</span>
                 {item.description ? (
-                  <span
-                    className={`${styles.description} ${
-                      item.disabled ? styles.descriptionDisabled : ""
-                    }`}
-                  >
+                  <span className={styles["c-list__description"]}>
                     {item.description}
                   </span>
                 ) : null}
               </span>
               {item.meta ? (
-                <span
-                  className={`${styles.meta} ${
-                    item.disabled ? styles.metaDisabled : ""
-                  }`}
-                >
+                <span className={styles["c-list__meta"]}>
                   {item.meta}
                 </span>
               ) : null}
@@ -82,25 +74,29 @@ export const List = ({
                 <span
                   role="img"
                   aria-label="選択中"
-                  className={styles.selectedIcon}
+                  className={styles["c-list__selected-icon"]}
                 >
                   <Icon name="check" size={20} stroke={2} />
                 </span>
               ) : item.href && showChevron ? (
-                <span className={styles.chevron} aria-hidden="true">
+                <span className={styles["c-list__chevron"]} aria-hidden="true">
                   <Icon name="chevron-right" size={20} stroke={2} />
                 </span>
               ) : null}
             </>
           );
-          const contentClass = `${styles.content} ${
-            item.selected ? styles.contentSelected : ""
-          } ${item.disabled ? styles.contentDisabled : ""}`;
+          const contentClass = styles["c-list__content"];
           return (
             <li
               key={item.id || index}
               aria-current={item.selected ? "true" : undefined}
-              className={styles.item}
+              className={[
+                styles["c-list__item"],
+                item.selected ? styles["is-selected"] : "",
+                item.disabled ? styles["is-disabled"] : "",
+              ]
+                .filter(Boolean)
+                .join(" ")}
             >
               {item.href && !item.disabled ? (
                 <a
@@ -122,7 +118,7 @@ export const List = ({
           );
         })
       ) : (
-        <li className={styles.empty}>{emptyMessage}</li>
+        <li className={styles["c-list__empty"]}>{emptyMessage}</li>
       )}
     </ListTag>
   );

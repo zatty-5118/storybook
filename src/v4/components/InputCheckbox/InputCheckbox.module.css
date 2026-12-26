@@ -1,4 +1,4 @@
-.root {
+.c-input-checkbox {
   display: grid;
   font-family: var(--ty-font-sans, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif);
   gap: var(--sp-8, 8px);
@@ -6,7 +6,7 @@
   width: 100%;
 }
 
-.row {
+.c-input-checkbox__row {
   align-items: center;
   cursor: pointer;
   display: flex;
@@ -15,11 +15,11 @@
   position: relative;
 }
 
-.rowDisabled {
+.c-input-checkbox__row.is-disabled {
   cursor: not-allowed;
 }
 
-.input {
+.c-input-checkbox__input {
   height: 24px;
   left: 0;
   margin: 0;
@@ -32,7 +32,7 @@
   z-index: 1;
 }
 
-.box {
+.c-input-checkbox__box {
   align-items: center;
   background: var(--cl-white-50, #ffffff);
   border: 1px solid var(--cl-border-strong, #999999);
@@ -50,37 +50,37 @@
   width: 24px;
 }
 
-.row:hover:not(.rowDisabled) .box:not(.boxChecked):not(.boxError) {
+.c-input-checkbox__row:hover:not(.is-disabled) .c-input-checkbox__box:not(.is-checked):not(.is-error) {
   border-color: var(--cl-text-secondary, #666666);
 }
 
-.boxDisabled {
+.c-input-checkbox__box.is-disabled {
   background: var(--cl-gray-50, #f7f7f7);
   border-color: var(--cl-border-default, #dddddd);
 }
 
-.boxError {
+.c-input-checkbox__box.is-error {
   border-color: var(--cl-error-default, #ec0000);
 }
 
-.boxChecked {
+.c-input-checkbox__box.is-checked {
   background: var(--cl-focus-ring, #227fb4);
   border-color: var(--cl-focus-ring, #227fb4);
 }
 
-.boxChecked.boxDisabled {
+.c-input-checkbox__box.is-checked.is-disabled {
   background: var(--cl-text-disabled, #999999);
   border-color: var(--cl-text-disabled, #999999);
 }
 
-.boxFocused,
-.input:focus-visible + .box {
+.c-input-checkbox__box.is-focused,
+.c-input-checkbox__input:focus-visible + .c-input-checkbox__box {
   box-shadow: 0 0 0 3px rgb(34 127 180 / 0.18);
   outline: 2px solid var(--cl-focus-ring, #227fb4);
   outline-offset: 1px;
 }
 
-.text {
+.c-input-checkbox__text {
   display: grid;
   flex: 1;
   gap: var(--sp-4, 4px);
@@ -88,30 +88,31 @@
   min-height: 44px;
 }
 
-.label {
+.c-input-checkbox__label {
   color: var(--cl-text-primary, #333333);
   font-size: 16px;
   line-height: 1.5;
 }
 
-.required {
+.c-input-checkbox__required {
   color: var(--cl-error-default, #ec0000);
   font-size: 14px;
   font-weight: 700;
   margin-left: var(--sp-4, 4px);
 }
 
-.description {
+.c-input-checkbox__description {
   color: var(--cl-text-secondary, #666666);
   font-size: 14px;
   line-height: 1.7;
 }
 
-.textDisabled {
+.c-input-checkbox__label.is-disabled,
+.c-input-checkbox__description.is-disabled {
   color: var(--cl-text-disabled, #999999);
 }
 
-.error {
+.c-input-checkbox__error {
   color: var(--cl-error-default, #ec0000);
   font-size: 14px;
   font-weight: 700;
@@ -121,7 +122,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .box {
+  .c-input-checkbox__box {
     transition: none;
   }
 }

@@ -54,15 +54,15 @@ const iconComponents = {
 };
 
 const sizeClasses = {
-  16: styles.size16,
-  20: styles.size20,
-  24: styles.size24,
-  32: styles.size32,
+  16: styles["c-icon--size-16"],
+  20: styles["c-icon--size-20"],
+  24: styles["c-icon--size-24"],
+  32: styles["c-icon--size-32"],
 };
 
 export const Icon = ({ name = "home", size = 24, stroke = 2 }) => {
   const LucideIcon = iconComponents[name] ?? Home;
-  const className = [styles.root, sizeClasses[size]].filter(Boolean).join(" ");
+  const className = [styles["c-icon"], sizeClasses[size]].filter(Boolean).join(" ");
   return (
     <LucideIcon
       aria-hidden="true"

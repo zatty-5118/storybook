@@ -4,14 +4,14 @@ import styles from "./Loading.module.css";
 const Bone = ({ kind = "line", width }) => (
   <span
     aria-hidden="true"
-    className={`${styles.bone} ${
+    className={`${styles["c-loading__bone"]} ${
       kind === "title"
-        ? styles.boneTitle
+        ? styles["c-loading__bone--title"]
         : kind === "image"
-          ? styles.boneImage
+          ? styles["c-loading__bone--image"]
           : kind === "avatar"
-            ? styles.boneAvatar
-            : styles.boneLine
+            ? styles["c-loading__bone--avatar"]
+            : styles["c-loading__bone--line"]
     }`}
     style={width ? { width } : undefined}
   />
@@ -19,9 +19,9 @@ const Bone = ({ kind = "line", width }) => (
 
 const Skeleton = ({ layout, size }) => {
   const sizeClass =
-    size === "sm" ? styles.skeletonSm : size === "lg" ? styles.skeletonLg : "";
+    size === "sm" ? styles["c-loading__skeleton--sm"] : size === "lg" ? styles["c-loading__skeleton--lg"] : "";
   const lines = (widths) => (
-    <span className={styles.skeletonLines}>
+    <span className={styles["c-loading__skeleton-lines"]}>
       {widths.map((width, index) => (
         <Bone
           key={`${width}-${index}`}
@@ -34,11 +34,11 @@ const Skeleton = ({ layout, size }) => {
 
   if (layout === "list") {
     return (
-      <span aria-hidden="true" className={`${styles.skeleton} ${styles.skeletonList} ${sizeClass}`}>
+      <span aria-hidden="true" className={`${styles["c-loading__skeleton"]} ${styles["c-loading__skeleton--list"]} ${sizeClass}`}>
         {[0, 1, 2].map((row) => (
-          <span key={row} className={styles.skeletonRow}>
+          <span key={row} className={styles["c-loading__skeleton-row"]}>
             <Bone kind="avatar" />
-            <span className={styles.skeletonRowLines}>
+            <span className={styles["c-loading__skeleton-row-lines"]}>
               <Bone kind="line" width={row === 1 ? "55%" : "70%"} />
               <Bone kind="line" width={row === 2 ? "45%" : "90%"} />
             </span>
@@ -50,14 +50,14 @@ const Skeleton = ({ layout, size }) => {
 
   if (layout === "text") {
     return (
-      <span aria-hidden="true" className={`${styles.skeleton} ${sizeClass}`}>
+      <span aria-hidden="true" className={`${styles["c-loading__skeleton"]} ${sizeClass}`}>
         {lines(["45%", "100%", "100%", "88%", "62%"])}
       </span>
     );
   }
 
   return (
-    <span aria-hidden="true" className={`${styles.skeleton} ${sizeClass}`}>
+    <span aria-hidden="true" className={`${styles["c-loading__skeleton"]} ${sizeClass}`}>
       <Bone kind="image" />
       {lines(["60%", "100%", "85%", "45%"])}
     </span>
@@ -80,10 +80,20 @@ export const Loading = ({
   const generatedId = useId().replaceAll(":", "");
   const descriptionId = description ? `c-loading-${generatedId}` : undefined;
   const clampedValue = Math.min(100, Math.max(0, Number(value) || 0));
-  const sizeClass =
-    size === "sm" ? styles.sm : size === "lg" ? styles.lg : "";
-  const labelClass = showLabel ? styles.label : styles.srOnly;
-  const descriptionClass = showLabel ? styles.description : styles.srOnly;
+  const spinnerSizeClass =
+    size === "sm"
+      ? styles["c-loading__spinner--sm"]
+      : size === "lg"
+        ? styles["c-loading__spinner--lg"]
+        : "";
+  const trackSizeClass =
+    size === "sm"
+      ? styles["c-loading__track--sm"]
+      : size === "lg"
+        ? styles["c-loading__track--lg"]
+        : "";
+  const labelClass = showLabel ? styles["c-loading__label"] : styles["c-loading__sr-only"];
+  const descriptionClass = showLabel ? styles["c-loading__description"] : styles["c-loading__sr-only"];
 
   return (
     <div
@@ -92,13 +102,13 @@ export const Loading = ({
       aria-busy="true"
       aria-label={label}
       aria-describedby={descriptionId}
-      className={`${styles.root} ${align === "center" ? styles.center : ""} ${
-        tone === "neutral" ? styles.neutral : ""
+      className={`${styles["c-loading"]} ${align === "center" ? styles["c-loading--center"] : ""} ${
+        tone === "neutral" ? styles["c-loading--neutral"] : ""
       }`}
     >
       {variant === "spinner" ? (
         <>
-          <span aria-hidden="true" className={`${styles.spinner} ${sizeClass}`} />
+          <span aria-hidden="true" className={`${styles["c-loading__spinner"]} ${spinnerSizeClass}`} />
           <p className={labelClass}>{label}</p>
           {description ? (
             <p id={descriptionId} className={descriptionClass}>
@@ -122,10 +132,10 @@ export const Loading = ({
 
       {variant === "progress" ? (
         <>
-          <span className={styles.progressHead}>
+          <span className={styles["c-loading__progress-head"]}>
             <span className={labelClass}>{label}</span>
             {showValue && !indeterminate ? (
-              <span aria-hidden="true" className={styles.value}>
+              <span aria-hidden="true" className={styles["c-loading__value"]}>
                 {clampedValue}%
               </span>
             ) : null}
@@ -137,11 +147,11 @@ export const Loading = ({
             aria-valuemax={100}
             aria-valuenow={indeterminate ? undefined : clampedValue}
             aria-valuetext={indeterminate ? undefined : `${clampedValue}%`}
-            className={`${styles.track} ${sizeClass}`}
+            className={`${styles["c-loading__track"]} ${trackSizeClass}`}
           >
             <span
               aria-hidden="true"
-              className={`${styles.bar} ${indeterminate ? styles.barIndeterminate : ""}`}
+              className={`${styles["c-loading__bar"]} ${indeterminate ? styles["is-indeterminate"] : ""}`}
               style={indeterminate ? undefined : { width: `${clampedValue}%` }}
             />
           </span>

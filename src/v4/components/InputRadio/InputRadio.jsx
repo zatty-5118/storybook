@@ -48,26 +48,29 @@ export const InputRadio = ({
 
   return (
     <div
-      className={[styles.root, error ? styles.rootError : "", className || ""]
+      className={[styles["c-input-radio"], error ? styles["is-error"] : "", className || ""]
         .filter(Boolean)
         .join(" ")}
     >
       <fieldset
         id={id}
-        className={styles.group}
+        className={styles["c-input-radio__group"]}
         aria-invalid={error ? "true" : undefined}
         aria-describedby={describedBy}
       >
-        <legend className={styles.legend}>
+        <legend className={styles["c-input-radio__legend"]}>
           {label}
-          {required ? <span className={styles.required}>必須</span> : null}
+          {required ? <span className={styles["c-input-radio__required"]}>必須</span> : null}
         </legend>
         <div
-          className={
+          className={[
+            styles["c-input-radio__options"],
             orientation === "horizontal"
-              ? styles.optionsHorizontal
-              : styles.options
-          }
+              ? styles["c-input-radio__options--horizontal"]
+              : "",
+          ]
+            .filter(Boolean)
+            .join(" ")}
         >
           {options.map((option) => {
             const optionDisabled = disabled || Boolean(option.disabled);
@@ -78,13 +81,13 @@ export const InputRadio = ({
               <label
                 key={option.value}
                 className={[
-                  styles.option,
-                  optionDisabled ? styles.optionDisabled : "",
+                  styles["c-input-radio__option"],
+                  optionDisabled ? styles["is-disabled"] : "",
                 ]
                   .filter(Boolean)
                   .join(" ")}
               >
-                <span className={styles.controlWrap}>
+                <span className={styles["c-input-radio__control-wrap"]}>
                   <input
                     type="radio"
                     name={name || groupId}
@@ -96,9 +99,9 @@ export const InputRadio = ({
                     onFocus={() => setFocusedValue(option.value)}
                     onBlur={() => setFocusedValue("")}
                     className={[
-                      styles.control,
-                      checked ? styles.controlChecked : "",
-                      focused ? styles.controlFocused : "",
+                      styles["c-input-radio__control"],
+                      checked ? styles["is-checked"] : "",
+                      focused ? styles["is-focused"] : "",
                     ]
                       .filter(Boolean)
                       .join(" ")}
@@ -107,8 +110,8 @@ export const InputRadio = ({
                     <span
                       aria-hidden="true"
                       className={[
-                        styles.dot,
-                        optionDisabled ? styles.dotDisabled : "",
+                        styles["c-input-radio__dot"],
+                        optionDisabled ? styles["is-disabled"] : "",
                       ]
                         .filter(Boolean)
                         .join(" ")}
@@ -122,12 +125,12 @@ export const InputRadio = ({
         </div>
       </fieldset>
       {hint ? (
-        <p id={hintId} className={styles.hint}>
+        <p id={hintId} className={styles["c-input-radio__hint"]}>
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={errorId} className={styles.error}>
+        <p id={errorId} className={styles["c-input-radio__error"]}>
           {error}
         </p>
       ) : null}

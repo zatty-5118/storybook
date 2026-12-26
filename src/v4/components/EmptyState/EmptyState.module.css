@@ -1,4 +1,4 @@
-.root {
+.c-empty-state {
   background: transparent;
   border: none;
   border-radius: 0;
@@ -14,26 +14,26 @@
   width: min(560px, 90vw);
 }
 
-.card {
+.c-empty-state--card {
   background: var(--cl-gray-50, #f7f7f7);
   border: 1px solid var(--cl-border-default, #dddddd);
   border-radius: var(--rd-card, 12px);
 }
 
-.left {
+.c-empty-state--left {
   justify-items: start;
   text-align: left;
 }
 
-.sm {
+.c-empty-state--sm {
   padding: var(--sp-24, 24px) var(--sp-16, 16px);
 }
 
-.lg {
+.c-empty-state--lg {
   padding: var(--sp-48, 48px) var(--sp-32, 32px);
 }
 
-.icon {
+.c-empty-state__icon {
   align-items: center;
   background: var(--cl-gray-100, #eeeeee);
   border-radius: 50%;
@@ -44,39 +44,39 @@
   width: 56px;
 }
 
-.sm .icon {
+.c-empty-state--sm .c-empty-state__icon {
   height: 44px;
   width: 44px;
 }
 
-.lg .icon {
+.c-empty-state--lg .c-empty-state__icon {
   height: 72px;
   width: 72px;
 }
 
-.title {
+.c-empty-state__title {
   font-size: 20px;
   font-weight: 700;
   line-height: 1.5;
   margin: 0;
 }
 
-.sm .title {
+.c-empty-state--sm .c-empty-state__title {
   font-size: 16px;
 }
 
-.lg .title {
+.c-empty-state--lg .c-empty-state__title {
   font-size: 24px;
 }
 
-.description {
+.c-empty-state__description {
   color: var(--cl-text-secondary, #666666);
   line-height: 1.7;
   margin: 0;
   max-width: 36em;
 }
 
-.actions {
+.c-empty-state__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-12, 12px);
@@ -84,11 +84,11 @@
   margin-top: var(--sp-8, 8px);
 }
 
-.left .actions {
+.c-empty-state--left .c-empty-state__actions {
   justify-content: flex-start;
 }
 
-.action {
+.c-empty-state__action {
   border-radius: var(--rd-control, 8px);
   box-sizing: border-box;
   font-weight: 700;
@@ -99,12 +99,12 @@
   text-decoration: none;
 }
 
-.actionPrimary {
+.c-empty-state__action--primary {
   background: var(--cl-blue-600, #227fb4);
   color: var(--cl-text-inverse, #ffffff);
 }
 
-.actionSecondary {
+.c-empty-state__action--secondary {
   background: var(--cl-white-50, #ffffff);
   border: 1px solid var(--cl-border-strong, #999999);
   color: var(--cl-text-primary, #333333);

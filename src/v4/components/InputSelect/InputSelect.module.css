@@ -1,4 +1,4 @@
-.root {
+.c-input-select {
   display: grid;
   font-family: var(--ty-font-sans, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif);
   gap: var(--sp-8, 8px);
@@ -6,24 +6,24 @@
   width: 100%;
 }
 
-.label {
+.c-input-select__label {
   color: var(--cl-text-primary, #333333);
   font-size: 14px;
   font-weight: 700;
   line-height: 1.5;
 }
 
-.required {
+.c-input-select__required {
   color: var(--cl-error-default, #ec0000);
   font-weight: 700;
   margin-left: var(--sp-4, 4px);
 }
 
-.field {
+.c-input-select__field {
   position: relative;
 }
 
-.control {
+.c-input-select__control {
   appearance: none;
   background: var(--cl-white-50, #ffffff);
   border: 1px solid var(--cl-border-strong, #999999);
@@ -42,42 +42,42 @@
   width: 100%;
 }
 
-.control:hover:not(:disabled),
-.control.stateHover:not(:disabled) {
+.c-input-select__control:hover:not(:disabled),
+.c-input-select__control.is-hover:not(:disabled) {
   border-color: var(--cl-text-secondary, #666666);
 }
 
-.rootError .control,
-.rootError .control:hover:not(:disabled),
-.rootError .control.stateHover:not(:disabled) {
+.c-input-select.is-error .c-input-select__control,
+.c-input-select.is-error .c-input-select__control:hover:not(:disabled),
+.c-input-select.is-error .c-input-select__control.is-hover:not(:disabled) {
   border-color: var(--cl-error-default, #ec0000);
 }
 
-.control:disabled {
+.c-input-select__control:disabled {
   background: var(--cl-gray-50, #f7f7f7);
   border-color: var(--cl-border-default, #dddddd);
   color: var(--cl-text-disabled, #999999);
   cursor: not-allowed;
 }
 
-.control:focus,
-.control:focus-visible,
-.control.stateFocus {
+.c-input-select__control:focus,
+.c-input-select__control:focus-visible,
+.c-input-select__control.is-focused {
   border-color: var(--cl-focus-ring, #227fb4);
   box-shadow: 0 0 0 3px rgb(34 127 180 / 0.18);
   outline: 2px solid var(--cl-focus-ring, #227fb4);
   outline-offset: 1px;
 }
 
-.rootError .control:focus,
-.rootError .control:focus-visible,
-.rootError .control.stateFocus {
+.c-input-select.is-error .c-input-select__control:focus,
+.c-input-select.is-error .c-input-select__control:focus-visible,
+.c-input-select.is-error .c-input-select__control.is-focused {
   border-color: var(--cl-error-default, #ec0000);
   box-shadow: 0 0 0 3px rgb(236 0 0 / 0.14);
   outline-color: var(--cl-error-default, #ec0000);
 }
 
-.icon {
+.c-input-select__icon {
   color: var(--cl-text-secondary, #666666);
   display: inline-flex;
   height: 20px;
@@ -89,18 +89,18 @@
   width: 20px;
 }
 
-.iconDisabled {
+.c-input-select__icon.is-disabled {
   color: var(--cl-text-disabled, #999999);
 }
 
-.hint {
+.c-input-select__hint {
   color: var(--cl-text-secondary, #666666);
   font-size: 14px;
   line-height: 1.7;
   margin: 0;
 }
 
-.error {
+.c-input-select__error {
   color: var(--cl-error-default, #ec0000);
   font-size: 14px;
   font-weight: 700;
@@ -109,7 +109,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .control {
+  .c-input-select__control {
     transition: none;
   }
 }

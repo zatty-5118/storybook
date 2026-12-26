@@ -37,33 +37,33 @@ export const InputSwitch = ({
 
   return (
     <div
-      className={[styles.root, error ? styles.rootError : ""]
+      className={[styles["c-input-switch"], error ? styles["is-error"] : ""]
         .filter(Boolean)
         .join(" ")}
     >
       <label
-        className={[styles.row, disabled ? styles.rowDisabled : ""]
+        className={[styles["c-input-switch__row"], disabled ? styles["is-disabled"] : ""]
           .filter(Boolean)
           .join(" ")}
       >
-        <span className={styles.text}>
+        <span className={styles["c-input-switch__text"]}>
           <span
-            className={[styles.label, disabled ? styles.labelDisabled : ""]
+            className={[styles["c-input-switch__label"], disabled ? styles["is-disabled"] : ""]
               .filter(Boolean)
               .join(" ")}
           >
             {label}
-            {required ? <span className={styles.required}>必須</span> : null}
+            {required ? <span className={styles["c-input-switch__required"]}>必須</span> : null}
           </span>
           {description ? (
-            <span id={descriptionId} className={styles.description}>
+            <span id={descriptionId} className={styles["c-input-switch__description"]}>
               {description}
             </span>
           ) : null}
         </span>
         <input
           id={switchId}
-          className={styles.control}
+          className={styles["c-input-switch__control"]}
           type="checkbox"
           role="switch"
           name={name}
@@ -76,7 +76,7 @@ export const InputSwitch = ({
         />
       </label>
       {error ? (
-        <p id={errorId} className={styles.error}>
+        <p id={errorId} className={styles["c-input-switch__error"]}>
           {error}
         </p>
       ) : null}

@@ -1,4 +1,4 @@
-.root {
+.c-input-color {
   display: grid;
   font-family: var(
     --ty-font-sans,
@@ -14,26 +14,26 @@
   width: 100%;
 }
 
-.label {
+.c-input-color__label {
   color: var(--cl-text-primary, #333333);
   font-size: 14px;
   font-weight: 700;
   line-height: 1.5;
 }
 
-.required {
+.c-input-color__required {
   color: var(--cl-error-default, #ec0000);
   font-weight: 700;
   margin-left: var(--sp-4, 4px);
 }
 
-.field {
+.c-input-color__field {
   align-items: center;
   display: flex;
   gap: var(--sp-12, 12px);
 }
 
-.control {
+.c-input-color__control {
   background: var(--cl-white-50, #ffffff);
   border: 1px solid var(--cl-border-strong, #999999);
   border-radius: var(--rd-control, 8px);
@@ -50,34 +50,34 @@
   width: 64px;
 }
 
-.control:hover:not(:disabled) {
+.c-input-color__control:hover:not(:disabled) {
   border-color: var(--cl-text-secondary, #666666);
 }
 
-.rootError .control {
+.c-input-color__control.is-error {
   border-color: var(--cl-error-default, #ec0000);
 }
 
-.control:focus-visible {
+.c-input-color__control:focus-visible {
   border-color: var(--cl-focus-ring, #227fb4);
   box-shadow: 0 0 0 3px rgb(34 127 180 / 0.18);
   outline: 2px solid var(--cl-focus-ring, #227fb4);
   outline-offset: 1px;
 }
 
-.rootError .control:focus-visible {
+.c-input-color__control.is-error:focus-visible {
   border-color: var(--cl-error-default, #ec0000);
   box-shadow: 0 0 0 3px rgb(236 0 0 / 0.14);
   outline-color: var(--cl-error-default, #ec0000);
 }
 
-.control:disabled {
+.c-input-color__control:disabled {
   background: var(--cl-gray-50, #f7f7f7);
   border-color: var(--cl-border-default, #dddddd);
   cursor: not-allowed;
 }
 
-.value {
+.c-input-color__value {
   color: var(--cl-text-primary, #333333);
   font-family: var(
     --ty-family-mono,
@@ -93,18 +93,18 @@
   line-height: 1.5;
 }
 
-.rootDisabled .value {
+.c-input-color__value.is-disabled {
   color: var(--cl-text-disabled, #999999);
 }
 
-.hint {
+.c-input-color__hint {
   color: var(--cl-text-secondary, #666666);
   font-size: 14px;
   line-height: 1.7;
   margin: 0;
 }
 
-.error {
+.c-input-color__error {
   color: var(--cl-error-default, #ec0000);
   font-size: 14px;
   font-weight: 700;
@@ -113,7 +113,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .control {
+  .c-input-color__control {
     transition: none;
   }
 }

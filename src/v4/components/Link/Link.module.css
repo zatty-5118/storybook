@@ -1,4 +1,4 @@
-.root {
+.c-link {
   align-items: center;
   border-radius: var(--rd-4, 4px);
   color: var(--cl-link-default, #0b57d0);
@@ -22,77 +22,77 @@
     var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
-.default:visited,
-.default.stateVisited {
+.c-link--default:visited,
+.c-link--default.is-visited {
   color: var(--cl-link-visited, #681da8);
 }
 
-.subtle {
+.c-link--subtle {
   color: var(--cl-text-primary, #333333);
   text-decoration-color: var(--cl-border-strong, #999999);
 }
 
-.subtle:visited,
-.subtle.stateVisited {
+.c-link--subtle:visited,
+.c-link--subtle.is-visited {
   color: var(--cl-text-primary, #333333);
 }
 
-.inverse {
+.c-link--inverse {
   color: var(--cl-text-inverse, #ffffff);
   text-decoration-color: rgb(255 255 255 / 0.7);
 }
 
-.inverse:visited,
-.inverse.stateVisited {
+.c-link--inverse:visited,
+.c-link--inverse.is-visited {
   color: var(--cl-text-inverse, #ffffff);
 }
 
-.default:hover,
-.default.stateHover,
-.subtle:hover,
-.subtle.stateHover {
+.c-link--default:hover,
+.c-link--default.is-hover,
+.c-link--subtle:hover,
+.c-link--subtle.is-hover {
   color: var(--cl-link-hover, #0842a0);
   text-decoration-thickness: 2px;
 }
 
-.inverse:hover,
-.inverse.stateHover {
+.c-link--inverse:hover,
+.c-link--inverse.is-hover {
   color: var(--cl-text-inverse, #ffffff);
   text-decoration-color: currentColor;
   text-decoration-thickness: 2px;
 }
 
-.default:active,
-.default.stateActive,
-.subtle:active,
-.subtle.stateActive {
+.c-link--default:active,
+.c-link--default.is-active,
+.c-link--subtle:active,
+.c-link--subtle.is-active {
   color: var(--cl-link-hover, #0842a0);
 }
 
-.inverse:active,
-.inverse.stateActive {
+.c-link--inverse:active,
+.c-link--inverse.is-active {
   color: var(--cl-text-inverse, #ffffff);
   text-decoration-color: currentColor;
 }
 
-.root:focus-visible,
-.root.stateFocus {
+.c-link:focus-visible,
+.c-link.is-focus {
   outline: 2px solid var(--cl-focus-ring, #227fb4);
   outline-offset: 2px;
 }
 
-.icon {
+.c-link__icon {
   align-items: center;
   display: inline-flex;
   flex: none;
 }
 
-.icon svg {
+.c-link__icon svg {
   height: 1em;
   width: 1em;
 }
 
-.srOnly {
+.c-link__sr-only {
   border: 0;
   clip: rect(0 0 0 0);
   height: 1px;
@@ -105,7 +105,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .root {
+  .c-link {
     transition: none;
   }
 }

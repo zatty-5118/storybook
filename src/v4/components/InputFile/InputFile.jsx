@@ -32,25 +32,26 @@ export const InputFile = ({
   };
 
   return (
-    <div
-      className={[
-        styles.root,
-        error ? styles.rootError : "",
-        disabled ? styles.rootDisabled : "",
-      ]
-        .filter(Boolean)
-        .join(" ")}
-    >
-      <span className={styles.label}>
+    <div className={styles["c-input-file"]}>
+      <span className={styles["c-input-file__label"]}>
         {label}
-        {required ? <span className={styles.required}>必須</span> : null}
+        {required ? <span className={styles["c-input-file__required"]}>必須</span> : null}
       </span>
-      <label htmlFor={inputId} className={styles.control}>
+      <label
+        htmlFor={inputId}
+        className={[
+          styles["c-input-file__control"],
+          error ? styles["is-error"] : "",
+          disabled ? styles["is-disabled"] : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
         <Icon name="upload" size={20} stroke={2} />
         {buttonLabel}
         <input
           id={inputId}
-          className={styles.input}
+          className={styles["c-input-file__input"]}
           type="file"
           name={name}
           accept={accept || undefined}
@@ -63,21 +64,21 @@ export const InputFile = ({
         />
       </label>
       {fileNames.length > 0 ? (
-        <ul className={styles.names}>
+        <ul className={styles["c-input-file__names"]}>
           {fileNames.map((fileName) => (
             <li key={fileName}>{fileName}</li>
           ))}
         </ul>
       ) : (
-        <p className={styles.empty}>ファイルが選択されていません。</p>
+        <p className={styles["c-input-file__empty"]}>ファイルが選択されていません。</p>
       )}
       {hint ? (
-        <p id={hintId} className={styles.hint}>
+        <p id={hintId} className={styles["c-input-file__hint"]}>
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={errorId} className={styles.error}>
+        <p id={errorId} className={styles["c-input-file__error"]}>
           {error}
         </p>
       ) : null}

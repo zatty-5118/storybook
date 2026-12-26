@@ -1,4 +1,4 @@
-.root {
+.c-input-text {
   display: grid;
   font-family: var(--ty-font-sans, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif);
   gap: var(--sp-8, 8px);
@@ -6,24 +6,24 @@
   width: 100%;
 }
 
-.label {
+.c-input-text__label {
   color: var(--cl-text-primary, #333333);
   font-size: 14px;
   font-weight: 700;
   line-height: 1.5;
 }
 
-.required {
+.c-input-text__required {
   color: var(--cl-error-default, #ec0000);
   font-weight: 700;
   margin-left: var(--sp-4, 4px);
 }
 
-.field {
+.c-input-text__field {
   position: relative;
 }
 
-.control {
+.c-input-text__control {
   background: var(--cl-white-50, #ffffff);
   border: 1px solid var(--cl-border-strong, #999999);
   border-radius: var(--rd-control, 8px);
@@ -40,54 +40,54 @@
   width: 100%;
 }
 
-.control::placeholder {
+.c-input-text__control::placeholder {
   color: var(--cl-text-secondary, #666666);
 }
 
-.control:hover:not(:disabled):not([readonly]),
-.control.stateHover:not(:disabled):not([readonly]) {
+.c-input-text__control:hover:not(:disabled):not([readonly]),
+.c-input-text__control.is-hover:not(:disabled):not([readonly]) {
   border-color: var(--cl-text-secondary, #666666);
 }
 
-.rootError .control,
-.rootError .control:hover:not(:disabled):not([readonly]),
-.rootError .control.stateHover:not(:disabled):not([readonly]) {
+.c-input-text.is-error .c-input-text__control,
+.c-input-text.is-error .c-input-text__control:hover:not(:disabled):not([readonly]),
+.c-input-text.is-error .c-input-text__control.is-hover:not(:disabled):not([readonly]) {
   border-color: var(--cl-error-default, #ec0000);
 }
 
-.control[readonly] {
+.c-input-text__control[readonly] {
   background: var(--cl-gray-50, #f7f7f7);
 }
 
-.control:disabled {
+.c-input-text__control:disabled {
   background: var(--cl-gray-50, #f7f7f7);
   border-color: var(--cl-border-default, #dddddd);
   color: var(--cl-text-disabled, #999999);
   cursor: not-allowed;
 }
 
-.control:focus,
-.control:focus-visible,
-.control.stateFocus {
+.c-input-text__control:focus,
+.c-input-text__control:focus-visible,
+.c-input-text__control.is-focused {
   border-color: var(--cl-focus-ring, #227fb4);
   box-shadow: 0 0 0 3px rgb(34 127 180 / 0.18);
   outline: 2px solid var(--cl-focus-ring, #227fb4);
   outline-offset: 1px;
 }
 
-.rootError .control:focus,
-.rootError .control:focus-visible,
-.rootError .control.stateFocus {
+.c-input-text.is-error .c-input-text__control:focus,
+.c-input-text.is-error .c-input-text__control:focus-visible,
+.c-input-text.is-error .c-input-text__control.is-focused {
   border-color: var(--cl-error-default, #ec0000);
   box-shadow: 0 0 0 3px rgb(236 0 0 / 0.14);
   outline-color: var(--cl-error-default, #ec0000);
 }
 
-.controlWithIcon {
+.c-input-text__control--with-icon {
   padding-left: 40px;
 }
 
-.icon {
+.c-input-text__icon {
   color: var(--cl-text-secondary, #666666);
   display: inline-flex;
   height: 20px;
@@ -99,14 +99,14 @@
   width: 20px;
 }
 
-.hint {
+.c-input-text__hint {
   color: var(--cl-text-secondary, #666666);
   font-size: 14px;
   line-height: 1.7;
   margin: 0;
 }
 
-.error {
+.c-input-text__error {
   color: var(--cl-error-default, #ec0000);
   font-size: 14px;
   font-weight: 700;
@@ -115,7 +115,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .control {
+  .c-input-text__control {
     transition: none;
   }
 }

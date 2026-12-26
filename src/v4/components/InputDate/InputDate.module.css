@@ -1,4 +1,4 @@
-.root {
+.c-input-date {
   display: grid;
   font-family: var(
     --ty-font-sans,
@@ -14,26 +14,26 @@
   width: 100%;
 }
 
-.label {
+.c-input-date__label {
   color: var(--cl-text-primary, #333333);
   font-size: 14px;
   font-weight: 700;
   line-height: 1.5;
 }
 
-.required {
+.c-input-date__required {
   color: var(--cl-error-default, #ec0000);
   font-weight: 700;
   margin-left: var(--sp-4, 4px);
 }
 
-.field {
+.c-input-date__field {
   box-sizing: border-box;
   position: relative;
   width: 100%;
 }
 
-.control {
+.c-input-date__control {
   -webkit-appearance: none;
   appearance: none;
   background: var(--cl-white-50, #ffffff);
@@ -57,18 +57,18 @@
 }
 
 /* 標準ピッカーの印は隠し、右側44pxのボタンから開く */
-.control::-webkit-calendar-picker-indicator {
+.c-input-date__control::-webkit-calendar-picker-indicator {
   opacity: 0;
 }
 
 /* iOS Safariで日付文字が中央寄せ・全幅になるのを防ぐ */
-.control::-webkit-datetime-edit,
-.control::-webkit-datetime-edit-fields-wrapper {
+.c-input-date__control::-webkit-datetime-edit,
+.c-input-date__control::-webkit-datetime-edit-fields-wrapper {
   padding: 0;
   text-align: left;
 }
 
-.iconButton {
+.c-input-date__icon-button {
   align-items: center;
   background: transparent;
   border: 0;
@@ -87,56 +87,56 @@
   z-index: 1;
 }
 
-.iconButtonDisabled {
+.c-input-date__icon-button.is-disabled {
   color: var(--cl-text-disabled, #999999);
 }
 
-.iconButtonNotAllowed {
+.c-input-date__icon-button.is-not-allowed {
   cursor: not-allowed;
 }
 
-.control:hover:not(:disabled) {
+.c-input-date__control:hover:not(:disabled) {
   border-color: var(--cl-text-secondary, #666666);
 }
 
-.rootError .control {
+.c-input-date__control.is-error {
   border-color: var(--cl-error-default, #ec0000);
 }
 
-.control:focus,
-.control.stateFocus {
+.c-input-date__control:focus,
+.c-input-date__control.is-focused {
   border-color: var(--cl-focus-ring, #227fb4);
   box-shadow: 0 0 0 3px rgb(34 127 180 / 0.18);
   outline: 2px solid var(--cl-focus-ring, #227fb4);
   outline-offset: 1px;
 }
 
-.rootError .control:focus,
-.rootError .control.stateFocus {
+.c-input-date__control.is-error:focus,
+.c-input-date__control.is-error.is-focused {
   border-color: var(--cl-error-default, #ec0000);
   box-shadow: 0 0 0 3px rgb(236 0 0 / 0.14);
   outline-color: var(--cl-error-default, #ec0000);
 }
 
-.control:disabled {
+.c-input-date__control:disabled {
   background: var(--cl-gray-50, #f7f7f7);
   border-color: var(--cl-border-default, #dddddd);
   color: var(--cl-text-disabled, #999999);
   cursor: not-allowed;
 }
 
-.control[readonly] {
+.c-input-date__control[readonly] {
   background: var(--cl-gray-50, #f7f7f7);
 }
 
-.hint {
+.c-input-date__hint {
   color: var(--cl-text-secondary, #666666);
   font-size: 14px;
   line-height: 1.7;
   margin: 0;
 }
 
-.error {
+.c-input-date__error {
   color: var(--cl-error-default, #ec0000);
   font-size: 14px;
   font-weight: 700;
@@ -145,7 +145,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .control {
+  .c-input-date__control {
     transition: none;
   }
 }

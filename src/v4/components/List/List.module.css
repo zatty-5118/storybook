@@ -1,4 +1,4 @@
-.root {
+.c-list {
   background: var(--cl-white-50, #ffffff);
   box-sizing: border-box;
   color: var(--cl-text-primary, #333333);
@@ -10,27 +10,27 @@
   width: min(640px, 90vw);
 }
 
-.ordered {
+.c-list--ordered {
   list-style: decimal;
   padding: 0 0 0 var(--sp-24, 24px);
 }
 
-.card {
+.c-list--card {
   border: 1px solid var(--cl-border-default, #dddddd);
   border-radius: var(--rd-card, 12px);
   overflow: hidden;
 }
 
-.item {
+.c-list__item {
   border-bottom: 1px solid var(--cl-border-default, #dddddd);
 }
 
-.plain .item,
-.item:last-child {
+.c-list--plain .c-list__item,
+.c-list__item:last-child {
   border-bottom: 0;
 }
 
-.content {
+.c-list__content {
   align-items: center;
   background: transparent;
   box-sizing: border-box;
@@ -42,68 +42,68 @@
   text-decoration: none;
 }
 
-.compact .content {
+.c-list--compact .c-list__content {
   padding: var(--sp-8, 8px) var(--sp-12, 12px);
 }
 
-.contentSelected {
+.c-list__item.is-selected .c-list__content {
   background: var(--cl-gray-100, #f2f2f2);
 }
 
-.contentDisabled {
+.c-list__item.is-disabled .c-list__content {
   color: var(--cl-text-disabled, #999999);
   pointer-events: none;
 }
 
-a.content:focus-visible {
+a.c-list__content:focus-visible {
   outline: 2px solid var(--cl-focus-ring, #227fb4);
   outline-offset: 2px;
 }
 
-.body {
+.c-list__body {
   flex: 1;
   min-width: 0;
 }
 
-.title {
+.c-list__title {
   display: block;
   font-weight: 700;
   line-height: 1.5;
 }
 
-.description {
+.c-list__description {
   color: var(--cl-text-secondary, #666666);
   display: block;
   line-height: 1.7;
   margin-top: var(--sp-4, 4px);
 }
 
-.descriptionDisabled {
+.c-list__item.is-disabled .c-list__description {
   color: var(--cl-text-disabled, #999999);
 }
 
-.meta {
+.c-list__meta {
   color: var(--cl-text-secondary, #666666);
   flex-shrink: 0;
   line-height: 1.5;
 }
 
-.metaDisabled {
+.c-list__item.is-disabled .c-list__meta {
   color: var(--cl-text-disabled, #999999);
 }
 
-.selectedIcon {
+.c-list__selected-icon {
   display: inline-flex;
   flex-shrink: 0;
 }
 
-.chevron {
+.c-list__chevron {
   color: var(--cl-text-secondary, #666666);
   display: inline-flex;
   flex-shrink: 0;
 }
 
-.empty {
+.c-list__empty {
   color: var(--cl-text-secondary, #666666);
   line-height: 1.7;
   padding: var(--sp-24, 24px) var(--sp-16, 16px);

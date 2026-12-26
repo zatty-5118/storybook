@@ -88,16 +88,16 @@ export const Toast = ({
   const isUrgent = variant === "error" || variant === "warning";
   const placementClass =
     {
-      "bottom-left": styles.bottomLeft,
-      "top-right": styles.topRight,
-      "top-left": styles.topLeft,
-    }[placement] ?? styles.bottomRight;
+      "bottom-left": styles["c-toast__panel--bottom-left"],
+      "top-right": styles["c-toast__panel--top-right"],
+      "top-left": styles["c-toast__panel--top-left"],
+    }[placement] ?? styles["c-toast__panel--bottom-right"];
   const variantClass =
     {
-      success: styles.success,
-      warning: styles.warning,
-      error: styles.error,
-    }[variant] ?? styles.info;
+      success: styles["c-toast__panel--success"],
+      warning: styles["c-toast__panel--warning"],
+      error: styles["c-toast__panel--error"],
+    }[variant] ?? styles["c-toast__panel--info"];
 
   const isFirstDefaultOpenRef = useRef(true);
   useEffect(() => {
@@ -119,7 +119,7 @@ export const Toast = ({
   }, [duration, isOpen, isPaused, close]);
 
   return (
-    <div className={styles.root}>
+    <div className={styles["c-toast"]}>
       <Button
         variant="outline"
         label={triggerLabel}
@@ -134,23 +134,23 @@ export const Toast = ({
           onMouseLeave={() => setIsPaused(false)}
           onFocus={() => setIsPaused(true)}
           onBlur={() => setIsPaused(false)}
-          className={`${styles.toast} ${variantClass} ${placementClass} ${phase === "closing" ? styles.toastClosing : ""}`}
+          className={`${styles["c-toast__panel"]} ${variantClass} ${placementClass} ${phase === "closing" ? styles["is-closing"] : ""}`}
         >
-          <span className={styles.icon} aria-hidden="true">
+          <span className={styles["c-toast__icon"]} aria-hidden="true">
             {VariantIcon ? (
               <VariantIcon size={24} strokeWidth={2} />
             ) : (
               <Icon name="info" size={24} stroke={2} />
             )}
           </span>
-          <div className={styles.body}>
-            <div className={styles.title}>{title}</div>
-            {message ? <div className={styles.message}>{message}</div> : null}
+          <div className={styles["c-toast__body"]}>
+            <div className={styles["c-toast__title"]}>{title}</div>
+            {message ? <div className={styles["c-toast__message"]}>{message}</div> : null}
             {actionLabel ? (
               <Button
                 variant="ghost"
                 label={actionLabel}
-                className={styles.action}
+                className={styles["c-toast__action"]}
                 onClick={close}
               />
             ) : null}
@@ -162,7 +162,7 @@ export const Toast = ({
               iconOnly
               icon={<Icon name="close" size={20} stroke={2} />}
               ariaLabel="通知を閉じる"
-              className={styles.close}
+              className={styles["c-toast__close"]}
               onClick={close}
             />
           ) : null}

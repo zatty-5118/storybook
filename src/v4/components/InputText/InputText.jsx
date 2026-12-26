@@ -33,27 +33,27 @@ export const InputText = ({
   const describedBy =
     [ariaDescribedBy, hintId, errorId].filter(Boolean).join(" ") || undefined;
   const controlClassName = [
-    styles.control,
-    showIcon ? styles.controlWithIcon : "",
-    state === "focus" ? styles.stateFocus : "",
-    state === "hover" ? styles.stateHover : "",
+    styles["c-input-text__control"],
+    showIcon ? styles["c-input-text__control--with-icon"] : "",
+    state === "focus" ? styles["is-focused"] : "",
+    state === "hover" ? styles["is-hover"] : "",
   ]
     .filter(Boolean)
     .join(" ");
 
   return (
     <div
-      className={[styles.root, error ? styles.rootError : "", className || ""]
+      className={[styles["c-input-text"], error ? styles["is-error"] : "", className || ""]
         .filter(Boolean)
         .join(" ")}
     >
-      <label htmlFor={inputId} className={styles.label}>
+      <label htmlFor={inputId} className={styles["c-input-text__label"]}>
         {label}
-        {required ? <span className={styles.required}>必須</span> : null}
+        {required ? <span className={styles["c-input-text__required"]}>必須</span> : null}
       </label>
-      <div className={styles.field}>
+      <div className={styles["c-input-text__field"]}>
         {showIcon ? (
-          <span className={styles.icon} aria-hidden="true">
+          <span className={styles["c-input-text__icon"]} aria-hidden="true">
             <Icon name="search" size={20} stroke={2} />
           </span>
         ) : null}
@@ -78,12 +78,12 @@ export const InputText = ({
         />
       </div>
       {hint ? (
-        <p id={hintId} className={styles.hint}>
+        <p id={hintId} className={styles["c-input-text__hint"]}>
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={errorId} className={styles.error}>
+        <p id={errorId} className={styles["c-input-text__error"]}>
           {error}
         </p>
       ) : null}

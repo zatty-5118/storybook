@@ -1,4 +1,4 @@
-.root {
+.c-input-radio {
   display: grid;
   font-family: var(--ty-font-sans, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif);
   gap: var(--sp-8, 8px);
@@ -6,13 +6,13 @@
   width: 100%;
 }
 
-.group {
+.c-input-radio__group {
   border: 0;
   margin: 0;
   padding: 0;
 }
 
-.legend {
+.c-input-radio__legend {
   color: var(--cl-text-primary, #333333);
   font-size: 14px;
   font-weight: 700;
@@ -21,24 +21,24 @@
   padding: 0;
 }
 
-.required {
+.c-input-radio__required {
   color: var(--cl-error-default, #ec0000);
   font-weight: 700;
   margin-left: var(--sp-4, 4px);
 }
 
-.options {
+.c-input-radio__options {
   display: grid;
   gap: var(--sp-4, 4px);
 }
 
-.optionsHorizontal {
+.c-input-radio__options--horizontal {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-4, 4px) var(--sp-24, 24px);
 }
 
-.option {
+.c-input-radio__option {
   align-items: center;
   box-sizing: border-box;
   color: var(--cl-text-primary, #333333);
@@ -51,12 +51,12 @@
   padding: 0 var(--sp-4, 4px);
 }
 
-.optionDisabled {
+.c-input-radio__option.is-disabled {
   color: var(--cl-text-disabled, #999999);
   cursor: not-allowed;
 }
 
-.controlWrap {
+.c-input-radio__control-wrap {
   display: inline-flex;
   flex: none;
   height: 24px;
@@ -64,7 +64,7 @@
   width: 24px;
 }
 
-.control {
+.c-input-radio__control {
   appearance: none;
   background: var(--cl-white-50, #ffffff);
   border: 1px solid var(--cl-border-strong, #999999);
@@ -83,12 +83,12 @@
   width: 24px;
 }
 
-.controlChecked,
-.control:checked {
+.c-input-radio__control.is-checked,
+.c-input-radio__control:checked {
   border-color: var(--cl-blue-600, #227fb4);
 }
 
-.control:checked::after {
+.c-input-radio__control:checked::after {
   background: var(--cl-blue-600, #227fb4);
   border-radius: var(--rd-pill, 9999px);
   content: "";
@@ -100,35 +100,35 @@
   width: 12px;
 }
 
-.rootError .control:not(:disabled) {
+.c-input-radio.is-error .c-input-radio__control:not(:disabled) {
   border-color: var(--cl-error-default, #ec0000);
 }
 
-.control:disabled {
+.c-input-radio__control:disabled {
   background: var(--cl-gray-50, #f7f7f7);
   border-color: var(--cl-border-default, #dddddd);
 }
 
-.control:checked:disabled {
+.c-input-radio__control:checked:disabled {
   border-color: var(--cl-border-default, #dddddd);
 }
 
-.control:checked:disabled::after {
+.c-input-radio__control:checked:disabled::after {
   background: var(--cl-text-disabled, #999999);
 }
 
-.controlFocused,
-.control:focus-visible {
+.c-input-radio__control.is-focused,
+.c-input-radio__control:focus-visible {
   outline: 2px solid var(--cl-focus-ring, #227fb4);
   outline-offset: 2px;
 }
 
-.rootError .controlFocused,
-.rootError .control:focus-visible {
+.c-input-radio.is-error .c-input-radio__control.is-focused,
+.c-input-radio.is-error .c-input-radio__control:focus-visible {
   outline-color: var(--cl-error-default, #ec0000);
 }
 
-.dot {
+.c-input-radio__dot {
   background: var(--cl-blue-600, #227fb4);
   border-radius: var(--rd-pill, 9999px);
   height: 12px;
@@ -140,18 +140,18 @@
   width: 12px;
 }
 
-.dotDisabled {
+.c-input-radio__dot.is-disabled {
   background: var(--cl-text-disabled, #999999);
 }
 
-.hint {
+.c-input-radio__hint {
   color: var(--cl-text-secondary, #666666);
   font-size: 14px;
   line-height: 1.7;
   margin: 0;
 }
 
-.error {
+.c-input-radio__error {
   color: var(--cl-error-default, #ec0000);
   font-size: 14px;
   font-weight: 700;
@@ -160,7 +160,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .control {
+  .c-input-radio__control {
     transition: none;
   }
 }

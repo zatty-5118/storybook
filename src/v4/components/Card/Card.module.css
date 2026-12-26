@@ -1,4 +1,4 @@
-.root {
+.c-card {
   background: var(--cl-white-50, #ffffff);
   border: 1px solid transparent;
   border-radius: var(--rd-card, 12px);
@@ -29,12 +29,12 @@
   width: 100%;
 }
 
-.root.horizontal {
+.c-card.c-card--horizontal {
   flex-direction: row;
   max-width: 560px;
 }
 
-.root.elevated {
+.c-card.c-card--elevated {
   box-shadow: var(
     --sh-card,
     0 1px 3px rgb(0 0 0 / 0.12),
@@ -42,16 +42,16 @@
   );
 }
 
-.root.outlined {
+.c-card.c-card--outlined {
   border-color: var(--cl-border-default, #dddddd);
 }
 
-.root.filled {
+.c-card.c-card--filled {
   background: var(--cl-gray-50, #f7f7f7);
 }
 
-.root.rootLink:hover,
-.root.stateHover {
+.c-card.c-card--link:hover,
+.c-card.is-hover {
   box-shadow: var(
     --sh-hover,
     0 2px 6px rgb(0 0 0 / 0.14),
@@ -60,24 +60,24 @@
   transform: translateY(-2px);
 }
 
-.root.rootLink:focus-visible,
-.root.stateFocus {
+.c-card.c-card--link:focus-visible,
+.c-card.is-focused {
   outline: 2px solid var(--cl-focus-ring, #227fb4);
   outline-offset: 2px;
 }
 
-.root.stateSelected {
+.c-card.is-selected {
   border-color: var(--cl-focus-ring, #227fb4);
   box-shadow: 0 0 0 1px var(--cl-focus-ring, #227fb4);
 }
 
-.root.stateDisabled {
+.c-card.is-disabled {
   color: var(--cl-text-disabled, #999999);
   opacity: 0.6;
   pointer-events: none;
 }
 
-.media {
+.c-card__image {
   aspect-ratio: 16 / 9;
   background: linear-gradient(
     135deg,
@@ -88,41 +88,41 @@
   width: 100%;
 }
 
-.media.mediaHorizontal {
+.c-card__image.c-card__image--horizontal {
   aspect-ratio: auto;
   flex: 0 0 40%;
   min-height: 160px;
   width: auto;
 }
 
-.body {
+.c-card__body {
   display: grid;
   gap: var(--sp-8, 8px);
   padding: var(--sp-24, 24px);
 }
 
-.meta {
+.c-card__meta {
   color: var(--cl-text-secondary, #666666);
   font-size: 14px;
   line-height: 1.5;
   margin: 0;
 }
 
-.title {
+.c-card__title {
   font-size: 20px;
   font-weight: 700;
   line-height: 1.4;
   margin: 0;
 }
 
-.description {
+.c-card__description {
   color: var(--cl-text-secondary, #666666);
   font-size: 16px;
   line-height: 1.7;
   margin: 0;
 }
 
-.action {
+.c-card__action {
   align-items: center;
   color: var(--cl-link-default, #0b57d0);
   display: inline-flex;
@@ -132,7 +132,7 @@
   margin-top: var(--sp-8, 8px);
 }
 
-.selectedMark {
+.c-card__selected-mark {
   align-items: center;
   background: var(--cl-focus-ring, #227fb4);
   border-radius: var(--rd-pill, 9999px);
@@ -147,12 +147,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .root {
+  .c-card {
     transition: none;
   }
 
-  .root.rootLink:hover,
-  .root.stateHover {
+  .c-card.c-card--link:hover,
+  .c-card.is-hover {
     transform: none;
   }
 }

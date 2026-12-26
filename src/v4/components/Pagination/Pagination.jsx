@@ -52,7 +52,7 @@ export const Pagination = ({
       return (
         <span
           aria-disabled="true"
-          className={`${styles.item} ${styles.disabled}`}
+          className={`${styles["c-pagination__item"]} ${styles["is-disabled"]}`}
         >
           {icon}
           {label}
@@ -65,7 +65,7 @@ export const Pagination = ({
         href={`?page=${page}`}
         ariaLabel={`${label}のページへ`}
         onClick={(event) => event.preventDefault()}
-        className={`${styles.item} ${styles.link}`}
+        className={`${styles["c-pagination__item"]} ${styles["c-pagination__link"]}`}
       >
         {icon}
         {label}
@@ -74,8 +74,8 @@ export const Pagination = ({
   };
 
   return (
-    <nav aria-label={ariaLabel} className={styles.root}>
-      <ol className={styles.list}>
+    <nav aria-label={ariaLabel} className={styles["c-pagination"]}>
+      <ol className={styles["c-pagination__list"]}>
         {showFirstLast ? (
           <li>
             {renderControl({
@@ -107,14 +107,14 @@ export const Pagination = ({
               {item.ellipsis ? (
                 <span
                   aria-hidden="true"
-                  className={`${styles.item} ${styles.ellipsis}`}
+                  className={`${styles["c-pagination__item"]} ${styles["c-pagination__item--ellipsis"]}`}
                 >
                   …
                 </span>
               ) : isCurrent ? (
                 <span
                   aria-current="page"
-                  className={`${styles.item} ${styles.current}`}
+                  className={`${styles["c-pagination__item"]} ${styles["is-current"]}`}
                 >
                   {item.label}
                 </span>
@@ -123,7 +123,7 @@ export const Pagination = ({
                   href={item.href || `?page=${item.page}`}
                   ariaLabel={`${item.label}ページへ`}
                   onClick={(event) => event.preventDefault()}
-                  className={`${styles.item} ${styles.link}`}
+                  className={`${styles["c-pagination__item"]} ${styles["c-pagination__link"]}`}
                 >
                   {item.label}
                 </Link>

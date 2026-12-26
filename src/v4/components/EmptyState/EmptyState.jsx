@@ -31,10 +31,10 @@ export const EmptyState = ({
   const LucideIcon = lucideIcons[icon];
   const iconSize = iconSizes[size] ?? iconSizes.md;
   const rootClass = [
-    styles.root,
-    variant === "card" ? styles.card : "",
-    size === "sm" ? styles.sm : size === "lg" ? styles.lg : "",
-    align === "left" ? styles.left : "",
+    styles["c-empty-state"],
+    variant === "card" ? styles["c-empty-state--card"] : "",
+    size === "sm" ? styles["c-empty-state--sm"] : size === "lg" ? styles["c-empty-state--lg"] : "",
+    align === "left" ? styles["c-empty-state--left"] : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -42,7 +42,7 @@ export const EmptyState = ({
   return (
     <div className={rootClass}>
       {showIcon ? (
-        <span aria-hidden="true" className={styles.icon}>
+        <span aria-hidden="true" className={styles["c-empty-state__icon"]}>
           {icon === "search" ? (
             <Icon name="search" size={iconSize} stroke={2} />
           ) : icon === "heart" ? (
@@ -54,16 +54,16 @@ export const EmptyState = ({
           )}
         </span>
       ) : null}
-      <p className={styles.title}>{title}</p>
-      {description ? <p className={styles.description}>{description}</p> : null}
+      <p className={styles["c-empty-state__title"]}>{title}</p>
+      {description ? <p className={styles["c-empty-state__description"]}>{description}</p> : null}
       {primaryLabel || secondaryLabel ? (
-        <span className={styles.actions}>
+        <span className={styles["c-empty-state__actions"]}>
           {primaryLabel ? (
             <Link
               variant="inverse"
               href={primaryHref}
               label={primaryLabel}
-              className={`${styles.action} ${styles.actionPrimary}`}
+              className={`${styles["c-empty-state__action"]} ${styles["c-empty-state__action--primary"]}`}
               onClick={(event) => event.preventDefault()}
             />
           ) : null}
@@ -72,7 +72,7 @@ export const EmptyState = ({
               variant="subtle"
               href={secondaryHref}
               label={secondaryLabel}
-              className={`${styles.action} ${styles.actionSecondary}`}
+              className={`${styles["c-empty-state__action"]} ${styles["c-empty-state__action--secondary"]}`}
               onClick={(event) => event.preventDefault()}
             />
           ) : null}

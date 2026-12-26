@@ -2,16 +2,16 @@ import { Icon } from "../Icon/Icon.jsx";
 import styles from "./Link.module.css";
 
 const variantClasses = {
-  default: styles.default,
-  subtle: styles.subtle,
-  inverse: styles.inverse,
+  default: styles["c-link--default"],
+  subtle: styles["c-link--subtle"],
+  inverse: styles["c-link--inverse"],
 };
 
 const stateClasses = {
-  visited: styles.stateVisited,
-  hover: styles.stateHover,
-  active: styles.stateActive,
-  focus: styles.stateFocus,
+  visited: styles["is-visited"],
+  hover: styles["is-hover"],
+  active: styles["is-active"],
+  focus: styles["is-focus"],
 };
 
 export const Link = ({
@@ -29,8 +29,8 @@ export const Link = ({
   ...rest
 }) => {
   const classNames = [
-    styles.root,
-    variantClasses[variant] ?? styles.default,
+    styles["c-link"],
+    variantClasses[variant] ?? styles["c-link--default"],
     stateClasses[state],
     className,
   ]
@@ -51,16 +51,16 @@ export const Link = ({
     >
       {children ?? label ?? "料金プランを見る"}
       {external ? (
-        <span aria-hidden="true" className={styles.icon}>
+        <span aria-hidden="true" className={styles["c-link__icon"]}>
           <Icon name="external" size={16} stroke={2} />
         </span>
       ) : showIcon ? (
-        <span aria-hidden="true" className={styles.icon}>
+        <span aria-hidden="true" className={styles["c-link__icon"]}>
           <Icon name="arrow-right" size={16} stroke={2} />
         </span>
       ) : null}
       {external ? (
-        <span className={styles.srOnly}>（新しいタブで開きます）</span>
+        <span className={styles["c-link__sr-only"]}>（新しいタブで開きます）</span>
       ) : null}
     </a>
   );

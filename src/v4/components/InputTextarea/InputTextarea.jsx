@@ -50,13 +50,13 @@ export const InputTextarea = ({
 
   return (
     <div
-      className={[styles.root, error ? styles.rootError : "", className || ""]
+      className={[styles["c-input-textarea"], error ? styles["is-error"] : "", className || ""]
         .filter(Boolean)
         .join(" ")}
     >
-      <label htmlFor={textareaId} className={styles.label}>
+      <label htmlFor={textareaId} className={styles["c-input-textarea__label"]}>
         {label}
-        {required ? <span className={styles.required}>必須</span> : null}
+        {required ? <span className={styles["c-input-textarea__required"]}>必須</span> : null}
       </label>
       <textarea
         id={textareaId}
@@ -75,29 +75,29 @@ export const InputTextarea = ({
         onChange={handleChange}
         onBlur={onBlur}
         className={[
-          styles.control,
-          state === "focus" ? styles.stateFocus : "",
-          state === "hover" ? styles.stateHover : "",
+          styles["c-input-textarea__control"],
+          state === "focus" ? styles["is-focused"] : "",
+          state === "hover" ? styles["is-hover"] : "",
         ]
           .filter(Boolean)
           .join(" ")}
       />
       {hint || error || showCount ? (
-        <div className={styles.footer}>
-          <div className={styles.messages}>
+        <div className={styles["c-input-textarea__footer"]}>
+          <div className={styles["c-input-textarea__messages"]}>
             {hint ? (
-              <p id={hintId} className={styles.hint}>
+              <p id={hintId} className={styles["c-input-textarea__hint"]}>
                 {hint}
               </p>
             ) : null}
             {error ? (
-              <p id={errorId} className={styles.error}>
+              <p id={errorId} className={styles["c-input-textarea__error"]}>
                 {error}
               </p>
             ) : null}
           </div>
           {showCount ? (
-            <p id={countId} className={styles.count}>
+            <p id={countId} className={styles["c-input-textarea__count"]}>
               {maxLength > 0
                 ? `${value.length} / ${maxLength}`
                 : `${value.length}`}

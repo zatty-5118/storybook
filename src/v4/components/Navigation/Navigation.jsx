@@ -24,20 +24,20 @@ export const Navigation = ({
     <nav
       aria-label={ariaLabel}
       className={[
-        styles.root,
-        vertical ? styles.vertical : "",
-        bottom ? styles.bottom : "",
+        styles["c-navigation"],
+        vertical ? styles["c-navigation--vertical"] : "",
+        bottom ? styles["c-navigation--bottom"] : "",
       ]
         .filter(Boolean)
         .join(" ")}
     >
-      <ul className={styles.list}>
+      <ul className={styles["c-navigation__list"]}>
         {navItems.map((item) => {
           const isCurrent = item.label === current;
           return (
             <li
               key={item.label}
-              className={vertical ? styles.itemVertical : undefined}
+              className={vertical ? styles["c-navigation__item--vertical"] : undefined}
             >
               <Link
                 variant="subtle"
@@ -45,8 +45,8 @@ export const Navigation = ({
                 ariaCurrent={isCurrent ? "page" : undefined}
                 onClick={(event) => event.preventDefault()}
                 className={[
-                  styles.link,
-                  isCurrent ? styles.linkCurrent : "",
+                  styles["c-navigation__link"],
+                  isCurrent ? styles["is-current"] : "",
                 ]
                   .filter(Boolean)
                   .join(" ")}

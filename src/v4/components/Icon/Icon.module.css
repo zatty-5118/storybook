@@ -1,24 +1,24 @@
-.root {
+.c-icon {
   color: currentColor;
   flex: none;
 }
 
-.size16 {
+.c-icon--size-16 {
   height: var(--ic-16, 16px);
   width: var(--ic-16, 16px);
 }
 
-.size20 {
+.c-icon--size-20 {
   height: var(--ic-20, 20px);
   width: var(--ic-20, 20px);
 }
 
-.size24 {
+.c-icon--size-24 {
   height: var(--ic-24, 24px);
   width: var(--ic-24, 24px);
 }
 
-.size32 {
+.c-icon--size-32 {
   height: var(--ic-32, 32px);
   width: var(--ic-32, 32px);
 }

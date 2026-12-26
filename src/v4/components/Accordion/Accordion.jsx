@@ -56,8 +56,8 @@ export const Accordion = ({
   };
 
   const rootClassName = [
-    styles.root,
-    variant === "card" ? styles.rootCard : "",
+    styles["c-accordion"],
+    variant === "card" ? styles["c-accordion--card"] : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -69,27 +69,18 @@ export const Accordion = ({
         const buttonId = `c-accordion-${generatedId}-button-${item.id}`;
         const panelId = `c-accordion-${generatedId}-panel-${item.id}`;
         const itemClassName = [
-          styles.item,
-          variant === "card" ? styles.itemCard : "",
-          variant === "divided" && index === 0 ? styles.itemFirst : "",
-        ]
-          .filter(Boolean)
-          .join(" ");
-        const buttonClassName = [
-          styles.button,
-          isOpen ? styles.buttonOpen : "",
-        ]
-          .filter(Boolean)
-          .join(" ");
-        const iconClassName = [
-          styles.icon,
-          isOpen ? styles.iconOpen : "",
+          styles["c-accordion__item"],
+          variant === "card" ? styles["c-accordion__item--card"] : "",
+          variant === "divided" && index === 0
+            ? styles["c-accordion__item--first"]
+            : "",
+          isOpen ? styles["is-open"] : "",
         ]
           .filter(Boolean)
           .join(" ");
         return (
           <div key={item.id} className={itemClassName}>
-            <h3 className={styles.heading}>
+            <h3 className={styles["c-accordion__heading"]}>
               <button
                 id={buttonId}
                 type="button"
@@ -97,10 +88,13 @@ export const Accordion = ({
                 aria-controls={panelId}
                 disabled={item.disabled}
                 onClick={() => toggle(item)}
-                className={buttonClassName}
+                className={styles["c-accordion__button"]}
               >
                 {item.title}
-                <span aria-hidden="true" className={iconClassName}>
+                <span
+                  aria-hidden="true"
+                  className={styles["c-accordion__chevron"]}
+                >
                   <Icon name="chevron-down" size={20} stroke={2} />
                 </span>
               </button>
@@ -110,7 +104,7 @@ export const Accordion = ({
                 id={panelId}
                 role="region"
                 aria-labelledby={buttonId}
-                className={styles.panel}
+                className={styles["c-accordion__panel"]}
               >
                 {item.content}
               </div>

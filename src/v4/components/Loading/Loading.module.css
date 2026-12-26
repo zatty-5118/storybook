@@ -1,4 +1,4 @@
-.root {
+.c-loading {
   align-items: stretch;
   box-sizing: border-box;
   color: var(--cl-text-primary, #333333);
@@ -11,25 +11,25 @@
   width: min(480px, 90vw);
 }
 
-.center {
+.c-loading--center {
   align-items: center;
   justify-items: center;
   text-align: center;
 }
 
-.label {
+.c-loading__label {
   font-weight: 700;
   line-height: 1.5;
   margin: 0;
 }
 
-.description {
+.c-loading__description {
   color: var(--cl-text-secondary, #666666);
   line-height: 1.7;
   margin: 0;
 }
 
-.srOnly {
+.c-loading__sr-only {
   border: 0;
   clip: rect(0 0 0 0);
   height: 1px;
@@ -41,8 +41,8 @@
   width: 1px;
 }
 
-.spinner {
-  animation: spin 800ms linear infinite;
+.c-loading__spinner {
+  animation: c-loading-spin 800ms linear infinite;
   border: 3px solid var(--cl-blue-100, #d7e7f0);
   border-radius: 50%;
   border-top-color: var(--cl-blue-600, #227fb4);
@@ -52,82 +52,82 @@
   width: 32px;
 }
 
-.spinner.sm {
+.c-loading__spinner.c-loading__spinner--sm {
   border-width: 2px;
   height: 20px;
   width: 20px;
 }
 
-.spinner.lg {
+.c-loading__spinner.c-loading__spinner--lg {
   border-width: 4px;
   height: 48px;
   width: 48px;
 }
 
-.neutral .spinner {
+.c-loading--neutral .c-loading__spinner {
   border-color: var(--cl-gray-100, #eeeeee);
   border-top-color: var(--cl-text-secondary, #666666);
 }
 
-@keyframes spin {
+@keyframes c-loading-spin {
   to {
     transform: rotate(360deg);
   }
 }
 
-.skeleton {
+.c-loading__skeleton {
   display: grid;
   gap: var(--sp-12, 12px);
   width: 100%;
 }
 
-.skeletonSm {
+.c-loading__skeleton--sm {
   gap: var(--sp-8, 8px);
 }
 
-.skeletonList {
+.c-loading__skeleton--list {
   gap: var(--sp-16, 16px);
 }
 
-.skeletonLg {
+.c-loading__skeleton--lg {
   gap: var(--sp-16, 16px);
 }
 
-.skeletonLines {
+.c-loading__skeleton-lines {
   display: grid;
   gap: var(--sp-12, 12px);
 }
 
-.skeletonSm .skeletonLines {
+.c-loading__skeleton--sm .c-loading__skeleton-lines {
   gap: var(--sp-8, 8px);
 }
 
-.skeletonLg .skeletonLines {
+.c-loading__skeleton--lg .c-loading__skeleton-lines {
   gap: var(--sp-16, 16px);
 }
 
-.skeletonRow {
+.c-loading__skeleton-row {
   align-items: center;
   display: flex;
   gap: var(--sp-12, 12px);
 }
 
-.skeletonRowLines {
+.c-loading__skeleton-row-lines {
   display: grid;
   flex: 1;
   gap: var(--sp-12, 12px);
 }
 
-.skeletonSm .skeletonRowLines {
+.c-loading__skeleton--sm .c-loading__skeleton-row-lines {
   gap: var(--sp-8, 8px);
 }
 
-.skeletonLg .skeletonRowLines {
+.c-loading__skeleton--lg .c-loading__skeleton-row-lines {
   gap: var(--sp-16, 16px);
 }
 
-.bone {
-  animation: shimmer 1400ms linear infinite;
+.c-loading__bone {
+  animation: c-loading-shimmer 1400ms linear infinite;
   background: linear-gradient(
     90deg,
     var(--cl-gray-100, #eeeeee) 25%,
@@ -139,67 +139,67 @@
   display: block;
 }
 
-.boneLine {
+.c-loading__bone--line {
   height: 16px;
 }
 
-.boneTitle {
+.c-loading__bone--title {
   height: 24px;
 }
 
-.boneImage {
+.c-loading__bone--image {
   border-radius: var(--rd-card, 12px);
   height: 160px;
 }
 
-.boneAvatar {
+.c-loading__bone--avatar {
   border-radius: 50%;
   flex: none;
   height: 48px;
   width: 48px;
 }
 
-.skeletonSm .boneLine {
+.c-loading__skeleton--sm .c-loading__bone--line {
   height: 14px;
 }
 
-.skeletonSm .boneTitle {
+.c-loading__skeleton--sm .c-loading__bone--title {
   height: 20px;
 }
 
-.skeletonSm .boneImage {
+.c-loading__skeleton--sm .c-loading__bone--image {
   height: 120px;
 }
 
-.skeletonSm .boneAvatar {
+.c-loading__skeleton--sm .c-loading__bone--avatar {
   height: 40px;
   width: 40px;
 }
 
-.skeletonLg .boneLine {
+.c-loading__skeleton--lg .c-loading__bone--line {
   height: 18px;
 }
 
-.skeletonLg .boneTitle {
+.c-loading__skeleton--lg .c-loading__bone--title {
   height: 28px;
 }
 
-.skeletonLg .boneImage {
+.c-loading__skeleton--lg .c-loading__bone--image {
   height: 200px;
 }
 
-.skeletonLg .boneAvatar {
+.c-loading__skeleton--lg .c-loading__bone--avatar {
   height: 56px;
   width: 56px;
 }
 
-@keyframes shimmer {
+@keyframes c-loading-shimmer {
   to {
     background-position: -200% 0;
   }
 }
 
-.progressHead {
+.c-loading__progress-head {
   align-items: baseline;
   display: flex;
   gap: var(--sp-16, 16px);
@@ -207,14 +207,14 @@
   width: 100%;
 }
 
-.value {
+.c-loading__value {
   color: var(--cl-text-secondary, #666666);
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
   line-height: 1.5;
 }
 
-.track {
+.c-loading__track {
   background: var(--cl-gray-100, #eeeeee);
   border-radius: 9999px;
   display: block;
@@ -224,15 +224,15 @@
   width: 100%;
 }
 
-.track.sm {
+.c-loading__track.c-loading__track--sm {
   height: 6px;
 }
 
-.track.lg {
+.c-loading__track.c-loading__track--lg {
   height: 12px;
 }
 
-.bar {
+.c-loading__bar {
   background: var(--cl-blue-600, #227fb4);
   border-radius: 9999px;
   display: block;
@@ -240,12 +240,12 @@
   transition: width var(--mo-toggle, 250ms) var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
-.neutral .bar {
+.c-loading--neutral .c-loading__bar {
   background: var(--cl-text-secondary, #666666);
 }
 
-.barIndeterminate {
-  animation: progress 1200ms var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) infinite;
+.c-loading__bar.is-indeterminate {
+  animation: c-loading-progress 1200ms var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) infinite;
   left: 0;
   position: absolute;
   top: 0;
@@ -253,7 +253,7 @@
   width: 40%;
 }
 
-@keyframes progress {
+@keyframes c-loading-progress {
   from {
     transform: translateX(-100%);
   }
@@ -264,16 +264,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .spinner {
+  .c-loading__spinner {
     animation-duration: 1600ms;
   }
 
-  .bone,
-  .barIndeterminate {
+  .c-loading__bone,
+  .c-loading__bar.is-indeterminate {
     animation: none;
   }
 
-  .bar {
+  .c-loading__bar {
     transition: none;
   }
 }

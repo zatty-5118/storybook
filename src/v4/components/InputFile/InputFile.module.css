@@ -1,4 +1,4 @@
-.root {
+.c-input-file {
   display: grid;
   font-family: var(
     --ty-font-sans,
@@ -14,20 +14,20 @@
   width: 100%;
 }
 
-.label {
+.c-input-file__label {
   color: var(--cl-text-primary, #333333);
   font-size: 14px;
   font-weight: 700;
   line-height: 1.5;
 }
 
-.required {
+.c-input-file__required {
   color: var(--cl-error-default, #ec0000);
   font-weight: 700;
   margin-left: var(--sp-4, 4px);
 }
 
-.control {
+.c-input-file__control {
   align-items: center;
   background: var(--cl-white-50, #ffffff);
   border: 1px solid var(--cl-border-strong, #999999);
@@ -51,35 +51,35 @@
   width: fit-content;
 }
 
-.control:hover {
+.c-input-file__control:hover {
   border-color: var(--cl-text-secondary, #666666);
 }
 
-.rootError .control {
+.c-input-file__control.is-error {
   border-color: var(--cl-error-default, #ec0000);
 }
 
-.control:focus-within {
+.c-input-file__control:focus-within {
   border-color: var(--cl-focus-ring, #227fb4);
   box-shadow: 0 0 0 3px rgb(34 127 180 / 0.18);
   outline: 2px solid var(--cl-focus-ring, #227fb4);
   outline-offset: 1px;
 }
 
-.rootError .control:focus-within {
+.c-input-file__control.is-error:focus-within {
   border-color: var(--cl-error-default, #ec0000);
   box-shadow: 0 0 0 3px rgb(236 0 0 / 0.14);
   outline-color: var(--cl-error-default, #ec0000);
 }
 
-.rootDisabled .control {
+.c-input-file__control.is-disabled {
   background: var(--cl-gray-50, #f7f7f7);
   border-color: var(--cl-border-default, #dddddd);
   color: var(--cl-text-disabled, #999999);
   cursor: not-allowed;
 }
 
-.input {
+.c-input-file__input {
   height: 1px;
   opacity: 0;
   overflow: hidden;
@@ -88,7 +88,7 @@
   width: 1px;
 }
 
-.names {
+.c-input-file__names {
   color: var(--cl-text-primary, #333333);
   font-size: 14px;
   line-height: 1.7;
@@ -98,21 +98,21 @@
   padding: 0;
 }
 
-.empty {
+.c-input-file__empty {
   color: var(--cl-text-secondary, #666666);
   font-size: 14px;
   line-height: 1.7;
   margin: 0;
 }
 
-.hint {
+.c-input-file__hint {
   color: var(--cl-text-secondary, #666666);
   font-size: 14px;
   line-height: 1.7;
   margin: 0;
 }
 
-.error {
+.c-input-file__error {
   color: var(--cl-error-default, #ec0000);
   font-size: 14px;
   font-weight: 700;
@@ -121,7 +121,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .control {
+  .c-input-file__control {
     transition: none;
   }
 }

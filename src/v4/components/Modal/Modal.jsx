@@ -13,9 +13,9 @@ const exitDurationMs = () =>
     : EXIT_DURATION_MS;
 
 const sizeClassNames = {
-  sm: styles.dialogSm,
-  md: styles.dialogMd,
-  lg: styles.dialogLg,
+  sm: styles["c-modal__dialog--sm"],
+  md: styles["c-modal__dialog--md"],
+  lg: styles["c-modal__dialog--lg"],
 };
 
 export const Modal = ({
@@ -204,7 +204,7 @@ export const Modal = ({
   }, [isMounted, phase, portalTarget]);
   const primaryVariant = variant === "danger" ? "danger" : "primary";
   const dialogClassName = [
-    styles.dialog,
+    styles["c-modal__dialog"],
     sizeClassNames[size] ?? sizeClassNames.md,
   ].join(" ");
 
@@ -214,7 +214,7 @@ export const Modal = ({
           onMouseDown={(event) => {
             if (closeOnBackdrop && event.target === event.currentTarget) close();
           }}
-          className={`${styles.backdrop} ${phase === "closing" ? styles.backdropClosing : ""}`}
+          className={`${styles["c-modal__backdrop"]} ${phase === "closing" ? styles["is-closing"] : ""}`}
         >
           <div
             ref={dialogRef}
@@ -228,12 +228,12 @@ export const Modal = ({
             }}
             className={dialogClassName}
           >
-            <div className={styles.header}>
-              <h2 id={titleId} className={styles.title}>
+            <div className={styles["c-modal__header"]}>
+              <h2 id={titleId} className={styles["c-modal__title"]}>
                 {title}
               </h2>
               {showCloseButton ? (
-                <span className={styles.closeWrap}>
+                <span className={styles["c-modal__close-wrap"]}>
                   <Button
                     variant="ghost"
                     size="sm"
@@ -241,19 +241,19 @@ export const Modal = ({
                     icon={<Icon name="close" size={24} stroke={2} />}
                     ariaLabel="閉じる"
                     onClick={close}
-                    className={styles.closeButton}
+                    className={styles["c-modal__close-button"]}
                   />
                 </span>
               ) : null}
             </div>
-            <div id={bodyId} className={styles.body}>
+            <div id={bodyId} className={styles["c-modal__body"]}>
               {content}
             </div>
-            <div className={styles.actions}>
+            <div className={styles["c-modal__actions"]}>
               <Button
                 variant={primaryVariant}
                 onClick={close}
-                className={styles.actionButton}
+                className={styles["c-modal__action-button"]}
               >
                 {primaryLabel}
               </Button>
@@ -261,7 +261,7 @@ export const Modal = ({
                 <Button
                   variant="outline"
                   onClick={close}
-                  className={styles.actionButton}
+                  className={styles["c-modal__action-button"]}
                 >
                   {secondaryLabel}
                 </Button>
@@ -272,14 +272,14 @@ export const Modal = ({
       ) : null;
 
   return (
-    <div className={styles.root}>
-      <span ref={triggerRef} className={styles.triggerWrap}>
+    <div className={styles["c-modal"]}>
+      <span ref={triggerRef} className={styles["c-modal__trigger-wrap"]}>
         <Button
           variant="primary"
           aria-haspopup="dialog"
           aria-expanded={isOpen}
           onClick={open}
-          className={styles.actionButton}
+          className={styles["c-modal__action-button"]}
         >
           {triggerLabel}
         </Button>

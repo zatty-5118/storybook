@@ -38,23 +38,20 @@ export const InputColor = ({
   };
 
   return (
-    <div
-      className={[
-        styles.root,
-        error ? styles.rootError : "",
-        disabled ? styles.rootDisabled : "",
-      ]
-        .filter(Boolean)
-        .join(" ")}
-    >
-      <label htmlFor={inputId} className={styles.label}>
+    <div className={styles["c-input-color"]}>
+      <label htmlFor={inputId} className={styles["c-input-color__label"]}>
         {label}
-        {required ? <span className={styles.required}>必須</span> : null}
+        {required ? <span className={styles["c-input-color__required"]}>必須</span> : null}
       </label>
-      <div className={styles.field}>
+      <div className={styles["c-input-color__field"]}>
         <input
           id={inputId}
-          className={styles.control}
+          className={[
+            styles["c-input-color__control"],
+            error ? styles["is-error"] : "",
+          ]
+            .filter(Boolean)
+            .join(" ")}
           type="color"
           name={name}
           value={value}
@@ -65,18 +62,26 @@ export const InputColor = ({
           onChange={handleChange}
         />
         {showValue ? (
-          <span aria-hidden="true" className={styles.value}>
+          <span
+            aria-hidden="true"
+            className={[
+              styles["c-input-color__value"],
+              disabled ? styles["is-disabled"] : "",
+            ]
+              .filter(Boolean)
+              .join(" ")}
+          >
             {value.toUpperCase()}
           </span>
         ) : null}
       </div>
       {hint ? (
-        <p id={hintId} className={styles.hint}>
+        <p id={hintId} className={styles["c-input-color__hint"]}>
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={errorId} className={styles.error}>
+        <p id={errorId} className={styles["c-input-color__error"]}>
           {error}
         </p>
       ) : null}

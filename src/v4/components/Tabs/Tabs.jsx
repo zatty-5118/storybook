@@ -81,23 +81,22 @@ export const Tabs = ({
   };
 
   const listClassName = [
-    styles.list,
-    variant === "pill" ? styles.listPill : "",
+    styles["c-tabs__list"],
+    variant === "pill" ? styles["c-tabs__list--pill"] : "",
   ]
     .filter(Boolean)
     .join(" ");
 
   return (
-    <div className={styles.root}>
+    <div className={styles["c-tabs"]}>
       <div role="tablist" aria-label={ariaLabel} className={listClassName}>
         {items.map((item, index) => {
           const isSelected = active && item.id === active.id;
           const tabClassName = [
-            styles.tab,
-            isSelected ? styles.tabSelected : "",
-            variant === "pill" ? styles.tabPill : "",
-            variant === "pill" && isSelected ? styles.tabPillSelected : "",
-            fullWidth ? styles.tabFullWidth : "",
+            styles["c-tabs__tab"],
+            isSelected ? styles["is-selected"] : "",
+            variant === "pill" ? styles["c-tabs__tab--pill"] : "",
+            fullWidth ? styles["c-tabs__tab--full-width"] : "",
           ]
             .filter(Boolean)
             .join(" ");
@@ -122,8 +121,8 @@ export const Tabs = ({
               {item.badge ? (
                 <span
                   className={[
-                    styles.badge,
-                    isSelected ? styles.badgeSelected : "",
+                    styles["c-tabs__badge"],
+                    isSelected ? styles["is-selected"] : "",
                   ]
                     .filter(Boolean)
                     .join(" ")}
@@ -141,7 +140,7 @@ export const Tabs = ({
           role="tabpanel"
           aria-labelledby={`c-tabs-${generatedId}-tab-${active.id}`}
           tabIndex={0}
-          className={styles.panel}
+          className={styles["c-tabs__panel"]}
         >
           {active.content}
         </div>

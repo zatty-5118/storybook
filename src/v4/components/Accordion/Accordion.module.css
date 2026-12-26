@@ -1,4 +1,4 @@
-.root {
+.c-accordion {
   box-sizing: border-box;
   color: var(--cl-text-primary, #333333);
   font-family: var(
@@ -14,31 +14,31 @@
   width: 92vw;
 }
 
-.rootCard {
+.c-accordion--card {
   display: grid;
   gap: var(--sp-12, 12px);
 }
 
-.item {
+.c-accordion__item {
   border-bottom: 1px solid var(--cl-border-default, #dddddd);
   box-sizing: border-box;
 }
 
-.itemFirst {
+.c-accordion__item--first {
   border-top: 1px solid var(--cl-border-default, #dddddd);
 }
 
-.itemCard {
+.c-accordion__item--card {
   border: 1px solid var(--cl-border-default, #dddddd);
   border-radius: var(--rd-card, 12px);
   padding: 0 var(--sp-16, 16px);
 }
 
-.heading {
+.c-accordion__heading {
   margin: 0;
 }
 
-.button {
+.c-accordion__button {
   align-items: center;
   background: transparent;
   border: 0;
@@ -58,25 +58,25 @@
   width: 100%;
 }
 
-.button:hover:not(:disabled) {
+.c-accordion__button:hover:not(:disabled) {
   color: var(--cl-focus-ring, #227fb4);
 }
 
-.buttonOpen {
+.c-accordion__item.is-open .c-accordion__button {
   font-weight: 700;
 }
 
-.button:focus-visible {
+.c-accordion__button:focus-visible {
   outline: 2px solid var(--cl-focus-ring, #227fb4);
   outline-offset: 2px;
 }
 
-.button:disabled {
+.c-accordion__button:disabled {
   color: var(--cl-text-disabled, #999999);
   cursor: not-allowed;
 }
 
-.icon {
+.c-accordion__chevron {
   display: inline-flex;
   flex-shrink: 0;
   transform: rotate(0deg);
@@ -84,18 +84,18 @@
     var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
-.iconOpen {
+.c-accordion__item.is-open .c-accordion__chevron {
   transform: rotate(180deg);
 }
 
-.panel {
+.c-accordion__panel {
   font-size: 16px;
   line-height: 1.7;
   padding: 0 var(--sp-4, 4px) var(--sp-16, 16px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .icon {
+  .c-accordion__chevron {
     transition: none;
   }
 }

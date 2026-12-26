@@ -15,15 +15,15 @@ export const Breadcrumb = ({
   ariaLabel = "パンくずリスト",
   showHomeIcon = false,
 }) => (
-  <nav aria-label={ariaLabel} className={styles.root}>
-    <ol className={styles.list}>
+  <nav aria-label={ariaLabel} className={styles["c-breadcrumb"]}>
+    <ol className={styles["c-breadcrumb__list"]}>
       {items.map((item, index) => {
         const isCurrent = index === items.length - 1;
         const isFirst = index === 0;
         return (
-          <li key={`${item.label}-${index}`} className={styles.item}>
+          <li key={`${item.label}-${index}`} className={styles["c-breadcrumb__item"]}>
             {index > 0 ? (
-              <span aria-hidden="true" className={styles.separator}>
+              <span aria-hidden="true" className={styles["c-breadcrumb__separator"]}>
                 {separator === "slash" ? (
                   "/"
                 ) : (
@@ -32,7 +32,7 @@ export const Breadcrumb = ({
               </span>
             ) : null}
             {isCurrent ? (
-              <span aria-current="page" className={styles.current}>
+              <span aria-current="page" className={styles["is-current"]}>
                 {isFirst && showHomeIcon ? (
                   <Icon name="home" size={18} />
                 ) : null}
@@ -42,7 +42,7 @@ export const Breadcrumb = ({
               <Link
                 href={item.href}
                 onClick={(event) => event.preventDefault()}
-                className={styles.link}
+                className={styles["c-breadcrumb__link"]}
               >
                 {isFirst && showHomeIcon ? (
                   <Icon name="home" size={18} />

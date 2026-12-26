@@ -19,15 +19,15 @@ const exitDurationMs = () =>
     : EXIT_DURATION_MS;
 
 const sizeClassNames = {
-  sm: styles.panelSm,
-  md: styles.panelMd,
-  lg: styles.panelLg,
+  sm: styles["c-drawer__panel--sm"],
+  md: styles["c-drawer__panel--md"],
+  lg: styles["c-drawer__panel--lg"],
 };
 
 const placementClassNames = {
-  right: styles.panelRight,
-  left: styles.panelLeft,
-  bottom: styles.panelBottom,
+  right: styles["c-drawer__panel--right"],
+  left: styles["c-drawer__panel--left"],
+  bottom: styles["c-drawer__panel--bottom"],
 };
 
 export const Drawer = ({
@@ -215,7 +215,7 @@ export const Drawer = ({
     };
   }, [isMounted, phase, portalTarget, close]);
   const panelClassName = [
-    styles.panel,
+    styles["c-drawer__panel"],
     placementClassNames[placement] ?? placementClassNames.right,
     placement === "bottom"
       ? ""
@@ -230,7 +230,7 @@ export const Drawer = ({
           onMouseDown={(event) => {
             if (closeOnBackdrop && event.target === event.currentTarget) close();
           }}
-          className={`${styles.backdrop} ${phase === "closing" ? styles.backdropClosing : ""}`}
+          className={`${styles["c-drawer__backdrop"]} ${phase === "closing" ? styles["is-closing"] : ""}`}
         >
           <div
             ref={panelRef}
@@ -241,12 +241,12 @@ export const Drawer = ({
             tabIndex={-1}
             className={panelClassName}
           >
-            <div className={styles.header}>
-              <h2 id={titleId} className={styles.title}>
+            <div className={styles["c-drawer__header"]}>
+              <h2 id={titleId} className={styles["c-drawer__title"]}>
                 {title}
               </h2>
               {showCloseButton ? (
-                <span className={styles.closeWrap}>
+                <span className={styles["c-drawer__close-wrap"]}>
                   <Button
                     variant="ghost"
                     size="sm"
@@ -254,19 +254,19 @@ export const Drawer = ({
                     icon={<Icon name="close" size={24} stroke={2} />}
                     ariaLabel="閉じる"
                     onClick={close}
-                    className={styles.closeButton}
+                    className={styles["c-drawer__close-button"]}
                   />
                 </span>
               ) : null}
             </div>
-            <div id={bodyId} className={styles.body}>
+            <div id={bodyId} className={styles["c-drawer__body"]}>
               {content}
             </div>
-            <div className={styles.actions}>
+            <div className={styles["c-drawer__actions"]}>
               <Button
                 variant="primary"
                 onClick={close}
-                className={styles.actionButton}
+                className={styles["c-drawer__action-button"]}
               >
                 {primaryLabel}
               </Button>
@@ -274,7 +274,7 @@ export const Drawer = ({
                 <Button
                   variant="outline"
                   onClick={close}
-                  className={styles.actionButton}
+                  className={styles["c-drawer__action-button"]}
                 >
                   {secondaryLabel}
                 </Button>
@@ -285,14 +285,14 @@ export const Drawer = ({
       ) : null;
 
   return (
-    <div className={styles.root}>
-      <span ref={triggerRef} className={styles.triggerWrap}>
+    <div className={styles["c-drawer"]}>
+      <span ref={triggerRef} className={styles["c-drawer__trigger-wrap"]}>
         <Button
           variant="primary"
           aria-haspopup="dialog"
           aria-expanded={isOpen}
           onClick={open}
-          className={styles.actionButton}
+          className={styles["c-drawer__action-button"]}
         >
           {triggerLabel}
         </Button>

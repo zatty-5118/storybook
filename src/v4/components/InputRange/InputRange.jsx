@@ -40,17 +40,13 @@ export const InputRange = ({
   };
 
   return (
-    <div
-      className={[styles.root, error ? styles.rootError : ""]
-        .filter(Boolean)
-        .join(" ")}
-    >
-      <div className={styles.header}>
-        <label htmlFor={inputId} className={styles.label}>
+    <div className={styles["c-input-range"]}>
+      <div className={styles["c-input-range__header"]}>
+        <label htmlFor={inputId} className={styles["c-input-range__label"]}>
           {label}
         </label>
         {showValue ? (
-          <span aria-hidden="true" className={styles.value}>
+          <span aria-hidden="true" className={styles["c-input-range__value"]}>
             {value}
             {unit}
           </span>
@@ -58,7 +54,12 @@ export const InputRange = ({
       </div>
       <input
         id={inputId}
-        className={styles.control}
+        className={[
+          styles["c-input-range__control"],
+          error ? styles["is-error"] : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
         type="range"
         name={name}
         min={min}
@@ -72,7 +73,7 @@ export const InputRange = ({
         onChange={handleChange}
       />
       {showScale ? (
-        <div aria-hidden="true" className={styles.scale}>
+        <div aria-hidden="true" className={styles["c-input-range__scale"]}>
           <span>
             {min}
             {unit}
@@ -84,12 +85,12 @@ export const InputRange = ({
         </div>
       ) : null}
       {hint ? (
-        <p id={hintId} className={styles.hint}>
+        <p id={hintId} className={styles["c-input-range__hint"]}>
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={errorId} className={styles.error}>
+        <p id={errorId} className={styles["c-input-range__error"]}>
           {error}
         </p>
       ) : null}

@@ -1,4 +1,4 @@
-.root {
+.c-tooltip {
   display: inline-flex;
   font-family: var(
     --ty-font-sans,
@@ -12,14 +12,14 @@
   position: relative;
 }
 
-.trigger {
+.c-tooltip__trigger {
   font-weight: 400;
   min-height: 44px;
   min-width: 44px;
   padding: var(--sp-8, 8px) var(--sp-16, 16px);
 }
 
-.bubble {
+.c-tooltip__bubble {
   background: var(--cl-gray-900, #111111);
   border: 1px solid transparent;
   border-radius: var(--rd-control, 8px);
@@ -39,37 +39,37 @@
   z-index: var(--z-dropdown, 100);
 }
 
-.bubbleLight {
+.c-tooltip__bubble--light {
   background: var(--cl-white-50, #ffffff);
   border: 1px solid var(--cl-border-default, #dddddd);
   color: var(--cl-text-primary, #333333);
 }
 
-.bubbleTop {
+.c-tooltip__bubble--top {
   bottom: calc(100% + var(--sp-8, 8px));
   left: 50%;
   transform: translateX(-50%);
 }
 
-.bubbleBottom {
+.c-tooltip__bubble--bottom {
   left: 50%;
   top: calc(100% + var(--sp-8, 8px));
   transform: translateX(-50%);
 }
 
-.bubbleLeft {
+.c-tooltip__bubble--left {
   right: calc(100% + var(--sp-8, 8px));
   top: 50%;
   transform: translateY(-50%);
 }
 
-.bubbleRight {
+.c-tooltip__bubble--right {
   left: calc(100% + var(--sp-8, 8px));
   top: 50%;
   transform: translateY(-50%);
 }
 
-.arrow {
+.c-tooltip__arrow {
   background: inherit;
   height: 8px;
   position: absolute;
@@ -77,28 +77,28 @@
   width: 8px;
 }
 
-.arrowTop {
+.c-tooltip__arrow--top {
   bottom: -5px;
   left: calc(50% - 4px);
 }
 
-.arrowBottom {
+.c-tooltip__arrow--bottom {
   left: calc(50% - 4px);
   top: -5px;
 }
 
-.arrowLeft {
+.c-tooltip__arrow--left {
   right: -5px;
   top: calc(50% - 4px);
 }
 
-.arrowRight {
+.c-tooltip__arrow--right {
   left: -5px;
   top: calc(50% - 4px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bubble {
+  .c-tooltip__bubble {
     transition: none;
   }
 }

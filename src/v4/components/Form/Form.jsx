@@ -229,32 +229,32 @@ const FormInner = ({
     <form
       noValidate
       onSubmit={handleSubmit}
-      className={`${styles.root} ${variant === "card" ? styles.card : ""}`}
+      className={`${styles["c-form"]} ${variant === "card" ? styles["c-form--card"] : ""}`}
     >
       <div>
-        {title ? <h2 className={styles.title}>{title}</h2> : null}
-        {description ? <p className={styles.description}>{description}</p> : null}
+        {title ? <h2 className={styles["c-form__title"]}>{title}</h2> : null}
+        {description ? <p className={styles["c-form__description"]}>{description}</p> : null}
         {showRequiredNote ? (
-          <p className={styles.requiredNote}>
+          <p className={styles["c-form__required-note"]}>
             「必須」と付いた項目は、必ず入力してください。
           </p>
         ) : null}
       </div>
 
       {errorFields.length > 0 ? (
-        <div ref={summaryRef} role="alert" tabIndex={-1} className={styles.summary}>
-          <p className={styles.summaryTitle}>
+        <div ref={summaryRef} role="alert" tabIndex={-1} className={styles["c-form__summary"]}>
+          <p className={styles["c-form__summary-title"]}>
             <TriangleAlert aria-hidden="true" size={20} strokeWidth={2} />
             入力内容を確認してください。
           </p>
-          <ul className={styles.summaryList}>
+          <ul className={styles["c-form__summary-list"]}>
             {errorFields.map((field) => (
               <li key={field.id}>
                 <Link
                   variant="subtle"
                   href={`#${formId}-${field.id}`}
                   label={`${field.label}：${errors[field.id]}`}
-                  className={styles.summaryLink}
+                  className={styles["c-form__summary-link"]}
                   onClick={(event) => {
                     event.preventDefault();
                     document.getElementById(`${formId}-${field.id}`)?.focus();
@@ -267,23 +267,23 @@ const FormInner = ({
       ) : null}
 
       {succeeded && successMessage ? (
-        <p role="status" className={styles.success}>
-          <span className={styles.successIcon} aria-hidden="true">
+        <p role="status" className={styles["c-form__success"]}>
+          <span className={styles["c-form__success-icon"]} aria-hidden="true">
             <Icon name="check" size={20} stroke={2} />
           </span>
           <span>{successMessage}</span>
         </p>
       ) : null}
 
-      <div className={styles.fields}>
+      <div className={styles["c-form__fields"]}>
         {fields.map((field) => (
-          <div key={field.id} className={styles.field}>
+          <div key={field.id} className={styles["c-form__field"]}>
             {renderField(field)}
           </div>
         ))}
       </div>
 
-      <div className={styles.actions}>
+      <div className={styles["c-form__actions"]}>
         <Button type="submit" variant="primary" label={submitLabel} disabled={disabled} />
         {secondaryLabel ? (
           <Button

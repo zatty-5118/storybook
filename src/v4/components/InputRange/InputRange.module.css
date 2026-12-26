@@ -1,4 +1,4 @@
-.root {
+.c-input-range {
   display: grid;
   font-family: var(
     --ty-font-sans,
@@ -14,28 +14,28 @@
   width: 100%;
 }
 
-.header {
+.c-input-range__header {
   align-items: baseline;
   display: flex;
   gap: var(--sp-12, 12px);
   justify-content: space-between;
 }
 
-.label {
+.c-input-range__label {
   color: var(--cl-text-primary, #333333);
   font-size: 14px;
   font-weight: 700;
   line-height: 1.5;
 }
 
-.value {
+.c-input-range__value {
   color: var(--cl-text-primary, #333333);
   font-size: 16px;
   font-variant-numeric: tabular-nums;
   line-height: 1.5;
 }
 
-.control {
+.c-input-range__control {
   accent-color: var(--cl-blue-600, #227fb4);
   box-sizing: border-box;
   cursor: pointer;
@@ -44,25 +44,25 @@
   width: 100%;
 }
 
-.rootError .control {
+.c-input-range__control.is-error {
   accent-color: var(--cl-error-default, #ec0000);
 }
 
-.control:focus-visible {
+.c-input-range__control:focus-visible {
   border-radius: var(--rd-control, 8px);
   outline: 2px solid var(--cl-focus-ring, #227fb4);
   outline-offset: 2px;
 }
 
-.rootError .control:focus-visible {
+.c-input-range__control.is-error:focus-visible {
   outline-color: var(--cl-error-default, #ec0000);
 }
 
-.control:disabled {
+.c-input-range__control:disabled {
   cursor: not-allowed;
 }
 
-.scale {
+.c-input-range__scale {
   color: var(--cl-text-secondary, #666666);
   display: flex;
   font-size: 14px;
@@ -71,14 +71,14 @@
   line-height: 1.5;
 }
 
-.hint {
+.c-input-range__hint {
   color: var(--cl-text-secondary, #666666);
   font-size: 14px;
   line-height: 1.7;
   margin: 0;
 }
 
-.error {
+.c-input-range__error {
   color: var(--cl-error-default, #ec0000);
   font-size: 14px;
   font-weight: 700;

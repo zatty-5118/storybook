@@ -37,15 +37,15 @@ export const InputSelect = ({
 
   return (
     <div
-      className={[styles.root, error ? styles.rootError : "", className || ""]
+      className={[styles["c-input-select"], error ? styles["is-error"] : "", className || ""]
         .filter(Boolean)
         .join(" ")}
     >
-      <label htmlFor={selectId} className={styles.label}>
+      <label htmlFor={selectId} className={styles["c-input-select__label"]}>
         {label}
-        {required ? <span className={styles.required}>必須</span> : null}
+        {required ? <span className={styles["c-input-select__required"]}>必須</span> : null}
       </label>
-      <div className={styles.field}>
+      <div className={styles["c-input-select__field"]}>
         <select
           id={selectId}
           name={name}
@@ -58,9 +58,9 @@ export const InputSelect = ({
           aria-invalid={error ? "true" : undefined}
           aria-describedby={describedBy}
           className={[
-            styles.control,
-            state === "focus" ? styles.stateFocus : "",
-            state === "hover" ? styles.stateHover : "",
+            styles["c-input-select__control"],
+            state === "focus" ? styles["is-focused"] : "",
+            state === "hover" ? styles["is-hover"] : "",
           ]
             .filter(Boolean)
             .join(" ")}
@@ -91,7 +91,7 @@ export const InputSelect = ({
               ))}
         </select>
         <span
-          className={[styles.icon, disabled ? styles.iconDisabled : ""]
+          className={[styles["c-input-select__icon"], disabled ? styles["is-disabled"] : ""]
             .filter(Boolean)
             .join(" ")}
           aria-hidden="true"
@@ -100,12 +100,12 @@ export const InputSelect = ({
         </span>
       </div>
       {hint ? (
-        <p id={hintId} className={styles.hint}>
+        <p id={hintId} className={styles["c-input-select__hint"]}>
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={errorId} className={styles.error}>
+        <p id={errorId} className={styles["c-input-select__error"]}>
           {error}
         </p>
       ) : null}

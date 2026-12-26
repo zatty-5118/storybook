@@ -1,4 +1,4 @@
-.root {
+.c-button {
   align-items: center;
   background: transparent;
   border: 1px solid transparent;
@@ -35,81 +35,81 @@
       var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
-.primary {
+.c-button--primary {
   background: var(--cl-blue-600, #227fb4);
   color: var(--cl-text-inverse, #ffffff);
 }
 
-.secondary {
+.c-button--secondary {
   background: var(--cl-blue-100, #e4eef4);
   color: var(--cl-blue-800, #154e6f);
 }
 
-.outline {
+.c-button--outline {
   background: var(--cl-white-50, #ffffff);
   border-color: var(--cl-border-strong, #999999);
   color: var(--cl-text-primary, #333333);
 }
 
-.ghost {
+.c-button--ghost {
   background: transparent;
   color: var(--cl-blue-800, #154e6f);
 }
 
-.danger {
+.c-button--danger {
   background: var(--cl-error-default, #ec0000);
   color: var(--cl-text-inverse, #ffffff);
 }
 
-.primary:hover:not(:disabled),
-.primary.stateHover {
+.c-button--primary:hover:not(:disabled),
+.c-button--primary.is-hover {
   background: var(--cl-blue-700, #1c6692);
 }
 
-.danger:hover:not(:disabled),
-.danger.stateHover {
+.c-button--danger:hover:not(:disabled),
+.c-button--danger.is-hover {
   background: var(--cl-error-hover, #ce0000);
 }
 
-.secondary:hover:not(:disabled),
-.secondary.stateHover,
-.outline:hover:not(:disabled),
-.outline.stateHover,
-.ghost:hover:not(:disabled),
-.ghost.stateHover {
+.c-button--secondary:hover:not(:disabled),
+.c-button--secondary.is-hover,
+.c-button--outline:hover:not(:disabled),
+.c-button--outline.is-hover,
+.c-button--ghost:hover:not(:disabled),
+.c-button--ghost.is-hover {
   background: #d7e7f0;
 }
 
-.primary:active:not(:disabled),
-.primary.stateActive {
+.c-button--primary:active:not(:disabled),
+.c-button--primary.is-active {
   background: var(--cl-blue-800, #154e6f);
   transform: translateY(1px);
 }
 
-.danger:active:not(:disabled),
-.danger.stateActive {
+.c-button--danger:active:not(:disabled),
+.c-button--danger.is-active {
   background: #b00000;
   transform: translateY(1px);
 }
 
-.secondary:active:not(:disabled),
-.secondary.stateActive,
-.outline:active:not(:disabled),
-.outline.stateActive,
-.ghost:active:not(:disabled),
-.ghost.stateActive {
+.c-button--secondary:active:not(:disabled),
+.c-button--secondary.is-active,
+.c-button--outline:active:not(:disabled),
+.c-button--outline.is-active,
+.c-button--ghost:active:not(:disabled),
+.c-button--ghost.is-active {
   background: var(--cl-blue-200, #c5e0ef);
   transform: translateY(1px);
 }
 
-.root:focus-visible,
-.root.stateFocus {
+.c-button:focus-visible,
+.c-button.is-focus {
   outline: 2px solid var(--cl-focus-ring, #227fb4);
   outline-offset: 2px;
 }
 
-.root:disabled:not(.loading),
-.root.stateDisabled {
+.c-button:disabled:not(.c-button--loading),
+.c-button.is-disabled {
   background: var(--cl-gray-100, #eeeeee);
   border-color: var(--cl-border-default, #dddddd);
   color: var(--cl-text-disabled, #999999);
@@ -117,55 +117,55 @@
   transform: none;
 }
 
-.root.loading {
+.c-button.c-button--loading {
   cursor: not-allowed;
 }
 
-.sm {
+.c-button--sm {
   font-size: 14px;
   min-height: 44px;
   padding: var(--sp-8, 8px) var(--sp-16, 16px);
 }
 
-.md {
+.c-button--md {
   font-size: 16px;
   min-height: 48px;
 }
 
-.lg {
+.c-button--lg {
   font-size: 18px;
   min-height: 56px;
   padding: 12px var(--sp-32, 32px);
 }
 
-.iconOnly {
+.c-button--icon-only {
   padding: 0;
 }
 
-.sm.iconOnly {
+.c-button--sm.c-button--icon-only {
   min-width: 44px;
   width: 44px;
 }
 
-.md.iconOnly {
+.c-button--md.c-button--icon-only {
   min-width: 48px;
   width: 48px;
 }
 
-.lg.iconOnly {
+.c-button--lg.c-button--icon-only {
   min-width: 56px;
   width: 56px;
 }
 
-.icon {
+.c-button__icon {
   align-items: center;
   display: inline-flex;
   flex: none;
   justify-content: center;
 }
 
-.spinner {
-  animation: spin 800ms linear infinite;
+.c-button__spinner {
+  animation: c-button-spin 800ms linear infinite;
   border: 2px solid rgb(255 255 255 / 0.45);
   border-radius: 50%;
   border-top-color: currentColor;
@@ -176,18 +176,18 @@
   width: 20px;
 }
 
-@keyframes spin {
+@keyframes c-button-spin {
   to {
     transform: rotate(360deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .root {
+  .c-button {
     transition: none;
   }
 
-  .spinner {
+  .c-button__spinner {
     animation-duration: 1600ms;
   }
 }

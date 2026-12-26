@@ -1,4 +1,4 @@
-.root {
+.c-tabs {
   box-sizing: border-box;
   color: var(--cl-text-primary, #333333);
   font-family: var(
@@ -14,21 +14,21 @@
   width: 92vw;
 }
 
-.list {
+.c-tabs__list {
   border-bottom: 1px solid var(--cl-border-default, #dddddd);
   display: flex;
   gap: var(--sp-4, 4px);
   overflow-x: auto;
 }
 
-.listPill {
+.c-tabs__list--pill {
   background: var(--cl-gray-50, #f7f7f7);
   border: 1px solid var(--cl-border-default, #dddddd);
   border-radius: var(--rd-pill, 9999px);
   padding: var(--sp-4, 4px);
 }
 
-.tab {
+.c-tabs__tab {
   align-items: center;
   background: transparent;
   border: 0;
@@ -56,42 +56,42 @@
   white-space: nowrap;
 }
 
-.tab:hover:not(:disabled) {
+.c-tabs__tab:hover:not(:disabled) {
   color: var(--cl-text-primary, #333333);
 }
 
-.tabSelected {
+.c-tabs__tab.is-selected {
   border-bottom-color: var(--cl-focus-ring, #227fb4);
   color: var(--cl-text-primary, #333333);
   font-weight: 700;
 }
 
-.tab:focus-visible {
+.c-tabs__tab:focus-visible {
   outline: 2px solid var(--cl-focus-ring, #227fb4);
   outline-offset: 2px;
 }
 
-.tab:disabled {
+.c-tabs__tab:disabled {
   color: var(--cl-text-disabled, #999999);
   cursor: not-allowed;
 }
 
-.tabPill {
+.c-tabs__tab--pill {
   border-bottom: 0;
   border-radius: var(--rd-pill, 9999px);
   margin-bottom: 0;
 }
 
-.tabPillSelected {
+.c-tabs__tab--pill.is-selected {
   background: var(--cl-white-50, #ffffff);
   box-shadow: var(--sh-card, 0 1px 2px rgb(0 0 0 / 0.08));
 }
 
-.tabFullWidth {
+.c-tabs__tab--full-width {
   flex: 1;
 }
 
-.badge {
+.c-tabs__badge {
   background: var(--cl-gray-100, #eeeeee);
   border-radius: var(--rd-pill, 9999px);
   color: var(--cl-text-secondary, #666666);
@@ -101,19 +101,19 @@
   padding: 0 var(--sp-8, 8px);
 }
 
-.badgeSelected {
+.c-tabs__badge.is-selected {
   background: var(--cl-focus-ring, #227fb4);
   color: var(--cl-text-inverse, #ffffff);
 }
 
-.panel {
+.c-tabs__panel {
   font-size: 16px;
   line-height: 1.7;
   padding: var(--sp-24, 24px) 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tab {
+  .c-tabs__tab {
     transition: none;
   }
 }

@@ -1,4 +1,4 @@
-.root {
+.c-tag {
   align-items: center;
   border: 1px solid transparent;
   border-radius: var(--rd-pill, 9999px);
@@ -31,73 +31,73 @@
   white-space: nowrap;
 }
 
-.sm {
+.c-tag--sm {
   font-size: 12px;
   min-height: 28px;
   padding: 2px var(--sp-8, 8px);
 }
 
-.md {
+.c-tag--md {
   font-size: 14px;
   min-height: 36px;
 }
 
-.neutral {
+.c-tag--neutral {
   background: var(--cl-gray-100, #eeeeee);
   color: var(--cl-text-primary, #333333);
 }
 
-.primary {
+.c-tag--primary {
   background: var(--cl-blue-100, #e4eef4);
   color: var(--cl-info-hover, #154e6f);
 }
 
-.outline {
+.c-tag--outline {
   background: transparent;
   border-color: var(--cl-border-strong, #999999);
   color: var(--cl-text-primary, #333333);
 }
 
-.interactive {
+.c-tag--interactive {
   cursor: pointer;
 }
 
-a.root:hover:not(.disabled),
-button.root:hover:not(:disabled) {
+a.c-tag:hover:not(.is-disabled),
+button.c-tag:hover:not(:disabled) {
   background: var(--cl-gray-200, #dddddd);
 }
 
-a.primary:hover:not(.disabled),
-button.primary:hover:not(:disabled) {
+a.c-tag--primary:hover:not(.is-disabled),
+button.c-tag--primary:hover:not(:disabled) {
   background: var(--cl-blue-200, #c5e0ef);
 }
 
-.selected {
+.c-tag.is-selected {
   background: var(--cl-info-default, #1c6692);
   border-color: var(--cl-info-default, #1c6692);
   color: var(--cl-text-inverse, #ffffff);
 }
 
-a.selected:hover:not(.disabled),
-button.selected:hover:not(:disabled) {
+a.c-tag.is-selected:hover:not(.is-disabled),
+button.c-tag.is-selected:hover:not(:disabled) {
   background: var(--cl-info-hover, #154e6f);
 }
 
-.root:focus-visible {
+.c-tag:focus-visible {
   outline: 2px solid var(--cl-focus-ring, #227fb4);
   outline-offset: 2px;
 }
 
-.disabled {
+.c-tag.is-disabled {
   color: var(--cl-text-disabled, #999999);
   cursor: not-allowed;
 }
 
-.icon {
+.c-tag__icon {
   flex: none;
 }
 
-.remove {
+.c-tag__remove {
   align-items: center;
   background: transparent;
   border: 0;
@@ -113,21 +113,21 @@ button.selected:hover:not(:disabled) {
   width: 24px;
 }
 
-.remove:hover:not(:disabled) {
+.c-tag__remove:hover:not(:disabled) {
   background: rgb(0 0 0 / 0.08);
 }
 
-.remove:focus-visible {
+.c-tag__remove:focus-visible {
   outline: 2px solid var(--cl-focus-ring, #227fb4);
   outline-offset: 1px;
 }
 
-.remove:disabled {
+.c-tag__remove:disabled {
   cursor: not-allowed;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .root {
+  .c-tag {
     transition: none;
   }
 }

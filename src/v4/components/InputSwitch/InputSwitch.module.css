@@ -1,4 +1,4 @@
-.root {
+.c-input-switch {
   display: grid;
   font-family: var(
     --ty-font-sans,
@@ -14,7 +14,7 @@
   width: 100%;
 }
 
-.row {
+.c-input-switch__row {
   align-items: center;
   box-sizing: border-box;
   cursor: pointer;
@@ -24,40 +24,40 @@
   min-height: 44px;
 }
 
-.rowDisabled {
+.c-input-switch__row.is-disabled {
   cursor: not-allowed;
 }
 
-.text {
+.c-input-switch__text {
   display: grid;
   flex: 1;
   gap: var(--sp-4, 4px);
 }
 
-.label {
+.c-input-switch__label {
   color: var(--cl-text-primary, #333333);
   font-size: 16px;
   line-height: 1.5;
 }
 
-.labelDisabled {
+.c-input-switch__label.is-disabled {
   color: var(--cl-text-disabled, #999999);
 }
 
-.required {
+.c-input-switch__required {
   color: var(--cl-error-default, #ec0000);
   font-size: 14px;
   font-weight: 700;
   margin-left: var(--sp-4, 4px);
 }
 
-.description {
+.c-input-switch__description {
   color: var(--cl-text-secondary, #666666);
   font-size: 14px;
   line-height: 1.7;
 }
 
-.control {
+.c-input-switch__control {
   appearance: none;
   background: var(--cl-gray-200, #dddddd);
   border: 1px solid var(--cl-border-strong, #999999);
@@ -76,7 +76,7 @@
   width: 52px;
 }
 
-.control::after {
+.c-input-switch__control::after {
   background: var(--cl-white-50, #ffffff);
   border: 1px solid var(--cl-border-strong, #999999);
   border-radius: var(--rd-pill, 9999px);
@@ -96,44 +96,44 @@
   width: 24px;
 }
 
-.control:checked {
+.c-input-switch__control:checked {
   background: var(--cl-blue-600, #227fb4);
   border-color: var(--cl-blue-600, #227fb4);
 }
 
-.control:checked::after {
+.c-input-switch__control:checked::after {
   border-color: var(--cl-white-50, #ffffff);
   transform: translate(22px, -50%);
 }
 
-.rootError .control:not(:disabled) {
+.c-input-switch.is-error .c-input-switch__control:not(:disabled) {
   border-color: var(--cl-error-default, #ec0000);
 }
 
-.control:focus {
+.c-input-switch__control:focus {
   outline: 2px solid var(--cl-focus-ring, #227fb4);
   outline-offset: 2px;
 }
 
-.rootError .control:focus {
+.c-input-switch.is-error .c-input-switch__control:focus {
   outline-color: var(--cl-error-default, #ec0000);
 }
 
-.control:disabled {
+.c-input-switch__control:disabled {
   background: var(--cl-gray-50, #f7f7f7);
   border-color: var(--cl-border-default, #dddddd);
 }
 
-.control:checked:disabled {
+.c-input-switch__control:checked:disabled {
   background: var(--cl-blue-200, #c5e0ef);
   border-color: var(--cl-border-default, #dddddd);
 }
 
-.control:disabled::after {
+.c-input-switch__control:disabled::after {
   border-color: var(--cl-border-default, #dddddd);
 }
 
-.error {
+.c-input-switch__error {
   color: var(--cl-error-default, #ec0000);
   font-size: 14px;
   font-weight: 700;
@@ -142,8 +142,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .control,
-  .control::after {
+  .c-input-switch__control,
+  .c-input-switch__control::after {
     transition: none;
   }
 }

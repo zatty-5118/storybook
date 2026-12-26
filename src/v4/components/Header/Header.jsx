@@ -27,15 +27,15 @@ export const Header = ({
     <nav
       aria-label="主要な移動先"
       className={[
-        styles.nav,
-        mobile ? styles.navMobile : "",
-        mobile && open ? styles.navOpen : "",
+        styles["c-header__nav"],
+        mobile ? styles["c-header__nav--mobile"] : "",
+        mobile && open ? styles["is-open"] : "",
       ]
         .filter(Boolean)
         .join(" ")}
     >
       <ul
-        className={[styles.list, mobile ? styles.listMobile : ""]
+        className={[styles["c-header__list"], mobile ? styles["c-header__list--mobile"] : ""]
           .filter(Boolean)
           .join(" ")}
       >
@@ -47,8 +47,8 @@ export const Header = ({
               ariaCurrent={item.current ? "page" : undefined}
               onClick={(event) => event.preventDefault()}
               className={[
-                styles.link,
-                item.current ? styles.linkCurrent : "",
+                styles["c-header__link"],
+                item.current ? styles["is-current"] : "",
               ]
                 .filter(Boolean)
                 .join(" ")}
@@ -64,16 +64,16 @@ export const Header = ({
   return (
     <header
       className={[
-        styles.root,
-        dark ? styles.dark : "",
-        sticky ? styles.sticky : "",
-        mobile ? styles.mobile : "",
+        styles["c-header"],
+        dark ? styles["c-header--dark"] : "",
+        sticky ? styles["c-header--sticky"] : "",
+        mobile ? styles["c-header--mobile"] : "",
       ]
         .filter(Boolean)
         .join(" ")}
     >
       <div
-        className={[styles.inner, mobile ? styles.innerMobile : ""]
+        className={[styles["c-header__inner"], mobile ? styles["c-header__inner--mobile"] : ""]
           .filter(Boolean)
           .join(" ")}
       >
@@ -81,12 +81,12 @@ export const Header = ({
           variant={dark ? "inverse" : "subtle"}
           href="/"
           onClick={(event) => event.preventDefault()}
-          className={styles.logo}
+          className={styles["c-header__logo"]}
         >
           {siteName}
         </Link>
         {!mobile ? nav : null}
-        <div className={styles.actions}>
+        <div className={styles["c-header__actions"]}>
           {showSearch ? (
             <Button
               variant="ghost"
@@ -94,7 +94,7 @@ export const Header = ({
               iconOnly
               icon={<Icon name="search" size={20} />}
               ariaLabel="検索"
-              className={styles.iconButton}
+              className={styles["c-header__icon-button"]}
             />
           ) : null}
           {showAction && !mobile ? (
@@ -102,7 +102,7 @@ export const Header = ({
               variant="inverse"
               href="/signup"
               onClick={(event) => event.preventDefault()}
-              className={styles.action}
+              className={styles["c-header__action"]}
             >
               始める
             </Link>
@@ -122,7 +122,7 @@ export const Header = ({
               ariaLabel={open ? "メニューを閉じる" : "メニューを開く"}
               aria-expanded={open}
               onClick={() => setOpen((value) => !value)}
-              className={styles.iconButton}
+              className={styles["c-header__icon-button"]}
             />
           ) : null}
         </div>

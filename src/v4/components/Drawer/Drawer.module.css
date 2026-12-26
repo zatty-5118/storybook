@@ -1,4 +1,4 @@
-.root {
+.c-drawer {
   font-family: var(
     --ty-font-sans,
     "Hiragino Kaku Gothic ProN",
@@ -10,16 +10,16 @@
   );
 }
 
-.triggerWrap {
+.c-drawer__trigger-wrap {
   display: inline-flex;
 }
 
-.actionButton {
+.c-drawer__action-button {
   padding: 10px 20px;
 }
 
-.backdrop {
-  animation: backdrop-in var(--mo-response, 150ms)
+.c-drawer__backdrop {
+  animation: c-drawer-backdrop-in var(--mo-response, 150ms)
     var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) both;
   font-family: var(--ty-font-sans, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif);
   background: rgb(0 0 0 / 0.48);
@@ -29,7 +29,7 @@
   z-index: var(--z-modal, 400);
 }
 
-.panel {
+.c-drawer__panel {
   background: var(--cl-white-50, #ffffff);
   box-shadow: var(--sh-modal, 0 24px 64px rgb(0 0 0 / 0.24));
   box-sizing: border-box;
@@ -41,8 +41,8 @@
   position: absolute;
 }
 
-.panelRight {
-  animation: panel-in-right var(--mo-toggle, 250ms)
+.c-drawer__panel--right {
+  animation: c-drawer-panel-in-right var(--mo-toggle, 250ms)
     var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) both;
   bottom: 0;
   right: 0;
@@ -50,8 +50,8 @@
   width: calc(100% - var(--sp-48, 48px));
 }
 
-.panelLeft {
-  animation: panel-in-left var(--mo-toggle, 250ms)
+.c-drawer__panel--left {
+  animation: c-drawer-panel-in-left var(--mo-toggle, 250ms)
     var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) both;
   bottom: 0;
   left: 0;
@@ -59,8 +59,8 @@
   width: calc(100% - var(--sp-48, 48px));
 }
 
-.panelBottom {
-  animation: panel-in-bottom var(--mo-toggle, 250ms)
+.c-drawer__panel--bottom {
+  animation: c-drawer-panel-in-bottom var(--mo-toggle, 250ms)
     var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) both;
   border-radius: var(--rd-modal, 16px) var(--rd-modal, 16px) 0 0;
   bottom: 0;
@@ -70,64 +70,64 @@
   width: 100%;
 }
 
-.panelSm {
+.c-drawer__panel--sm {
   max-width: 320px;
 }
 
-.panelMd {
+.c-drawer__panel--md {
   max-width: 400px;
 }
 
-.panelLg {
+.c-drawer__panel--lg {
   max-width: 520px;
 }
 
-.header {
+.c-drawer__header {
   align-items: flex-start;
   display: flex;
   gap: var(--sp-16, 16px);
   justify-content: space-between;
 }
 
-.title {
+.c-drawer__title {
   font-size: 20px;
   line-height: 1.5;
   margin: 0;
 }
 
-.closeWrap {
+.c-drawer__close-wrap {
   display: flex;
   flex-shrink: 0;
   margin: calc(var(--sp-8, 8px) * -1) calc(var(--sp-8, 8px) * -1) 0 0;
 }
 
-.closeButton {
+.c-drawer__close-button {
   color: var(--cl-text-secondary, #666666);
 }
 
-.closeButton:hover {
+.c-drawer__close-button:hover {
   color: var(--cl-text-primary, #333333);
 }
 
-.body {
+.c-drawer__body {
   flex: 1;
   font-size: 16px;
   line-height: 1.7;
   margin-top: var(--sp-16, 16px);
 }
 
-.actions {
+.c-drawer__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-12, 12px);
   margin-top: var(--sp-24, 24px);
 }
 
-.backdropClosing {
+.c-drawer__backdrop.is-closing {
   pointer-events: none;
 }
 
-@keyframes backdrop-in {
+@keyframes c-drawer-backdrop-in {
   from {
     opacity: 0;
   }
@@ -136,7 +136,7 @@
   }
 }
 
-@keyframes panel-in-right {
+@keyframes c-drawer-panel-in-right {
   from {
     transform: translateX(100%);
   }
@@ -145,7 +145,7 @@
   }
 }
 
-@keyframes panel-in-left {
+@keyframes c-drawer-panel-in-left {
   from {
     transform: translateX(-100%);
   }
@@ -154,7 +154,7 @@
   }
 }
 
-@keyframes panel-in-bottom {
+@keyframes c-drawer-panel-in-bottom {
   from {
     transform: translateY(100%);
   }
@@ -164,10 +164,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .backdrop,
-  .panelRight,
-  .panelLeft,
-  .panelBottom {
+  .c-drawer__backdrop,
+  .c-drawer__panel--right,
+  .c-drawer__panel--left,
+  .c-drawer__panel--bottom {
     animation: none;
   }
 }

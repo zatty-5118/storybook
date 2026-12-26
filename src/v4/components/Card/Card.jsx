@@ -2,17 +2,17 @@ import { Icon } from "../Icon/Icon.jsx";
 import styles from "./Card.module.css";
 
 const variantClassNames = {
-  elevated: "elevated",
-  outlined: "outlined",
-  filled: "filled",
+  elevated: "c-card--elevated",
+  outlined: "c-card--outlined",
+  filled: "c-card--filled",
 };
 
 const stateClassNames = {
   default: "",
-  hover: "stateHover",
-  focus: "stateFocus",
-  selected: "stateSelected",
-  disabled: "stateDisabled",
+  hover: "is-hover",
+  focus: "is-focused",
+  selected: "is-selected",
+  disabled: "is-disabled",
 };
 
 export const Card = ({
@@ -37,10 +37,10 @@ export const Card = ({
       {...(isLink ? { href, onClick: (event) => event.preventDefault() } : {})}
       aria-disabled={disabled ? "true" : undefined}
       className={[
-        styles.root,
+        styles["c-card"],
         styles[variantClassNames[variant]] ?? "",
-        horizontal ? styles.horizontal : "",
-        isLink ? styles.rootLink : "",
+        horizontal ? styles["c-card--horizontal"] : "",
+        isLink ? styles["c-card--link"] : "",
         stateClassNames[effectiveState]
           ? styles[stateClassNames[effectiveState]]
           : "",
@@ -51,26 +51,26 @@ export const Card = ({
       {showImage ? (
         <div
           aria-hidden="true"
-          className={[styles.media, horizontal ? styles.mediaHorizontal : ""]
+          className={[styles["c-card__image"], horizontal ? styles["c-card__image--horizontal"] : ""]
             .filter(Boolean)
             .join(" ")}
         />
       ) : null}
-      <div className={styles.body}>
-        {meta ? <p className={styles.meta}>{meta}</p> : null}
-        <h3 className={styles.title}>{title}</h3>
+      <div className={styles["c-card__body"]}>
+        {meta ? <p className={styles["c-card__meta"]}>{meta}</p> : null}
+        <h3 className={styles["c-card__title"]}>{title}</h3>
         {description ? (
-          <p className={styles.description}>{description}</p>
+          <p className={styles["c-card__description"]}>{description}</p>
         ) : null}
         {actionLabel ? (
-          <span className={styles.action}>
+          <span className={styles["c-card__action"]}>
             {actionLabel}
             <Icon name="arrow-right" size={18} />
           </span>
         ) : null}
       </div>
       {effectiveState === "selected" ? (
-        <span aria-hidden="true" className={styles.selectedMark}>
+        <span aria-hidden="true" className={styles["c-card__selected-mark"]}>
           <Icon name="check" size={16} stroke={3} />
         </span>
       ) : null}

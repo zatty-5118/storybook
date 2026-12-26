@@ -4,9 +4,9 @@ import { Icon } from "../Icon/Icon.jsx";
 import styles from "./Tag.module.css";
 
 const variantClasses = {
-  neutral: styles.neutral,
-  primary: styles.primary,
-  outline: styles.outline,
+  neutral: styles["c-tag--neutral"],
+  primary: styles["c-tag--primary"],
+  outline: styles["c-tag--outline"],
 };
 
 export const Tag = ({
@@ -36,12 +36,12 @@ export const Tag = ({
 
   const small = size === "sm";
   const classNames = [
-    styles.root,
-    variantClasses[variant] ?? styles.neutral,
-    small ? styles.sm : styles.md,
-    isSelected ? styles.selected : null,
-    disabled ? styles.disabled : null,
-    href || removable ? styles.interactive : null,
+    styles["c-tag"],
+    variantClasses[variant] ?? styles["c-tag--neutral"],
+    small ? styles["c-tag--sm"] : styles["c-tag--md"],
+    isSelected ? styles["is-selected"] : null,
+    disabled ? styles["is-disabled"] : null,
+    href || removable ? styles["c-tag--interactive"] : null,
   ]
     .filter(Boolean)
     .join(" ");
@@ -53,7 +53,7 @@ export const Tag = ({
           aria-hidden="true"
           size={small ? 14 : 16}
           strokeWidth={2}
-          className={styles.icon}
+          className={styles["c-tag__icon"]}
         />
       ) : null}
       <span>{label}</span>
@@ -63,7 +63,7 @@ export const Tag = ({
           aria-label={`${label}を取り除く`}
           disabled={disabled}
           onClick={() => setRemoved(true)}
-          className={styles.remove}
+          className={styles["c-tag__remove"]}
         >
           <Icon name="close" size={14} stroke={2} />
         </button>

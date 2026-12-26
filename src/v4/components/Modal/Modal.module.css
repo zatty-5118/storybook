@@ -1,4 +1,4 @@
-.root {
+.c-modal {
   font-family: var(
     --ty-font-sans,
     "Hiragino Kaku Gothic ProN",
@@ -10,16 +10,16 @@
   );
 }
 
-.triggerWrap {
+.c-modal__trigger-wrap {
   display: inline-flex;
 }
 
-.actionButton {
+.c-modal__action-button {
   padding: 10px 20px;
 }
 
-.backdrop {
-  animation: backdrop-in var(--mo-response, 150ms)
+.c-modal__backdrop {
+  animation: c-modal-backdrop-in var(--mo-response, 150ms)
     var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) both;
   align-items: center;
   background: rgb(0 0 0 / 0.56);
@@ -41,8 +41,8 @@
   z-index: var(--z-modal, 400);
 }
 
-.dialog {
-  animation: dialog-in var(--mo-toggle, 250ms)
+.c-modal__dialog {
+  animation: c-modal-dialog-in var(--mo-toggle, 250ms)
     var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) both;
   background: var(--cl-white-50, #ffffff);
   border-radius: var(--rd-modal, 16px);
@@ -57,46 +57,46 @@
   width: 100%;
 }
 
-.dialogSm {
+.c-modal__dialog--sm {
   max-width: 320px;
 }
 
-.dialogMd {
+.c-modal__dialog--md {
   max-width: 400px;
 }
 
-.dialogLg {
+.c-modal__dialog--lg {
   max-width: 520px;
 }
 
-.header {
+.c-modal__header {
   align-items: flex-start;
   display: flex;
   gap: var(--sp-16, 16px);
   justify-content: space-between;
 }
 
-.title {
+.c-modal__title {
   font-size: 20px;
   line-height: 1.5;
   margin: 0;
 }
 
-.closeWrap {
+.c-modal__close-wrap {
   display: flex;
   flex-shrink: 0;
   margin: calc(var(--sp-8, 8px) * -1) calc(var(--sp-8, 8px) * -1) 0 0;
 }
 
-.closeButton {
+.c-modal__close-button {
   color: var(--cl-text-secondary, #666666);
 }
 
-.closeButton:hover {
+.c-modal__close-button:hover {
   color: var(--cl-text-primary, #333333);
 }
 
-.body {
+.c-modal__body {
   flex: 1;
   font-size: 16px;
   line-height: 1.7;
@@ -104,18 +104,18 @@
   overflow: auto;
 }
 
-.actions {
+.c-modal__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-12, 12px);
   margin-top: var(--sp-24, 24px);
 }
 
-.backdropClosing {
+.c-modal__backdrop.is-closing {
   pointer-events: none;
 }
 
-@keyframes backdrop-in {
+@keyframes c-modal-backdrop-in {
   from {
     opacity: 0;
   }
@@ -124,7 +124,7 @@
   }
 }
 
-@keyframes dialog-in {
+@keyframes c-modal-dialog-in {
   from {
     opacity: 0;
     transform: translateY(8px) scale(0.98);
@@ -136,8 +136,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .backdrop,
-  .dialog {
+  .c-modal__backdrop,
+  .c-modal__dialog {
     animation: none;
   }
 }

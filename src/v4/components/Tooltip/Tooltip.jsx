@@ -4,17 +4,17 @@ import { Icon } from "../Icon/Icon.jsx";
 import styles from "./Tooltip.module.css";
 
 const placementClassNames = {
-  top: styles.bubbleTop,
-  bottom: styles.bubbleBottom,
-  left: styles.bubbleLeft,
-  right: styles.bubbleRight,
+  top: styles["c-tooltip__bubble--top"],
+  bottom: styles["c-tooltip__bubble--bottom"],
+  left: styles["c-tooltip__bubble--left"],
+  right: styles["c-tooltip__bubble--right"],
 };
 
 const arrowPlacementClassNames = {
-  top: styles.arrowTop,
-  bottom: styles.arrowBottom,
-  left: styles.arrowLeft,
-  right: styles.arrowRight,
+  top: styles["c-tooltip__arrow--top"],
+  bottom: styles["c-tooltip__arrow--bottom"],
+  left: styles["c-tooltip__arrow--left"],
+  right: styles["c-tooltip__arrow--right"],
 };
 
 export const Tooltip = ({
@@ -45,20 +45,20 @@ export const Tooltip = ({
   };
 
   const bubbleClassName = [
-    styles.bubble,
-    variant === "light" ? styles.bubbleLight : "",
+    styles["c-tooltip__bubble"],
+    variant === "light" ? styles["c-tooltip__bubble--light"] : "",
     placementClassNames[placement] ?? placementClassNames.top,
   ]
     .filter(Boolean)
     .join(" ");
   const arrowClassName = [
-    styles.arrow,
+    styles["c-tooltip__arrow"],
     arrowPlacementClassNames[placement] ?? arrowPlacementClassNames.top,
   ].join(" ");
 
   return (
     <span
-      className={styles.root}
+      className={styles["c-tooltip"]}
       onMouseEnter={open}
       onMouseLeave={close}
       onFocus={open}
@@ -76,7 +76,7 @@ export const Tooltip = ({
           showIcon ? <Icon name="info" size={20} stroke={2} /> : undefined
         }
         aria-describedby={isOpen ? tooltipId : undefined}
-        className={styles.trigger}
+        className={styles["c-tooltip__trigger"]}
       >
         {label}
       </Button>

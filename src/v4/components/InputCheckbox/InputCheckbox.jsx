@@ -66,9 +66,9 @@ export const InputCheckbox = ({
   };
 
   return (
-    <div className={[styles.root, className || ""].filter(Boolean).join(" ")}>
+    <div className={[styles["c-input-checkbox"], className || ""].filter(Boolean).join(" ")}>
       <label
-        className={[styles.row, disabled ? styles.rowDisabled : ""]
+        className={[styles["c-input-checkbox__row"], disabled ? styles["is-disabled"] : ""]
           .filter(Boolean)
           .join(" ")}
       >
@@ -88,16 +88,16 @@ export const InputCheckbox = ({
           disabled={disabled}
           aria-invalid={error ? "true" : undefined}
           aria-describedby={describedBy}
-          className={styles.input}
+          className={styles["c-input-checkbox__input"]}
         />
         <span
           aria-hidden="true"
           className={[
-            styles.box,
-            active ? styles.boxChecked : "",
-            disabled ? styles.boxDisabled : "",
-            !active && error ? styles.boxError : "",
-            focused ? styles.boxFocused : "",
+            styles["c-input-checkbox__box"],
+            active ? styles["is-checked"] : "",
+            disabled ? styles["is-disabled"] : "",
+            !active && error ? styles["is-error"] : "",
+            focused ? styles["is-focused"] : "",
           ]
             .filter(Boolean)
             .join(" ")}
@@ -110,21 +110,21 @@ export const InputCheckbox = ({
             )
           ) : null}
         </span>
-        <span className={styles.text}>
+        <span className={styles["c-input-checkbox__text"]}>
           <span
-            className={[styles.label, disabled ? styles.textDisabled : ""]
+            className={[styles["c-input-checkbox__label"], disabled ? styles["is-disabled"] : ""]
               .filter(Boolean)
               .join(" ")}
           >
             {label}
-            {required ? <span className={styles.required}>必須</span> : null}
+            {required ? <span className={styles["c-input-checkbox__required"]}>必須</span> : null}
           </span>
           {description ? (
             <span
               id={descriptionId}
               className={[
-                styles.description,
-                disabled ? styles.textDisabled : "",
+                styles["c-input-checkbox__description"],
+                disabled ? styles["is-disabled"] : "",
               ]
                 .filter(Boolean)
                 .join(" ")}
@@ -135,7 +135,7 @@ export const InputCheckbox = ({
         </span>
       </label>
       {error ? (
-        <p id={errorId} className={styles.error}>
+        <p id={errorId} className={styles["c-input-checkbox__error"]}>
           {error}
         </p>
       ) : null}

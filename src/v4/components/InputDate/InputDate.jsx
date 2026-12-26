@@ -54,19 +54,19 @@ export const InputDate = ({
   };
 
   return (
-    <div
-      className={[styles.root, error ? styles.rootError : ""]
-        .filter(Boolean)
-        .join(" ")}
-    >
-      <label htmlFor={inputId} className={styles.label}>
+    <div className={styles["c-input-date"]}>
+      <label htmlFor={inputId} className={styles["c-input-date__label"]}>
         {label}
-        {required ? <span className={styles.required}>必須</span> : null}
+        {required ? <span className={styles["c-input-date__required"]}>必須</span> : null}
       </label>
-      <div className={styles.field}>
+      <div className={styles["c-input-date__field"]}>
         <input
           ref={inputRef}
-          className={[styles.control, state === "focus" ? styles.stateFocus : ""]
+          className={[
+            styles["c-input-date__control"],
+            error ? styles["is-error"] : "",
+            state === "focus" ? styles["is-focused"] : "",
+          ]
             .filter(Boolean)
             .join(" ")}
           id={inputId}
@@ -86,9 +86,9 @@ export const InputDate = ({
         <button
           type="button"
           className={[
-            styles.iconButton,
-            disabled ? styles.iconButtonDisabled : "",
-            disabled || readOnly ? styles.iconButtonNotAllowed : "",
+            styles["c-input-date__icon-button"],
+            disabled ? styles["is-disabled"] : "",
+            disabled || readOnly ? styles["is-not-allowed"] : "",
           ]
             .filter(Boolean)
             .join(" ")}
@@ -104,12 +104,12 @@ export const InputDate = ({
         </button>
       </div>
       {hint ? (
-        <p id={hintId} className={styles.hint}>
+        <p id={hintId} className={styles["c-input-date__hint"]}>
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={errorId} className={styles.error}>
+        <p id={errorId} className={styles["c-input-date__error"]}>
           {error}
         </p>
       ) : null}
