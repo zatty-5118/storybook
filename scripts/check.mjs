@@ -471,6 +471,73 @@ if (lineCounts.allNoConcept > 110) {
   fail("5. Catalog", `DESIGN.md all types, no concept is ${lineCounts.allNoConcept} lines (> 110)`);
 }
 summary.push(["concept-first sections", 2]);
+
+/* Two modes: showcase (lower bound only) and product (full use).
+ * Mode is chosen first; it changes Storybook usage depth and the
+ * success measure stated in the generated DESIGN.md. Default and
+ * unknown values fall back to showcase for backward compatibility. */
+const modeExpectations = {
+  showcase: [
+    "モード：見せ場（Showcase）",
+    "Storybookは下限だけに留める",
+    "部品の再利用率では評価しない",
+    "ヒーローの関門",
+    "見せ場まで部品CSSを逐語で強制しない",
+  ],
+  product: [
+    "モード：プロダクト（Product）",
+    "Storybookを全面的に使う",
+    "タスク完了・一貫性・デバイスをまたいで崩れないこと",
+    "代表画面の関門",
+    "状態までそろえる",
+    "個性はシステムの中で出す",
+  ],
+};
+let modeGuards = 0;
+const modeLineCounts = {};
+for (const [mode, requiredList] of Object.entries(modeExpectations)) {
+  const viaSelection = composeDesignMd(
+    { ...allTypesSelection, mode },
+    conceptOptions,
+  );
+  const viaOptions = composeDesignMd(allTypesSelection, {
+    ...conceptOptions,
+    mode,
+  });
+  modeLineCounts[mode] = countLines(viaSelection);
+  if (modeLineCounts[mode] > 120) {
+    fail("5. Catalog", `DESIGN.md ${mode} mode is ${modeLineCounts[mode]} lines (> 120)`);
+  }
+  for (const required of requiredList) {
+    modeGuards += 1;
+    if (!viaSelection.includes(required)) {
+      fail("5. Catalog", `composeDesignMd ${mode} (selection.mode): missing "${required}"`);
+    }
+    modeGuards += 1;
+    if (!viaOptions.includes(required)) {
+      fail("5. Catalog", `composeDesignMd ${mode} (options.mode): missing "${required}"`);
+    }
+  }
+}
+const defaultModeSample = composeDesignMd(allTypesSelection, conceptOptions);
+const unknownModeSample = composeDesignMd(
+  { ...allTypesSelection, mode: "unknown" },
+  conceptOptions,
+);
+for (const [label, sample] of [
+  ["default", defaultModeSample],
+  ["unknown", unknownModeSample],
+]) {
+  modeGuards += 1;
+  if (!sample.includes("モード：見せ場（Showcase）")) {
+    fail("5. Catalog", `composeDesignMd ${label} mode must fall back to showcase`);
+  }
+}
+summary.push(["mode guards", modeGuards]);
+summary.push([
+  "DESIGN.md lines by mode (showcase / product)",
+  `${modeLineCounts.showcase} / ${modeLineCounts.product}`,
+]);
 /* Font rules: Japanese fixed to Noto Sans JP / Zen Kaku Gothic New,
  * latin fixed to Inter (body/UI) and Archivo (display/headings),
  * unless explicitly specified (mincho only on explicit concept). */
@@ -802,7 +869,10 @@ const qualityGuards = [
   ["guidelines/design/Motion.mdx", ["動きの振り付け（材料）", "ページ遷移・奥行き", "スクロール出現", "ヒーロー入場", "共有要素", "視差（パララックス）", "60fps"]],
   ["guidelines/coding/MotionForms.mdx", ["動きの振り付け", "Guidelines/Design/モーション"]],
   ["documents/Introduction.mdx", ["参考と反参考は必須の入力です", "素材と文章の声はレイアウトより先に決めます", "ヒーローと動きの試作の承認", "直近の制作と重なっていたら"]],
-  ["catalog/Composer.jsx", ["参考（必須）", "反参考（必須・これは違う）", "素材と文章の声"]],
+  ["catalog/Composer.jsx", ["参考（必須）", "反参考（必須・これは違う）", "素材と文章の声", "モード（最初に選ぶ）", "見せ場（Showcase）", "プロダクト（Product）"]],
+  ["documents/Introduction.mdx", ["## 2つのモード", "見せ場（Showcase）", "プロダクト（Product）", "部品の再利用率では評価しない", "ページや領域ごとにモードを分けます"]],
+  ["guidelines/design/Principles.mdx", ["## モードの選択", "見せ場（Showcase）", "プロダクト（Product）"]],
+  ["guidelines/design/ComponentGuidelines.mdx", ["見せ場（Showcase）モード", "プロダクト（Product）モードでは"]],
 ];
 let qualityGuardCount = 0;
 for (const [relPath, keywords] of qualityGuards) {

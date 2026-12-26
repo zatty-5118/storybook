@@ -4,7 +4,7 @@ import { Icon } from "../components/Icon/Icon.jsx";
 import { InputText } from "../components/InputText/InputText.jsx";
 import { InputTextarea } from "../components/InputTextarea/InputTextarea.jsx";
 import { CATEGORIES, TYPES } from "./types.js";
-import { composeDesignMd } from "./composeDesignMd.js";
+import { composeDesignMd, MODES } from "./composeDesignMd.js";
 import styles from "./Composer.module.css";
 
 const NONE_VALUE = "";
@@ -52,6 +52,7 @@ export const Composer = ({
   defaultReference = "",
   defaultAntiReference = "",
   defaultMaterial = "",
+  defaultMode = "showcase",
   defaultSelection,
 }) => {
   const generatedId = useId().replaceAll(":", "");
@@ -63,6 +64,9 @@ export const Composer = ({
   const [reference, setReference] = useState(defaultReference);
   const [antiReference, setAntiReference] = useState(defaultAntiReference);
   const [material, setMaterial] = useState(defaultMaterial);
+  const [mode, setMode] = useState(
+    MODES[defaultMode] ? defaultMode : "showcase",
+  );
   const [selection, setSelection] = useState(() =>
     initialSelection(defaultSelection),
   );
@@ -93,6 +97,9 @@ export const Composer = ({
   useEffect(() => {
     setMaterial(defaultMaterial);
   }, [defaultMaterial]);
+  useEffect(() => {
+    setMode(MODES[defaultMode] ? defaultMode : "showcase");
+  }, [defaultMode]);
   const defaultSelectionKey = JSON.stringify(defaultSelection ?? null);
   useEffect(() => {
     setSelection(initialSelection(JSON.parse(defaultSelectionKey)));
@@ -121,6 +128,7 @@ export const Composer = ({
         reference,
         antiReference,
         material,
+        mode,
       });
     } catch {
       return "DESIGN.mdを生成できませんでした。選択を確認してください。";
@@ -135,6 +143,7 @@ export const Composer = ({
     reference,
     antiReference,
     material,
+    mode,
   ]);
 
   const selectedCount = Object.values(selection).filter(
@@ -224,12 +233,70 @@ export const Composer = ({
     );
   };
 
+  const MODE_OPTIONS = [
+    {
+      value: "showcase",
+      name: "見せ場（Showcase）",
+      direction:
+        "ポートフォリオ・ブランド・ラグジュアリーなど、デザイン・動き・素材が主役のサイト。Storybookは下限だけに留め、成功は記憶に残ることとオリジナリティで測ります。",
+    },
+    {
+      value: "product",
+      name: "プロダクト（Product）",
+      direction:
+        "アプリ・管理画面・予約・ECの操作画面など、使いやすさ・一貫性・速さが主役の画面。Storybookを全面的に使い、成功はタスク完了と崩れなさで測ります。",
+    },
+  ];
+
+  const renderModeOption = (option) => {
+    const checked = mode === option.value;
+    const inputId = `c-catalog-${generatedId}-mode-${option.value}`;
+    return (
+      <label
+        key={option.value}
+        htmlFor={inputId}
+        className={[
+          styles["c-catalog__option"],
+          checked ? styles["is-selected"] : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
+        <input
+          id={inputId}
+          type="radio"
+          name={`c-catalog-${generatedId}-mode`}
+          value={option.value}
+          checked={checked}
+          onChange={() => {
+            setMode(option.value);
+            setCopyStatus("");
+          }}
+          className={styles["c-catalog__option-input"]}
+        />
+        <span className={styles["c-catalog__option-head"]}>
+          <span
+            aria-hidden="true"
+            className={styles["c-catalog__option-mark"]}
+          >
+            {checked ? <Icon name="check" size={16} stroke={2} /> : null}
+          </span>
+          <span className={styles["c-catalog__option-name"]}>{option.name}</span>
+        </span>
+        <span className={styles["c-catalog__option-direction"]}>
+          {option.direction}
+        </span>
+      </label>
+    );
+  };
+
   return (
     <div className={styles["c-catalog"]}>
       <div className={styles["c-catalog__intro"]}>
         <h2 className={styles["c-catalog__title"]}>DESIGN.mdを作る</h2>
         <p className={styles["c-catalog__lead"]}>
-          まずコンセプトを決めます。型の選択は任意の補助で、コンセプトが主です。
+          まずモードを選びます。見せ場は下限だけ、プロダクトは全面的に使う形で、成功の物差しが変わります。
+          次にコンセプトを決めます。型の選択は任意の補助で、コンセプトが主です。
           コンセプトが未記入の場合は、制作側が題材から決めて明示する指示が入ります。
           渡す時はtokens.cssとcommon.cssが実物のまま必須で、機能部品は実物を材料として使い、見せ場はコンセプトから自由に決める運用です。
           ページ構成は定型のセクション順にせず、コンセプトから決める指示が入ります。
@@ -240,6 +307,15 @@ export const Composer = ({
 
       <div className={styles["c-catalog__layout"]}>
         <div className={styles["c-catalog__controls"]}>
+          <fieldset className={styles["c-catalog__section"]}>
+            <legend className={styles["c-catalog__section-title"]}>
+              モード（最初に選ぶ）
+            </legend>
+            <div className={styles["c-catalog__options"]}>
+              {MODE_OPTIONS.map(renderModeOption)}
+            </div>
+          </fieldset>
+
           <section
             className={styles["c-catalog__section"]}
             aria-labelledby={`c-catalog-${generatedId}-concept`}
@@ -394,7 +470,8 @@ export const Composer = ({
               プレビュー
             </h3>
             <p className={styles["c-catalog__preview-count"]}>
-              補助の型：{CATEGORIES.length}分類中{selectedCount}分類を選択中
+              モード：{MODES[mode].label}／補助の型：{CATEGORIES.length}
+              分類中{selectedCount}分類を選択中
             </p>
           </div>
           <div className={styles["c-catalog__actions"]}>

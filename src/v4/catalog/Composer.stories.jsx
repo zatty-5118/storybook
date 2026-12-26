@@ -13,7 +13,7 @@ import { CATEGORIES, TYPES } from "./types.js";
 import cssText from "./Composer.module.css?raw";
 
 const componentDescription = [
-  "分類ごとに型を1つずつ選び、DESIGN.mdを組み立てるための画面です。",
+  "まずモード（見せ場／プロダクト）を選び、コンセプトを書き、分類ごとに型を1つずつ選んでDESIGN.mdを組み立てるための画面です。",
   "選んだ内容は、その場でプレビューへ反映されます。",
   "",
   "型の選択は本物のradioで表し、キーボードでも選べます。",
@@ -50,12 +50,14 @@ const selectionCode = (selection = {}) => [
 const composerCode = ({
   defaultName = "サンプルサイト",
   defaultDescription = "読みやすく、落ち着いた印象のサイトです。",
+  defaultMode = "showcase",
   defaultSelection = firstSelection,
 } = {}) =>
   [
     "<Composer",
     `  defaultName=${JSON.stringify(defaultName)}`,
     `  defaultDescription=${JSON.stringify(defaultDescription)}`,
+    `  defaultMode=${JSON.stringify(defaultMode)}`,
     ...selectionCode(defaultSelection),
     "/>",
   ].join("\n");
@@ -93,6 +95,12 @@ const meta = {
       control: "text",
       description: "サイトの説明の初期値です。",
     },
+    defaultMode: {
+      control: "select",
+      options: ["showcase", "product"],
+      description:
+        "モードの初期値です。showcaseは見せ場（Storybookは下限だけ）、productはプロダクト（全面的に使う）です。",
+    },
     defaultSelection: {
       control: "object",
       description:
@@ -102,6 +110,7 @@ const meta = {
   args: {
     defaultName: "サンプルサイト",
     defaultDescription: "読みやすく、落ち着いた印象のサイトです。",
+    defaultMode: "showcase",
     defaultSelection: firstSelection,
   },
 };
@@ -137,7 +146,10 @@ export const NoSelection = {
           "全ての分類で「なし」を選んだ状態です。\n必要な分類だけを後から選べます。",
       },
       source: {
-        code: composerCode({ defaultSelection: noneSelection }),
+        code: composerCode({
+          defaultMode: "showcase",
+          defaultSelection: noneSelection,
+        }),
         language: "jsx",
       },
     },

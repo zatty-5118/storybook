@@ -8,9 +8,11 @@
  * 生成物へ詰め込まない。規則遵守に力を使わせず、構図・演出・素材は
  * コンセプトから自由に決める余地を残すため。
  *
- * selection = { direction, layout, color, typography, motion }（型id、任意）。
+ * selection = { direction, layout, color, typography, motion, mode }
+ * （型idは任意。mode は "showcase"（見せ場）か "product"（プロダクト）で、
+ * 省略時は "showcase"。options.mode でも指定でき、selection.mode を優先する）。
  * options = { name, description, concept, audience, feeling,
- *             reference, antiReference, material }。
+ *             reference, antiReference, material, mode }。
  */
 
 import { CATEGORIES, getType } from "./types.js";
@@ -68,6 +70,35 @@ const SECTION_TITLES = {
   typography: "文字",
   motion: "動き",
 };
+
+/*
+ * 2つのモード。最初に選ぶもので、Storybookをどこまで使うかと
+ * 成功の物差しが変わる。見せ場は下限だけ、プロダクトは全面使用。
+ */
+export const MODES = {
+  showcase: {
+    id: "showcase",
+    name: "見せ場",
+    label: "見せ場（Showcase）",
+    usage:
+      "Storybookは下限だけに留める（tokens.css・common.css・機能部品・フォント・アクセシビリティの下限）。コンセプト・素材・参考とヒーロー承認が主導する",
+    success: "成功は記憶に残ることとオリジナリティで測り、部品の再利用率では評価しない",
+  },
+  product: {
+    id: "product",
+    name: "プロダクト",
+    label: "プロダクト（Product）",
+    usage:
+      "Storybookを全面的に使う（部品・トークン・パターン・状態）。個性はシステムの中でprimary・型・モチーフで出す",
+    success: "成功はタスク完了・一貫性・デバイスをまたいで崩れないことで測る",
+  },
+};
+
+export function resolveMode(selection, options) {
+  const raw =
+    (selection && selection.mode) || (options && options.mode) || "showcase";
+  return MODES[raw] ? MODES[raw] : MODES.showcase;
+}
 
 function yamlString(value) {
   const escaped = String(value)
@@ -127,7 +158,7 @@ function frontmatter(name, description, primary, surface, fonts, motion) {
 }
 
 /* コンセプト。型より上に置き、制作の出発点にする。 */
-function conceptSection(opts) {
+function conceptSection(opts, mode) {
   const fields = [
     ["コンセプト", opts.concept],
     ["誰に届けるか", opts.audience],
@@ -141,6 +172,7 @@ function conceptSection(opts) {
     "",
     "この節が制作の出発点であり、型より優先する。下限だけはコンセプトより優先する。参考はコピーではなく原理を借り、反参考の形は使わない。",
     "",
+    `- モード：${mode.label}。${mode.usage}。${mode.success}`,
   ];
   const filled = fields.filter(([, value]) => value && String(value).trim());
   if (filled.length > 0) {
@@ -162,14 +194,22 @@ function conceptSection(opts) {
   return lines.join("\n");
 }
 
-function orderSection() {
+function orderSection(mode) {
+  const gate =
+    mode.id === "product"
+      ? "2. 代表画面と主要フローの試作だけ先に作り、タスクが完了するか確かめる。対話しながら作る場合は代表画面と主要フローの試作の承認を得てから全体へ進み、合わなければ全体を作る前に捨てる（代表画面の関門）"
+      : "2. ヒーローの見せ場と動きの試作だけ先に作り、方向が合うか確かめる。対話しながら作る場合はヒーローと動きの試作の承認を得てから全体へ進み、合わなければ全体を作る前に捨てる（ヒーローの関門）";
+  const apply =
+    mode.id === "product"
+      ? "4. 部品・トークン・パターン・状態（hover・focus・disabled・error・empty・loading）を実物の実装・CSSで全面的に適用し、同じ役割は同じ見た目と振る舞いにそろえる。合わない部品はプロジェクト層（FLOCSSの `p-`）で作り逸脱として記録する"
+      : "4. 機能部品（フォーム・入力、モーダル、ドロワー、トースト、アラート、表、アコーディオン、タブ、ページネーション、パンくず）は実物の実装・CSSを材料として適用する。見せ場は部品の既定に合わせず、合わない部品はプロジェクト層（FLOCSSの `p-`）で作り逸脱として記録する";
   return [
     "## 制作の順序",
     "",
     "1. コンセプト、素材、文章の声をレイアウトより先に決める。参考と反参考は必須で、未記入なら題材から決めて明示し、参考からは原理を借りて形をコピーしない。必要なセクションとその順序、覚えて帰る仕掛け1つをコンセプトから決める。定型の構成から始めない",
-    "2. ヒーローの見せ場と動きの試作だけ先に作り、方向が合うか確かめる。対話しながら作る場合はヒーローと動きの試作の承認を得てから全体へ進み、合わなければ全体を作る前に捨てる（ヒーローの関門）",
+    gate,
     "3. 決まった見た目からトークンを導き、tokens.css の差し替え口（primary 9色など）へ流し込む。既定値に合わせにいかない",
-    "4. 機能部品（フォーム・入力、モーダル、ドロワー、トースト、アラート、表、アコーディオン、タブ、ページネーション、パンくず）は実物の実装・CSSを材料として適用する。見せ場は部品の既定に合わせず、合わない部品はプロジェクト層（FLOCSSの `p-`）で作り逸脱として記録する",
+    apply,
     "5. 下限を検査する。ここだけはコンセプトより優先する",
     "6. 自己批評を1周する。テンプレートに見える箇所を3つ挙げて直す。コンセプトの言葉と色を替えても同じページになるなら、皮だけ替えた状態なので構成から作り直す。前作とも比べ、骨格と仕掛けの型が直近の制作と重なっていたら、名前を替えただけの再利用として仕掛けから変える",
   ].join("\n");
@@ -212,11 +252,15 @@ function normalizationSection() {
   ].join("\n");
 }
 
-function freedomSection() {
+function freedomSection(mode) {
+  const scope =
+    mode.id === "product"
+      ? "- 個性はシステムの中で出す。primary・型・モチーフ・文章の声で方向を示し、部品の形と状態はそろえる。画面ごとに部品を作り直さない。写真が必要な場所をSVGイラストで代用せず、合う素材が無い場合は構成を変える"
+      : "- 構図・モチーフ・写真の扱い・動きの演出、ヒーローとカードの見た目は、コンセプトから自由に決める。部品CSSを全部逐語で当てて既定の形に寄せない。部品を並べただけのページにしない。写真が必要な場所をSVGイラストで代用せず、合う素材が無い場合は構成を変える";
   return [
     "## 自由と禁止",
     "",
-    "- 構図・モチーフ・写真の扱い・動きの演出、ヒーローとカードの見た目は、コンセプトから自由に決める。部品CSSを全部逐語で当てて既定の形に寄せない。部品を並べただけのページにしない。写真が必要な場所をSVGイラストで代用せず、合う素材が無い場合は構成を変える",
+    scope,
     "- 動きの演出は、ページ遷移・奥行き、スクロール出現、ホバー、ヒーロー入場、共有要素、視差の中からコンセプトに合うものだけを材料として選び、全部は入れない。動かすのはtransformとopacityを基本とし、60fpsを保てない動きは減らすかやめる",
     "- 部品の見た目は primary・角丸・影・余白などのトークン上書きとテーマ層で変えてよい。既定から外れた判断は逸脱として記録する",
     "- 覚えて帰る要素を1つ作る。題材の素材・場所・歴史・作り手の言葉から引く",
@@ -248,12 +292,16 @@ function deviationSection() {
   ].join("\n");
 }
 
-function handoffSection() {
+function handoffSection(mode) {
+  const depth =
+    mode.id === "product"
+      ? "部品は実物の実装・CSS（src/v4/components）を全面的に使い、状態までそろえる。見せ場の自由より一貫性を優先し、既定から外れる判断は逸脱として記録する。Storybookは一貫性・速さ・崩れなさの土台である。"
+      : "機能部品は実物の実装・CSS（src/v4/components）を材料として使う。見せ場まで部品CSSを逐語で強制しない。Storybookは下限・一貫性・速さの土台であり、オリジナリティはコンセプトと素材から出す。";
   return [
     "## 渡し方",
     "",
     "このDESIGN.mdは素材と一緒に渡し、tokens.css と common.css は実物のまま必須で組み込む（読み込み順は tokens.css → common.css → 機能部品のCSS → テーマ層）。",
-    "機能部品は実物の実装・CSS（src/v4/components）を材料として使う。見せ場まで部品CSSを逐語で強制しない。Storybookは下限・一貫性・速さの土台であり、オリジナリティはコンセプトと素材から出す。",
+    depth,
     "ガイドライン・ファウンデーション・型の詳細はStorybook側の参照資料であり、必要な時に引く。この文書に無い細部は、コンセプトと下限に反しない範囲で制作側が決めてよい。",
   ].join("\n");
 }
@@ -261,6 +309,7 @@ function handoffSection() {
 export function composeDesignMd(selection, options) {
   const picked = selectedTypes(selection);
   const opts = options || {};
+  const mode = resolveMode(selection, opts);
 
   const pickedNames = CATEGORIES.map((category) => picked[category.id])
     .filter(Boolean)
@@ -288,19 +337,19 @@ export function composeDesignMd(selection, options) {
   const sections = [
     frontmatter(name, description, primary, surface, fonts, motion),
     `# ${name}`,
-    conceptSection(opts),
-    orderSection(),
+    conceptSection(opts, mode),
+    orderSection(mode),
     floorSection(),
     conventionsSection(),
     normalizationSection(),
-    freedomSection(),
+    freedomSection(mode),
   ];
   const pickedList = CATEGORIES.map((category) => picked[category.id]).filter(Boolean);
   if (pickedList.length > 0) {
     sections.push(typesSection(pickedList));
   }
   sections.push(deviationSection());
-  sections.push(handoffSection());
+  sections.push(handoffSection(mode));
 
   return `${sections.join("\n\n")}\n`;
 }
