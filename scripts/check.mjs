@@ -872,6 +872,26 @@ for (const banned of ["storybook", "sb-", "#storybook"]) {
     );
   }
 }
+/* The banner must portal to the topmost same-origin document so it
+ * sits at the device screen top even inside a Docs iframe, inject
+ * its styles into that document once, and fall back to this
+ * document's body outside an iframe. */
+const toastJsx = read(join(componentsDir, "Toast", "Toast.jsx"));
+for (const required of [
+  "createPortal",
+  "window.top",
+  "data-toast-banner-style",
+  "data-toast-banner-host",
+  "setPortalTarget(document.body)",
+]) {
+  toastGuards += 1;
+  if (!toastJsx.includes(required)) {
+    fail(
+      "10. Toast banner",
+      `Toast/Toast.jsx: missing "${required}" (portal to top document, device screen top)`,
+    );
+  }
+}
 summary.push(["toast banner guards", toastGuards]);
 
 /* ------------------------------------------------------------------ */

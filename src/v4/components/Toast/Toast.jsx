@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Button } from "../Button/Button.jsx";
 import { Icon } from "../Icon/Icon.jsx";
 import styles from "./Toast.module.css";
@@ -8,13 +9,67 @@ import styles from "./Toast.module.css";
  * a 28px round status icon, a 2px variant border with no top border,
  * and the notification-in keyframes (fade/slide in, hold, fade out).
  * The banner is pointer-events: none and dismisses itself, so there
- * is no close button and no in-banner action. */
+ * is no close button and no in-banner action.
+ *
+ * The banner is portaled to the topmost same-origin document body.
+ * Inside an iframe (for example a Storybook Docs canvas) position:
+ * fixed would otherwise be relative to the iframe viewport, so the
+ * banner would sit inside the preview frame instead of at the top
+ * of the device screen. Outside an iframe the top document is this
+ * document, and the portal is a plain portal to document.body. */
 
 const variantIcons = {
   success: "check",
   info: "info",
   warning: "info",
   error: "close",
+};
+
+/* Design tokens the banner CSS references. When the banner is
+ * portaled into another document, that document may not define
+ * them, so the resolved values are copied onto the portal host. */
+const tokenNames = [
+  "--ty-font-sans",
+  "--cl-white-50",
+  "--cl-gray-900",
+  "--cl-info-default",
+  "--cl-warning-default",
+  "--cl-text-primary",
+  "--cl-text-inverse",
+  "--z-toast",
+];
+
+/* Copy the banner's own style rules from this document into the
+ * target document head, once. The rules are matched by the hashed
+ * CSS Modules class names, so they apply to the portaled banner
+ * exactly as they do here. Matching by substring also picks up the
+ * keyframes and the media-query rules, whose text contains the
+ * class or keyframe names. */
+const ensureBannerStyles = (targetDocument) => {
+  if (targetDocument.querySelector("style[data-toast-banner-style]")) {
+    return;
+  }
+  const needles = [...Object.values(styles), "c-toast", "c-icon"];
+  const collected = [];
+  for (const sheet of document.styleSheets) {
+    let rules;
+    try {
+      rules = sheet.cssRules;
+    } catch {
+      continue;
+    }
+    for (const rule of rules) {
+      const text = rule.cssText;
+      if (text && needles.some((needle) => needle && text.includes(needle))) {
+        collected.push(text);
+      }
+    }
+  }
+  if (collected.length === 0) return;
+  const styleElement = targetDocument.createElement("style");
+  styleElement.setAttribute("data-toast-banner-style", "");
+  styleElement.textContent = collected.join("\n");
+  targetDocument.head.appendChild(styleElement);
 };
 
 /* Deprecated props (actionLabel, placement, showCloseButton) are
@@ -32,6 +87,7 @@ export const Toast = (props) => {
   } = props;
   const [isOpen, setIsOpen] = useState(defaultOpen);
   const [openCount, setOpenCount] = useState(0);
+  const [portalTarget, setPortalTarget] = useState(null);
   const timerRef = useRef(null);
 
   const open = useCallback(() => {
@@ -58,6 +114,44 @@ export const Toast = (props) => {
     }
   }, [defaultOpen, open, close]);
 
+  /* Resolve the portal target while open. A same-origin top
+   * document gets a host element at the end of its body, the
+   * banner styles in its head, and the token values on the host.
+   * Cross-origin or top-level pages fall back to this document's
+   * body, where the banner CSS already applies. */
+  useEffect(() => {
+    if (!isOpen) {
+      setPortalTarget(null);
+      return undefined;
+    }
+    let host = null;
+    try {
+      const topWindow = window.top;
+      if (topWindow && topWindow !== window && topWindow.document?.body) {
+        const topDocument = topWindow.document;
+        ensureBannerStyles(topDocument);
+        host = topDocument.createElement("div");
+        host.setAttribute("data-toast-banner-host", "");
+        host.style.cssText =
+          "position:fixed;inset:0;z-index:2147483647;margin:0;padding:0;pointer-events:none;";
+        const rootStyles = window.getComputedStyle(document.documentElement);
+        for (const name of tokenNames) {
+          const value = rootStyles.getPropertyValue(name).trim();
+          if (value) host.style.setProperty(name, value);
+        }
+        topDocument.body.appendChild(host);
+        setPortalTarget(host);
+        return () => {
+          host?.remove();
+        };
+      }
+    } catch {
+      host = null;
+    }
+    setPortalTarget(document.body);
+    return undefined;
+  }, [isOpen]);
+
   /* The keyframes themselves fade the banner out at 100%, so the
    * unmount timer matches the animation duration. A duration of 0
    * keeps the banner up (enter-and-hold keyframes). */
@@ -75,37 +169,35 @@ export const Toast = (props) => {
       error: styles["c-toast__panel--error"],
     }[variant] ?? styles["c-toast__panel--info"];
 
+  const bannerNode = isOpen ? (
+    <div
+      key={openCount}
+      role={isUrgent ? "alert" : "status"}
+      aria-live={isUrgent ? "assertive" : "polite"}
+      style={
+        duration > 0 ? { "--toast-duration": `${duration}ms` } : undefined
+      }
+      className={`${styles["c-toast__panel"]} ${variantClass} ${
+        duration <= 0 ? styles["is-persistent"] : ""
+      }`}
+    >
+      <span className={styles["c-toast__icon"]} aria-hidden="true">
+        <Icon name={variantIcons[variant] ?? "info"} size={16} stroke={3} />
+      </span>
+      <p className={styles["c-toast__text"]}>
+        {title ? <strong>{title}</strong> : null}
+        {title && message ? " " : null}
+        {message}
+      </p>
+    </div>
+  ) : null;
+
   return (
     <div className={styles["c-toast"]}>
       <Button variant="outline" label={triggerLabel} onClick={open} />
-      {isOpen ? (
-        <div
-          key={openCount}
-          role={isUrgent ? "alert" : "status"}
-          aria-live={isUrgent ? "assertive" : "polite"}
-          style={
-            duration > 0
-              ? { "--toast-duration": `${duration}ms` }
-              : undefined
-          }
-          className={`${styles["c-toast__panel"]} ${variantClass} ${
-            duration <= 0 ? styles["is-persistent"] : ""
-          }`}
-        >
-          <span className={styles["c-toast__icon"]} aria-hidden="true">
-            <Icon
-              name={variantIcons[variant] ?? "info"}
-              size={16}
-              stroke={3}
-            />
-          </span>
-          <p className={styles["c-toast__text"]}>
-            {title ? <strong>{title}</strong> : null}
-            {title && message ? " " : null}
-            {message}
-          </p>
-        </div>
-      ) : null}
+      {bannerNode && portalTarget
+        ? createPortal(bannerNode, portalTarget)
+        : null}
     </div>
   );
 };
