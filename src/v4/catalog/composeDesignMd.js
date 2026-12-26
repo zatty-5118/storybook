@@ -253,7 +253,7 @@ function conventionsSection() {
     "- 全要素に `box-sizing: border-box`。`html` に `-webkit-text-size-adjust: 100%`（iOSの横向き拡大防止）",
     "- button / input / select / textarea は `font: inherit`、`color: inherit`、`margin: 0`、`min-width: 0`。入力欄の文字は16px以上（iOS Safariのフォーカス時拡大防止）",
     "- 文字入力系と select / textarea は `appearance: none` でOS既定の影・角丸・矢印を消し、枠線と余白は部品側で決める。selectの矢印は部品側で描き、長い選択肢は `text-overflow: ellipsis` で省略する",
-    "- 日付・時刻系（date / time / datetime-local / month）は `appearance: none`、`text-align: left`、`min-width: 0` に加え、`::-webkit-datetime-edit` と `::-webkit-datetime-edit-fields-wrapper` を `padding: 0; text-align: left` にする。iOS Safariの中央寄せと固有の最小幅による崩れを防ぐためで、省略しない",
+    "- 日付・時刻系（date / time / datetime-local / month）は `appearance: none`、`text-align: left`、`min-width: 0` に加え、`::-webkit-datetime-edit` と `::-webkit-datetime-edit-fields-wrapper` を `padding: 0; text-align: left` にする。iOS Safariの中央寄せと固有の最小幅による崩れを防ぐためで、省略しない。標準ピッカーの印（`::-webkit-calendar-picker-indicator`）を隠す場合は、右端44pxにカレンダーアイコンのボタンを自前で置き、押すと `input.showPicker()`（使えない環境ではフォーカス）で標準ピッカーを開く。アイコンなしにしない",
     "- checkbox / radio / switch / range / color は `appearance: none` で形を自前に統一する（rangeは溝とつまみを `::-webkit-slider-thumb` と `::-moz-range-thumb` の両方で描く）。colorの見本は `::-webkit-color-swatch` と `::-moz-color-swatch` の枠線と内側余白をそろえる",
     "- 数値入力の上下ボタンと検索入力の消去ボタンは、ブラウザごとに形が違うため隠す。textareaは `resize: vertical` のみ",
     "- 無効状態は `opacity: 1` と `-webkit-text-fill-color: currentColor` で、iOS Safariが勝手に薄くするのを止める。プレースホルダーは `opacity: 1`",
