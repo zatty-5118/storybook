@@ -4,7 +4,8 @@ import { Button } from "../Button/Button.jsx";
 import { Icon } from "../Icon/Icon.jsx";
 import styles from "./Modal.module.css";
 
-const EXIT_DURATION_MS = 250;
+const EXIT_DURATION_MS = 350;
+const EXIT_EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 const exitDurationMs = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -38,6 +39,8 @@ export const Modal = ({
   const [portalTarget, setPortalTarget] = useState(null);
   const triggerRef = useRef(null);
   const dialogRef = useRef(null);
+  const backdropRef = useRef(null);
+  const exitAnimationsRef = useRef([]);
   const wasOpenRef = useRef(false);
   const exitTimerRef = useRef(null);
   const phaseRef = useRef(phase);
@@ -45,11 +48,30 @@ export const Modal = ({
 
   const open = () => {
     window.clearTimeout(exitTimerRef.current);
+    exitAnimationsRef.current.forEach((animation) => animation.cancel());
+    exitAnimationsRef.current = [];
     setPhase("open");
   };
 
   const close = () => {
     if (phaseRef.current !== "open") return;
+    const duration = exitDurationMs();
+    if (duration > 0) {
+      const options = { duration, easing: EXIT_EASING, fill: "forwards" };
+      exitAnimationsRef.current = [
+        backdropRef.current?.animate(
+          [{ opacity: 1 }, { opacity: 0 }],
+          options,
+        ),
+        dialogRef.current?.animate(
+          [
+            { opacity: 1, transform: "translateY(0) scale(1)" },
+            { opacity: 0, transform: "translateY(12px) scale(0.97)" },
+          ],
+          options,
+        ),
+      ].filter(Boolean);
+    }
     setPhase("closing");
     window.clearTimeout(exitTimerRef.current);
     exitTimerRef.current = window.setTimeout(
@@ -59,7 +81,10 @@ export const Modal = ({
   };
 
   useEffect(
-    () => () => window.clearTimeout(exitTimerRef.current),
+    () => () => {
+      window.clearTimeout(exitTimerRef.current);
+      exitAnimationsRef.current.forEach((animation) => animation.cancel());
+    },
     [],
   );
 
@@ -185,6 +210,7 @@ export const Modal = ({
 
   const modalNode = isMounted ? (
         <div
+          ref={backdropRef}
           onMouseDown={(event) => {
             if (closeOnBackdrop && event.target === event.currentTarget) close();
           }}
@@ -200,7 +226,7 @@ export const Modal = ({
             onMouseDown={(event) => {
               if (closeOnBackdrop && event.target === event.currentTarget) close();
             }}
-            className={`${dialogClassName} ${phase === "closing" ? styles.dialogClosing : ""}`}
+            className={dialogClassName}
           >
             <div className={styles.header}>
               <h2 id={titleId} className={styles.title}>

@@ -128,8 +128,6 @@
 }
 
 .toastClosing {
-  animation: toast-out var(--mo-response, 150ms)
-    var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) both;
   pointer-events: none;
 }
 
@@ -144,20 +142,8 @@
   }
 }
 
-@keyframes toast-out {
-  from {
-    opacity: 1;
-    transform: none;
-  }
-  to {
-    opacity: 0;
-    transform: translate(var(--toast-enter-x), var(--toast-enter-y));
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .toast,
-  .toastClosing {
+  .toast {
     animation: none;
   }
 }

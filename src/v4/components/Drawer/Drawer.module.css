@@ -124,24 +124,7 @@
 }
 
 .backdropClosing {
-  animation: backdrop-out var(--mo-response, 150ms)
-    var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) both;
   pointer-events: none;
-}
-
-.panelClosing.panelRight {
-  animation: panel-out-right var(--mo-toggle, 250ms)
-    var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) both;
-}
-
-.panelClosing.panelLeft {
-  animation: panel-out-left var(--mo-toggle, 250ms)
-    var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) both;
-}
-
-.panelClosing.panelBottom {
-  animation: panel-out-bottom var(--mo-toggle, 250ms)
-    var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)) both;
 }
 
 @keyframes backdrop-in {
@@ -150,15 +133,6 @@
   }
   to {
     opacity: 1;
-  }
-}
-
-@keyframes backdrop-out {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
   }
 }
 
@@ -171,30 +145,12 @@
   }
 }
 
-@keyframes panel-out-right {
-  from {
-    transform: none;
-  }
-  to {
-    transform: translateX(100%);
-  }
-}
-
 @keyframes panel-in-left {
   from {
     transform: translateX(-100%);
   }
   to {
     transform: none;
-  }
-}
-
-@keyframes panel-out-left {
-  from {
-    transform: none;
-  }
-  to {
-    transform: translateX(-100%);
   }
 }
 
@@ -207,24 +163,11 @@
   }
 }
 
-@keyframes panel-out-bottom {
-  from {
-    transform: none;
-  }
-  to {
-    transform: translateY(100%);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .backdrop,
-  .backdropClosing,
   .panelRight,
   .panelLeft,
-  .panelBottom,
-  .panelClosing.panelRight,
-  .panelClosing.panelLeft,
-  .panelClosing.panelBottom {
+  .panelBottom {
     animation: none;
   }
 }

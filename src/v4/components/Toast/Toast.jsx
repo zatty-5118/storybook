@@ -1,10 +1,18 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CircleAlert, CircleCheck, TriangleAlert } from "lucide-react";
 import { Button } from "../Button/Button.jsx";
 import { Icon } from "../Icon/Icon.jsx";
 import styles from "./Toast.module.css";
 
-const EXIT_DURATION_MS = 150;
+const EXIT_DURATION_MS = 300;
+const EXIT_EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+const exitOffsetFor = (placement) =>
+  ({
+    "bottom-left": "translate(-24px, 8px)",
+    "top-right": "translate(24px, -8px)",
+    "top-left": "translate(-24px, -8px)",
+  })[placement] ?? "translate(24px, 8px)";
 
 const exitDurationMs = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -34,27 +42,46 @@ export const Toast = ({
   const [isPaused, setIsPaused] = useState(false);
   const timerRef = useRef(null);
   const exitTimerRef = useRef(null);
+  const toastRef = useRef(null);
+  const exitAnimationsRef = useRef([]);
   const phaseRef = useRef(phase);
   phaseRef.current = phase;
 
-  const open = () => {
+  const open = useCallback(() => {
     window.clearTimeout(exitTimerRef.current);
+    exitAnimationsRef.current.forEach((animation) => animation.cancel());
+    exitAnimationsRef.current = [];
     setIsPaused(false);
     setPhase("open");
-  };
+  }, []);
 
-  const close = () => {
+  const close = useCallback(() => {
     if (phaseRef.current !== "open") return;
+    const duration = exitDurationMs();
+    if (duration > 0 && toastRef.current) {
+      exitAnimationsRef.current = [
+        toastRef.current.animate(
+          [
+            { opacity: 1, transform: "translate(0, 0)" },
+            { opacity: 0, transform: exitOffsetFor(placement) },
+          ],
+          { duration, easing: EXIT_EASING, fill: "forwards" },
+        ),
+      ];
+    }
     setPhase("closing");
     window.clearTimeout(exitTimerRef.current);
     exitTimerRef.current = window.setTimeout(() => {
       setIsPaused(false);
       setPhase("closed");
     }, exitDurationMs());
-  };
+  }, [placement]);
 
   useEffect(
-    () => () => window.clearTimeout(exitTimerRef.current),
+    () => () => {
+      window.clearTimeout(exitTimerRef.current);
+      exitAnimationsRef.current.forEach((animation) => animation.cancel());
+    },
     [],
   );
   const VariantIcon = variantIcons[variant];
@@ -83,13 +110,13 @@ export const Toast = ({
     } else {
       close();
     }
-  }, [defaultOpen]);
+  }, [defaultOpen, open, close]);
 
   useEffect(() => {
     if (!isOpen || isPaused || duration <= 0) return undefined;
     timerRef.current = window.setTimeout(close, duration);
     return () => window.clearTimeout(timerRef.current);
-  }, [duration, isOpen, isPaused]);
+  }, [duration, isOpen, isPaused, close]);
 
   return (
     <div className={styles.root}>
@@ -100,6 +127,7 @@ export const Toast = ({
       />
       {isMounted ? (
         <div
+          ref={toastRef}
           role={isUrgent ? "alert" : "status"}
           aria-live={isUrgent ? "assertive" : "polite"}
           onMouseEnter={() => setIsPaused(true)}

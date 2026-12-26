@@ -1,10 +1,17 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "../Button/Button.jsx";
 import { Icon } from "../Icon/Icon.jsx";
 import styles from "./Drawer.module.css";
 
-const EXIT_DURATION_MS = 250;
+const EXIT_DURATION_MS = 350;
+const EXIT_EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+const exitTransformFor = (placement) =>
+  ({
+    left: "translateX(-100%)",
+    bottom: "translateY(100%)",
+  })[placement] ?? "translateX(100%)";
 
 const exitDurationMs = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -44,28 +51,52 @@ export const Drawer = ({
   const [portalTarget, setPortalTarget] = useState(null);
   const triggerRef = useRef(null);
   const panelRef = useRef(null);
+  const backdropRef = useRef(null);
+  const exitAnimationsRef = useRef([]);
   const wasOpenRef = useRef(false);
   const exitTimerRef = useRef(null);
   const phaseRef = useRef(phase);
   phaseRef.current = phase;
 
-  const open = () => {
+  const open = useCallback(() => {
     window.clearTimeout(exitTimerRef.current);
+    exitAnimationsRef.current.forEach((animation) => animation.cancel());
+    exitAnimationsRef.current = [];
     setPhase("open");
-  };
+  }, []);
 
-  const close = () => {
+  const close = useCallback(() => {
     if (phaseRef.current !== "open") return;
+    const duration = exitDurationMs();
+    if (duration > 0) {
+      const options = { duration, easing: EXIT_EASING, fill: "forwards" };
+      exitAnimationsRef.current = [
+        backdropRef.current?.animate(
+          [{ opacity: 1 }, { opacity: 0 }],
+          options,
+        ),
+        panelRef.current?.animate(
+          [
+            { transform: "translate(0, 0)" },
+            { transform: exitTransformFor(placement) },
+          ],
+          options,
+        ),
+      ].filter(Boolean);
+    }
     setPhase("closing");
     window.clearTimeout(exitTimerRef.current);
     exitTimerRef.current = window.setTimeout(
       () => setPhase("closed"),
       exitDurationMs(),
     );
-  };
+  }, [placement]);
 
   useEffect(
-    () => () => window.clearTimeout(exitTimerRef.current),
+    () => () => {
+      window.clearTimeout(exitTimerRef.current);
+      exitAnimationsRef.current.forEach((animation) => animation.cancel());
+    },
     [],
   );
 
@@ -80,7 +111,7 @@ export const Drawer = ({
     } else {
       close();
     }
-  }, [defaultOpen]);
+  }, [defaultOpen, open, close]);
 
   // iframeの中で開いても、デバイス全体に表示する。
   // 同一オリジンの親ウィンドウがあれば、そのbodyへポータルで描画する。
@@ -182,7 +213,7 @@ export const Drawer = ({
       document.removeEventListener("keydown", onKeyDown);
       topDocument?.removeEventListener("keydown", onKeyDown);
     };
-  }, [isMounted, phase, portalTarget]);
+  }, [isMounted, phase, portalTarget, close]);
   const panelClassName = [
     styles.panel,
     placementClassNames[placement] ?? placementClassNames.right,
@@ -195,6 +226,7 @@ export const Drawer = ({
 
   const drawerNode = isMounted ? (
         <div
+          ref={backdropRef}
           onMouseDown={(event) => {
             if (closeOnBackdrop && event.target === event.currentTarget) close();
           }}
@@ -207,7 +239,7 @@ export const Drawer = ({
             aria-labelledby={titleId}
             aria-describedby={bodyId}
             tabIndex={-1}
-            className={`${panelClassName} ${phase === "closing" ? styles.panelClosing : ""}`}
+            className={panelClassName}
           >
             <div className={styles.header}>
               <h2 id={titleId} className={styles.title}>
