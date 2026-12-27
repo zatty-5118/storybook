@@ -30,6 +30,11 @@
   line-height: 1.5;
 }
 
+.c-range.is-disabled .c-range__label,
+.c-range.is-disabled .c-range__value {
+  color: var(--cl-text-disabled);
+}
+
 .c-range__hint {
   color: var(--cl-text-secondary);
   font-size: 14px;

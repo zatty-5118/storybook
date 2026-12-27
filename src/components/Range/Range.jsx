@@ -67,7 +67,9 @@ export const RangeField = (props) => {
     .join(" ");
 
   return (
-    <div className={`${styles["c-range"]} ${className}`.trim()}>
+    <div
+      className={`${styles["c-range"]} ${disabled ? styles["is-disabled"] : ""} ${className}`.trim()}
+    >
       <div className={styles["c-range__head"]}>
         <label className={styles["c-range__label"]} htmlFor={inputId}>
           {label}
