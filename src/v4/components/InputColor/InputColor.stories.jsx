@@ -10,10 +10,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { InputColor } from "./InputColor.jsx";
-import cssText from "./InputColor.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./InputColor.module.css";
+import cssSource from "./InputColor.module.css?raw";
 
 const componentDescription = [
   "色を選ぶための部品です。",
@@ -31,12 +29,6 @@ const componentDescription = [
   "色と角丸と余白と速さは、Foundationsのトークンを参照します。",
 ].join("\n");
 
-const labelStyle = {
-  color: "#333333",
-  fontSize: "14px",
-  fontWeight: 700,
-  lineHeight: 1.5,
-};
 
 const colorCode = ({
   label = "テーマカラー",
@@ -59,13 +51,6 @@ const colorCode = ({
     "/>",
   ].join("\n");
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "24px",
-  maxWidth: "360px",
-  width: "100%",
-};
 
 const presetColors = ["#1c6692", "#008a5a", "#b35c00", "#c2185b", "#333333"];
 
@@ -73,15 +58,15 @@ const SwatchesExample = () => {
   const [value, setValue] = useState("#1c6692");
 
   return (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-color-demo__section"]}>
       <InputColor
         label="テーマカラー"
         defaultValue={value}
         onValueChange={setValue}
       />
-      <div style={{ display: "grid", gap: "8px" }}>
-        <span style={labelStyle}>プリセット</span>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+      <div className={styles["c-input-color-demo__extra-1"]}>
+        <span className={styles["c-input-color-demo__label"]}>プリセット</span>
+        <div className={styles["c-input-color-demo__extra-2"]}>
           {presetColors.map((preset) => (
             <button
               key={preset}
@@ -89,23 +74,7 @@ const SwatchesExample = () => {
               aria-label={`色 ${preset.toUpperCase()} を選択`}
               aria-pressed={value.toLowerCase() === preset}
               onClick={() => setValue(preset)}
-              style={{
-                background: preset,
-                border:
-                  value.toLowerCase() === preset
-                    ? "2px solid #1c6692"
-                    : "1px solid #999999",
-                borderRadius: "8px",
-                boxSizing: "border-box",
-                cursor: "pointer",
-                height: "44px",
-                outline:
-                  value.toLowerCase() === preset
-                    ? "2px solid #1c6692"
-                    : "none",
-                outlineOffset: "2px",
-                width: "44px",
-              }}
+              className={`${styles["c-input-color-demo__extra-3"]} ${styles[`c-input-color-demo__swatch-${preset.slice(1)}`]} ${value.toLowerCase() === preset ? styles["is-selected"] : ""}`}
             />
           ))}
         </div>
@@ -133,7 +102,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -222,7 +191,7 @@ export const Default = {
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-color-demo__section"]}>
       <InputColor label="通常" />
       <InputColor label="無効" disabled />
     </div>
@@ -266,7 +235,7 @@ export const Swatches = {
 
 export const Error = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-color-demo__section"]}>
       <InputColor
         label="文字色"
         defaultValue="#999999"

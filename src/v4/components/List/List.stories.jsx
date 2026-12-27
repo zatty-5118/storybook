@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { List } from "./List.jsx";
-import cssText from "./List.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./List.module.css";
+import cssSource from "./List.module.css?raw";
 
 const defaultItems = [
   {
@@ -90,12 +88,6 @@ const listCode = ({
     "/>",
   ].join("\n");
 
-const sectionStyle = {
-  display: "flex",
-  flexDirection: "column",
-  fontFamily: sansFamily,
-  gap: "32px",
-};
 
 const meta = {
   title: "Components/List",
@@ -116,7 +108,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -184,7 +176,7 @@ export const Default = {
 
 export const Variants = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-list-demo__section"]}>
       <List ariaLabel="線で分けた項目" variant="divided" />
       <List ariaLabel="線のない項目" variant="plain" />
       <List ariaLabel="枠で囲んだ項目" variant="card" />
@@ -272,7 +264,7 @@ const stepItems = [
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-list-demo__section"]}>
       <List ariaLabel="項目の状態" items={stateItems} variant="card" />
       <List
         ariaLabel="申し込みの手順"
@@ -353,7 +345,7 @@ const newsItems = [
 
 export const Usage = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-list-demo__section"]}>
       <List ariaLabel="お知らせ" items={newsItems} variant="card" />
     </div>
   ),

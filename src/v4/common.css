@@ -272,3 +272,6 @@ img,
 video {
   height: auto;
 }
+
+/* Scroll lock toggled by class only (Modal/Drawer). */
+body.is-scroll-locked { overflow: hidden; }

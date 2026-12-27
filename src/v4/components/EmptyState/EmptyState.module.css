@@ -110,3 +110,12 @@
   border: 1px solid var(--cl-border-strong, #999999);
   color: var(--cl-text-primary, #333333);
 }
+
+/* Story demo layout (class-only; no inline styles in jsx). */
+.c-empty-state-demo__section {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 40px;
+}

@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { Footer } from "./Footer.jsx";
-import cssText from "./Footer.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./Footer.module.css";
+import cssSource from "./Footer.module.css?raw";
 
 const componentDescription = [
   "サイト名と補助的な移動先を、画面の下部に示すための部品です。",
@@ -53,12 +51,6 @@ const footerCode = ({
     "/>",
   ].join("\n");
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "24px",
-  justifyItems: "start",
-};
 
 const meta = {
   title: "Components/Footer",
@@ -79,7 +71,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -150,7 +142,7 @@ export const Default = {
 
 export const Variants = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-footer-demo__section"]}>
       <Footer />
       <Footer variant="dark" />
       <Footer showNav={false} showSocial={false} />
@@ -176,7 +168,7 @@ export const Variants = {
 
 export const Mobile = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-footer-demo__section"]}>
       <Footer mobile />
       <Footer mobile variant="dark" />
     </div>
@@ -199,7 +191,7 @@ export const Mobile = {
 
 export const Usage = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-footer-demo__section"]}>
       <Footer
         siteName="デザイン室"
         description="小さなチームのための、デザインと実装の記録です。"

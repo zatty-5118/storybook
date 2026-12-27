@@ -110,3 +110,56 @@
     transition: none;
   }
 }
+
+/* Story demo layout (class-only; no inline styles in jsx). */
+.c-link-demo__row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 24px;
+}
+.c-link-demo__section {
+  display: grid;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 24px;
+}
+.c-link-demo__caption {
+  color: #666666;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+.c-link-demo__text {
+  color: #333333;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0;
+}
+.c-link-demo__dark-panel {
+  background: #333333;
+  border-radius: 12px;
+  padding: 24px;
+}
+.c-link-demo__extra-1 {
+  margin-top: 8px;
+}
+.c-link-demo__extra-2 {
+  margin-top: 8px;
+}
+.c-link-demo__extra-3 {
+  margin-top: 8px;
+}
+.c-link-demo__extra-4 {
+  margin-top: 8px;
+}
+.c-link-demo__extra-5 {
+  margin-top: 8px;
+}
+.c-link-demo__extra-6 {
+  margin-top: 8px;
+}
+.c-link-demo__extra-7 {
+  margin-top: 8px;
+}

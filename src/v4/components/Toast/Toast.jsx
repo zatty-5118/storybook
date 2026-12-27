@@ -25,99 +25,21 @@ const variantIcons = {
   error: "close",
 };
 
-/* Design tokens the banner CSS references. When the banner is
- * portaled into another document, that document may not define
- * them, so the resolved values are copied onto the portal host. */
-const tokenNames = [
-  "--ty-font-sans",
-  "--cl-white-50",
-  "--cl-gray-900",
-  "--cl-info-default",
-  "--cl-warning-default",
-  "--cl-text-primary",
-  "--cl-text-inverse",
-  "--z-toast",
-];
-
-/* Copy the banner's own style rules from this document into the
- * target document head, once. The rules are matched by the hashed
- * CSS Modules class names, so they apply to the portaled banner
- * exactly as they do here. Matching by substring also picks up the
- * keyframes and the media-query rules, whose text contains the
- * class or keyframe names. */
-/* Minimal critical CSS rebuilt from the hashed CSS Modules class
- * names. This is appended after any copied rules, so the banner
- * keeps its design and animation in the target document even when
- * rule collection finds nothing (for example when the host page
- * serves styles this document cannot read). Values mirror
- * Toast.module.css. */
-const buildFallbackCss = () => {
-  const panel = styles["c-toast__panel"];
-  const icon = styles["c-toast__icon"];
-  const text = styles["c-toast__text"];
-  if (!panel || !icon || !text) return "";
-  const variantRule = (name, color) => {
-    const variant = styles[`c-toast__panel--${name}`];
-    return variant
-      ? `.${variant}{border-color:${color}}.${variant} .${icon}{background-color:${color}}`
-      : "";
-  };
-  const persistent = styles["is-persistent"];
-  return [
-    `.${panel}{--toast-duration:3000ms;align-items:center;animation-duration:var(--toast-duration);animation-fill-mode:forwards;animation-name:c-toast-notification-in-fallback;animation-timing-function:ease-in-out;backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);background:color-mix(in srgb,var(--cl-white-50,#ffffff) 60%,transparent);border:2px solid var(--cl-info-default,#1c6692);border-radius:0 0 12px 12px;border-top:none;box-shadow:0 8px 24px rgba(0,0,0,0.15);box-sizing:border-box;color:var(--cl-text-primary,#333333);display:flex;font-family:var(--ty-font-sans,"Inter","Noto Sans JP","Zen Kaku Gothic New",sans-serif);gap:12px;left:0;margin:0;padding:calc(env(safe-area-inset-top,0px) + 14px) calc(env(safe-area-inset-right,0px) + 18px) 14px calc(env(safe-area-inset-left,0px) + 18px);pointer-events:none;position:fixed;right:0;top:0;width:100%;z-index:2147483647}`,
-    persistent
-      ? `.${panel}.${persistent}{animation-name:c-toast-notification-hold-fallback}`
-      : "",
-    `.${text}{font-size:14px;line-height:1.6;margin:0;min-width:0}`,
-    `.${icon}{align-items:center;background-color:var(--cl-info-default,#1c6692);border-radius:50%;color:#ffffff;display:flex;flex-shrink:0;font-weight:700;height:28px;justify-content:center;width:28px}`,
-    variantRule("info", "var(--cl-info-default,#1c6692)"),
-    variantRule("success", "#2e9e5b"),
-    variantRule("warning", "var(--cl-warning-default,#8a5a00)"),
-    variantRule("error", "#d64545"),
-    "@keyframes c-toast-notification-in-fallback{0%{opacity:0;transform:translateY(-12px)}10%{opacity:1;transform:translateY(0)}80%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-12px)}}",
-    "@keyframes c-toast-notification-hold-fallback{0%{opacity:0;transform:translateY(-12px)}10%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(0)}}",
-    `@media (prefers-color-scheme:dark){.${panel}{background:color-mix(in srgb,var(--cl-gray-900,#111111) 60%,transparent);color:var(--cl-text-inverse,#ffffff)}}`,
-    `@media (prefers-reduced-motion:reduce){.${panel}{animation:none}}`,
-  ]
-    .filter(Boolean)
-    .join("\n");
-};
-
+/* Styles live only in Toast.module.css. When portaling into the
+ * top document, the existing stylesheet nodes are cloned there so
+ * the class names apply; no style is described in this file. */
 const ensureBannerStyles = (targetDocument) => {
-  if (targetDocument.querySelector("style[data-toast-banner-style]")) {
-    return;
-  }
-  const needles = [
-    ...Object.values(styles),
-    "c-toast",
-    "c-icon",
-    "c-toast-notification",
-  ];
-  const collected = [];
-  for (const sheet of document.styleSheets) {
-    let rules;
-    try {
-      rules = sheet.cssRules;
-    } catch {
-      continue;
-    }
-    for (const rule of rules) {
-      const text = rule.cssText;
-      if (text && needles.some((needle) => needle && text.includes(needle))) {
-        collected.push(text);
-      }
-    }
-  }
-  const fallback = buildFallbackCss();
-  if (collected.length === 0 && !fallback) return;
-  const styleElement = targetDocument.createElement("style");
-  styleElement.setAttribute("data-toast-banner-style", "");
-  styleElement.textContent = [...collected, fallback]
-    .filter(Boolean)
-    .join("\n");
-  (targetDocument.head ?? targetDocument.documentElement).appendChild(
-    styleElement,
-  );
+  if (targetDocument.querySelector("[data-toast-banner-style]")) return;
+  const marker = targetDocument.createElement("meta");
+  marker.setAttribute("data-toast-banner-style", "");
+  (targetDocument.head ?? targetDocument.documentElement).appendChild(marker);
+  document.head
+    .querySelectorAll('style, link[rel="stylesheet"]')
+    .forEach((node) => {
+      (targetDocument.head ?? targetDocument.documentElement).appendChild(
+        node.cloneNode(true),
+      );
+    });
 };
 
 /* Deprecated props (actionLabel, placement, showCloseButton) are
@@ -180,13 +102,7 @@ export const Toast = (props) => {
         ensureBannerStyles(topDocument);
         host = topDocument.createElement("div");
         host.setAttribute("data-toast-banner-host", "");
-        host.style.cssText =
-          "position:fixed;inset:0;z-index:2147483647;margin:0;padding:0;pointer-events:none;transform:none;filter:none;perspective:none;contain:none;";
-        const rootStyles = window.getComputedStyle(document.documentElement);
-        for (const name of tokenNames) {
-          const value = rootStyles.getPropertyValue(name).trim();
-          if (value) host.style.setProperty(name, value);
-        }
+        host.className = "c-toast-host";
         topDocument.body.appendChild(host);
         setPortalTarget(host);
         return () => {
@@ -222,27 +138,12 @@ export const Toast = (props) => {
       key={openCount}
       role={isUrgent ? "alert" : "status"}
       aria-live={isUrgent ? "assertive" : "polite"}
-      style={{
-        /* Critical positioning inline, independent of whether the
-         * copied stylesheet reaches the portal document. The class
-         * CSS still carries the design. */
-        position: "fixed",
-        top: 0,
-        left: 0,
-        right: 0,
-        width: "100%",
-        zIndex: 2147483647,
-        boxSizing: "border-box",
-        margin: 0,
-        pointerEvents: "none",
-        /* Frosted glass inline too, so the portal copy cannot lose
-         * it: translucent fill comes from the class CSS. */
-        backdropFilter: "blur(12px) saturate(160%)",
-        WebkitBackdropFilter: "blur(12px) saturate(160%)",
-        ...(duration > 0 ? { "--toast-duration": `${duration}ms` } : null),
-      }}
       className={`${styles["c-toast__panel"]} ${variantClass} ${
-        duration <= 0 ? styles["is-persistent"] : ""
+        duration <= 0
+          ? styles["is-persistent"]
+          : styles[
+              `is-duration-${Math.min(10000, Math.max(500, Math.round(duration / 500) * 500))}`
+            ]
       }`}
     >
       <span className={styles["c-toast__icon"]} aria-hidden="true">

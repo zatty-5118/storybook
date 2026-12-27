@@ -156,3 +156,19 @@
     transform: none;
   }
 }
+
+/* Story demo layout (class-only; no inline styles in jsx). */
+.c-card-demo__row {
+  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 24px;
+}
+.c-card-demo__section {
+  display: grid;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 24px;
+  justify-items: start;
+  width: 100%;
+}

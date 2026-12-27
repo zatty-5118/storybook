@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { InputRange } from "./InputRange.jsx";
-import cssText from "./InputRange.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./InputRange.module.css";
+import cssSource from "./InputRange.module.css?raw";
 
 const componentDescription = [
   "範囲の中から数値を選ぶための部品です。",
@@ -57,13 +55,6 @@ const rangeCode = ({
     "/>",
   ].join("\n");
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "24px",
-  maxWidth: "360px",
-  width: "100%",
-};
 
 const meta = {
   title: "Components/Input/Range",
@@ -84,7 +75,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -188,7 +179,7 @@ export const Default = {
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-range-demo__section"]}>
       <InputRange label="通常" />
       <InputRange label="無効" disabled />
     </div>
@@ -213,7 +204,7 @@ export const States = {
 export const WithScale = {
   name: "With Scale",
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-range-demo__section"]}>
       <InputRange label="明るさ" defaultValue={70} showScale />
     </div>
   ),
@@ -237,7 +228,7 @@ export const WithScale = {
 
 export const Steps = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-range-demo__section"]}>
       <InputRange
         label="音量"
         step={10}

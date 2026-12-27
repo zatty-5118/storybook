@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { Pagination } from "./Pagination.jsx";
-import cssText from "./Pagination.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./Pagination.module.css";
+import cssSource from "./Pagination.module.css?raw";
 
 const componentDescription = [
   "一覧や記事を複数のページに分けたときに、ページの移動先を示すための部品です。",
@@ -77,12 +75,6 @@ const customItems = [
   { label: "12", page: 12, href: "/articles?page=12" },
 ];
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "24px",
-  justifyItems: "start",
-};
 
 const meta = {
   title: "Components/Pagination",
@@ -103,7 +95,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -169,7 +161,7 @@ export const Default = {
 
 export const Variants = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-pagination-demo__section"]}>
       <Pagination />
       <Pagination showFirstLast />
       <Pagination siblingCount={0} />
@@ -197,7 +189,7 @@ export const Variants = {
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-pagination-demo__section"]}>
       <Pagination current={1} />
       <Pagination current={12} />
       <Pagination totalPages={5} current={3} />
@@ -225,7 +217,7 @@ export const States = {
 
 export const Usage = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-pagination-demo__section"]}>
       <Pagination totalPages={8} current={2} ariaLabel="記事のページ送り" />
       <Pagination
         totalPages={30}

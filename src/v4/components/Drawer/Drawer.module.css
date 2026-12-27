@@ -172,3 +172,24 @@
     animation: none;
   }
 }
+
+/* Story demo layout (class-only; no inline styles in jsx). */
+.c-drawer-demo__section {
+  display: grid;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 24px;
+  justify-items: start;
+}
+
+/* Portal host + closing animation: CSS-side only. */
+:global(.c-drawer-host) { position: fixed; inset: 0; z-index: 2147483647; margin: 0; padding: 0; }
+.c-drawer__backdrop.is-closing { animation: c-drawer-backdrop-out 350ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.c-drawer__panel.is-closing { animation-duration: 350ms; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); animation-fill-mode: forwards; }
+.c-drawer__panel--right.is-closing { animation-name: c-drawer-panel-out-right; }
+.c-drawer__panel--left.is-closing { animation-name: c-drawer-panel-out-left; }
+.c-drawer__panel--bottom.is-closing { animation-name: c-drawer-panel-out-bottom; }
+@keyframes c-drawer-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes c-drawer-panel-out-right { from { transform: translate(0, 0); } to { transform: translateX(100%); } }
+@keyframes c-drawer-panel-out-left { from { transform: translate(0, 0); } to { transform: translateX(-100%); } }
+@keyframes c-drawer-panel-out-bottom { from { transform: translate(0, 0); } to { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .c-drawer__backdrop.is-closing, .c-drawer__panel.is-closing { animation: none; } }

@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { Accordion } from "./Accordion.jsx";
-import cssText from "./Accordion.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./Accordion.module.css";
+import cssSource from "./Accordion.module.css?raw";
 
 const componentDescription = [
   "見出しを押すと、その内容を開いたり閉じたりできる部品です。",
@@ -111,12 +109,6 @@ const guideItems = [
   },
 ];
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "32px",
-  justifyItems: "start",
-};
 
 const meta = {
   title: "Components/Accordion",
@@ -137,7 +129,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -194,7 +186,7 @@ export const Default = {
 
 export const Variants = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-accordion-demo__section"]}>
       <Accordion />
       <Accordion variant="card" />
     </div>
@@ -217,7 +209,7 @@ export const Variants = {
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-accordion-demo__section"]}>
       <Accordion defaultOpen={["returns"]} />
       <Accordion
         defaultOpen={["shipping", "payment"]}
@@ -251,7 +243,7 @@ export const States = {
 
 export const Usage = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-accordion-demo__section"]}>
       <Accordion
         items={guideItems}
         defaultOpen={["start"]}

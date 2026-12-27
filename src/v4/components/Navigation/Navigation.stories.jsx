@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { Navigation } from "./Navigation.jsx";
-import cssText from "./Navigation.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./Navigation.module.css";
+import cssSource from "./Navigation.module.css?raw";
 
 const componentDescription = [
   "主要な移動先を並べ、現在地を示すための部品です。",
@@ -47,12 +45,6 @@ const navigationCode = ({
     "/>",
   ].join("\n");
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "24px",
-  justifyItems: "start",
-};
 
 const meta = {
   title: "Components/Navigation",
@@ -73,7 +65,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -125,7 +117,7 @@ export const Default = {
 
 export const Variants = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-navigation-demo__section"]}>
       <Navigation />
       <Navigation variant="vertical" current="記事" />
       <Navigation variant="bottom" current="お問い合わせ" />
@@ -151,7 +143,7 @@ export const Variants = {
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-navigation-demo__section"]}>
       <Navigation current="記事" />
       <Navigation variant="vertical" current="設定" showIcons />
     </div>
@@ -179,7 +171,7 @@ export const States = {
 
 export const Usage = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-navigation-demo__section"]}>
       <Navigation showIcons current="私たちについて" />
       <Navigation
         ariaLabel="補助的な移動先"

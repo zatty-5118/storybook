@@ -59,6 +59,7 @@ export const InputRange = ({
         id={inputId}
         className={[
           styles["c-input-range__control"],
+          styles[`is-fill-${Math.round(fillPercent)}`],
           error ? styles["is-error"] : "",
         ]
           .filter(Boolean)
@@ -73,7 +74,6 @@ export const InputRange = ({
         aria-invalid={error ? "true" : undefined}
         aria-describedby={describedBy}
         aria-valuetext={unit ? `${value}${unit}` : undefined}
-        style={{ "--c-input-range-fill": `${fillPercent}%` }}
         onChange={handleChange}
       />
       {showScale ? (

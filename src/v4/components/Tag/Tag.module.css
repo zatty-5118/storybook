@@ -136,3 +136,25 @@ button.c-tag.is-selected:hover:not(:disabled) {
     transition: none;
   }
 }
+
+/* Story demo layout (class-only; no inline styles in jsx). */
+.c-tag-demo__row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 8px;
+}
+.c-tag-demo__section {
+  display: grid;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 16px;
+  justify-items: start;
+}
+.c-tag-demo__usage {
+  color: #333333;
+  display: grid;
+  font-size: 16px;
+  gap: 8px;
+  line-height: 1.7;
+}

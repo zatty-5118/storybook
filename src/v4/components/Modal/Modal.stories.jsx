@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { Modal } from "./Modal.jsx";
-import cssText from "./Modal.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./Modal.module.css";
+import cssSource from "./Modal.module.css?raw";
 
 const componentDescription = [
   "画面の上に重ねて、確認や入力を求める部品です。",
@@ -64,12 +62,6 @@ const modalCode = ({
     "/>",
   ].join("\n");
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "24px",
-  justifyItems: "start",
-};
 
 const meta = {
   title: "Components/Modal",
@@ -90,7 +82,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -163,7 +155,7 @@ export const Default = {
 
 export const Variants = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-modal-demo__section"]}>
       <Modal />
       <Modal
         title="この項目を削除しますか"
@@ -219,7 +211,7 @@ export const Variants = {
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-modal-demo__section"]}>
       <Modal
         title="背景を押しても閉じません"
         content="判断が必要な確認では、背景を押しても閉じない形にできます。閉じるボタンとEscapeキーでは閉じられます。"
@@ -269,7 +261,7 @@ export const States = {
 
 export const Usage = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-modal-demo__section"]}>
       <Modal
         title="送信しますか"
         content="入力した内容を送信します。送信後は、内容を変更できません。"

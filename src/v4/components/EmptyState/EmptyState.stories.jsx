@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { EmptyState } from "./EmptyState.jsx";
-import cssText from "./EmptyState.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./EmptyState.module.css";
+import cssSource from "./EmptyState.module.css?raw";
 
 const componentDescription = [
   "表示する内容がまだない状態や、条件に合う内容が見つからない状態を示すための部品です。",
@@ -62,13 +60,6 @@ const emptyStateCode = ({
     "/>",
   ].join("\n");
 
-const sectionStyle = {
-  alignItems: "center",
-  display: "flex",
-  flexDirection: "column",
-  fontFamily: sansFamily,
-  gap: "40px",
-};
 
 const meta = {
   title: "Components/Empty State",
@@ -89,7 +80,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -178,7 +169,7 @@ export const Default = {
 
 export const Variants = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-empty-state-demo__section"]}>
       <EmptyState />
       <EmptyState
         title="お気に入りはまだありません"
@@ -229,7 +220,7 @@ export const Variants = {
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-empty-state-demo__section"]}>
       <EmptyState
         title="条件に合う項目が見つかりませんでした"
         description="言葉を変えるか、絞り込みの条件を外して探し直してください。"
@@ -292,7 +283,7 @@ export const States = {
 
 export const Usage = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-empty-state-demo__section"]}>
       <EmptyState
         title="保存した下書きはありません"
         description="書きかけの内容を保存すると、ここから続きを書けます。"

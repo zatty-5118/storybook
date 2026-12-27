@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { InputFile } from "./InputFile.jsx";
-import cssText from "./InputFile.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./InputFile.module.css";
+import cssSource from "./InputFile.module.css?raw";
 
 const componentDescription = [
   "ファイルを選ぶための部品です。",
@@ -55,13 +53,6 @@ const fileCode = ({
     "/>",
   ].join("\n");
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "24px",
-  maxWidth: "360px",
-  width: "100%",
-};
 
 const meta = {
   title: "Components/Input/File",
@@ -82,7 +73,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -168,7 +159,7 @@ export const Default = {
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-file-demo__section"]}>
       <InputFile label="通常" />
       <InputFile label="無効" disabled />
       <InputFile
@@ -202,7 +193,7 @@ export const States = {
 
 export const Error = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-file-demo__section"]}>
       <InputFile
         label="添付ファイル"
         accept=".pdf"
@@ -235,7 +226,7 @@ export const Error = {
 
 export const Multiple = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-file-demo__section"]}>
       <InputFile
         label="画像ファイル"
         accept="image/*"

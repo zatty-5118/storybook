@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { Form } from "./Form.jsx";
-import cssText from "./Form.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./Form.module.css";
+import cssSource from "./Form.module.css?raw";
 
 const emptyField = {
   id: "",
@@ -135,12 +133,6 @@ const formCode = ({
     "/>",
   ].join("\n");
 
-const sectionStyle = {
-  display: "flex",
-  flexDirection: "column",
-  fontFamily: sansFamily,
-  gap: "40px",
-};
 
 const meta = {
   title: "Components/Form",
@@ -161,7 +153,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -282,7 +274,7 @@ const applicationFields = [
 
 export const Variants = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-form-demo__section"]}>
       <Form />
       <Form
         title="申し込み"
@@ -339,7 +331,7 @@ const errorFields = defaultFields.map((field) =>
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-form-demo__section"]}>
       <Form fields={errorFields} variant="card" />
       <Form
         fields={defaultFields.map((field) => ({
@@ -412,7 +404,7 @@ const contactFields = [
 
 export const Usage = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-form-demo__section"]}>
       <Form
         title="アカウント登録"
         description="登録に必要な内容を入力してください。"

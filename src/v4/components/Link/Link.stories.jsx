@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { Link } from "./Link.jsx";
-import cssText from "./Link.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./Link.module.css";
+import cssSource from "./Link.module.css?raw";
 
 const componentDescription = [
   "別の場所へ移動するための部品です。",
@@ -53,40 +51,10 @@ const linkCode = ({
     "</Link>",
   ].join("\n");
 
-const rowStyle = {
-  alignItems: "center",
-  display: "flex",
-  flexWrap: "wrap",
-  fontFamily: sansFamily,
-  gap: "24px",
-};
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "24px",
-};
 
-const captionStyle = {
-  color: "#666666",
-  fontSize: "14px",
-  lineHeight: 1.7,
-  margin: 0,
-};
 
-const textStyle = {
-  color: "#333333",
-  fontFamily: sansFamily,
-  fontSize: "16px",
-  lineHeight: 1.7,
-  margin: 0,
-};
 
-const darkPanelStyle = {
-  background: "#333333",
-  borderRadius: "12px",
-  padding: "24px",
-};
 
 const meta = {
   title: "Components/Link",
@@ -107,7 +75,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -183,28 +151,28 @@ export const Default = {
 
 export const Variants = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-link-demo__section"]}>
       <div>
-        <p style={captionStyle}>本文の中ではDefaultを使います。</p>
-        <p style={{ ...textStyle, marginTop: "8px" }}>
+        <p className={styles["c-link-demo__caption"]}>本文の中ではDefaultを使います。</p>
+        <p className={styles["c-link-demo__text"] + " " + styles["c-link-demo__extra-1"]}>
           詳しくは
           <Link href="/pricing" label="料金プラン" />
           をご覧ください。
         </p>
       </div>
       <div>
-        <p style={captionStyle}>
+        <p className={styles["c-link-demo__caption"]}>
           ナビゲーションなど、置き場所でリンクだと分かる場合はSubtleを使います。
         </p>
-        <div style={{ ...rowStyle, marginTop: "8px" }}>
+        <div className={styles["c-link-demo__row"] + " " + styles["c-link-demo__extra-2"]}>
           <Link variant="subtle" href="/guide" label="ガイド" />
           <Link variant="subtle" href="/support" label="サポート" />
           <Link variant="subtle" href="/company" label="会社概要" />
         </div>
       </div>
       <div>
-        <p style={captionStyle}>暗い面の上ではInverseを使います。</p>
-        <div style={{ ...darkPanelStyle, marginTop: "8px" }}>
+        <p className={styles["c-link-demo__caption"]}>暗い面の上ではInverseを使います。</p>
+        <div className={styles["c-link-demo__dark-panel"] + " " + styles["c-link-demo__extra-3"]}>
           <Link variant="inverse" href="/guide" label="ガイドを見る" />
         </div>
       </div>
@@ -230,7 +198,7 @@ export const Variants = {
 
 export const States = {
   render: () => (
-    <div style={rowStyle}>
+    <div className={styles["c-link-demo__row"]}>
       <Link href="/states/default" label="通常" />
       <Link href="/states/hover" label="ホバー" state="hover" />
       <Link href="/states/active" label="押下" state="active" />
@@ -259,16 +227,16 @@ export const States = {
 
 export const External = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-link-demo__section"]}>
       <div>
-        <p style={captionStyle}>同じサイトの中への移動です。</p>
-        <p style={{ ...textStyle, marginTop: "8px" }}>
+        <p className={styles["c-link-demo__caption"]}>同じサイトの中への移動です。</p>
+        <p className={styles["c-link-demo__text"] + " " + styles["c-link-demo__extra-4"]}>
           <Link href="/guide" label="ガイドを見る" />
         </p>
       </div>
       <div>
-        <p style={captionStyle}>別のサイトへの移動です。</p>
-        <p style={{ ...textStyle, marginTop: "8px" }}>
+        <p className={styles["c-link-demo__caption"]}>別のサイトへの移動です。</p>
+        <p className={styles["c-link-demo__text"] + " " + styles["c-link-demo__extra-5"]}>
           <Link href="https://example.com" label="公式サイトを見る" external />
         </p>
       </div>
@@ -297,16 +265,16 @@ export const External = {
 
 export const Icon = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-link-demo__section"]}>
       <div>
-        <p style={captionStyle}>進む方向を示す場合は矢印を添えます。</p>
-        <p style={{ ...textStyle, marginTop: "8px" }}>
+        <p className={styles["c-link-demo__caption"]}>進む方向を示す場合は矢印を添えます。</p>
+        <p className={styles["c-link-demo__text"] + " " + styles["c-link-demo__extra-6"]}>
           <Link href="/guide" label="ガイドを見る" showIcon />
         </p>
       </div>
       <div>
-        <p style={captionStyle}>外部リンクでは外部アイコンを添えます。</p>
-        <p style={{ ...textStyle, marginTop: "8px" }}>
+        <p className={styles["c-link-demo__caption"]}>外部リンクでは外部アイコンを添えます。</p>
+        <p className={styles["c-link-demo__text"] + " " + styles["c-link-demo__extra-7"]}>
           <Link href="https://example.com" label="公式サイトを見る" external />
         </p>
       </div>

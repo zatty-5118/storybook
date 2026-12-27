@@ -875,8 +875,9 @@ for (const banned of ["storybook", "sb-", "#storybook"]) {
   }
 }
 /* The banner must portal to the topmost same-origin document so it
- * sits at the device screen top even inside a Docs iframe, inject
- * its styles into that document once, and fall back to this
+ * sits at the device screen top even inside a Docs iframe, clone
+ * the existing stylesheet nodes into that document once (styles
+ * themselves live only in CSS), and fall back to this
  * document's body outside an iframe. */
 const toastJsx = read(join(componentsDir, "Toast", "Toast.jsx"));
 for (const required of [
@@ -885,19 +886,8 @@ for (const required of [
   "data-toast-banner-style",
   "data-toast-banner-host",
   "setPortalTarget(document.body)",
-  /* Critical positioning must not depend on the copied stylesheet
-   * reaching the portal document. */
-  'position: "fixed"',
-  'width: "100%"',
-  "zIndex: 2147483647",
-  'pointerEvents: "none"',
-  "buildFallbackCss",
-  "c-toast-notification-in-fallback",
-  "transform:none",
-  'backdropFilter: "blur(12px) saturate(160%)"',
-  'WebkitBackdropFilter: "blur(12px) saturate(160%)"',
-  "backdrop-filter:blur(12px) saturate(160%)",
-  "-webkit-backdrop-filter:blur(12px) saturate(160%)",
+  'host.className = "c-toast-host"',
+  "cloneNode(true)",
 ]) {
   toastGuards += 1;
   if (!toastJsx.includes(required)) {
@@ -970,6 +960,37 @@ for (const name of componentNames) {
   }
 }
 summary.push(["parent-following width guards", widthGuards]);
+
+
+/* ------------------------------------------------------------------ */
+/* 12. Class-only jsx: no style descriptions, no old CSS references   */
+/* ------------------------------------------------------------------ */
+let classOnlyGuards = 0;
+for (const jsxPath of walk(componentsDir, (path) => path.endsWith(".jsx"))) {
+  const jsx = read(jsxPath);
+  const name = jsxPath.split("/").at(-2);
+  for (const banned of ["style=", ".style.", "cssText", ".animate(", "backdropFilter", "buildFallbackCss"]) {
+    classOnlyGuards += 1;
+    if (jsx.includes(banned)) {
+      fail("12. Class-only jsx", `${rel(jsxPath)}: contains ${banned} (styles belong in CSS; jsx uses class names only)`);
+    }
+  }
+  for (const match of jsx.matchAll(/from\s+"([^"]+\.css[^"]*)"/g)) {
+    classOnlyGuards += 1;
+    const allowed = [`./${name}.module.css`, `./${name}.module.css?raw`];
+    if (!allowed.includes(match[1])) {
+      fail("12. Class-only jsx", `${rel(jsxPath)}: imports ${match[1]} (only own module.css / ?raw allowed)`);
+    }
+  }
+}
+const managerHead = read(join(rootDir, ".storybook", "manager-head.html"));
+for (const required of [".c-toast-host", ".c-modal-host", ".c-drawer-host", "body.is-scroll-locked"]) {
+  classOnlyGuards += 1;
+  if (!managerHead.includes(required)) {
+    fail("12. Class-only jsx", `.storybook/manager-head.html: missing ${required} (portal host styles, CSS-side)`);
+  }
+}
+summary.push(["class-only jsx guards", classOnlyGuards]);
 
 /* ------------------------------------------------------------------ */
 /* Report                                                              */

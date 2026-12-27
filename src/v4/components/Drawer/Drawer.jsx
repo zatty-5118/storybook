@@ -5,13 +5,6 @@ import { Icon } from "../Icon/Icon.jsx";
 import styles from "./Drawer.module.css";
 
 const EXIT_DURATION_MS = 350;
-const EXIT_EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
-
-const exitTransformFor = (placement) =>
-  ({
-    left: "translateX(-100%)",
-    bottom: "translateY(100%)",
-  })[placement] ?? "translateX(100%)";
 
 const exitDurationMs = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -52,7 +45,6 @@ export const Drawer = ({
   const triggerRef = useRef(null);
   const panelRef = useRef(null);
   const backdropRef = useRef(null);
-  const exitAnimationsRef = useRef([]);
   const wasOpenRef = useRef(false);
   const exitTimerRef = useRef(null);
   const phaseRef = useRef(phase);
@@ -60,42 +52,22 @@ export const Drawer = ({
 
   const open = useCallback(() => {
     window.clearTimeout(exitTimerRef.current);
-    exitAnimationsRef.current.forEach((animation) => animation.cancel());
-    exitAnimationsRef.current = [];
     setPhase("open");
   }, []);
 
   const close = useCallback(() => {
     if (phaseRef.current !== "open") return;
-    const duration = exitDurationMs();
-    if (duration > 0) {
-      const options = { duration, easing: EXIT_EASING, fill: "forwards" };
-      exitAnimationsRef.current = [
-        backdropRef.current?.animate(
-          [{ opacity: 1 }, { opacity: 0 }],
-          options,
-        ),
-        panelRef.current?.animate(
-          [
-            { transform: "translate(0, 0)" },
-            { transform: exitTransformFor(placement) },
-          ],
-          options,
-        ),
-      ].filter(Boolean);
-    }
     setPhase("closing");
     window.clearTimeout(exitTimerRef.current);
     exitTimerRef.current = window.setTimeout(
       () => setPhase("closed"),
       exitDurationMs(),
     );
-  }, [placement]);
+  }, []);
 
   useEffect(
     () => () => {
       window.clearTimeout(exitTimerRef.current);
-      exitAnimationsRef.current.forEach((animation) => animation.cancel());
     },
     [],
   );
@@ -127,8 +99,7 @@ export const Drawer = ({
         const topDocument = topWindow.document;
         host = topDocument.createElement("div");
         host.setAttribute("data-drawer-fullscreen-host", "");
-        host.style.cssText =
-          "position:fixed;inset:0;z-index:2147483647;margin:0;padding:0;";
+        host.className = "c-drawer-host";
         const shadow = host.attachShadow({ mode: "open" });
         document.head
           .querySelectorAll('style, link[rel="stylesheet"]')
@@ -160,15 +131,12 @@ export const Drawer = ({
       return undefined;
     }
     wasOpenRef.current = true;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    document.body.classList.add("is-scroll-locked");
     let topDocument = null;
-    let previousTopOverflow = "";
     try {
       if (window.top && window.top !== window) {
         topDocument = window.top.document;
-        previousTopOverflow = topDocument.body.style.overflow;
-        topDocument.body.style.overflow = "hidden";
+        topDocument.body.classList.add("is-scroll-locked");
       }
     } catch {
       topDocument = null;
@@ -208,8 +176,8 @@ export const Drawer = ({
     document.addEventListener("keydown", onKeyDown);
     topDocument?.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
-      if (topDocument) topDocument.body.style.overflow = previousTopOverflow;
+      document.body.classList.remove("is-scroll-locked");
+      if (topDocument) topDocument.body.classList.remove("is-scroll-locked");
       document.removeEventListener("keydown", onKeyDown);
       topDocument?.removeEventListener("keydown", onKeyDown);
     };
@@ -220,6 +188,7 @@ export const Drawer = ({
     placement === "bottom"
       ? ""
       : (sizeClassNames[size] ?? sizeClassNames.md),
+    phase === "closing" ? styles["is-closing"] : "",
   ]
     .filter(Boolean)
     .join(" ");

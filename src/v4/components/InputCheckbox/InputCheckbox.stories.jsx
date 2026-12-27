@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { InputCheckbox } from "./InputCheckbox.jsx";
-import cssText from "./InputCheckbox.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./InputCheckbox.module.css";
+import cssSource from "./InputCheckbox.module.css?raw";
 
 const componentDescription = [
   "選ぶか選ばないかを切り替えるための部品です。",
@@ -58,33 +56,8 @@ const indentCode = (code) =>
     .map((line) => `  ${line}`)
     .join("\n");
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "8px",
-  maxWidth: "420px",
-  width: "100%",
-};
 
-const groupStyle = {
-  border: 0,
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "4px",
-  margin: 0,
-  maxWidth: "420px",
-  padding: 0,
-  width: "100%",
-};
 
-const legendStyle = {
-  color: "#333333",
-  fontSize: "14px",
-  fontWeight: 700,
-  lineHeight: 1.5,
-  marginBottom: "8px",
-  padding: 0,
-};
 
 const groupItems = [
   { label: "デザイン", description: "", defaultChecked: true },
@@ -115,7 +88,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -216,7 +189,7 @@ export const Default = {
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-checkbox-demo__section"]}>
       <InputCheckbox label="未選択" />
       <InputCheckbox label="選択済み" defaultChecked />
       <InputCheckbox label="一部だけ選択済み" indeterminate />
@@ -250,8 +223,8 @@ export const States = {
 
 export const Group = {
   render: () => (
-    <fieldset style={groupStyle}>
-      <legend style={legendStyle}>興味のある分野</legend>
+    <fieldset className={styles["c-input-checkbox-demo__group"]}>
+      <legend className={styles["c-input-checkbox-demo__legend"]}>興味のある分野</legend>
       {groupItems.map((item) => (
         <InputCheckbox
           key={item.label}
@@ -291,7 +264,7 @@ export const Group = {
 
 export const Error = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-checkbox-demo__section"]}>
       <InputCheckbox
         label="利用規約に同意する"
         description="利用規約とプライバシーポリシーを確認してください。"

@@ -121,3 +121,11 @@
   padding: var(--sp-24, 24px) var(--sp-16, 16px);
   text-align: center;
 }
+
+/* Story demo layout (class-only; no inline styles in jsx). */
+.c-table-demo__section {
+  display: flex;
+  flex-direction: column;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 32px;
+}

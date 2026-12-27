@@ -278,3 +278,115 @@
     transition: none;
   }
 }
+
+/* Story demo layout (class-only; no inline styles in jsx). */
+.c-loading-demo__section {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 40px;
+}
+
+/* Width steps: class-only, no inline style in jsx. */
+.is-width-0 { width: 0%; }
+.is-width-1 { width: 1%; }
+.is-width-2 { width: 2%; }
+.is-width-3 { width: 3%; }
+.is-width-4 { width: 4%; }
+.is-width-5 { width: 5%; }
+.is-width-6 { width: 6%; }
+.is-width-7 { width: 7%; }
+.is-width-8 { width: 8%; }
+.is-width-9 { width: 9%; }
+.is-width-10 { width: 10%; }
+.is-width-11 { width: 11%; }
+.is-width-12 { width: 12%; }
+.is-width-13 { width: 13%; }
+.is-width-14 { width: 14%; }
+.is-width-15 { width: 15%; }
+.is-width-16 { width: 16%; }
+.is-width-17 { width: 17%; }
+.is-width-18 { width: 18%; }
+.is-width-19 { width: 19%; }
+.is-width-20 { width: 20%; }
+.is-width-21 { width: 21%; }
+.is-width-22 { width: 22%; }
+.is-width-23 { width: 23%; }
+.is-width-24 { width: 24%; }
+.is-width-25 { width: 25%; }
+.is-width-26 { width: 26%; }
+.is-width-27 { width: 27%; }
+.is-width-28 { width: 28%; }
+.is-width-29 { width: 29%; }
+.is-width-30 { width: 30%; }
+.is-width-31 { width: 31%; }
+.is-width-32 { width: 32%; }
+.is-width-33 { width: 33%; }
+.is-width-34 { width: 34%; }
+.is-width-35 { width: 35%; }
+.is-width-36 { width: 36%; }
+.is-width-37 { width: 37%; }
+.is-width-38 { width: 38%; }
+.is-width-39 { width: 39%; }
+.is-width-40 { width: 40%; }
+.is-width-41 { width: 41%; }
+.is-width-42 { width: 42%; }
+.is-width-43 { width: 43%; }
+.is-width-44 { width: 44%; }
+.is-width-45 { width: 45%; }
+.is-width-46 { width: 46%; }
+.is-width-47 { width: 47%; }
+.is-width-48 { width: 48%; }
+.is-width-49 { width: 49%; }
+.is-width-50 { width: 50%; }
+.is-width-51 { width: 51%; }
+.is-width-52 { width: 52%; }
+.is-width-53 { width: 53%; }
+.is-width-54 { width: 54%; }
+.is-width-55 { width: 55%; }
+.is-width-56 { width: 56%; }
+.is-width-57 { width: 57%; }
+.is-width-58 { width: 58%; }
+.is-width-59 { width: 59%; }
+.is-width-60 { width: 60%; }
+.is-width-61 { width: 61%; }
+.is-width-62 { width: 62%; }
+.is-width-63 { width: 63%; }
+.is-width-64 { width: 64%; }
+.is-width-65 { width: 65%; }
+.is-width-66 { width: 66%; }
+.is-width-67 { width: 67%; }
+.is-width-68 { width: 68%; }
+.is-width-69 { width: 69%; }
+.is-width-70 { width: 70%; }
+.is-width-71 { width: 71%; }
+.is-width-72 { width: 72%; }
+.is-width-73 { width: 73%; }
+.is-width-74 { width: 74%; }
+.is-width-75 { width: 75%; }
+.is-width-76 { width: 76%; }
+.is-width-77 { width: 77%; }
+.is-width-78 { width: 78%; }
+.is-width-79 { width: 79%; }
+.is-width-80 { width: 80%; }
+.is-width-81 { width: 81%; }
+.is-width-82 { width: 82%; }
+.is-width-83 { width: 83%; }
+.is-width-84 { width: 84%; }
+.is-width-85 { width: 85%; }
+.is-width-86 { width: 86%; }
+.is-width-87 { width: 87%; }
+.is-width-88 { width: 88%; }
+.is-width-89 { width: 89%; }
+.is-width-90 { width: 90%; }
+.is-width-91 { width: 91%; }
+.is-width-92 { width: 92%; }
+.is-width-93 { width: 93%; }
+.is-width-94 { width: 94%; }
+.is-width-95 { width: 95%; }
+.is-width-96 { width: 96%; }
+.is-width-97 { width: 97%; }
+.is-width-98 { width: 98%; }
+.is-width-99 { width: 99%; }
+.is-width-100 { width: 100%; }

@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { InputText } from "./InputText.jsx";
-import cssText from "./InputText.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./InputText.module.css";
+import cssSource from "./InputText.module.css?raw";
 
 const componentDescription = [
   "1行の文字を入力するための部品です。",
@@ -56,13 +54,6 @@ const inputCode = ({
     "/>",
   ].join("\n");
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "24px",
-  maxWidth: "360px",
-  width: "100%",
-};
 
 const meta = {
   title: "Components/Input/Text",
@@ -83,7 +74,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -212,7 +203,7 @@ export const Default = {
 
 export const Types = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-text-demo__section"]}>
       <InputText type="text" label="名前" placeholder="山田 太郎" />
       <InputText
         type="email"
@@ -258,7 +249,7 @@ export const Types = {
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-text-demo__section"]}>
       <InputText label="通常" placeholder="山田 太郎" />
       <InputText label="フォーカス" placeholder="山田 太郎" state="focus" />
       <InputText label="入力済み" defaultValue="山田 太郎" />
@@ -294,7 +285,7 @@ export const States = {
 
 export const Error = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-text-demo__section"]}>
       <InputText
         type="email"
         label="メールアドレス"
@@ -332,7 +323,7 @@ export const Error = {
 export const WithIcon = {
   name: "With Icon",
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-text-demo__section"]}>
       <InputText
         type="search"
         label="キーワード"

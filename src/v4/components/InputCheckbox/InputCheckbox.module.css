@@ -130,3 +130,30 @@
     transition: none;
   }
 }
+
+/* Story demo layout (class-only; no inline styles in jsx). */
+.c-input-checkbox-demo__section {
+  display: grid;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 8px;
+  max-width: 420px;
+  width: 100%;
+}
+.c-input-checkbox-demo__group {
+  border: 0;
+  display: grid;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 4px;
+  margin: 0;
+  max-width: 420px;
+  padding: 0;
+  width: 100%;
+}
+.c-input-checkbox-demo__legend {
+  color: #333333;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 8px;
+  padding: 0;
+}

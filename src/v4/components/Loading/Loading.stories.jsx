@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { Loading } from "./Loading.jsx";
-import cssText from "./Loading.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./Loading.module.css";
+import cssSource from "./Loading.module.css?raw";
 
 const componentDescription = [
   "内容の読み込みや処理の待ち時間を示すための部品です。",
@@ -63,13 +61,6 @@ const loadingCode = ({
     "/>",
   ].join("\n");
 
-const sectionStyle = {
-  alignItems: "center",
-  display: "flex",
-  flexDirection: "column",
-  fontFamily: sansFamily,
-  gap: "40px",
-};
 
 const meta = {
   title: "Components/Loading",
@@ -90,7 +81,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -180,7 +171,7 @@ export const Default = {
 
 export const Variants = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-loading-demo__section"]}>
       <Loading />
       <Loading
         variant="skeleton"
@@ -228,7 +219,7 @@ export const Variants = {
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-loading-demo__section"]}>
       <Loading
         variant="progress"
         label="処理しています"
@@ -306,7 +297,7 @@ export const States = {
 
 export const Usage = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-loading-demo__section"]}>
       <Loading
         variant="skeleton"
         label="お知らせを読み込んでいます"

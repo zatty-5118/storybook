@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { Avatar } from "./Avatar.jsx";
-import cssText from "./Avatar.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./Avatar.module.css";
+import cssSource from "./Avatar.module.css?raw";
 
 const sampleImage =
   "data:image/svg+xml;utf8," +
@@ -54,40 +52,10 @@ const avatarCode = ({
     "/>",
   ].join("\n");
 
-const rowStyle = {
-  alignItems: "center",
-  display: "flex",
-  flexWrap: "wrap",
-  fontFamily: sansFamily,
-  gap: "16px",
-};
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "16px",
-  justifyItems: "start",
-};
 
-const profileStyle = {
-  alignItems: "center",
-  color: "#333333",
-  display: "flex",
-  fontSize: "16px",
-  gap: "12px",
-  lineHeight: 1.5,
-};
 
-const metaTextStyle = {
-  color: "#666666",
-  display: "block",
-  fontSize: "14px",
-};
 
-const groupStyle = {
-  display: "inline-flex",
-  fontFamily: sansFamily,
-};
 
 const meta = {
   title: "Components/Avatar",
@@ -108,7 +76,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -171,7 +139,7 @@ export const Default = {
 
 export const Variants = {
   render: () => (
-    <div style={rowStyle}>
+    <div className={styles["c-avatar-demo__row"]}>
       <Avatar name="山田 花子" src={sampleImage} size="lg" />
       <Avatar name="山田 花子" size="lg" />
       <Avatar name="Hanako Yamada" size="lg" />
@@ -199,14 +167,14 @@ export const Variants = {
 
 export const Sizes = {
   render: () => (
-    <div style={sectionStyle}>
-      <div style={rowStyle}>
+    <div className={styles["c-avatar-demo__section"]}>
+      <div className={styles["c-avatar-demo__row"]}>
         <Avatar size="sm" name="山田 花子" />
         <Avatar size="md" name="山田 花子" />
         <Avatar size="lg" name="山田 花子" />
         <Avatar size="xl" name="山田 花子" />
       </div>
-      <div style={rowStyle}>
+      <div className={styles["c-avatar-demo__row"]}>
         <Avatar shape="circle" name="山田 花子" size="lg" />
         <Avatar shape="rounded" name="デザイン室" size="lg" />
         <Avatar shape="square" name="デザイン室" size="lg" />
@@ -236,7 +204,7 @@ export const Sizes = {
 
 export const Status = {
   render: () => (
-    <div style={rowStyle}>
+    <div className={styles["c-avatar-demo__row"]}>
       <Avatar name="山田 花子" size="lg" status="online" />
       <Avatar name="佐藤 健" size="lg" status="away" />
       <Avatar name="鈴木 葵" size="lg" status="busy" />
@@ -264,25 +232,20 @@ export const Status = {
 
 export const Usage = {
   render: () => (
-    <div style={sectionStyle}>
-      <div style={profileStyle}>
+    <div className={styles["c-avatar-demo__section"]}>
+      <div className={styles["c-avatar-demo__profile"]}>
         <Avatar name="山田 花子" src={sampleImage} size="lg" status="online" />
         <span>
           山田 花子
-          <span style={metaTextStyle}>フロントエンドエンジニア</span>
+          <span className={styles["c-avatar-demo__meta-text"]}>フロントエンドエンジニア</span>
         </span>
       </div>
-      <div style={profileStyle}>
-        <span style={groupStyle}>
-          {["山田 花子", "佐藤 健", "鈴木 葵", "高橋 蓮"].map((name, index) => (
+      <div className={styles["c-avatar-demo__profile"]}>
+        <span className={styles["c-avatar-demo__group"]}>
+          {["山田 花子", "佐藤 健", "鈴木 葵", "高橋 蓮"].map((name) => (
             <span
               key={name}
-              style={{
-                border: "2px solid #ffffff",
-                borderRadius: "9999px",
-                display: "inline-flex",
-                marginLeft: index === 0 ? 0 : "-8px",
-              }}
+              className={styles["c-avatar-demo__extra-1"]}
             >
               <Avatar name={name} />
             </span>

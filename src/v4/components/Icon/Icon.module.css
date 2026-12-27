@@ -22,3 +22,82 @@
   height: var(--ic-32, 32px);
   width: var(--ic-32, 32px);
 }
+
+/* Story demo layout (class-only; no inline styles in jsx). */
+.c-icon-demo__gallery {
+  display: grid;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+}
+.c-icon-demo__cell {
+  align-items: center;
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+  color: #333333;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding: 16px 8px;
+}
+.c-icon-demo__name {
+  color: #666666;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.c-icon-demo__row {
+  align-items: center;
+  color: #333333;
+  display: flex;
+  flex-wrap: wrap;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 24px;
+}
+.c-icon-demo__section {
+  display: grid;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 24px;
+}
+.c-icon-demo__caption {
+  color: #666666;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+.c-icon-demo__text {
+  align-items: center;
+  color: #333333;
+  display: inline-flex;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  font-size: 16px;
+  gap: 8px;
+  line-height: 1.7;
+  margin: 0;
+}
+.c-icon-demo__extra-1 {
+  align-items: center;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+.c-icon-demo__extra-2 {
+  align-items: center;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+.c-icon-demo__extra-3 {
+  margin-top: 8px;
+}
+.c-icon-demo__extra-4 {
+  margin-top: 8px;
+}
+.c-icon-demo__extra-5 {
+  margin-top: 8px;
+}
+.c-icon-demo__extra-6 {
+  color: #197a4b;
+}
+.c-icon-demo__extra-7 {
+  color: #ce0000;
+}

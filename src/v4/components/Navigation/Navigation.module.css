@@ -180,3 +180,11 @@
     padding-inline: var(--sp-4, 4px);
   }
 }
+
+/* Story demo layout (class-only; no inline styles in jsx). */
+.c-navigation-demo__section {
+  display: grid;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 24px;
+  justify-items: start;
+}

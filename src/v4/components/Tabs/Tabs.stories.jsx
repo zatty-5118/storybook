@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { Tabs } from "./Tabs.jsx";
-import cssText from "./Tabs.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./Tabs.module.css";
+import cssSource from "./Tabs.module.css?raw";
 
 const componentDescription = [
   "同じ場所で、内容のまとまりを切り替えて表示するための部品です。",
@@ -113,12 +111,6 @@ const accountItems = [
   },
 ];
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "32px",
-  justifyItems: "start",
-};
 
 const meta = {
   title: "Components/Tabs",
@@ -139,7 +131,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -196,7 +188,7 @@ export const Default = {
 
 export const Variants = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-tabs-demo__section"]}>
       <Tabs />
       <Tabs variant="pill" />
       <Tabs fullWidth />
@@ -222,7 +214,7 @@ export const Variants = {
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-tabs-demo__section"]}>
       <Tabs defaultSelected="features" />
       <Tabs
         items={accountItems}
@@ -254,7 +246,7 @@ export const States = {
 
 export const Usage = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-tabs-demo__section"]}>
       <Tabs
         items={accountItems}
         ariaLabel="アカウント設定の切り替え"

@@ -137,3 +137,43 @@
   border: 0;
   border-radius: 4px;
 }
+
+/* Story demo layout (class-only; no inline styles in jsx). */
+.c-input-color-demo__label {
+  color: #333333;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.c-input-color-demo__section {
+  display: grid;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 24px;
+  max-width: 360px;
+  width: 100%;
+}
+.c-input-color-demo__extra-1 {
+  display: grid;
+  gap: 8px;
+}
+.c-input-color-demo__extra-2 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.c-input-color-demo__extra-3 {
+  border: 1px solid #999999;
+  border-radius: 8px;
+  box-sizing: border-box;
+  cursor: pointer;
+  height: 44px;
+  outline: none;
+  outline-offset: 2px;
+  width: 44px;
+}
+.c-input-color-demo__extra-3.is-selected { border: 2px solid #1c6692; outline: 2px solid #1c6692; }
+.c-input-color-demo__swatch-1c6692 { background: #1c6692; }
+.c-input-color-demo__swatch-008a5a { background: #008a5a; }
+.c-input-color-demo__swatch-b35c00 { background: #b35c00; }
+.c-input-color-demo__swatch-c2185b { background: #c2185b; }
+.c-input-color-demo__swatch-333333 { background: #333333; }

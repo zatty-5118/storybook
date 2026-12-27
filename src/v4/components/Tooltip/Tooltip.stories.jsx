@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { Tooltip } from "./Tooltip.jsx";
-import cssText from "./Tooltip.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./Tooltip.module.css";
+import cssSource from "./Tooltip.module.css?raw";
 
 const componentDescription = [
   "操作や項目の近くに、短い補足を重ねて示す部品です。",
@@ -52,14 +50,6 @@ const tooltipCode = ({
     "/>",
   ].join("\n");
 
-const sectionStyle = {
-  display: "flex",
-  flexWrap: "wrap",
-  fontFamily: sansFamily,
-  gap: "64px 96px",
-  justifyContent: "center",
-  padding: "64px 96px",
-};
 
 const meta = {
   title: "Components/Tooltip",
@@ -80,7 +70,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -141,7 +131,7 @@ export const Default = {
 
 export const Variants = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-tooltip-demo__section"]}>
       <Tooltip label="上に表示" placement="top" />
       <Tooltip label="下に表示" placement="bottom" />
       <Tooltip label="左に表示" placement="left" />
@@ -171,7 +161,7 @@ export const Variants = {
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-tooltip-demo__section"]}>
       <Tooltip label="最初から表示" defaultOpen />
       <Tooltip
         label="長い補足"
@@ -204,7 +194,7 @@ export const States = {
 
 export const Usage = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-tooltip-demo__section"]}>
       <Tooltip
         label="保存について"
         content="下書きは、この端末の中だけに保存されます。"

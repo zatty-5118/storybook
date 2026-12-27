@@ -104,3 +104,42 @@
 .c-avatar__status--offline {
   background: var(--cl-text-disabled, #999999);
 }
+
+/* Story demo layout (class-only; no inline styles in jsx). */
+.c-avatar-demo__row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 16px;
+}
+.c-avatar-demo__section {
+  display: grid;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 16px;
+  justify-items: start;
+}
+.c-avatar-demo__profile {
+  align-items: center;
+  color: #333333;
+  display: flex;
+  font-size: 16px;
+  gap: 12px;
+  line-height: 1.5;
+}
+.c-avatar-demo__meta-text {
+  color: #666666;
+  display: block;
+  font-size: 14px;
+}
+.c-avatar-demo__group {
+  display: inline-flex;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+}
+.c-avatar-demo__extra-1 {
+  border: 2px solid #ffffff;
+  border-radius: 9999px;
+  display: inline-flex;
+  margin-left: -8px;
+}
+.c-avatar-demo__extra-1:first-child { margin-left: 0; }

@@ -125,3 +125,47 @@
     animation: none;
   }
 }
+
+/* Story demo layout (class-only; no inline styles in jsx). */
+.c-toast-demo__section {
+  display: flex;
+  flex-direction: column;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 32px;
+}
+
+/* Portal host in the top document: global class, CSS-side only. */
+:global(.c-toast-host) {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  transform: none;
+  filter: none;
+  perspective: none;
+  contain: none;
+}
+
+/* Duration steps: class-only, no inline style in jsx. */
+.c-toast__panel.is-duration-500 { --toast-duration: 500ms; }
+.c-toast__panel.is-duration-1000 { --toast-duration: 1000ms; }
+.c-toast__panel.is-duration-1500 { --toast-duration: 1500ms; }
+.c-toast__panel.is-duration-2000 { --toast-duration: 2000ms; }
+.c-toast__panel.is-duration-2500 { --toast-duration: 2500ms; }
+.c-toast__panel.is-duration-3000 { --toast-duration: 3000ms; }
+.c-toast__panel.is-duration-3500 { --toast-duration: 3500ms; }
+.c-toast__panel.is-duration-4000 { --toast-duration: 4000ms; }
+.c-toast__panel.is-duration-4500 { --toast-duration: 4500ms; }
+.c-toast__panel.is-duration-5000 { --toast-duration: 5000ms; }
+.c-toast__panel.is-duration-5500 { --toast-duration: 5500ms; }
+.c-toast__panel.is-duration-6000 { --toast-duration: 6000ms; }
+.c-toast__panel.is-duration-6500 { --toast-duration: 6500ms; }
+.c-toast__panel.is-duration-7000 { --toast-duration: 7000ms; }
+.c-toast__panel.is-duration-7500 { --toast-duration: 7500ms; }
+.c-toast__panel.is-duration-8000 { --toast-duration: 8000ms; }
+.c-toast__panel.is-duration-8500 { --toast-duration: 8500ms; }
+.c-toast__panel.is-duration-9000 { --toast-duration: 9000ms; }
+.c-toast__panel.is-duration-9500 { --toast-duration: 9500ms; }
+.c-toast__panel.is-duration-10000 { --toast-duration: 10000ms; }

@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { InputDate } from "./InputDate.jsx";
-import cssText from "./InputDate.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./InputDate.module.css";
+import cssSource from "./InputDate.module.css?raw";
 
 const componentDescription = [
   "日付や時刻を入力するための部品です。",
@@ -60,13 +58,6 @@ const dateCode = ({
     "/>",
   ].join("\n");
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "24px",
-  maxWidth: "360px",
-  width: "100%",
-};
 
 const meta = {
   title: "Components/Input/Date",
@@ -87,7 +78,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -196,7 +187,7 @@ export const Default = {
 
 export const Types = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-date-demo__section"]}>
       <InputDate
         type="date"
         label="日付"
@@ -264,7 +255,7 @@ export const Types = {
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-date-demo__section"]}>
       <InputDate label="通常" />
       <InputDate label="フォーカス" state="focus" />
       <InputDate
@@ -306,7 +297,7 @@ export const States = {
 
 export const Error = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-date-demo__section"]}>
       <InputDate
         label="希望日"
         defaultValue="2027-01-10"

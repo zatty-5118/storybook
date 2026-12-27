@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { Alert } from "./Alert.jsx";
-import cssText from "./Alert.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./Alert.module.css";
+import cssSource from "./Alert.module.css?raw";
 
 const componentDescription = [
   "ページの中に残して伝える、重要なお知らせや結果を示す部品です。",
@@ -56,12 +54,6 @@ const alertCode = ({
     "/>",
   ].join("\n");
 
-const sectionStyle = {
-  display: "flex",
-  flexDirection: "column",
-  fontFamily: sansFamily,
-  gap: "24px",
-};
 
 const meta = {
   title: "Components/Alert",
@@ -82,7 +74,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -145,7 +137,7 @@ export const Default = {
 
 export const Variants = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-alert-demo__section"]}>
       <Alert
         title="新しいお知らせがあります"
         message="内容を確認してください。"
@@ -221,7 +213,7 @@ export const Variants = {
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-alert-demo__section"]}>
       <Alert
         title="入力内容を確認してください"
         message="未入力の項目が2件あります。示された項目を入力してください。"
@@ -281,7 +273,7 @@ export const States = {
 
 export const Usage = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-alert-demo__section"]}>
       <Alert
         title="入力内容に2件の誤りがあります"
         message="メールアドレスの形式と、必須項目の入力を確認してください。"

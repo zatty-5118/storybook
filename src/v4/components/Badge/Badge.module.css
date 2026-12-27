@@ -139,3 +139,27 @@
 .c-badge__icon {
   flex: none;
 }
+
+/* Story demo layout (class-only; no inline styles in jsx). */
+.c-badge-demo__row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 12px;
+}
+.c-badge-demo__section {
+  display: grid;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 16px;
+  justify-items: start;
+}
+.c-badge-demo__usage-row {
+  align-items: center;
+  color: #333333;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 16px;
+  gap: 8px;
+  line-height: 1.7;
+}

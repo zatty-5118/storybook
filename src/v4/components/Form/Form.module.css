@@ -97,3 +97,11 @@
   flex-wrap: wrap;
   gap: var(--sp-12, 12px);
 }
+
+/* Story demo layout (class-only; no inline styles in jsx). */
+.c-form-demo__section {
+  display: flex;
+  flex-direction: column;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 40px;
+}

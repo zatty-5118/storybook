@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { InputSelect } from "./InputSelect.jsx";
-import cssText from "./InputSelect.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./InputSelect.module.css";
+import cssSource from "./InputSelect.module.css?raw";
 
 const componentDescription = [
   "用意した選択肢から1つを選ぶための部品です。",
@@ -89,13 +87,6 @@ const selectCode = ({
     "/>",
   ].join("\n");
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "24px",
-  maxWidth: "360px",
-  width: "100%",
-};
 
 const prefectureGroups = [
   {
@@ -143,7 +134,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -256,7 +247,7 @@ export const Default = {
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-select-demo__section"]}>
       <InputSelect label="通常" />
       <InputSelect label="フォーカス" state="focus" />
       <InputSelect label="選択済み" defaultValue="tokyo" />
@@ -286,7 +277,7 @@ export const States = {
 
 export const Error = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-select-demo__section"]}>
       <InputSelect
         label="都道府県"
         required
@@ -317,7 +308,7 @@ export const Error = {
 
 export const Groups = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-select-demo__section"]}>
       <InputSelect
         label="都道府県"
         options={[]}

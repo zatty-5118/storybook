@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { InputRadio } from "./InputRadio.jsx";
-import cssText from "./InputRadio.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./InputRadio.module.css";
+import cssSource from "./InputRadio.module.css?raw";
 
 const componentDescription = [
   "複数の選択肢から1つだけを選ぶための部品です。",
@@ -68,13 +66,6 @@ const radioCode = ({
     "/>",
   ].join("\n");
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "24px",
-  maxWidth: "360px",
-  width: "100%",
-};
 
 const meta = {
   title: "Components/Input/Radio",
@@ -95,7 +86,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -191,7 +182,7 @@ export const Default = {
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-radio-demo__section"]}>
       <InputRadio label="選択済み" name="state-selected" />
       <InputRadio label="未選択" name="state-unselected" defaultValue="" />
       <InputRadio label="無効" name="state-disabled" disabled />
@@ -245,7 +236,7 @@ export const States = {
 
 export const Error = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-radio-demo__section"]}>
       <InputRadio
         name="error-contact-method"
         defaultValue=""
@@ -277,7 +268,7 @@ export const Error = {
 
 export const Horizontal = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-radio-demo__section"]}>
       <InputRadio
         label="通知を受け取りますか"
         name="notification"

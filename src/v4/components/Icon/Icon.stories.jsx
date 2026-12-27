@@ -10,10 +10,8 @@ import {
 } from "@storybook/addon-docs/blocks";
 import { Button } from "../Button/Button.jsx";
 import { Icon } from "./Icon.jsx";
-import cssText from "./Icon.module.css?raw";
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
-
+import styles from "./Icon.module.css";
+import cssSource from "./Icon.module.css?raw";
 const componentDescription = [
   "意味や操作を、絵柄で補助するための部品です。",
   "絵柄はLucide（lucide-react）を使います。",
@@ -88,62 +86,12 @@ const iconComponentNames = {
 const iconCode = ({ name = "home", size = 24, stroke = 2 } = {}) =>
   `<${iconComponentNames[name] ?? "Home"} size={${size}} strokeWidth={${stroke}} aria-hidden="true" />`;
 
-const galleryStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "16px",
-  gridTemplateColumns: "repeat(auto-fill, minmax(96px, 1fr))",
-};
 
-const cellStyle = {
-  alignItems: "center",
-  border: "1px solid #dddddd",
-  borderRadius: "12px",
-  color: "#333333",
-  display: "grid",
-  gap: "8px",
-  justifyItems: "center",
-  padding: "16px 8px",
-};
 
-const nameStyle = {
-  color: "#666666",
-  fontSize: "12px",
-  lineHeight: 1.5,
-};
 
-const rowStyle = {
-  alignItems: "center",
-  color: "#333333",
-  display: "flex",
-  flexWrap: "wrap",
-  fontFamily: sansFamily,
-  gap: "24px",
-};
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "24px",
-};
 
-const captionStyle = {
-  color: "#666666",
-  fontSize: "14px",
-  lineHeight: 1.7,
-  margin: 0,
-};
 
-const textStyle = {
-  alignItems: "center",
-  color: "#333333",
-  display: "inline-flex",
-  fontFamily: sansFamily,
-  fontSize: "16px",
-  gap: "8px",
-  lineHeight: 1.7,
-  margin: 0,
-};
 
 const meta = {
   title: "Components/Icon",
@@ -164,7 +112,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -212,11 +160,11 @@ export const Default = {
 
 export const Gallery = {
   render: () => (
-    <div style={galleryStyle}>
+    <div className={styles["c-icon-demo__gallery"]}>
       {iconNames.map((name) => (
-        <div key={name} style={cellStyle}>
+        <div key={name} className={styles["c-icon-demo__cell"]}>
           <Icon name={name} size={24} stroke={2} />
-          <span style={nameStyle}>{name}</span>
+          <span className={styles["c-icon-demo__name"]}>{name}</span>
         </div>
       ))}
     </div>
@@ -238,14 +186,14 @@ export const Gallery = {
 
 export const Sizes = {
   render: () => (
-    <div style={rowStyle}>
+    <div className={styles["c-icon-demo__row"]}>
       {[16, 20, 24, 32].map((size) => (
         <span
           key={size}
-          style={{ alignItems: "center", display: "grid", gap: "8px", justifyItems: "center" }}
+          className={styles["c-icon-demo__extra-1"]}
         >
           <Icon name="search" size={size} stroke={2} />
-          <span style={nameStyle}>{size}px</span>
+          <span className={styles["c-icon-demo__name"]}>{size}px</span>
         </span>
       ))}
     </div>
@@ -268,14 +216,14 @@ export const Sizes = {
 
 export const Stroke = {
   render: () => (
-    <div style={rowStyle}>
+    <div className={styles["c-icon-demo__row"]}>
       {[1.5, 2].map((stroke) => (
         <span
           key={stroke}
-          style={{ alignItems: "center", display: "grid", gap: "8px", justifyItems: "center" }}
+          className={styles["c-icon-demo__extra-2"]}
         >
           <Icon name="settings" size={32} stroke={stroke} />
-          <span style={nameStyle}>{stroke}</span>
+          <span className={styles["c-icon-demo__name"]}>{stroke}</span>
         </span>
       ))}
     </div>
@@ -298,19 +246,19 @@ export const Stroke = {
 
 export const Usage = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-icon-demo__section"]}>
       <div>
-        <p style={captionStyle}>文字に添える場合は、文字の中央に合わせます。</p>
-        <p style={{ ...textStyle, marginTop: "8px" }}>
+        <p className={styles["c-icon-demo__caption"]}>文字に添える場合は、文字の中央に合わせます。</p>
+        <p className={styles["c-icon-demo__text"] + " " + styles["c-icon-demo__extra-3"]}>
           <Icon name="calendar" size={20} stroke={2} />
           2026年12月25日
         </p>
       </div>
       <div>
-        <p style={captionStyle}>
+        <p className={styles["c-icon-demo__caption"]}>
           アイコンだけのボタンは、押せる範囲を44px四方以上にします。
         </p>
-        <div style={{ ...rowStyle, marginTop: "8px" }}>
+        <div className={styles["c-icon-demo__row"] + " " + styles["c-icon-demo__extra-4"]}>
           <Button
             variant="outline"
             size="sm"
@@ -335,13 +283,13 @@ export const Usage = {
         </div>
       </div>
       <div>
-        <p style={captionStyle}>色は周りの文字色を引き継ぎます。</p>
-        <div style={{ ...rowStyle, marginTop: "8px" }}>
-          <span style={{ ...textStyle, color: "#197a4b" }}>
+        <p className={styles["c-icon-demo__caption"]}>色は周りの文字色を引き継ぎます。</p>
+        <div className={styles["c-icon-demo__row"] + " " + styles["c-icon-demo__extra-5"]}>
+          <span className={styles["c-icon-demo__text"] + " " + styles["c-icon-demo__extra-6"]}>
             <Icon name="check" size={20} stroke={2} />
             完了しました
           </span>
-          <span style={{ ...textStyle, color: "#ce0000" }}>
+          <span className={styles["c-icon-demo__text"] + " " + styles["c-icon-demo__extra-7"]}>
             <Icon name="info" size={20} stroke={2} />
             確認してください
           </span>

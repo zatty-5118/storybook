@@ -138,3 +138,11 @@
   flex: none;
   margin: calc(var(--sp-8, 8px) * -1) calc(var(--sp-8, 8px) * -1) 0 0;
 }
+
+/* Story demo layout (class-only; no inline styles in jsx). */
+.c-alert-demo__section {
+  display: flex;
+  flex-direction: column;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 24px;
+}

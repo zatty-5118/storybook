@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { Tag } from "./Tag.jsx";
-import cssText from "./Tag.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./Tag.module.css";
+import cssSource from "./Tag.module.css?raw";
 
 const componentDescription = [
   "分類やキーワードを示し、絞り込みや移動の手がかりにするための部品です。",
@@ -52,28 +50,8 @@ const tagCode = ({
     "/>",
   ].join("\n");
 
-const rowStyle = {
-  alignItems: "center",
-  display: "flex",
-  flexWrap: "wrap",
-  fontFamily: sansFamily,
-  gap: "8px",
-};
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "16px",
-  justifyItems: "start",
-};
 
-const usageStyle = {
-  color: "#333333",
-  display: "grid",
-  fontSize: "16px",
-  gap: "8px",
-  lineHeight: 1.7,
-};
 
 const meta = {
   title: "Components/Tag",
@@ -94,7 +72,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -166,7 +144,7 @@ export const Default = {
 
 export const Variants = {
   render: () => (
-    <div style={rowStyle}>
+    <div className={styles["c-tag-demo__row"]}>
       <Tag variant="neutral" label="デザイン" />
       <Tag variant="primary" label="フロントエンド" />
       <Tag variant="outline" label="アクセシビリティ" />
@@ -194,13 +172,13 @@ export const Variants = {
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
-      <div style={rowStyle}>
+    <div className={styles["c-tag-demo__section"]}>
+      <div className={styles["c-tag-demo__row"]}>
         <Tag label="通常" href="/tags/design" />
         <Tag label="選択中" href="/tags/frontend" selected />
         <Tag label="選べない" href="/tags/archive" disabled />
       </div>
-      <div style={rowStyle}>
+      <div className={styles["c-tag-demo__row"]}>
         <Tag label="デザイン" removable />
         <Tag label="React" variant="primary" removable />
         <Tag label="CSS" variant="outline" removable disabled />
@@ -229,7 +207,7 @@ export const States = {
 
 export const Sizes = {
   render: () => (
-    <div style={rowStyle}>
+    <div className={styles["c-tag-demo__row"]}>
       <Tag size="sm" label="小さい" />
       <Tag size="md" label="標準" />
       <Tag size="sm" variant="primary" label="React" showIcon />
@@ -267,18 +245,18 @@ export const Sizes = {
 
 export const Usage = {
   render: () => (
-    <div style={sectionStyle}>
-      <div style={usageStyle}>
+    <div className={styles["c-tag-demo__section"]}>
+      <div className={styles["c-tag-demo__usage"]}>
         <span>記事の分類</span>
-        <div style={rowStyle}>
+        <div className={styles["c-tag-demo__row"]}>
           <Tag label="デザイン" href="/tags/design" />
           <Tag label="フロントエンド" href="/tags/frontend" />
           <Tag label="アクセシビリティ" href="/tags/accessibility" />
         </div>
       </div>
-      <div style={usageStyle}>
+      <div className={styles["c-tag-demo__usage"]}>
         <span>絞り込みの条件</span>
-        <div style={rowStyle}>
+        <div className={styles["c-tag-demo__row"]}>
           <Tag label="React" selected removable />
           <Tag label="CSS" removable />
           <Tag label="Storybook" removable />

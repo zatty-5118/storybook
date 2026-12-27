@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { InputSwitch } from "./InputSwitch.jsx";
-import cssText from "./InputSwitch.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./InputSwitch.module.css";
+import cssSource from "./InputSwitch.module.css?raw";
 
 const componentDescription = [
   "設定のオンとオフを切り替えるための部品です。",
@@ -51,13 +49,6 @@ const switchCode = ({
     "/>",
   ].join("\n");
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "24px",
-  maxWidth: "360px",
-  width: "100%",
-};
 
 const meta = {
   title: "Components/Input/Switch",
@@ -78,7 +69,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -158,7 +149,7 @@ export const Default = {
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-switch-demo__section"]}>
       <InputSwitch label="オフ" />
       <InputSwitch label="オン" defaultChecked />
       <InputSwitch label="無効（オフ）" disabled />
@@ -191,7 +182,7 @@ export const States = {
 export const WithDescription = {
   name: "With Description",
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-switch-demo__section"]}>
       <InputSwitch
         label="メール通知"
         description="新しいお知らせをメールで受け取ります。"
@@ -239,7 +230,7 @@ export const WithDescription = {
 
 export const Error = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-switch-demo__section"]}>
       <InputSwitch
         label="重要なお知らせ"
         description="利用に必要なお知らせを受け取ります。"

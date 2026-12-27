@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { Card } from "./Card.jsx";
-import cssText from "./Card.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./Card.module.css";
+import cssSource from "./Card.module.css?raw";
 
 const componentDescription = [
   "ひとまとまりの情報を、面として分けて示すための部品です。",
@@ -56,21 +54,7 @@ const cardCode = ({
     "/>",
   ].join("\n");
 
-const rowStyle = {
-  alignItems: "start",
-  display: "flex",
-  flexWrap: "wrap",
-  fontFamily: sansFamily,
-  gap: "24px",
-};
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "24px",
-  justifyItems: "start",
-  width: "100%",
-};
 
 const meta = {
   title: "Components/Card",
@@ -91,7 +75,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -177,7 +161,7 @@ export const Default = {
 
 export const Variants = {
   render: () => (
-    <div style={rowStyle}>
+    <div className={styles["c-card-demo__row"]}>
       <Card variant="elevated" title="影で分ける" href="/guidelines" />
       <Card variant="outlined" title="枠線で分ける" href="/guidelines" />
       <Card variant="filled" title="面の色で分ける" href="/guidelines" />
@@ -203,7 +187,7 @@ export const Variants = {
 
 export const Layout = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-card-demo__section"]}>
       <Card layout="vertical" title="画像を上に置く" href="/guidelines" />
       <Card layout="horizontal" title="画像を左に置く" href="/guidelines" />
       <Card
@@ -239,7 +223,7 @@ export const Layout = {
 
 export const States = {
   render: () => (
-    <div style={rowStyle}>
+    <div className={styles["c-card-demo__row"]}>
       <Card title="通常" href="/guidelines" />
       <Card title="ホバー" href="/guidelines" state="hover" />
       <Card title="フォーカス" href="/guidelines" state="focus" />

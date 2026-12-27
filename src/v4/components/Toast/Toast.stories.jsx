@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { Toast } from "./Toast.jsx";
-import cssText from "./Toast.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./Toast.module.css";
+import cssSource from "./Toast.module.css?raw";
 
 const componentDescription = [
   "操作の結果を、画面上端に全幅の通知バナーとして示す部品です。",
@@ -53,12 +51,6 @@ const toastCode = ({
     "/>",
   ].join("\n");
 
-const sectionStyle = {
-  display: "flex",
-  flexDirection: "column",
-  fontFamily: sansFamily,
-  gap: "32px",
-};
 
 const meta = {
   title: "Components/Toast",
@@ -79,7 +71,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -132,7 +124,7 @@ export const Default = {
 
 export const Variants = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-toast-demo__section"]}>
       <Toast
         title="新しいお知らせがあります"
         message="内容を確認してください。"
@@ -190,7 +182,7 @@ export const Variants = {
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-toast-demo__section"]}>
       <Toast triggerLabel="最初から表示" defaultOpen duration={6000} />
       <Toast
         title="削除しました"
@@ -224,7 +216,7 @@ export const States = {
 
 export const Usage = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-toast-demo__section"]}>
       <Toast
         title="送信しました"
         message="受け付けた内容は、確認のメールでもお知らせします。"

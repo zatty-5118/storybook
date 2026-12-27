@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { Button } from "./Button.jsx";
-import cssText from "./Button.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./Button.module.css";
+import cssSource from "./Button.module.css?raw";
 
 const componentDescription = [
   "操作を実行するための部品です。",
@@ -56,26 +54,8 @@ const buttonCode = ({
     "</Button>",
   ].join("\n");
 
-const rowStyle = {
-  alignItems: "center",
-  display: "flex",
-  flexWrap: "wrap",
-  fontFamily: sansFamily,
-  gap: "16px",
-};
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "24px",
-};
 
-const captionStyle = {
-  color: "#666666",
-  fontSize: "14px",
-  lineHeight: 1.7,
-  margin: 0,
-};
 
 const meta = {
   title: "Components/Button",
@@ -96,7 +76,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -186,13 +166,13 @@ export const Default = {
 
 export const Variants = {
   render: () => (
-    <div style={rowStyle}>
+    <div className={styles["c-button-demo__row"]}>
       <Button variant="primary" label="保存する" />
       <Button variant="secondary" label="下書き保存" />
       <Button variant="outline" label="キャンセル" />
       <Button variant="ghost" label="詳しく見る" />
       <Button variant="danger" label="削除する" />
-      <span style={{ background: "#1c2733", borderRadius: "8px", display: "inline-flex", padding: "8px" }}>
+      <span className={styles["c-button-demo__extra-1"]}>
         <Button variant="inverse" label="濃い面で使う" />
       </span>
     </div>
@@ -220,7 +200,7 @@ export const Variants = {
 
 export const Sizes = {
   render: () => (
-    <div style={rowStyle}>
+    <div className={styles["c-button-demo__row"]}>
       <Button size="sm" label="Small" />
       <Button size="md" label="Medium" />
       <Button size="lg" label="Large" />
@@ -246,7 +226,7 @@ export const Sizes = {
 
 export const States = {
   render: () => (
-    <div style={rowStyle}>
+    <div className={styles["c-button-demo__row"]}>
       <Button label="通常" />
       <Button label="ホバー" state="hover" />
       <Button label="押下" state="active" />
@@ -279,28 +259,28 @@ export const States = {
 export const IconAndPlacement = {
   name: "Icon and Placement",
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-button-demo__section"]}>
       <div>
-        <p style={captionStyle}>アイコンは文字の補助として添えます。</p>
-        <div style={{ ...rowStyle, marginTop: "12px" }}>
+        <p className={styles["c-button-demo__caption"]}>アイコンは文字の補助として添えます。</p>
+        <div className={styles["c-button-demo__row"] + " " + styles["c-button-demo__extra-2"]}>
           <Button label="追加する" showIcon />
           <Button variant="outline" label="追加する" showIcon />
         </div>
       </div>
       <div>
-        <p style={captionStyle}>
+        <p className={styles["c-button-demo__caption"]}>
           ボタンを並べる時はPrimaryを一番左に置きます。
         </p>
-        <div style={{ ...rowStyle, marginTop: "12px" }}>
+        <div className={styles["c-button-demo__row"] + " " + styles["c-button-demo__extra-3"]}>
           <Button label="保存する" />
           <Button variant="outline" label="キャンセル" />
         </div>
       </div>
       <div>
-        <p style={captionStyle}>
+        <p className={styles["c-button-demo__caption"]}>
           削除の確認では、Dangerを左に置き、キャンセルを右に置きます。
         </p>
-        <div style={{ ...rowStyle, marginTop: "12px" }}>
+        <div className={styles["c-button-demo__row"] + " " + styles["c-button-demo__extra-4"]}>
           <Button variant="danger" label="削除する" />
           <Button variant="outline" label="キャンセル" />
         </div>

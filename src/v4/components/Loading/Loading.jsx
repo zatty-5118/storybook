@@ -4,7 +4,7 @@ import styles from "./Loading.module.css";
 const Bone = ({ kind = "line", width }) => (
   <span
     aria-hidden="true"
-    className={`${styles["c-loading__bone"]} ${
+    className={`${styles["c-loading__bone"]} ${width ? styles[`is-width-${parseInt(width, 10)}`] : ""} ${
       kind === "title"
         ? styles["c-loading__bone--title"]
         : kind === "image"
@@ -13,7 +13,6 @@ const Bone = ({ kind = "line", width }) => (
             ? styles["c-loading__bone--avatar"]
             : styles["c-loading__bone--line"]
     }`}
-    style={width ? { width } : undefined}
   />
 );
 
@@ -151,8 +150,7 @@ export const Loading = ({
           >
             <span
               aria-hidden="true"
-              className={`${styles["c-loading__bar"]} ${indeterminate ? styles["is-indeterminate"] : ""}`}
-              style={indeterminate ? undefined : { width: `${clampedValue}%` }}
+              className={`${styles["c-loading__bar"]} ${indeterminate ? styles["is-indeterminate"] : styles[`is-width-${Math.round(clampedValue)}`]}`}
             />
           </span>
           {description ? (

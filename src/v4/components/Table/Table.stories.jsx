@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { Table } from "./Table.jsx";
-import cssText from "./Table.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./Table.module.css";
+import cssSource from "./Table.module.css?raw";
 
 const defaultColumns = [
   { key: "name", label: "商品名", align: "left", sortable: true },
@@ -91,12 +89,6 @@ const tableCode = ({
     "/>",
   ].join("\n");
 
-const sectionStyle = {
-  display: "flex",
-  flexDirection: "column",
-  fontFamily: sansFamily,
-  gap: "32px",
-};
 
 const meta = {
   title: "Components/Table",
@@ -117,7 +109,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -202,7 +194,7 @@ export const Default = {
 
 export const Variants = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-table-demo__section"]}>
       <Table caption="線だけの表" variant="plain" sortable={false} />
       <Table caption="行ごとに色を変えた表" variant="striped" sortable={false} />
       <Table caption="枠線で囲んだ表" variant="bordered" sortable={false} />
@@ -248,7 +240,7 @@ export const Variants = {
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-table-demo__section"]}>
       <Table
         caption="価格の高い順"
         defaultSortKey="price"
@@ -309,7 +301,7 @@ const orderRows = [
 
 export const Usage = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-table-demo__section"]}>
       <Table
         caption="注文の状態と合計金額"
         columns={orderColumns}

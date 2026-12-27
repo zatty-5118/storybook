@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { Drawer } from "./Drawer.jsx";
-import cssText from "./Drawer.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./Drawer.module.css";
+import cssSource from "./Drawer.module.css?raw";
 
 const componentDescription = [
   "画面の端から重ねて、補助的な内容や操作を示す部品です。",
@@ -64,12 +62,6 @@ const drawerCode = ({
     "/>",
   ].join("\n");
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "24px",
-  justifyItems: "start",
-};
 
 const meta = {
   title: "Components/Drawer",
@@ -90,7 +82,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -163,7 +155,7 @@ export const Default = {
 
 export const Variants = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-drawer-demo__section"]}>
       <Drawer />
       <Drawer
         title="メニュー"
@@ -220,7 +212,7 @@ export const Variants = {
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-drawer-demo__section"]}>
       <Drawer
         title="背景を押しても閉じません"
         content="入力の途中で誤って閉じないようにする場合は、背景を押しても閉じない形にできます。閉じるボタンとEscapeキーでは閉じられます。"
@@ -274,7 +266,7 @@ export const States = {
 
 export const Usage = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-drawer-demo__section"]}>
       <Drawer
         title="項目の詳細"
         content="今の一覧を離れずに、選んだ項目の詳細を確認できます。閉じると、一覧の位置はそのまま残ります。"

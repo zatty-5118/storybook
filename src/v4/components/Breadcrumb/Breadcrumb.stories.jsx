@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { Breadcrumb } from "./Breadcrumb.jsx";
-import cssText from "./Breadcrumb.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./Breadcrumb.module.css";
+import cssSource from "./Breadcrumb.module.css?raw";
 
 const componentDescription = [
   "現在のページが、サイトの階層のどこにあるかを示すための部品です。",
@@ -71,12 +69,6 @@ const breadcrumbCode = ({
     "/>",
   ].join("\n");
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "24px",
-  justifyItems: "start",
-};
 
 const meta = {
   title: "Components/Breadcrumb",
@@ -97,7 +89,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -149,7 +141,7 @@ export const Default = {
 
 export const Variants = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-breadcrumb-demo__section"]}>
       <Breadcrumb />
       <Breadcrumb separator="slash" />
       <Breadcrumb showHomeIcon />
@@ -175,7 +167,7 @@ export const Variants = {
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-breadcrumb-demo__section"]}>
       <Breadcrumb items={sampleItems(3)} />
       <Breadcrumb items={sampleItems(5)} showHomeIcon />
     </div>
@@ -199,7 +191,7 @@ export const States = {
 
 export const Usage = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-breadcrumb-demo__section"]}>
       <Breadcrumb items={sampleItems(2)} />
       <Breadcrumb items={sampleItems(5)} separator="slash" />
     </div>

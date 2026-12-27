@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { Badge } from "./Badge.jsx";
-import cssText from "./Badge.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./Badge.module.css";
+import cssSource from "./Badge.module.css?raw";
 
 const componentDescription = [
   "状態や分類を、短い文言で示すための部品です。",
@@ -48,30 +46,8 @@ const badgeCode = ({
     "/>",
   ].join("\n");
 
-const rowStyle = {
-  alignItems: "center",
-  display: "flex",
-  flexWrap: "wrap",
-  fontFamily: sansFamily,
-  gap: "12px",
-};
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "16px",
-  justifyItems: "start",
-};
 
-const usageRowStyle = {
-  alignItems: "center",
-  color: "#333333",
-  display: "flex",
-  flexWrap: "wrap",
-  fontSize: "16px",
-  gap: "8px",
-  lineHeight: 1.7,
-};
 
 const meta = {
   title: "Components/Badge",
@@ -92,7 +68,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -155,7 +131,7 @@ export const Default = {
 
 export const Variants = {
   render: () => (
-    <div style={rowStyle}>
+    <div className={styles["c-badge-demo__row"]}>
       <Badge variant="neutral" label="分類" />
       <Badge variant="primary" label="新着" />
       <Badge variant="success" label="完了" showIcon />
@@ -187,18 +163,18 @@ export const Variants = {
 
 export const Appearance = {
   render: () => (
-    <div style={sectionStyle}>
-      <div style={rowStyle}>
+    <div className={styles["c-badge-demo__section"]}>
+      <div className={styles["c-badge-demo__row"]}>
         <Badge variant="primary" appearance="solid" label="濃い面" />
         <Badge variant="success" appearance="solid" label="完了" showIcon />
         <Badge variant="error" appearance="solid" label="エラー" showIcon />
       </div>
-      <div style={rowStyle}>
+      <div className={styles["c-badge-demo__row"]}>
         <Badge variant="primary" appearance="soft" label="薄い面" />
         <Badge variant="success" appearance="soft" label="完了" showIcon />
         <Badge variant="error" appearance="soft" label="エラー" showIcon />
       </div>
-      <div style={rowStyle}>
+      <div className={styles["c-badge-demo__row"]}>
         <Badge variant="primary" appearance="outline" label="枠線" />
         <Badge variant="success" appearance="outline" label="完了" showIcon />
         <Badge variant="error" appearance="outline" label="エラー" showIcon />
@@ -225,7 +201,7 @@ export const Appearance = {
 
 export const Sizes = {
   render: () => (
-    <div style={rowStyle}>
+    <div className={styles["c-badge-demo__row"]}>
       <Badge size="sm" label="小さい" />
       <Badge size="md" label="標準" />
       <Badge size="sm" variant="success" label="完了" showDot />
@@ -253,16 +229,16 @@ export const Sizes = {
 
 export const Usage = {
   render: () => (
-    <div style={sectionStyle}>
-      <div style={usageRowStyle}>
+    <div className={styles["c-badge-demo__section"]}>
+      <div className={styles["c-badge-demo__usage-row"]}>
         <span>デザインガイドライン</span>
         <Badge variant="primary" label="更新" />
       </div>
-      <div style={usageRowStyle}>
+      <div className={styles["c-badge-demo__usage-row"]}>
         <span>申請の状態</span>
         <Badge variant="warning" label="確認中" showDot />
       </div>
-      <div style={usageRowStyle}>
+      <div className={styles["c-badge-demo__usage-row"]}>
         <span>未読のお知らせ</span>
         <Badge variant="error" appearance="solid" size="sm" label="3件" />
       </div>

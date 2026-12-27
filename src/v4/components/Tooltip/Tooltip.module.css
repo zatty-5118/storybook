@@ -103,3 +103,13 @@
     transition: none;
   }
 }
+
+/* Story demo layout (class-only; no inline styles in jsx). */
+.c-tooltip-demo__section {
+  display: flex;
+  flex-wrap: wrap;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 64px 96px;
+  justify-content: center;
+  padding: 64px 96px;
+}

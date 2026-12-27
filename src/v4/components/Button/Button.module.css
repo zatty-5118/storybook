@@ -212,3 +212,38 @@
     animation-duration: 1600ms;
   }
 }
+
+/* Story demo layout (class-only; no inline styles in jsx). */
+.c-button-demo__row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 16px;
+}
+.c-button-demo__section {
+  display: grid;
+  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  gap: 24px;
+}
+.c-button-demo__caption {
+  color: #666666;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+.c-button-demo__extra-1 {
+  background: #1c2733;
+  border-radius: 8px;
+  display: inline-flex;
+  padding: 8px;
+}
+.c-button-demo__extra-2 {
+  margin-top: 12px;
+}
+.c-button-demo__extra-3 {
+  margin-top: 12px;
+}
+.c-button-demo__extra-4 {
+  margin-top: 12px;
+}

@@ -9,10 +9,8 @@ import {
   Source,
 } from "@storybook/addon-docs/blocks";
 import { InputTextarea } from "./InputTextarea.jsx";
-import cssText from "./InputTextarea.module.css?raw";
-
-const sansFamily =
-  '"Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif';
+import styles from "./InputTextarea.module.css";
+import cssSource from "./InputTextarea.module.css?raw";
 
 const componentDescription = [
   "複数行の文字を入力するための部品です。",
@@ -59,13 +57,6 @@ const textareaCode = ({
     "/>",
   ].join("\n");
 
-const sectionStyle = {
-  display: "grid",
-  fontFamily: sansFamily,
-  gap: "24px",
-  maxWidth: "640px",
-  width: "100%",
-};
 
 const meta = {
   title: "Components/Input/Textarea",
@@ -86,7 +77,7 @@ const meta = {
           <Controls />
           <Stories />
           <Heading>CSS</Heading>
-          <Source code={cssText} language="css" />
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -211,7 +202,7 @@ export const Default = {
 
 export const States = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-textarea-demo__section"]}>
       <InputTextarea
         label="通常"
         placeholder="ご質問やご相談の内容を入力してください"
@@ -275,7 +266,7 @@ export const States = {
 
 export const Error = {
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-textarea-demo__section"]}>
       <InputTextarea
         label="お問い合わせ内容"
         placeholder="ご質問やご相談の内容を入力してください"
@@ -311,7 +302,7 @@ export const Error = {
 export const CharacterCount = {
   name: "Character Count",
   render: () => (
-    <div style={sectionStyle}>
+    <div className={styles["c-input-textarea-demo__section"]}>
       <InputTextarea
         label="自己紹介"
         placeholder="自己紹介を入力してください"
