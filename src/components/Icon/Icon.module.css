@@ -1,6 +1,12 @@
 .c-icon {
   color: currentColor;
+  /* Lucide draws with stroke and fill="none" presentation attributes,
+     which any host reset (stroke: none / fill: currentColor on svg)
+     overrides, making the icon vanish. State both in CSS so the
+     component displays the same with or without such a reset. */
+  fill: none;
   flex: none;
+  stroke: currentColor;
 }
 
 .c-icon--size-16 {

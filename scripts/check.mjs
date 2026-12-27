@@ -1,14 +1,22 @@
 /*
- * zatty Design System v4 — automated checks (no extra packages).
+ * zatty Design System v5 — automated checks (no extra packages).
  *
  * Run: npm run check
  *
  * This is a static guardrail, not a browser test. It checks the rules that
  * can be decided from source alone: component structure, FLOCSS naming,
- * token coverage, WCAG contrast of documented color pairs, Catalog
- * composition, reduced-motion coverage, a touch-target heuristic, and the
- * local JS/CSS conventions (no `var`, quoted data URIs), and the
- * cross-browser normalization layer (common.css).
+ * token coverage, WCAG contrast of documented color pairs, document
+ * titles and the operation-screen direction, relative import resolution,
+ * reduced-motion coverage, a touch-target heuristic, the local JS/CSS
+ * conventions (no `var`, quoted data URIs), the v5 style layer
+ * (vendor reset / storybook-only / tokens), the Toast banner form,
+ * parent-following widths, class-only jsx, and the three-paragraph
+ * component descriptions.
+ *
+ * v5 layout: src/{catalog,components,documents,foundations,guidelines,
+ * styles}. The catalog is still a placeholder (src/catalog/null.mdx), so
+ * there is no catalog composition check yet; when catalog code returns,
+ * add its checks here instead of reviving the v4 ones wholesale.
  * Visual regression and axe-in-browser checks need new packages
  * (Playwright / @storybook/test-runner) and are intentionally not here.
  */
@@ -16,14 +24,12 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CATEGORIES, TYPES } from "../src/catalog/types.js";
-import { composeDesignMd } from "../src/catalog/composeDesignMd.js";
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const srcDir = join(rootDir, "src", "v4");
+const srcDir = join(rootDir, "src");
 const componentsDir = join(srcDir, "components");
-const catalogDir = join(srcDir, "catalog");
-const tokensPath = join(srcDir, "tokens.css");
+const stylesDir = join(srcDir, "styles");
+const tokensPath = join(stylesDir, "tokens.css");
 
 const failures = new Map();
 const summary = [];
@@ -42,6 +48,7 @@ function read(path) {
 }
 
 function walk(dir, predicate) {
+  if (!existsSync(dir)) return [];
   const found = [];
   for (const entry of readdirSync(dir)) {
     const path = join(dir, entry);
@@ -95,9 +102,15 @@ function parseCssRules(css) {
 /* 1. Component structure                                              */
 /* ------------------------------------------------------------------ */
 
-const componentNames = readdirSync(componentsDir)
-  .filter((entry) => statSync(join(componentsDir, entry)).isDirectory())
-  .sort();
+const componentNames = existsSync(componentsDir)
+  ? readdirSync(componentsDir)
+      .filter((entry) => statSync(join(componentsDir, entry)).isDirectory())
+      .sort()
+  : [];
+
+if (componentNames.length === 0) {
+  fail("1. Component structure", "src/components: no components found");
+}
 
 for (const name of componentNames) {
   const dir = join(componentsDir, name);
@@ -109,6 +122,12 @@ for (const name of componentNames) {
   const storiesPath = join(dir, `${name}.stories.jsx`);
   if (existsSync(storiesPath)) {
     const stories = read(storiesPath);
+    if (!stories.includes(`title: "Components/${name}"`)) {
+      fail(
+        "1. Component structure",
+        `${rel(storiesPath)}: title is not "Components/${name}"`,
+      );
+    }
     if (!/tags:\s*\[[^\]]*"autodocs"/.test(stories)) {
       fail("1. Component structure", `${rel(storiesPath)}: tags does not include "autodocs"`);
     }
@@ -117,16 +136,13 @@ for (const name of componentNames) {
     }
   }
 }
-summary.push(["components", componentNames.length]);
+summary.push(["components", componentNames.join(", ") || "none"]);
 
 /* ------------------------------------------------------------------ */
 /* Shared CSS inventory                                                */
 /* ------------------------------------------------------------------ */
 
-const cssFiles = [
-  ...walk(componentsDir, (path) => path.endsWith(".module.css")),
-  ...walk(catalogDir, (path) => path.endsWith(".module.css")),
-];
+const cssFiles = walk(componentsDir, (path) => path.endsWith(".module.css"));
 const cssByFile = new Map(cssFiles.map((path) => [path, read(path)]));
 const rulesByFile = new Map(
   cssFiles.map((path) => [path, parseCssRules(cssByFile.get(path))]),
@@ -161,16 +177,28 @@ summary.push(["FLOCSS class tokens", classTokens]);
 /* 3. Token coverage                                                   */
 /* ------------------------------------------------------------------ */
 
-const tokensCss = read(tokensPath);
+if (!existsSync(tokensPath)) {
+  fail("3. Token coverage", "src/styles/tokens.css: missing");
+}
+const tokensCss = existsSync(tokensPath) ? read(tokensPath) : "";
 const tokenValues = new Map();
 for (const match of stripCssComments(tokensCss).matchAll(/(--[a-zA-Z0-9-]+)\s*:\s*([^;]+);/g)) {
   /* First definition wins: later blocks are dark / reduced-motion overrides. */
   if (!tokenValues.has(match[1])) tokenValues.set(match[1], match[2].trim());
 }
 
+/* Component CSS plus the v5 style layer itself (tokens referencing
+ * tokens, storybook-only rules) must resolve every var() they use. */
+const tokenScanFiles = [
+  ...cssFiles,
+  tokensPath,
+  join(stylesDir, "storybook-only.css"),
+].filter((path) => existsSync(path));
+
 let tokenReferences = 0;
 const referencedTokens = new Set();
-for (const [path, css] of cssByFile) {
+for (const path of tokenScanFiles) {
+  const css = path === tokensPath ? tokensCss : read(path);
   const localDefinitions = new Set(
     [...stripCssComments(css).matchAll(/(--[a-zA-Z0-9-]+)\s*:/g)].map((m) => m[1]),
   );
@@ -270,201 +298,73 @@ checkContrast("link-default on white", token("--cl-link-default"), white);
 checkContrast("link-hover on white", token("--cl-link-hover"), white);
 checkContrast("link-visited on white", token("--cl-link-visited"), white);
 checkContrast("focus-ring UI on white", token("--cl-focus-ring"), white, 3);
-
-const colorTypes = TYPES.filter((type) => type.category === "color");
-for (const type of colorTypes) {
-  const label = `Catalog color "${type.name}"`;
-  checkContrast(`${label} textPrimary/background`, type.surface.textPrimary, type.surface.background);
-  checkContrast(`${label} textPrimary/surface`, type.surface.textPrimary, type.surface.surface);
-  checkContrast(`${label} textSecondary/background`, type.surface.textSecondary, type.surface.background);
-  checkContrast(`${label} textSecondary/surface`, type.surface.textSecondary, type.surface.surface);
-  checkContrast(`${label} onPrimary/primary`, type.primary.onPrimary, type.primary.primary);
-  checkContrast(`${label} onPrimary/hover`, type.primary.onPrimary, type.primary.hover);
-  checkContrast(`${label} onPrimary/active`, type.primary.onPrimary, type.primary.active);
-  checkContrast(`${label} accent/background`, type.surface.accent, type.surface.background);
-}
 summary.push(["contrast pairs", contrastPairs]);
 
 /* ------------------------------------------------------------------ */
-/* 5. Catalog composition                                              */
+/* 5. Documents, direction, and relative imports                       */
 /* ------------------------------------------------------------------ */
 
-const typesByCategory = CATEGORIES.map((category) =>
-  TYPES.filter((type) => type.category === category.id),
-);
-let combinations = 0;
+/* Every MDX page carries a unique Meta title. The catalog placeholder
+ * is the one explicit exception while the catalog is being remade;
+ * remove it from this list when the real catalog page lands. */
+const placeholderMdx = new Set(["src/catalog/null.mdx"]);
+const mdxFiles = walk(srcDir, (path) => path.endsWith(".mdx"));
+const mdxTitles = new Map();
+let placeholderCount = 0;
+for (const path of mdxFiles) {
+  if (placeholderMdx.has(rel(path))) {
+    placeholderCount += 1;
+    continue;
+  }
+  const match = read(path).match(/<Meta\s+title="([^"]+)"/);
+  if (!match) {
+    fail("5. Documents", `${rel(path)}: missing <Meta title="...">`);
+  } else if (mdxTitles.has(match[1])) {
+    fail(
+      "5. Documents",
+      `${rel(path)}: Meta title "${match[1]}" also used by ${mdxTitles.get(match[1])}`,
+    );
+  } else {
+    mdxTitles.set(match[1], rel(path));
+  }
+}
+summary.push(["MDX pages", `${mdxFiles.length} (${placeholderCount} placeholder)`]);
+summary.push(["MDX titles", mdxTitles.size]);
 
-function checkCombination(selection, index) {
-  combinations += 1;
-  const label = Object.values(selection).join(" x ");
-  let markdown;
-  try {
-    markdown = composeDesignMd(selection, {
-      name: "check",
-      description: "automated check",
-    });
-  } catch (error) {
-    fail("5. Catalog", `${label}: composeDesignMd threw ${error.message}`);
-    return;
+/* The system targets operation screens only: representative-screen
+ * gate, state coverage, density, and the page-level horizontal-scroll
+ * ban (NG) must stay present across introduction and guidelines.
+ * Guards for components that do not exist in v5 yet (Table, Header,
+ * Footer, ...) return together with those components. */
+const qualityGuards = [
+  ["documents/Introduction.mdx", ["AIに操作画面・プロダクトUIを作らせるためのデザインシステム", "代表画面と主要フローの試作の承認", "状態は網羅します", "密度は画面種別で固定します", "ページ全体が横スクロールする状態はNG"]],
+  ["guidelines/design/Layout.mdx", ["代表画面と主要フローの試作", "状態は網羅します", "ページ全体が横スクロールする状態はNG", "min-width: 0"]],
+  ["guidelines/coding/Responsive.mdx", ["横スクロールの回避（NG事項）", "overflow-x: clip", "stickyを壊さない", "内部だけを横スクロール"]],
+  ["guidelines/coding/Css.mdx", ["overflow-x: clip"]],
+  ["guidelines/design/Motion.mdx", ["状態変化の動き", "装飾のための常時アニメーション", "60fps"]],
+  ["guidelines/coding/MotionForms.mdx", ["状態変化の動き", "Guidelines/Design/モーション"]],
+  ["guidelines/design/ImagesAndIcons.mdx", ["画像の役割", "情報を持つ場所だけ", "切り取り", "色味", "画像の最適化と比率"]],
+  ["guidelines/design/Principles.mdx", ["対象と成功の物差し", "タスク完了・一貫性", "横スクロールする状態はNG"]],
+  ["guidelines/design/ComponentGuidelines.mdx", ["部品・トークン・パターン・状態を全面的に使い", "横スクロールする状態はNG"]],
+];
+let qualityGuardCount = 0;
+for (const [relPath, keywords] of qualityGuards) {
+  const path = join(srcDir, relPath);
+  if (!existsSync(path)) {
+    fail("5. Documents", `${relPath}: missing`);
+    continue;
   }
-  const lines = markdown.split("\n");
-  const delimiters = lines.filter((line) => line === "---").length;
-  if (!markdown.startsWith("---\n") || delimiters < 2) {
-    fail("5. Catalog", `${label}: YAML frontmatter delimiters missing`);
-  }
-  for (const required of ["background:", "## 目的と利用者", "対象は操作画面・プロダクトUIである", "成功はタスク完了・一貫性・デバイスをまたいで崩れないことで測る", "## 制作の順序", "代表画面の関門", "## 下限", "横スクロール禁止", "ページ全体が横スクロールする状態はNG", "## 約束事", "## 正規化", "overflow-x: clip", "showPicker()", "## 状態と密度", "状態を網羅する", "密度は画面種別で固定する", "フォントは特に指定がない限り", "Noto Sans JP", "Zen Kaku Gothic New", "Inter", "Archivo", "## 型（補助・任意）", "## 逸脱の記録", "## 渡し方", "tokens.css と common.css と一緒に渡し", "部品は実物の実装・CSS", "状態までそろえる", "トークン上書きとテーマ層", "同じ役割は同じ見た目と振る舞いにそろえる", "承認を得てから全体へ進み"]) {
-    if (!markdown.includes(required)) {
-      fail("5. Catalog", `${label}: output is missing "${required}"`);
+  const text = read(path);
+  for (const keyword of keywords) {
+    qualityGuardCount += 1;
+    if (!text.includes(keyword)) {
+      fail("5. Documents", `${relPath}: missing "${keyword}"`);
     }
   }
-  /* Generated DESIGN.md stays compact (~100 lines) so the maker spends
-   * effort on design, not compliance. Detail lives in Storybook. */
-  const lineCount = markdown.replace(/\n$/, "").split("\n").length;
-  if (lineCount > 120) {
-    fail("5. Catalog", `${label}: DESIGN.md is ${lineCount} lines (> 120 cap)`);
-  }
-  /* Selected types appear as one line each (name + direction sentence);
-   * signature lists / skeletons / prohibition lists stay in Types page. */
-  for (const category of CATEGORIES) {
-    const type = TYPES.find((candidate) => candidate.id === selection[category.id]);
-    if (type && !markdown.includes(`「${type.name}」：${type.direction}`)) {
-      fail("5. Catalog", `${label}: type "${type.name}" one-liner missing`);
-    }
-    if (type && type.statePoints && markdown.includes(type.statePoints[0])) {
-      fail("5. Catalog", `${label}: state detail leaked into DESIGN.md`);
-    }
-  }
-  void index;
 }
+summary.push(["operation-screen guards", qualityGuardCount]);
 
-function visitCombinations(categoryIndex, selection) {
-  if (categoryIndex === CATEGORIES.length) {
-    checkCombination(selection, combinations);
-    return;
-  }
-  for (const type of typesByCategory[categoryIndex]) {
-    selection[CATEGORIES[categoryIndex].id] = type.id;
-    visitCombinations(categoryIndex + 1, selection);
-  }
-  delete selection[CATEGORIES[categoryIndex].id];
-}
-visitCombinations(0, {});
-
-/* Tone / screen-kind / state-motion fields live in types.js and the
- * Types page as reference vocabulary. Generated DESIGN.md intentionally
- * does not embed them (checked per combination above). */
-let toneFields = 0;
-for (const type of TYPES.filter((candidate) => candidate.category === "direction")) {
-  if (!Array.isArray(type.statePoints) || type.statePoints.length < 3) {
-    fail("5. Catalog", `types.js: direction "${type.name}" needs 3 statePoints`);
-  } else {
-    toneFields += type.statePoints.length;
-  }
-  if (!type.density) {
-    fail("5. Catalog", `types.js: direction "${type.name}" is missing density`);
-  } else {
-    toneFields += 1;
-  }
-}
-for (const type of TYPES.filter((candidate) => candidate.category === "layout")) {
-  if (!Array.isArray(type.skeleton) || type.skeleton.length < 4) {
-    fail("5. Catalog", `types.js: layout "${type.name}" needs a skeleton`);
-  } else {
-    toneFields += type.skeleton.length;
-  }
-  if (!type.responsiveRule || !type.responsiveRule.includes("横スクロールを禁止")) {
-    fail("5. Catalog", `types.js: layout "${type.name}" responsiveRule must ban page horizontal scroll`);
-  } else {
-    toneFields += 1;
-  }
-}
-for (const type of TYPES.filter((candidate) => candidate.category === "motion")) {
-  if (!Array.isArray(type.stateMotion) || type.stateMotion.length < 3) {
-    fail("5. Catalog", `types.js: motion "${type.name}" needs 3 stateMotion items`);
-  } else {
-    toneFields += type.stateMotion.length;
-  }
-}
-summary.push(["tone/state fields", toneFields]);
-
-/* Purpose-first: generated DESIGN.md must carry purpose, order and
- * deviation sections both with and without purpose inputs. With inputs,
- * the values must appear; without, the maker must be told to decide the
- * purpose first and never start from the type menu. */
-const purposeSample = composeDesignMd(
-  { direction: "calm-precise", layout: "admin-list" },
-  {
-    name: "check",
-    purpose: "予約の確認と変更を終えられる",
-    users: "受付スタッフ",
-    tasks: "検索する、絞り込む、保存する",
-    states: "空・エラー・完了",
-    constraints: "権限は受付のみ",
-  },
-);
-for (const required of [
-  "## 目的と利用者",
-  "予約の確認と変更を終えられる",
-  "受付スタッフ",
-  "検索する、絞り込む、保存する",
-  "空・エラー・完了",
-  "権限は受付のみ",
-  "## 制作の順序",
-  "## 型（補助・任意）",
-  "## 逸脱の記録",
-]) {
-  if (!purposeSample.includes(required)) {
-    fail("5. Catalog", `composeDesignMd with purpose: output is missing "${required}"`);
-  }
-}
-if (
-  purposeSample.indexOf("## 目的と利用者") >
-  purposeSample.indexOf("## 型（補助・任意）")
-) {
-  fail("5. Catalog", "composeDesignMd: purpose section must precede auxiliary types");
-}
-const noPurposeSample = composeDesignMd({}, { name: "check" });
-for (const required of [
-  "## 目的と利用者",
-  "型のメニューから選ぶことから始めない",
-  "## 制作の順序",
-  "## 逸脱の記録",
-]) {
-  if (!noPurposeSample.includes(required)) {
-    fail("5. Catalog", `composeDesignMd without purpose: output is missing "${required}"`);
-  }
-}
-const countLines = (text) => text.replace(/\n$/, "").split("\n").length;
-const allTypesSelection = Object.fromEntries(
-  CATEGORIES.map((category) => [
-    category.id,
-    TYPES.find((type) => type.category === category.id).id,
-  ]),
-);
-const purposeOptions = {
-  name: "check",
-  purpose: "p",
-  users: "u",
-  tasks: "t",
-  states: "s",
-  constraints: "c",
-};
-const lineCounts = {
-  allPurpose: countLines(composeDesignMd(allTypesSelection, purposeOptions)),
-  nonePurpose: countLines(composeDesignMd({}, purposeOptions)),
-  allNoPurpose: countLines(composeDesignMd(allTypesSelection, { name: "check" })),
-};
-if (lineCounts.allPurpose > 120) {
-  fail("5. Catalog", `DESIGN.md all types + purpose is ${lineCounts.allPurpose} lines (> 120)`);
-}
-if (lineCounts.allNoPurpose > 120) {
-  fail("5. Catalog", `DESIGN.md all types, no purpose is ${lineCounts.allNoPurpose} lines (> 120)`);
-}
-summary.push(["purpose-first sections", 2]);
-
-/* Product-only direction: the old two-mode vocabulary must not return,
- * and the generated DESIGN.md must state the operation-screen purpose,
- * representative-screen gate, state coverage and horizontal-scroll ban. */
+/* The old two-mode vocabulary must not return. */
 const bannedWords = [
   "プロダクト" + "モード",
   "見せ場" + "モード",
@@ -481,61 +381,57 @@ for (const path of scanFiles) {
   for (const word of bannedWords) {
     bannedGuards += 1;
     if (text.includes(word)) {
-      fail("5. Catalog", `${rel(path)}: banned word "${word}" must be removed`);
+      fail("5. Documents", `${rel(path)}: banned word "${word}" must be removed`);
     }
   }
 }
-const productSample = composeDesignMd(allTypesSelection, purposeOptions);
-for (const required of [
-  "対象は操作画面・プロダクトUIである",
-  "成功はタスク完了・一貫性・デバイスをまたいで崩れないことで測る",
-  "代表画面の関門",
-  "状態を網羅する",
-  "密度は画面種別で固定する",
-  "ページ全体が横スクロールする状態はNG",
-  "overflow-x: clip",
-]) {
-  bannedGuards += 1;
-  if (!productSample.includes(required)) {
-    fail("5. Catalog", `composeDesignMd product direction: missing "${required}"`);
-  }
-}
-summary.push(["banned-word / product guards", bannedGuards]);
-summary.push(["DESIGN.md lines (all types + purpose)", lineCounts.allPurpose]);
+summary.push(["banned-word guards", bannedGuards]);
+
 /* Font rules: Japanese fixed to Noto Sans JP / Zen Kaku Gothic New,
  * latin fixed to Inter (body/UI) and Archivo (display/headings),
  * unless explicitly specified (mincho only on explicit concept). */
-const tokensCssForFont = read(tokensPath);
-if (!tokensCssForFont.includes('--ty-family-sans: "Inter", "Noto Sans JP", "Zen Kaku Gothic New"')) {
-  fail("5. Catalog", "tokens.css: --ty-family-sans must start with Inter, Noto Sans JP, Zen Kaku Gothic New");
+if (!tokensCss.includes('--ty-family-sans: "Inter", "Noto Sans JP", "Zen Kaku Gothic New"')) {
+  fail("5. Documents", "tokens.css: --ty-family-sans must start with Inter, Noto Sans JP, Zen Kaku Gothic New");
 }
-if (!tokensCssForFont.includes('--ty-family-display: "Archivo", "Inter", "Noto Sans JP", "Zen Kaku Gothic New"')) {
-  fail("5. Catalog", "tokens.css: --ty-family-display must start with Archivo, Inter, Noto Sans JP, Zen Kaku Gothic New");
+if (!tokensCss.includes('--ty-family-display: "Archivo", "Inter", "Noto Sans JP", "Zen Kaku Gothic New"')) {
+  fail("5. Documents", "tokens.css: --ty-family-display must start with Archivo, Inter, Noto Sans JP, Zen Kaku Gothic New");
 }
-if (!tokensCssForFont.includes("--ty-font-display: var(--ty-family-display)")) {
-  fail("5. Catalog", "tokens.css: --ty-font-display alias missing");
+if (!tokensCss.includes("--ty-font-display: var(--ty-family-display)")) {
+  fail("5. Documents", "tokens.css: --ty-font-display alias missing");
 }
 summary.push(["font rules", "Inter/Archivo + Noto Sans JP / Zen Kaku Gothic New"]);
-summary.push([
-  "DESIGN.md lines (all+purpose / none+purpose / all, no purpose)",
-  `${lineCounts.allPurpose} / ${lineCounts.nonePurpose} / ${lineCounts.allNoPurpose}`,
-]);
 
-let suggestedReferences = 0;
-for (const type of TYPES) {
-  for (const component of type.suggestedComponents ?? []) {
-    suggestedReferences += 1;
-    if (!componentNames.includes(component)) {
-      fail(
-        "5. Catalog",
-        `types.js: "${type.name}" suggests unknown component "${component}"`,
-      );
+/* Relative imports must resolve to a real file, so a remade or moved
+ * module cannot leave a broken import behind (the v4 check died on
+ * exactly this). Package imports are left to lint/build. */
+const importScanFiles = [
+  ...walk(srcDir, (path) => /\.(js|jsx)$/.test(path)),
+  ...walk(join(rootDir, ".storybook"), (path) => /\.(js|jsx)$/.test(path)),
+];
+let relativeImports = 0;
+for (const path of importScanFiles) {
+  const text = read(path);
+  const specifiers = [
+    ...text.matchAll(/(?:from|import)\s+"(\.[^"]+)"/g),
+  ].map((match) => match[1]);
+  for (const specifier of specifiers) {
+    relativeImports += 1;
+    const target = resolve(dirname(path), specifier.split("?")[0]);
+    const candidates = [
+      target,
+      `${target}.js`,
+      `${target}.jsx`,
+      `${target}.css`,
+      `${target}.mdx`,
+      join(target, "index.js"),
+      join(target, "index.jsx"),
+    ];
+    if (!candidates.some((candidate) => existsSync(candidate))) {
+      fail("5. Documents", `${rel(path)}: relative import "${specifier}" does not resolve`);
     }
   }
 }
-summary.push(["catalog types", TYPES.length]);
-summary.push(["catalog combinations", combinations]);
-summary.push(["suggested component refs", suggestedReferences]);
+summary.push(["relative imports resolved", relativeImports]);
 
 /* ------------------------------------------------------------------ */
 /* 6. Motion safety                                                    */
@@ -543,11 +439,19 @@ summary.push(["suggested component refs", suggestedReferences]);
 
 /* Files that animate only through a parent component's CSS would be
  * listed here with a reason. Currently there are none: every file with
- * a transition/animation carries its own reduced-motion block. */
+ * a transition/animation carries its own reduced-motion block. The
+ * vendor reset is excluded; it gates its motion behind
+ * prefers-reduced-motion: no-preference itself. */
 const motionExceptions = new Map();
+const motionScanFiles = [
+  ...cssFiles,
+  join(stylesDir, "storybook-only.css"),
+  tokensPath,
+].filter((path) => existsSync(path));
 
 let motionFiles = 0;
-for (const [path, css] of cssByFile) {
+for (const path of motionScanFiles) {
+  const css = read(path);
   const animates = /(?:^|[;{])\s*(?:transition|animation)\s*:/m.test(stripCssComments(css));
   if (!animates) continue;
   motionFiles += 1;
@@ -564,32 +468,11 @@ summary.push(["files with motion", motionFiles]);
 /* 7. Touch targets (static heuristic)                                 */
 /* ------------------------------------------------------------------ */
 
-/* Known small elements. Each entry is a deliberate exception: the
- * interactive row around it is 44px, or the element is a compact chip /
- * decorative part. Anything new below 44px must be fixed or justified
- * here. */
-const touchAllowlist = [
-  ["Tag/Tag.module.css", ".c-tag", "compact classification chip (36px); known exception"],
-  ["Tag/Tag.module.css", ".c-tag--sm", "compact classification chip (28px); known exception"],
-  ["Tag/Tag.module.css", ".c-tag--md", "compact classification chip (36px); known exception"],
-  ["Tag/Tag.module.css", ".c-tag__remove", "remove button nested in the chip (24px); known exception"],
-  ["InputCheckbox/InputCheckbox.module.css", ".c-input-checkbox__input", "visual box inside a 44px label row"],
-  ["InputRadio/InputRadio.module.css", ".c-input-radio__control-wrap", "visual control inside a 44px label row"],
-  ["InputRadio/InputRadio.module.css", ".c-input-radio__control", "visual control inside a 44px label row"],
-  ["InputRadio/InputRadio.module.css", ".c-input-radio__control:checked::after", "inner dot of the visual control"],
-  ["InputSwitch/InputSwitch.module.css", ".c-input-switch__control", "visual track (32px) inside a 44px label row"],
-  ["InputSwitch/InputSwitch.module.css", ".c-input-switch__control::after", "thumb of the visual track"],
-  ["InputFile/InputFile.module.css", ".c-input-file__input", "visually hidden native input; the label button is 44px"],
-  ["Composer.module.css", ".c-catalog__option-head", "inner row of a 44px option label"],
-  ["InputRange/InputRange.module.css", ".c-input-range__control::-webkit-slider-runnable-track", "visual track inside a 44px range control"],
-  ["InputRange/InputRange.module.css", ".c-input-range__control::-webkit-slider-thumb", "visual thumb inside a 44px range control"],
-  ["InputRange/InputRange.module.css", ".c-input-range__control::-moz-range-track", "visual track inside a 44px range control"],
-  ["InputRange/InputRange.module.css", ".c-input-range__control::-moz-range-progress", "visual progress inside a 44px range control"],
-  ["InputRange/InputRange.module.css", ".c-input-range__control::-moz-range-thumb", "visual thumb inside a 44px range control"],
-  ["Header/Header.module.css", ".c-header__segment .c-header__segment-button", "compact segment toggle beside the logo (32px); known exception"],
-  ["Header/Header.module.css", ".c-header.c-header--mobile .c-header__segment .c-header__segment-button", "compact segment toggle beside the logo (30px); known exception"],
-  ["Header/Header.module.css", ".c-header__utility .c-header__utility-link, .c-header__utility .c-header__utility-search", "small utility text links in the PC header row (32px); known exception"],
-];
+/* Known small elements, each a deliberate exception with its reason:
+ * [file suffix, selector, reason]. Anything new below 44px must be
+ * fixed or justified here. Empty in v5 so far; unused entries fail,
+ * so stale exceptions cannot pile up. */
+const touchAllowlist = [];
 
 const buttonLikePattern =
   /(?:^|[-_])(button|link|trigger|close|remove|tab|option|control|input|switch|checkbox|radio|select|tag|chip|action)(?:$|[-_])/;
@@ -652,7 +535,10 @@ summary.push(["touch candidates <44px", `${touchCandidates} (${touchAllowlisted}
 /* 8. Local conventions: no var keyword, quoted data URIs              */
 /* ------------------------------------------------------------------ */
 
-const scriptFiles = walk(srcDir, (path) => /\.(js|jsx)$/.test(path));
+const scriptFiles = [
+  ...walk(srcDir, (path) => /\.(js|jsx)$/.test(path)),
+  ...walk(join(rootDir, ".storybook"), (path) => /\.(js|jsx)$/.test(path)),
+];
 for (const path of scriptFiles) {
   const lines = read(path).split("\n");
   lines.forEach((line, index) => {
@@ -678,97 +564,119 @@ for (const path of urlFiles) {
 summary.push(["data URIs", dataUris]);
 
 /* ------------------------------------------------------------------ */
-/* 9. Cross-browser normalization (common.css)                         */
+/* 9. Style layer and normalization (v5)                               */
 /* ------------------------------------------------------------------ */
 
-const commonPath = join(srcDir, "common.css");
+/* v5 has no common.css. The style layer is the vendor reset, then
+ * storybook-only rules, then tokens, imported in that order by the
+ * preview so tokens win over the reset. */
 const previewPath = join(rootDir, ".storybook", "preview.js");
-let normalizationRules = 0;
+const previewJs = existsSync(previewPath) ? read(previewPath) : "";
+let styleGuards = 0;
+const styleImports = [
+  'import "../src/styles/vendor/reset.css"',
+  'import "../src/styles/storybook-only.css"',
+  'import "../src/styles/tokens.css"',
+];
+let lastImportIndex = -1;
+for (const styleImport of styleImports) {
+  styleGuards += 1;
+  const index = previewJs.indexOf(styleImport);
+  if (index === -1) {
+    fail("9. Style layer", `.storybook/preview.js: missing ${styleImport}`);
+  } else if (index < lastImportIndex) {
+    fail(
+      "9. Style layer",
+      ".storybook/preview.js: style imports must be reset, storybook-only, tokens in that order",
+    );
+  } else {
+    lastImportIndex = index;
+  }
+}
 
-if (!existsSync(commonPath)) {
-  fail("9. Normalization", "src/common.css: missing");
+const resetPath = join(stylesDir, "vendor", "reset.css");
+if (!existsSync(resetPath)) {
+  fail("9. Style layer", "src/styles/vendor/reset.css: missing");
 } else {
-  const commonCss = read(commonPath);
-  const requiredSnippets = [
+  const resetCss = read(resetPath);
+  for (const snippet of [
     "box-sizing: border-box",
-    "-webkit-text-size-adjust: 100%",
+    "-webkit-text-size-adjust",
     "font: inherit",
-    "min-width: 0",
     "appearance: none",
-    "::-webkit-datetime-edit",
-    "::-webkit-calendar-picker-indicator",
-    "text-align: left",
-    "::-webkit-color-swatch",
-    "::-moz-color-swatch",
-    "-webkit-text-fill-color: currentColor",
-    "overflow-x: clip",
-  ];
-  for (const snippet of requiredSnippets) {
-    normalizationRules += 1;
-    if (!commonCss.includes(snippet)) {
-      fail("9. Normalization", `src/common.css: missing "${snippet}"`);
+  ]) {
+    styleGuards += 1;
+    if (!resetCss.includes(snippet)) {
+      fail("9. Style layer", `src/styles/vendor/reset.css: missing "${snippet}"`);
     }
   }
 }
 
-const previewJs = read(previewPath);
-const tokensImport = previewJs.indexOf('import "../src/tokens.css"');
-const commonImport = previewJs.indexOf('import "../src/common.css"');
-normalizationRules += 1;
-if (commonImport === -1) {
-  fail("9. Normalization", ".storybook/preview.js: does not import src/common.css");
-} else if (tokensImport === -1 || commonImport < tokensImport) {
-  fail(
-    "9. Normalization",
-    ".storybook/preview.js: common.css must be imported after tokens.css",
-  );
+/* Storybook-only classes keep the sb- prefix so they can never be
+ * mistaken for component classes. */
+const storybookOnlyPath = join(stylesDir, "storybook-only.css");
+if (!existsSync(storybookOnlyPath)) {
+  fail("9. Style layer", "src/styles/storybook-only.css: missing");
+} else {
+  for (const rule of parseCssRules(read(storybookOnlyPath))) {
+    const classes = rule.selector.match(/\.(-?[_a-zA-Z][_a-zA-Z0-9-]*)/g) ?? [];
+    for (const token of classes) {
+      styleGuards += 1;
+      if (!token.slice(1).startsWith("sb-")) {
+        fail(
+          "9. Style layer",
+          `src/styles/storybook-only.css: .${token.slice(1)} must use the sb- prefix`,
+        );
+      }
+    }
+  }
 }
 
 /* Native controls styled by components must normalize themselves too,
- * so a component used without common.css does not break per-browser. */
-const normalizedControls = [
-  ["Button/Button.module.css", ".c-button"],
-  ["Tabs/Tabs.module.css", ".c-tabs__tab"],
-  ["Accordion/Accordion.module.css", ".c-accordion__button"],
-  ["Tag/Tag.module.css", ".c-tag__remove"],
-  ["Table/Table.module.css", ".c-table__sort-button"],
-  ["Header/Header.module.css", ".c-header__menu-button-wrap .c-header__menu-button"],
-  ["InputText/InputText.module.css", ".c-input-text__control"],
-  ["InputSelect/InputSelect.module.css", ".c-input-select__control"],
-  ["InputTextarea/InputTextarea.module.css", ".c-input-textarea__control"],
-  ["InputDate/InputDate.module.css", ".c-input-date__control"],
-  ["InputDate/InputDate.module.css", ".c-input-date__icon-button"],
-  ["InputCheckbox/InputCheckbox.module.css", ".c-input-checkbox__input"],
-  ["InputRadio/InputRadio.module.css", ".c-input-radio__control"],
-  ["InputSwitch/InputSwitch.module.css", ".c-input-switch__control"],
-  ["InputRange/InputRange.module.css", ".c-input-range__control"],
-  ["InputColor/InputColor.module.css", ".c-input-color__control"],
-];
+ * so a component used without the reset does not break per-browser.
+ * Extend this list as input-like components return in v5. */
+const normalizedControls = [["Button/Button.module.css", ".c-button"]];
 
 for (const [fileSuffix, selector] of normalizedControls) {
-  normalizationRules += 1;
+  styleGuards += 1;
   const entry = [...rulesByFile].find(([path]) => rel(path).endsWith(fileSuffix));
   const rule = entry?.[1].find(
     (candidate) => candidate.selector.replace(/\s+/g, " ").trim() === selector,
   );
   if (!rule) {
-    fail("9. Normalization", `${fileSuffix}: ${selector} rule not found`);
+    fail("9. Style layer", `${fileSuffix}: ${selector} rule not found`);
   } else if (!/appearance:\s*none/.test(rule.body)) {
     fail(
-      "9. Normalization",
+      "9. Style layer",
       `${fileSuffix}: ${selector} must set appearance: none (native rendering differs per browser)`,
     );
   }
 }
 
-/* Date/time controls need the iOS Safari datetime-edit fix in-module. */
-const dateCssPath = join(componentsDir, "InputDate", "InputDate.module.css");
-normalizationRules += 1;
-if (!read(dateCssPath).includes("::-webkit-datetime-edit")) {
-  fail(
-    "9. Normalization",
-    "InputDate/InputDate.module.css: missing ::-webkit-datetime-edit rule (iOS Safari centering)",
-  );
+/* Lucide icons draw via fill="none" / stroke="currentColor"
+ * presentation attributes, which a host reset rule such as
+ * :where(svg) { stroke: none; fill: currentColor } overrides,
+ * making every icon vanish. The Icon component must state fill and
+ * stroke in its own CSS so it displays with or without that reset. */
+styleGuards += 1;
+const iconEntry = [...rulesByFile].find(([path]) =>
+  rel(path).endsWith("Icon/Icon.module.css"),
+);
+const iconRule = iconEntry?.[1].find(
+  (candidate) => candidate.selector.replace(/\s+/g, " ").trim() === ".c-icon",
+);
+if (!iconRule) {
+  fail("9. Style layer", "Icon/Icon.module.css: .c-icon rule not found");
+} else {
+  for (const declaration of ["fill: none", "stroke: currentColor"]) {
+    styleGuards += 1;
+    if (!iconRule.body.includes(declaration)) {
+      fail(
+        "9. Style layer",
+        `Icon/Icon.module.css: .c-icon must set ${declaration} (host resets override Lucide presentation attributes and icons vanish)`,
+      );
+    }
+  }
 }
 
 /* Input font-size below 16px makes iOS Safari zoom on focus. */
@@ -781,14 +689,14 @@ for (const [path, rules] of rulesByFile) {
       inputFontSizes += 1;
       if (Number(match[1]) < 16) {
         fail(
-          "9. Normalization",
+          "9. Style layer",
           `${rel(path)}: ${selector} font-size ${match[1]}px (< 16px, iOS Safari zooms on focus)`,
         );
       }
     }
   }
 }
-summary.push(["normalization rules", normalizationRules]);
+summary.push(["style layer guards", styleGuards]);
 summary.push(["input font sizes checked", inputFontSizes]);
 
 /* ------------------------------------------------------------------ */
@@ -805,186 +713,157 @@ summary.push(["input font sizes checked", inputFontSizes]);
  * corner placement, no close button. Comments are stripped before
  * checking so a commented-out alternative cannot satisfy a guard. */
 const toastCssPath = join(componentsDir, "Toast", "Toast.module.css");
-const toastCss = read(toastCssPath).replace(/\/\*[\s\S]*?\*\//g, "");
 let toastGuards = 0;
-for (const banned of [
-  "640px",
-  "220px",
-  "bottom-right",
-  "420px",
-  "left: 0",
-  "right: 0",
-  "background: color-mix(in srgb, var(--cl-white-50, #ffffff) 60%, transparent)",
-  "background: color-mix(in srgb, var(--cl-gray-900, #111111) 60%, transparent)",
-]) {
-  toastGuards += 1;
-  if (toastCss.includes(banned)) {
-    fail(
-      "10. Toast banner",
-      `Toast/Toast.module.css: contains ${banned} (banner form only, no demo box or corner panel)`,
-    );
+if (!existsSync(toastCssPath)) {
+  fail("10. Toast banner", "src/components/Toast/Toast.module.css: missing");
+} else {
+  const toastCss = stripCssComments(read(toastCssPath));
+  for (const banned of [
+    "640px",
+    "220px",
+    "bottom-right",
+    "420px",
+    "left: 0",
+    "right: 0",
+    "background: color-mix(in srgb, var(--cl-white-50, #ffffff) 60%, transparent)",
+    "background: color-mix(in srgb, var(--cl-gray-900, #111111) 60%, transparent)",
+  ]) {
+    toastGuards += 1;
+    if (toastCss.includes(banned)) {
+      fail(
+        "10. Toast banner",
+        `Toast/Toast.module.css: contains ${banned} (banner form only, no demo box or corner panel)`,
+      );
+    }
   }
-}
-const toastRequired = [
-  "position: fixed",
-  "top: 0",
-  "left: 50%",
-  "translate: -50% 0",
-  "width: 100%",
-  "max-width: 1000px",
-  "z-index: var(--z-toast, 500)",
-  "backdrop-filter: blur(12px) saturate(160%)",
-  "-webkit-backdrop-filter: blur(12px) saturate(160%)",
-  "background: color-mix(in srgb, var(--cl-gray-900, #111111) 20%, transparent)",
-  "color: var(--cl-text-inverse, #ffffff)",
-  ".c-toast__panel strong",
-  "font-size: var(--ty-size-16)",
-  ".c-toast__panel p",
-  "font-size: var(--ty-size-12)",
-  "border-radius: 0 0 12px 12px",
-  "box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15)",
-  "border-top: none",
-  "pointer-events: none",
-  "padding: calc(env(safe-area-inset-top, 0px) + 14px) calc(env(safe-area-inset-right, 0px) + 18px) 14px calc(env(safe-area-inset-left, 0px) + 18px)",
-  "font-size: 14px",
-  "line-height: 1.6",
-  "width: 28px",
-  "height: 28px",
-  "border-radius: 50%",
-  "color: #ffffff",
-  "font-weight: 700",
-  "#2e9e5b",
-  "#d64545",
-  "animation-name: c-toast-notification-in",
-  "--toast-duration: 3000ms",
-  "animation-duration: var(--toast-duration)",
-  "animation-timing-function: ease-in-out",
-  "animation-fill-mode: forwards",
-  "0% { opacity: 0; transform: translateY(-12px); }",
-  "10% { opacity: 1; transform: translateY(0); }",
-  "80% { opacity: 1; transform: translateY(0); }",
-  "100% { opacity: 0; transform: translateY(-12px); }",
-];
-for (const required of toastRequired) {
-  toastGuards += 1;
-  if (!toastCss.includes(required)) {
-    fail("10. Toast banner", `Toast/Toast.module.css: missing "${required}"`);
+  const toastRequired = [
+    "position: fixed",
+    "top: 0",
+    "left: 50%",
+    "translate: -50% 0",
+    "width: 100%",
+    "max-width: 1000px",
+    "z-index: var(--z-toast, 500)",
+    "backdrop-filter: blur(12px) saturate(160%)",
+    "-webkit-backdrop-filter: blur(12px) saturate(160%)",
+    "background: color-mix(in srgb, var(--cl-gray-900, #111111) 20%, transparent)",
+    "color: var(--cl-text-inverse, #ffffff)",
+    ".c-toast__panel strong",
+    "font-size: var(--ty-size-16)",
+    ".c-toast__panel p",
+    "font-size: var(--ty-size-12)",
+    "border-radius: 0 0 12px 12px",
+    "box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15)",
+    "border-top: none",
+    "pointer-events: none",
+    "padding: calc(env(safe-area-inset-top, 0px) + 14px) calc(env(safe-area-inset-right, 0px) + 18px) 14px calc(env(safe-area-inset-left, 0px) + 18px)",
+    "font-size: 14px",
+    "line-height: 1.6",
+    "width: 28px",
+    "height: 28px",
+    "border-radius: 50%",
+    "color: #ffffff",
+    "font-weight: 700",
+    "#2e9e5b",
+    "#d64545",
+    "animation-name: c-toast-notification-in",
+    "--toast-duration: 3000ms",
+    "animation-duration: var(--toast-duration)",
+    "animation-timing-function: ease-in-out",
+    "animation-fill-mode: forwards",
+    "0% { opacity: 0; transform: translateY(-12px); }",
+    "10% { opacity: 1; transform: translateY(0); }",
+    "80% { opacity: 1; transform: translateY(0); }",
+    "100% { opacity: 0; transform: translateY(-12px); }",
+  ];
+  for (const required of toastRequired) {
+    toastGuards += 1;
+    if (!toastCss.includes(required)) {
+      fail("10. Toast banner", `Toast/Toast.module.css: missing "${required}"`);
+    }
   }
-}
-/* No Storybook containment: stories must not wrap the toast in a
- * transformed frame (which would make position: fixed relative to
- * the preview frame instead of the device viewport), and the CSS
- * must stay portable with no Storybook-specific selectors. */
-const toastStories = read(join(componentsDir, "Toast", "Toast.stories.jsx"));
-for (const banned of ["translateZ", "demoStyle", "DemoToast", "transform: \""]) {
-  toastGuards += 1;
-  if (toastStories.includes(banned)) {
-    fail(
-      "10. Toast banner",
-      `Toast/Toast.stories.jsx: contains ${banned} (no preview-frame containment; fixed is against the device viewport)`,
-    );
+  /* No Storybook containment: stories must not wrap the toast in a
+   * transformed frame (which would make position: fixed relative to
+   * the preview frame instead of the device viewport), and the CSS
+   * must stay portable with no Storybook-specific selectors. */
+  const toastStoriesPath = join(componentsDir, "Toast", "Toast.stories.jsx");
+  const toastStories = existsSync(toastStoriesPath) ? read(toastStoriesPath) : "";
+  for (const banned of ["translateZ", "demoStyle", "DemoToast", "transform: \""]) {
+    toastGuards += 1;
+    if (toastStories.includes(banned)) {
+      fail(
+        "10. Toast banner",
+        `Toast/Toast.stories.jsx: contains ${banned} (no preview-frame containment; fixed is against the device viewport)`,
+      );
+    }
   }
-}
-for (const banned of ["storybook", "sb-", "#storybook"]) {
-  toastGuards += 1;
-  if (toastCss.toLowerCase().includes(banned)) {
-    fail(
-      "10. Toast banner",
-      `Toast/Toast.module.css: contains ${banned} (portable CSS only, no Storybook-specific selectors)`,
-    );
+  for (const banned of ["storybook", "sb-", "#storybook"]) {
+    toastGuards += 1;
+    if (toastCss.toLowerCase().includes(banned)) {
+      fail(
+        "10. Toast banner",
+        `Toast/Toast.module.css: contains ${banned} (portable CSS only, no Storybook-specific selectors)`,
+      );
+    }
   }
-}
-/* The banner must portal to the topmost same-origin document so it
- * sits at the device screen top even inside a Docs iframe, clone
- * the existing stylesheet nodes into that document once (styles
- * themselves live only in CSS), and fall back to this
- * document's body outside an iframe. */
-const toastJsx = read(join(componentsDir, "Toast", "Toast.jsx"));
-for (const required of [
-  "createPortal",
-  "window.top",
-  "data-toast-banner-style",
-  "data-toast-banner-host",
-  "setPortalTarget(document.body)",
-  'host.className = "c-toast-host"',
-  "cloneNode(true)",
-]) {
-  toastGuards += 1;
-  if (!toastJsx.includes(required)) {
-    fail(
-      "10. Toast banner",
-      `Toast/Toast.jsx: missing "${required}" (portal to top document, device screen top)`,
-    );
+  /* The banner must portal to the topmost same-origin document so it
+   * sits at the device screen top even inside a Docs iframe, clone
+   * the existing stylesheet nodes into that document once (styles
+   * themselves live only in CSS), and fall back to this
+   * document's body outside an iframe. */
+  const toastJsxPath = join(componentsDir, "Toast", "Toast.jsx");
+  const toastJsx = existsSync(toastJsxPath) ? read(toastJsxPath) : "";
+  for (const required of [
+    "createPortal",
+    "window.top",
+    "data-toast-banner-style",
+    "data-toast-banner-host",
+    "setPortalTarget(document.body)",
+    'host.className = "c-toast-host"',
+    "cloneNode(true)",
+  ]) {
+    toastGuards += 1;
+    if (!toastJsx.includes(required)) {
+      fail(
+        "10. Toast banner",
+        `Toast/Toast.jsx: missing "${required}" (portal to top document, device screen top)`,
+      );
+    }
   }
 }
 summary.push(["toast banner guards", toastGuards]);
 
 /* ------------------------------------------------------------------ */
-/* 11. Operation-screen direction and horizontal-scroll ban            */
-/* ------------------------------------------------------------------ */
-
-/* The system targets operation screens only: representative-screen
- * gate, state coverage, density, and the page-level horizontal-scroll
- * ban (NG) must stay present across introduction and guidelines. */
-const qualityGuards = [
-  ["documents/Introduction.mdx", ["AIに操作画面・プロダクトUIを作らせるためのデザインシステム", "代表画面と主要フローの試作の承認", "状態は網羅します", "密度は画面種別で固定します", "ページ全体が横スクロールする状態はNG"]],
-  ["guidelines/design/Layout.mdx", ["代表画面と主要フローの試作", "状態は網羅します", "ページ全体が横スクロールする状態はNG", "min-width: 0"]],
-  ["guidelines/coding/Responsive.mdx", ["横スクロールの回避（NG事項）", "overflow-x: clip", "stickyを壊さない", "内部だけを横スクロール"]],
-  ["guidelines/design/Motion.mdx", ["状態変化の動き", "装飾のための常時アニメーション", "60fps"]],
-  ["guidelines/coding/MotionForms.mdx", ["状態変化の動き", "Guidelines/Design/モーション"]],
-  ["guidelines/design/ImagesAndIcons.mdx", ["画像の役割", "情報を持つ場所だけ", "切り取り", "色味", "画像の最適化と比率"]],
-  ["catalog/Composer.jsx", ["画面の目的（一文）", "利用者", "主要タスク", "状態と例外", "制約", "密度と文章の声", "ページ全体が横スクロールする状態はNG"]],
-  ["guidelines/design/Principles.mdx", ["対象と成功の物差し", "タスク完了・一貫性", "横スクロールする状態はNG"]],
-  ["guidelines/design/ComponentGuidelines.mdx", ["部品・トークン・パターン・状態を全面的に使い", "横スクロールする状態はNG"]],
-  ["common.css", ["overflow-x: clip", "ページ全体の横スクロールは禁止（NG）"]],
-  ["components/Table/Table.module.css", ["overflow-x: auto", "min-width: 0", "width: 100%"]],
-  ["components/Header/Header.module.css", ["white-space: nowrap", "flex-wrap: nowrap", "min-width: 0", "max-width: 1120px"]],
-  ["components/Footer/Footer.module.css", ["white-space: nowrap", "min-width: 0"]],
-  ["components/Navigation/Navigation.module.css", ["white-space: nowrap", "overflow-x: auto", "flex-wrap: nowrap"]],
-  ["components/Breadcrumb/Breadcrumb.module.css", ["white-space: nowrap", "overflow-x: auto", "flex-wrap: nowrap"]],
-  ["components/Tabs/Tabs.module.css", ["white-space: nowrap", "overflow-x: auto"]],
-];
-let qualityGuardCount = 0;
-for (const [relPath, keywords] of qualityGuards) {
-  const text = read(join(srcDir, relPath));
-  for (const keyword of keywords) {
-    qualityGuardCount += 1;
-    if (!text.includes(keyword)) {
-      fail("11. Operation-screen direction", `${relPath}: missing "${keyword}"`);
-    }
-  }
-}
-summary.push(["operation-screen guards", qualityGuardCount]);
-
-
-/* ------------------------------------------------------------------ */
-/* 12. Components follow parent width (no display fixed widths)       */
+/* 11. Components follow parent width (no display fixed widths)        */
 /* ------------------------------------------------------------------ */
 
 /* Component roots must follow their parent: viewport-relative widths
  * ignore container padding and clip on mobile, and fixed display
  * widths belong in stories wrappers. Only overlay panels
- * (Modal/Drawer/Toast) may cap against the viewport. */
+ * (Modal/Drawer/Toast) may cap against the viewport. Comments are
+ * stripped so a commented-out width cannot trip or satisfy this. */
 let widthGuards = 0;
 for (const name of componentNames) {
-  const css = read(join(componentsDir, name, `${name}.module.css`));
+  const cssPath = join(componentsDir, name, `${name}.module.css`);
+  if (!existsSync(cssPath)) continue;
+  const css = stripCssComments(read(cssPath));
   widthGuards += 1;
   if (!["Modal", "Drawer", "Toast"].includes(name) && /\d(?:\.\d+)?vw/.test(css)) {
-    fail("12. Parent-following widths", `${name}: vw-based width in component CSS (use width: 100%)`);
+    fail("11. Parent-following widths", `${name}: vw-based width in component CSS (use width: 100%)`);
   }
   for (const match of css.matchAll(/(?:^|[;{]\s*)width:\s*(\d+)px/g)) {
     widthGuards += 1;
     if (Number(match[1]) > 360) {
-      fail("12. Parent-following widths", `${name}: fixed width ${match[1]}px > 360px`);
+      fail("11. Parent-following widths", `${name}: fixed width ${match[1]}px > 360px`);
     }
   }
 }
 summary.push(["parent-following width guards", widthGuards]);
 
+/* ------------------------------------------------------------------ */
+/* 12. Class-only jsx: no style descriptions, no old CSS references    */
+/* ------------------------------------------------------------------ */
 
-/* ------------------------------------------------------------------ */
-/* 12. Class-only jsx: no style descriptions, no old CSS references   */
-/* ------------------------------------------------------------------ */
 let classOnlyGuards = 0;
 for (const jsxPath of walk(componentsDir, (path) => path.endsWith(".jsx"))) {
   const jsx = read(jsxPath);
@@ -1003,7 +882,8 @@ for (const jsxPath of walk(componentsDir, (path) => path.endsWith(".jsx"))) {
     }
   }
 }
-const managerHead = read(join(rootDir, ".storybook", "manager-head.html"));
+const managerHeadPath = join(rootDir, ".storybook", "manager-head.html");
+const managerHead = existsSync(managerHeadPath) ? read(managerHeadPath) : "";
 for (const required of [".c-toast-host", ".c-modal-host", ".c-drawer-host", "body.is-scroll-locked"]) {
   classOnlyGuards += 1;
   if (!managerHead.includes(required)) {
@@ -1013,7 +893,7 @@ for (const required of [".c-toast-host", ".c-modal-host", ".c-drawer-host", "bod
 summary.push(["class-only jsx guards", classOnlyGuards]);
 
 /* ------------------------------------------------------------------ */
-/* 13. Component descriptions: definition, scene, design             */
+/* 13. Component descriptions: definition, scene, design               */
 /* ------------------------------------------------------------------ */
 
 /* The opening description of every component is limited to three
@@ -1023,7 +903,9 @@ summary.push(["class-only jsx guards", classOnlyGuards]);
  * boilerplate) does not belong in the opening description. */
 let descriptionGuards = 0;
 for (const name of componentNames) {
-  const stories = read(join(componentsDir, name, `${name}.stories.jsx`));
+  const storiesPath = join(componentsDir, name, `${name}.stories.jsx`);
+  if (!existsSync(storiesPath)) continue;
+  const stories = read(storiesPath);
   const match = stories.match(
     /const componentDescription = \[([\s\S]*?)\]\.join\("\\n"\);/,
   );
@@ -1067,85 +949,6 @@ for (const name of componentNames) {
   }
 }
 summary.push(["component description guards", descriptionGuards]);
-
-/* ------------------------------------------------------------------ */
-/* 14. Header: full width, 1120px inner, logo left, drawer on mobile */
-/* ------------------------------------------------------------------ */
-
-/* The header itself is width: 100%, its inner is capped at 1120px
- * with margin: 0 auto, the logo image is the portfolio footer logo,
- * PC puts the logo left and the menu right, and below 768px the
- * hamburger at the right end opens a drawer. */
-let headerGuards = 0;
-const headerCss = read(join(componentsDir, "Header", "Header.module.css"));
-const headerJsx = read(join(componentsDir, "Header", "Header.jsx"));
-for (const required of [
-  "width: 100%",
-  "max-width: 1120px",
-  "margin: 0 auto",
-  "@media (max-width: 767px)",
-  ".c-header--mobile",
-  ".c-header__menu-button-wrap",
-  ".c-header__drawer",
-  ".c-header__logo-image",
-  ".c-header__segment",
-  ".c-header__corner",
-  "background: #004098",
-  "background: #ffd900",
-]) {
-  headerGuards += 1;
-  if (!headerCss.includes(required)) {
-    fail("14. Header layout", `Header/Header.module.css: missing "${required}"`);
-  }
-}
-for (const required of [
-  "https://zatty-5118.github.io/portfolio/images/footer/footer_sb_logo.svg",
-  'ariaLabel="メニューを開く"',
-  "aria-expanded={open}",
-  "aria-controls={drawerId}",
-  'role="dialog"',
-  "createPortal",
-]) {
-  headerGuards += 1;
-  if (!headerJsx.includes(required)) {
-    fail("14. Header layout", `Header/Header.jsx: missing "${required}"`);
-  }
-}
-summary.push(["header layout guards", headerGuards]);
-
-/* Footer: SNS band, light blue-grey body, contact card, dark blue
- * copyright band, inner capped at 1120px. */
-let footerGuards = 0;
-const footerCss = read(join(componentsDir, "Footer", "Footer.module.css"));
-const footerJsx = read(join(componentsDir, "Footer", "Footer.jsx"));
-for (const required of [
-  "width: 100%",
-  "max-width: 1120px",
-  "margin: 0 auto",
-  ".c-footer__sns",
-  ".c-footer__contact-card",
-  ".c-footer__copyright-band",
-  "background: #e3edf6",
-  "background: #004098",
-  "@media (max-width: 767px)",
-]) {
-  footerGuards += 1;
-  if (!footerCss.includes(required)) {
-    fail("14. Footer layout", `Footer/Footer.module.css: missing "${required}"`);
-  }
-}
-for (const required of [
-  "https://zatty-5118.github.io/portfolio/images/footer/footer_sb_logo.svg",
-  "公式SNS",
-  "お問い合わせ",
-  'aria-label="ページトップへ"',
-]) {
-  footerGuards += 1;
-  if (!footerJsx.includes(required)) {
-    fail("14. Footer layout", `Footer/Footer.jsx: missing "${required}"`);
-  }
-}
-summary.push(["footer layout guards", footerGuards]);
 
 /* ------------------------------------------------------------------ */
 /* Report                                                              */
