@@ -122,8 +122,10 @@ for (const name of componentNames) {
   const storiesPath = join(dir, `${name}.stories.jsx`);
   if (existsSync(storiesPath)) {
     const stories = read(storiesPath);
-    const expectedTitle =
-      name === "Text" ? "Components/Input/Text" : `Components/${name}`;
+    const inputComponents = ["Text", "Textarea"];
+    const expectedTitle = inputComponents.includes(name)
+      ? `Components/Input/${name}`
+      : `Components/${name}`;
     if (!stories.includes(`title: "${expectedTitle}"`)) {
       fail(
         "1. Component structure",
@@ -962,7 +964,7 @@ summary.push(["component description guards", descriptionGuards]);
  * Storybook-only demo classes use the sb- prefix and live in
  * storybook-only.css. Extend this list as each component is rebuilt;
  * components not yet rebuilt are not held to these guards yet. */
-const rebuiltComponents = ["Button", "Toast", "Link", "Text"];
+const rebuiltComponents = ["Button", "Toast", "Link", "Text", "Textarea"];
 let rebuiltGuards = 0;
 
 for (const name of rebuiltComponents) {
