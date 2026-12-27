@@ -72,10 +72,10 @@ export const Text = (props) => {
   return (
     <div className={`${styles["c-text"]} ${className}`.trim()}>
       <label className={styles["c-text__label"]} htmlFor={inputId}>
-        {label}
         {required ? (
           <span className={styles["c-text__required"]}>必須</span>
         ) : null}
+        {label}
       </label>
       {hint ? (
         <p className={styles["c-text__hint"]} id={hintId}>
