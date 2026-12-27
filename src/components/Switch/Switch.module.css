@@ -1,0 +1,133 @@
+.c-switch-wrap {
+  box-sizing: border-box;
+  display: grid;
+  font-family: var(--ty-font-sans);
+  gap: var(--sp-8);
+  min-width: 0;
+  width: 100%;
+}
+
+.c-switch {
+  align-items: center;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  gap: var(--sp-12);
+  min-height: 44px;
+  padding: 6px 0;
+}
+
+.c-switch.is-end {
+  justify-content: space-between;
+  width: 100%;
+}
+
+.c-switch.is-disabled {
+  cursor: not-allowed;
+}
+
+.c-switch__input {
+  appearance: none;
+  background: var(--cl-gray-300);
+  border: none;
+  border-radius: 999px;
+  box-sizing: border-box;
+  cursor: inherit;
+  flex-shrink: 0;
+  height: 32px;
+  margin: 0;
+  position: relative;
+  transition:
+    background-color var(--mo-response) var(--mo-ease-standard),
+    box-shadow var(--mo-response) var(--mo-ease-standard);
+  width: 52px;
+}
+
+.c-switch__input::after {
+  background: var(--cl-white-50);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 30%);
+  content: "";
+  height: 26px;
+  left: 3px;
+  position: absolute;
+  top: 3px;
+  transition: transform var(--mo-response) var(--mo-ease-standard);
+  width: 26px;
+}
+
+.c-switch:hover:not(.is-disabled) .c-switch__input:not(:checked),
+.c-switch.is-hover .c-switch__input:not(:checked) {
+  background: var(--cl-border-strong);
+}
+
+.c-switch__input:checked {
+  background: var(--cl-primary);
+}
+
+.c-switch__input:checked::after {
+  transform: translateX(20px);
+}
+
+.c-switch__input:focus-visible,
+.c-switch.is-focus .c-switch__input {
+  box-shadow: 0 0 0 3px var(--cl-primary-soft);
+  outline: 2px solid var(--cl-focus-ring);
+  outline-offset: 2px;
+}
+
+.c-switch__input:disabled {
+  background: var(--cl-gray-100);
+}
+
+.c-switch__input:disabled:checked {
+  background: var(--cl-text-disabled);
+}
+
+.c-switch__text {
+  display: grid;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.c-switch__label {
+  color: var(--cl-text-primary);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.c-switch.is-disabled .c-switch__label {
+  color: var(--cl-text-disabled);
+}
+
+.c-switch__description {
+  color: var(--cl-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.c-switch.is-disabled .c-switch__description {
+  color: var(--cl-text-disabled);
+}
+
+.c-switch__error {
+  align-items: center;
+  color: var(--cl-error-default);
+  display: flex;
+  font-size: 14px;
+  gap: var(--sp-4);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.c-switch__error-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-switch__input,
+  .c-switch__input::after {
+    transition: none;
+  }
+}

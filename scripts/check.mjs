@@ -122,7 +122,7 @@ for (const name of componentNames) {
   const storiesPath = join(dir, `${name}.stories.jsx`);
   if (existsSync(storiesPath)) {
     const stories = read(storiesPath);
-    const inputComponents = ["Text", "Textarea", "Select", "Checkbox", "Radio"];
+    const inputComponents = ["Text", "Textarea", "Select", "Checkbox", "Radio", "Switch"];
     const expectedTitle = inputComponents.includes(name)
       ? `Components/Input/${name}`
       : `Components/${name}`;
@@ -486,6 +486,16 @@ const touchAllowlist = [
     "Radio/Radio.module.css",
     ".c-radio__input",
     "the 24px circle sits in a 44px label row that is the tap target",
+  ],
+  [
+    "Switch/Switch.module.css",
+    ".c-switch__input",
+    "the 32px track sits in a 44px label row that is the tap target",
+  ],
+  [
+    "Switch/Switch.module.css",
+    ".c-switch__input::after",
+    "the knob is decorative inside the 44px label row tap target",
   ],
 ];
 
@@ -975,7 +985,7 @@ summary.push(["component description guards", descriptionGuards]);
  * Storybook-only demo classes use the sb- prefix and live in
  * storybook-only.css. Extend this list as each component is rebuilt;
  * components not yet rebuilt are not held to these guards yet. */
-const rebuiltComponents = ["Button", "Toast", "Link", "Text", "Textarea", "Select", "Checkbox", "Radio"];
+const rebuiltComponents = ["Button", "Toast", "Link", "Text", "Textarea", "Select", "Checkbox", "Radio", "Switch"];
 let rebuiltGuards = 0;
 
 for (const name of rebuiltComponents) {

@@ -43,3 +43,11 @@
 .sb-demo-field {
     width: min(420px, calc(100vw - 48px));
 }
+
+.sb-demo-settings {
+    display: grid;
+}
+
+.sb-demo-settings > * + * {
+    border-top: 1px solid var(--cl-border-default);
+}
