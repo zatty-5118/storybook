@@ -337,6 +337,10 @@
   .c-header__menu-button-wrap {
     display: inline-flex;
   }
+
+  .c-header__actions {
+    margin-inline-start: auto;
+  }
 }
 
 /* Forced smartphone form, for previews at any viewport width. */
@@ -361,6 +365,10 @@
 
 .c-header.c-header--mobile .c-header__menu-button-wrap {
   display: inline-flex;
+}
+
+.c-header.c-header--mobile .c-header__actions {
+  margin-inline-start: auto;
 }
 
 /* PC form never shows the drawer, even if it was left open. */
