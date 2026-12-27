@@ -122,7 +122,7 @@ for (const name of componentNames) {
   const storiesPath = join(dir, `${name}.stories.jsx`);
   if (existsSync(storiesPath)) {
     const stories = read(storiesPath);
-    const inputComponents = ["Text", "Textarea", "Select", "Checkbox", "Radio", "Switch", "Date", "File"];
+    const inputComponents = ["Text", "Textarea", "Select", "Checkbox", "Radio", "Switch", "Date", "File", "Range"];
     const expectedTitle = inputComponents.includes(name)
       ? `Components/Input/${name}`
       : `Components/${name}`;
@@ -501,6 +501,16 @@ const touchAllowlist = [
     "File/File.module.css",
     ".c-file__input",
     "the native input is visually hidden; the 44px choose button is the tap target",
+  ],
+  [
+    "Range/Range.module.css",
+    ".c-range__input::-webkit-slider-thumb",
+    "the 24px thumb sits in the 44px tall range input hit area",
+  ],
+  [
+    "Range/Range.module.css",
+    ".c-range__input::-moz-range-thumb",
+    "the 20px thumb sits in the 44px tall range input hit area",
   ],
 ];
 
@@ -990,7 +1000,7 @@ summary.push(["component description guards", descriptionGuards]);
  * Storybook-only demo classes use the sb- prefix and live in
  * storybook-only.css. Extend this list as each component is rebuilt;
  * components not yet rebuilt are not held to these guards yet. */
-const rebuiltComponents = ["Button", "Toast", "Link", "Text", "Textarea", "Select", "Checkbox", "Radio", "Switch", "Date", "File"];
+const rebuiltComponents = ["Button", "Toast", "Link", "Text", "Textarea", "Select", "Checkbox", "Radio", "Switch", "Date", "File", "Range"];
 let rebuiltGuards = 0;
 
 for (const name of rebuiltComponents) {

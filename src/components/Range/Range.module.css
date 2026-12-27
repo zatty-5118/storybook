@@ -1,0 +1,287 @@
+.c-range {
+  --range-fill: 50%;
+
+  box-sizing: border-box;
+  display: grid;
+  font-family: var(--ty-font-sans);
+  gap: var(--sp-8);
+  min-width: 0;
+  width: 100%;
+}
+
+.c-range__head {
+  align-items: center;
+  display: flex;
+  gap: var(--sp-12);
+  justify-content: space-between;
+}
+
+.c-range__label {
+  color: var(--cl-text-primary);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.c-range__value {
+  color: var(--cl-primary);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.c-range.is-disabled .c-range__label,
+.c-range.is-disabled .c-range__value {
+  color: var(--cl-text-disabled);
+}
+
+.c-range__hint {
+  color: var(--cl-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.c-range__number-wrap {
+  align-items: center;
+  display: flex;
+  gap: var(--sp-4);
+}
+
+.c-range__number {
+  background: var(--cl-white-50);
+  border: 1px solid var(--cl-border-strong);
+  border-radius: var(--rd-control);
+  box-sizing: border-box;
+  color: var(--cl-text-primary);
+  font-family: var(--ty-font-sans);
+  font-size: 16px;
+  height: 44px;
+  line-height: 1.5;
+  padding: 0 var(--sp-8);
+  text-align: right;
+  width: 88px;
+}
+
+.c-range__number:focus-visible {
+  border-color: var(--cl-primary);
+  box-shadow: 0 0 0 3px var(--cl-primary-soft);
+  outline: none;
+}
+
+.c-range__number:disabled {
+  background: var(--cl-gray-100);
+  border-color: var(--cl-border-default);
+  color: var(--cl-text-disabled);
+}
+
+.c-range__unit {
+  color: var(--cl-text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.c-range__input {
+  appearance: none;
+  background:
+    linear-gradient(
+      to right,
+      var(--cl-primary) 0%,
+      var(--cl-primary) var(--range-fill),
+      var(--cl-gray-300) var(--range-fill),
+      var(--cl-gray-300) 100%
+    );
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 6px;
+  border-radius: 999px;
+  cursor: pointer;
+  height: 44px;
+  margin: 0;
+  width: 100%;
+}
+
+.c-range__input::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--cl-white-50);
+  border: 2px solid var(--cl-primary);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 30%);
+  cursor: grab;
+  height: 24px;
+  transition: transform var(--mo-response) var(--mo-ease-standard);
+  width: 24px;
+}
+
+.c-range__input::-moz-range-thumb {
+  background: var(--cl-white-50);
+  border: 2px solid var(--cl-primary);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 30%);
+  cursor: grab;
+  height: 20px;
+  width: 20px;
+}
+
+.c-range__input:hover:not(:disabled)::-webkit-slider-thumb,
+.c-range__input.is-hover::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+.c-range__input:active:not(:disabled)::-webkit-slider-thumb {
+  cursor: grabbing;
+  transform: scale(1.15);
+}
+
+.c-range__input:focus-visible,
+.c-range__input.is-focus {
+  outline: none;
+}
+
+.c-range__input:focus-visible::-webkit-slider-thumb,
+.c-range__input.is-focus::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px var(--cl-primary-soft);
+}
+
+.c-range__input:disabled {
+  background: var(--cl-gray-100);
+  cursor: not-allowed;
+}
+
+.c-range__input:disabled::-webkit-slider-thumb {
+  border-color: var(--cl-text-disabled);
+  cursor: not-allowed;
+}
+
+.c-range__input:disabled::-moz-range-thumb {
+  border-color: var(--cl-text-disabled);
+  cursor: not-allowed;
+}
+
+.c-range__ticks {
+  display: flex;
+  justify-content: space-between;
+  margin: -12px 11px 0;
+}
+
+.c-range__tick {
+  background: var(--cl-border-strong);
+  height: 8px;
+  width: 2px;
+}
+
+.c-range__scale {
+  color: var(--cl-text-secondary);
+  display: flex;
+  font-size: 12px;
+  justify-content: space-between;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-range__input::-webkit-slider-thumb {
+    transition: none;
+  }
+}
+
+.c-range__input.is-fill-0 { --range-fill: 0%; }
+.c-range__input.is-fill-1 { --range-fill: 1%; }
+.c-range__input.is-fill-2 { --range-fill: 2%; }
+.c-range__input.is-fill-3 { --range-fill: 3%; }
+.c-range__input.is-fill-4 { --range-fill: 4%; }
+.c-range__input.is-fill-5 { --range-fill: 5%; }
+.c-range__input.is-fill-6 { --range-fill: 6%; }
+.c-range__input.is-fill-7 { --range-fill: 7%; }
+.c-range__input.is-fill-8 { --range-fill: 8%; }
+.c-range__input.is-fill-9 { --range-fill: 9%; }
+.c-range__input.is-fill-10 { --range-fill: 10%; }
+.c-range__input.is-fill-11 { --range-fill: 11%; }
+.c-range__input.is-fill-12 { --range-fill: 12%; }
+.c-range__input.is-fill-13 { --range-fill: 13%; }
+.c-range__input.is-fill-14 { --range-fill: 14%; }
+.c-range__input.is-fill-15 { --range-fill: 15%; }
+.c-range__input.is-fill-16 { --range-fill: 16%; }
+.c-range__input.is-fill-17 { --range-fill: 17%; }
+.c-range__input.is-fill-18 { --range-fill: 18%; }
+.c-range__input.is-fill-19 { --range-fill: 19%; }
+.c-range__input.is-fill-20 { --range-fill: 20%; }
+.c-range__input.is-fill-21 { --range-fill: 21%; }
+.c-range__input.is-fill-22 { --range-fill: 22%; }
+.c-range__input.is-fill-23 { --range-fill: 23%; }
+.c-range__input.is-fill-24 { --range-fill: 24%; }
+.c-range__input.is-fill-25 { --range-fill: 25%; }
+.c-range__input.is-fill-26 { --range-fill: 26%; }
+.c-range__input.is-fill-27 { --range-fill: 27%; }
+.c-range__input.is-fill-28 { --range-fill: 28%; }
+.c-range__input.is-fill-29 { --range-fill: 29%; }
+.c-range__input.is-fill-30 { --range-fill: 30%; }
+.c-range__input.is-fill-31 { --range-fill: 31%; }
+.c-range__input.is-fill-32 { --range-fill: 32%; }
+.c-range__input.is-fill-33 { --range-fill: 33%; }
+.c-range__input.is-fill-34 { --range-fill: 34%; }
+.c-range__input.is-fill-35 { --range-fill: 35%; }
+.c-range__input.is-fill-36 { --range-fill: 36%; }
+.c-range__input.is-fill-37 { --range-fill: 37%; }
+.c-range__input.is-fill-38 { --range-fill: 38%; }
+.c-range__input.is-fill-39 { --range-fill: 39%; }
+.c-range__input.is-fill-40 { --range-fill: 40%; }
+.c-range__input.is-fill-41 { --range-fill: 41%; }
+.c-range__input.is-fill-42 { --range-fill: 42%; }
+.c-range__input.is-fill-43 { --range-fill: 43%; }
+.c-range__input.is-fill-44 { --range-fill: 44%; }
+.c-range__input.is-fill-45 { --range-fill: 45%; }
+.c-range__input.is-fill-46 { --range-fill: 46%; }
+.c-range__input.is-fill-47 { --range-fill: 47%; }
+.c-range__input.is-fill-48 { --range-fill: 48%; }
+.c-range__input.is-fill-49 { --range-fill: 49%; }
+.c-range__input.is-fill-50 { --range-fill: 50%; }
+.c-range__input.is-fill-51 { --range-fill: 51%; }
+.c-range__input.is-fill-52 { --range-fill: 52%; }
+.c-range__input.is-fill-53 { --range-fill: 53%; }
+.c-range__input.is-fill-54 { --range-fill: 54%; }
+.c-range__input.is-fill-55 { --range-fill: 55%; }
+.c-range__input.is-fill-56 { --range-fill: 56%; }
+.c-range__input.is-fill-57 { --range-fill: 57%; }
+.c-range__input.is-fill-58 { --range-fill: 58%; }
+.c-range__input.is-fill-59 { --range-fill: 59%; }
+.c-range__input.is-fill-60 { --range-fill: 60%; }
+.c-range__input.is-fill-61 { --range-fill: 61%; }
+.c-range__input.is-fill-62 { --range-fill: 62%; }
+.c-range__input.is-fill-63 { --range-fill: 63%; }
+.c-range__input.is-fill-64 { --range-fill: 64%; }
+.c-range__input.is-fill-65 { --range-fill: 65%; }
+.c-range__input.is-fill-66 { --range-fill: 66%; }
+.c-range__input.is-fill-67 { --range-fill: 67%; }
+.c-range__input.is-fill-68 { --range-fill: 68%; }
+.c-range__input.is-fill-69 { --range-fill: 69%; }
+.c-range__input.is-fill-70 { --range-fill: 70%; }
+.c-range__input.is-fill-71 { --range-fill: 71%; }
+.c-range__input.is-fill-72 { --range-fill: 72%; }
+.c-range__input.is-fill-73 { --range-fill: 73%; }
+.c-range__input.is-fill-74 { --range-fill: 74%; }
+.c-range__input.is-fill-75 { --range-fill: 75%; }
+.c-range__input.is-fill-76 { --range-fill: 76%; }
+.c-range__input.is-fill-77 { --range-fill: 77%; }
+.c-range__input.is-fill-78 { --range-fill: 78%; }
+.c-range__input.is-fill-79 { --range-fill: 79%; }
+.c-range__input.is-fill-80 { --range-fill: 80%; }
+.c-range__input.is-fill-81 { --range-fill: 81%; }
+.c-range__input.is-fill-82 { --range-fill: 82%; }
+.c-range__input.is-fill-83 { --range-fill: 83%; }
+.c-range__input.is-fill-84 { --range-fill: 84%; }
+.c-range__input.is-fill-85 { --range-fill: 85%; }
+.c-range__input.is-fill-86 { --range-fill: 86%; }
+.c-range__input.is-fill-87 { --range-fill: 87%; }
+.c-range__input.is-fill-88 { --range-fill: 88%; }
+.c-range__input.is-fill-89 { --range-fill: 89%; }
+.c-range__input.is-fill-90 { --range-fill: 90%; }
+.c-range__input.is-fill-91 { --range-fill: 91%; }
+.c-range__input.is-fill-92 { --range-fill: 92%; }
+.c-range__input.is-fill-93 { --range-fill: 93%; }
+.c-range__input.is-fill-94 { --range-fill: 94%; }
+.c-range__input.is-fill-95 { --range-fill: 95%; }
+.c-range__input.is-fill-96 { --range-fill: 96%; }
+.c-range__input.is-fill-97 { --range-fill: 97%; }
+.c-range__input.is-fill-98 { --range-fill: 98%; }
+.c-range__input.is-fill-99 { --range-fill: 99%; }
+.c-range__input.is-fill-100 { --range-fill: 100%; }
