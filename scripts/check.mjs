@@ -1010,6 +1010,62 @@ for (const required of [".c-toast-host", ".c-modal-host", ".c-drawer-host", "bod
 summary.push(["class-only jsx guards", classOnlyGuards]);
 
 /* ------------------------------------------------------------------ */
+/* 13. Component descriptions: definition, scene, design, intent     */
+/* ------------------------------------------------------------------ */
+
+/* The opening description of every component is limited to four
+ * paragraphs in this order: what the component is, the scene it is
+ * used in, how it is designed, and the intent behind that design.
+ * Implementation detail (prop names, aria wiring, naming and token
+ * boilerplate) does not belong in the opening description. */
+let descriptionGuards = 0;
+for (const name of componentNames) {
+  const stories = read(join(componentsDir, name, `${name}.stories.jsx`));
+  const match = stories.match(
+    /const componentDescription = \[([\s\S]*?)\]\.join\("\\n"\);/,
+  );
+  descriptionGuards += 1;
+  if (!match) {
+    fail("13. Component descriptions", `${name}: componentDescription not found`);
+    continue;
+  }
+  const lines = [...match[1].matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((entry) =>
+    JSON.parse(`"${entry[1]}"`),
+  );
+  const paragraphs = lines.join("\n").split("\n\n");
+  descriptionGuards += 1;
+  if (paragraphs.length !== 4 || paragraphs.some((paragraph) => !paragraph)) {
+    fail(
+      "13. Component descriptions",
+      `${name}: description must be 4 paragraphs (definition, scene, design, intent), got ${paragraphs.length}`,
+    );
+  }
+  for (const banned of [
+    "FLOCSS",
+    "Foundations",
+    "aria-",
+    "variant",
+    "placement",
+    "items",
+    "fields",
+    "disabled",
+    "allowMultiple",
+    "closeOnBackdrop",
+    "totalPages",
+    "トークン",
+  ]) {
+    descriptionGuards += 1;
+    if (lines.some((line) => line.includes(banned))) {
+      fail(
+        "13. Component descriptions",
+        `${name}: description contains "${banned}" (opening text is definition, scene, design, intent only)`,
+      );
+    }
+  }
+}
+summary.push(["component description guards", descriptionGuards]);
+
+/* ------------------------------------------------------------------ */
 /* Report                                                              */
 /* ------------------------------------------------------------------ */
 

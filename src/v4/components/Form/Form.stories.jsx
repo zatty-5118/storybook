@@ -69,28 +69,13 @@ const defaultFields = [
 ];
 
 const componentDescription = [
-  "ラベルと入力欄と補足とエラーを組み立てて、送信までを受け持つフォームです。",
-  "お問い合わせや申し込みや設定の変更に使います。",
+  "ラベルと入力欄と補足とエラーを組み立て、送信までを受け持つ部品です。",
   "",
-  "入力項目はfieldsの配列で渡します。",
-  "項目にはidとnameとlabelとtypeとplaceholderとdefaultValueとrequiredとhintとerrorとdisabledとautoCompleteとminLengthとpatternとpatternMessageとrowsとoptionsを指定します。",
-  "画面ごとにfieldsだけを変えて使い回します。",
-  "typeはtextとemailとtelとpasswordとtextareaとselectとcheckboxを使えます。",
+  "お問い合わせや申し込みや設定の変更など、複数の入力をまとめて送る場面に使います。",
   "",
-  "ラベルは入力欄の上に置き、常に見える形にします。",
-  "必須は色だけでなく「必須」の文字でも示します。",
-  "入力欄の高さは44px以上にし、文字は16pxにします。",
+  "ラベルを入力欄の上に置き、必須、補足、エラーは文字でも示します。送信の操作は一番左に置き、結果も文字で示します。",
   "",
-  "送信時に必須とメールアドレスの形式と最小文字数とpatternを検証します。",
-  "誤りがある場合は、理由と直し方を入力欄の近くに示します。",
-  "あわせて、誤りの場所へ移動できるまとめをフォームの上部に示します。",
-  "エラー時はaria-invalidとaria-describedbyで入力欄と結び付けます。",
-  "",
-  "送信ボタンは一番左に置き、文言は動作で示します。",
-  "送信できた場合は、結果を文字でも示します。",
-  "",
-  "名前はFLOCSSのComponentとして付けます。",
-  "色と角丸と余白は、Foundationsのトークンを参照します。",
+  "何を入力し、どこを直せばよいかをその場で分かるようにし、送信まで迷わせないためです。",
 ].join("\n");
 
 const fieldCode = (field) => {
