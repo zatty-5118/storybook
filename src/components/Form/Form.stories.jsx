@@ -7,7 +7,8 @@ import {
   Heading,
   Source,
 } from "@storybook/addon-docs/blocks";
-import { Form, FormGrid, FormItem, FormSection, FormActions } from "./Form.jsx";
+import { Form, FormGrid, FormItem, FormSection } from "./Form.jsx";
+import styles from "./Form.module.css";
 import { Text } from "../Text/Text.jsx";
 import { Textarea } from "../Textarea/Textarea.jsx";
 import { Select } from "../Select/Select.jsx";
@@ -74,9 +75,9 @@ const ValidationForm = () => {
           </FormItem>
         </FormGrid>
         {done ? <p className="sb-demo-caption">送信できました。</p> : null}
-        <FormActions>
+        <div className={styles["c-form__actions"]}>
           <Button type="submit" label="送信する" />
-        </FormActions>
+        </div>
       </Form>
     </div>
   );
@@ -133,9 +134,9 @@ export const Default = {
             />
           </FormItem>
         </FormGrid>
-        <FormActions>
+        <div className={styles["c-form__actions"]}>
           <Button type="submit" label="ログイン" />
-        </FormActions>
+        </div>
       </Form>
     </div>
   ),
@@ -169,9 +170,9 @@ export const Default = {
           "      />",
           "    </FormItem>",
           "  </FormGrid>",
-          "  <FormActions>",
+          "  <div className={styles[\"c-form__actions\"]}>",
           "    <Button type=\"submit\" label=\"ログイン\" />",
-          "  </FormActions>",
+          "  </div>",
           "</Form>",
         ].join("\n"),
         language: "jsx",
@@ -201,9 +202,9 @@ export const Layout = {
             <Textarea label="備考" placeholder="自由に書いてください" />
           </FormItem>
         </FormGrid>
-        <FormActions>
+        <div className={styles["c-form__actions"]}>
           <Button type="submit" label="保存する" />
-        </FormActions>
+        </div>
       </Form>
     </div>
   ),
@@ -233,9 +234,9 @@ export const Layout = {
           "      <Textarea label=\"備考\" placeholder=\"自由に書いてください\" />",
           "    </FormItem>",
           "  </FormGrid>",
-          "  <FormActions>",
+          "  <div className={styles[\"c-form__actions\"]}>",
           "    <Button type=\"submit\" label=\"保存する\" />",
-          "  </FormActions>",
+          "  </div>",
           "</Form>",
         ].join("\n"),
         language: "jsx",
@@ -280,9 +281,9 @@ export const Validation = {
           "      />",
           "    </FormItem>",
           "  </FormGrid>",
-          "  <FormActions>",
+          "  <div className={styles[\"c-form__actions\"]}>",
           "    <Button type=\"submit\" label=\"送信する\" />",
-          "  </FormActions>",
+          "  </div>",
           "</Form>",
         ].join("\n"),
         language: "jsx",
@@ -296,16 +297,16 @@ export const Actions = {
     <div className="sb-demo-form">
       <div className="sb-demo-section">
         <Form>
-          <FormActions>
+          <div className={styles["c-form__actions"]}>
             <Button variant="outline" label="キャンセル" />
             <Button type="submit" label="保存する" />
-          </FormActions>
+          </div>
         </Form>
         <Form>
-          <FormActions>
+          <div className={styles["c-form__actions"]}>
             <Button variant="outline" label="キャンセル" disabled />
             <Button type="submit" label="送信中" loading />
-          </FormActions>
+          </div>
         </Form>
       </div>
     </div>
@@ -319,17 +320,17 @@ export const Actions = {
       source: {
         code: [
           "<Form>",
-          "  <FormActions>",
+          "  <div className={styles[\"c-form__actions\"]}>",
           "    <Button variant=\"outline\" label=\"キャンセル\" />",
           "    <Button type=\"submit\" label=\"保存する\" />",
-          "  </FormActions>",
+          "  </div>",
           "</Form>",
           "",
           "<Form>",
-          "  <FormActions>",
+          "  <div className={styles[\"c-form__actions\"]}>",
           "    <Button variant=\"outline\" label=\"キャンセル\" disabled />",
           "    <Button type=\"submit\" label=\"送信中\" loading />",
-          "  </FormActions>",
+          "  </div>",
           "</Form>",
         ].join("\n"),
         language: "jsx",
@@ -367,10 +368,10 @@ export const Sections = {
             <DateField label="希望日" />
           </FormItem>
         </FormSection>
-        <FormActions>
+        <div className={styles["c-form__actions"]}>
           <Button variant="outline" label="キャンセル" />
           <Button type="submit" label="申し込む" />
-        </FormActions>
+        </div>
       </Form>
     </div>
   ),
@@ -413,10 +414,10 @@ export const Sections = {
           "      <DateField label=\"希望日\" />",
           "    </FormItem>",
           "  </FormSection>",
-          "  <FormActions>",
+          "  <div className={styles[\"c-form__actions\"]}>",
           "    <Button variant=\"outline\" label=\"キャンセル\" />",
           "    <Button type=\"submit\" label=\"申し込む\" />",
-          "  </FormActions>",
+          "  </div>",
           "</Form>",
         ].join("\n"),
         language: "jsx",
@@ -454,10 +455,10 @@ export const Usage = {
             <Checkbox label="個人情報の取り扱いに同意する" />
           </FormItem>
         </FormGrid>
-        <FormActions>
+        <div className={styles["c-form__actions"]}>
           <Button variant="outline" label="キャンセル" />
           <Button type="submit" label="送信する" />
-        </FormActions>
+        </div>
       </Form>
     </div>
   ),
@@ -504,10 +505,10 @@ export const Usage = {
           "      <Checkbox label=\"個人情報の取り扱いに同意する\" />",
           "    </FormItem>",
           "  </FormGrid>",
-          "  <FormActions>",
+          "  <div className={styles[\"c-form__actions\"]}>",
           "    <Button variant=\"outline\" label=\"キャンセル\" />",
           "    <Button type=\"submit\" label=\"送信する\" />",
-          "  </FormActions>",
+          "  </div>",
           "</Form>",
         ].join("\n"),
         language: "jsx",

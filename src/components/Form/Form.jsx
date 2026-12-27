@@ -41,8 +41,5 @@ export const FormSection = ({ title, description, children }) => (
   </fieldset>
 );
 
-export const FormActions = ({ children }) => (
-  <div className={styles["c-form__actions"]}>{children}</div>
-);
 
 export default Form;
