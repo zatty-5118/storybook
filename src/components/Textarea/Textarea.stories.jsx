@@ -123,12 +123,12 @@ export const States = {
         <Textarea
           label="入力済み"
           defaultValue={"先日注文した商品について質問があります。\n配送状況を教えてください。"}
-          rows={3}
+          rows={4}
         />
         <Textarea
           label="読み取り専用"
           defaultValue={"先日注文した商品について質問があります。\n配送状況を教えてください。"}
-          rows={3}
+          rows={4}
           readOnly
         />
         <Textarea label="無効" placeholder="入力できません" rows={3} disabled />
