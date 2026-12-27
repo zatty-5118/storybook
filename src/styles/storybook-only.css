@@ -44,6 +44,10 @@
     width: min(420px, calc(100vw - 48px));
 }
 
+.sb-components-inner-sp .sb-demo-field {
+    width: 100%;
+}
+
 .sb-demo-settings {
     display: grid;
 }
