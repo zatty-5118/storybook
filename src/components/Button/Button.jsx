@@ -16,11 +16,18 @@ const sizeClasses = {
   lg: styles["c-button--lg"],
 };
 
+const iconSizes = {
+  sm: 16,
+  md: 20,
+  lg: 24,
+};
+
+/* Storybookで状態を見せるためのクラス。
+ * 実際のホバー・押下・フォーカスはCSSの疑似クラスで表す。 */
 const stateClasses = {
   hover: styles["is-hover"],
   active: styles["is-active"],
   focus: styles["is-focus"],
-  disabled: styles["is-disabled"],
 };
 
 export const Button = ({
@@ -30,44 +37,42 @@ export const Button = ({
   children,
   disabled = false,
   loading = false,
-  showIcon = false,
-  state = "default",
-  type = "button",
-  onClick,
   icon,
   iconOnly = false,
   ariaLabel,
+  state = "default",
+  type = "button",
+  onClick,
   className,
   ...rest
 }) => {
   const isDisabled = disabled || loading;
-  const effectiveState = isDisabled && !loading ? "disabled" : state;
   const classNames = [
     styles["c-button"],
     variantClasses[variant] ?? styles["c-button--primary"],
     sizeClasses[size] ?? styles["c-button--md"],
-    stateClasses[effectiveState],
+    stateClasses[state],
     loading ? styles["c-button--loading"] : null,
     iconOnly ? styles["c-button--icon-only"] : null,
     className,
   ]
     .filter(Boolean)
     .join(" ");
+
   const iconNode = loading ? (
     <span aria-hidden="true" className={styles["c-button__spinner"]} />
   ) : icon ? (
     <span aria-hidden="true" className={styles["c-button__icon"]}>
-      {icon}
-    </span>
-  ) : showIcon ? (
-    <span aria-hidden="true" className={styles["c-button__icon"]}>
-      <Icon name="plus" size={20} stroke={2} />
-    </span>
-  ) : iconOnly && !children ? (
-    <span aria-hidden="true" className={styles["c-button__icon"]}>
-      <Icon name="plus" size={20} stroke={2} />
+      {typeof icon === "string" ? (
+        <Icon name={icon} size={iconSizes[size] ?? 20} stroke={2} />
+      ) : (
+        icon
+      )}
     </span>
   ) : null;
+
+  const text = children ?? label ?? "保存する";
+
   return (
     <button
       {...rest}
@@ -77,19 +82,13 @@ export const Button = ({
       aria-label={
         ariaLabel ??
         rest["aria-label"] ??
-        (iconOnly && typeof label === "string" ? label : undefined)
+        (iconOnly && typeof text === "string" ? text : undefined)
       }
       onClick={onClick}
       className={classNames}
     >
       {iconNode}
-      {iconOnly
-        ? iconNode
-          ? null
-          : children
-        : loading
-          ? "送信中…"
-          : (children ?? label ?? "保存する")}
+      {iconOnly ? null : text}
     </button>
   );
 };

@@ -3,13 +3,11 @@ import {
   Subtitle,
   Description,
   Primary,
-  Controls,
   Stories,
   Heading,
   Source,
 } from "@storybook/addon-docs/blocks";
 import { Button } from "./Button.jsx";
-import styles from "./Button.module.css";
 import cssSource from "./Button.module.css?raw";
 
 const componentDescription = [
@@ -19,35 +17,6 @@ const componentDescription = [
   "",
   "主役の操作を一番目立つ面で示し、それ以外は弱い面や枠線で示します。文言は「保存する」のように、動作が分かる言葉にします。",
 ].join("\n");
-
-const escapeChildren = (value) =>
-  String(value ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
-
-const buttonCode = ({
-  variant = "primary",
-  size = "md",
-  label = "保存する",
-  disabled = false,
-  loading = false,
-  showIcon = false,
-} = {}) =>
-  [
-    "<Button",
-    `  variant=${JSON.stringify(variant)}`,
-    `  size=${JSON.stringify(size)}`,
-    `  disabled={${disabled}}`,
-    `  loading={${loading}}`,
-    `  showIcon={${showIcon}}`,
-    ">",
-    `  ${escapeChildren(label)}`,
-    "</Button>",
-  ].join("\n");
-
-
-
 
 const meta = {
   title: "Components/Button",
@@ -65,7 +34,6 @@ const meta = {
           <Subtitle />
           <Description />
           <Primary />
-          <Controls />
           <Stories />
           <Heading>CSS</Heading>
           <Source code={cssSource} language="css" />
@@ -73,84 +41,21 @@ const meta = {
       ),
     },
   },
-  argTypes: {
-    variant: {
-      control: "select",
-      options: ["primary", "secondary", "outline", "ghost", "danger", "inverse"],
-      description: "ボタンの種類です。",
-    },
-    size: {
-      control: "radio",
-      options: ["sm", "md", "lg"],
-      description: "ボタンの大きさです。標準はmdです。",
-    },
-    label: {
-      control: "text",
-      description: "動作が分かる文言です。",
-    },
-    disabled: {
-      control: "boolean",
-      description: "押せない状態です。",
-    },
-    loading: {
-      control: "boolean",
-      description: "送信中など、処理が進んでいる状態です。",
-    },
-    showIcon: {
-      control: "boolean",
-      description: "文言の前に装飾アイコンを添えます。",
-    },
-    state: {
-      control: false,
-      table: { disable: true },
-    },
-    type: {
-      control: false,
-      table: { disable: true },
-    },
-    onClick: {
-      control: false,
-      table: { disable: true },
-    },
-    icon: {
-      control: false,
-      table: { disable: true },
-    },
-    iconOnly: {
-      control: false,
-      table: { disable: true },
-    },
-    ariaLabel: {
-      control: false,
-      table: { disable: true },
-    },
-    className: {
-      control: false,
-      table: { disable: true },
-    },
-  },
-  args: {
-    variant: "primary",
-    size: "md",
-    label: "保存する",
-    disabled: false,
-    loading: false,
-    showIcon: false,
-  },
 };
 
 export default meta;
 
 export const Default = {
+  render: () => <Button label="保存する" />,
   parameters: {
     docs: {
       description: {
         story:
-          "Controlsで種類と大きさと状態を切り替えて確認します。\n文言もその場で変えられます。\nShow codeはControlsの値に連動します。",
+          "標準のボタンです。\n画面の中で一番進めたい操作に使います。\n文言は「保存する」のように、押した結果が分かる言葉にします。",
       },
       source: {
+        code: '<Button label="保存する" />',
         language: "jsx",
-        transform: (_code, storyContext) => buttonCode(storyContext.args),
       },
     },
   },
@@ -158,13 +63,13 @@ export const Default = {
 
 export const Variants = {
   render: () => (
-    <div className={styles["c-button-demo__row"]}>
+    <div className="sb-demo-row">
       <Button variant="primary" label="保存する" />
       <Button variant="secondary" label="下書き保存" />
       <Button variant="outline" label="キャンセル" />
       <Button variant="ghost" label="詳しく見る" />
       <Button variant="danger" label="削除する" />
-      <span className={styles["c-button-demo__extra-1"]}>
+      <span className="sb-demo-dark">
         <Button variant="inverse" label="濃い面で使う" />
       </span>
     </div>
@@ -173,17 +78,17 @@ export const Variants = {
     docs: {
       description: {
         story:
-          "主役はPrimaryを1つだけ置きます。\nDangerは削除など、結果が重い操作だけに使います。\nInverseは濃い面・primary面の上でPrimaryが沈む場合に使う反転primaryです。",
+          "主役はPrimaryを1つだけ置きます。\nSecondaryは主役の次に進めたい操作、Outlineはキャンセルなどの対になる操作、Ghostは弱い補助操作に使います。\nDangerは削除など、結果が重い操作だけに使います。\nInverseは濃い面・primary面の上でPrimaryが沈む場合に使う反転primaryです。\nボタンを並べる時はPrimaryを一番左に置き、削除の確認ではDangerを左、キャンセルを右に置きます。",
       },
       source: {
         code: [
-          buttonCode({ variant: "primary", label: "保存する" }),
-          buttonCode({ variant: "secondary", label: "下書き保存" }),
-          buttonCode({ variant: "outline", label: "キャンセル" }),
-          buttonCode({ variant: "ghost", label: "詳しく見る" }),
-          buttonCode({ variant: "danger", label: "削除する" }),
-          buttonCode({ variant: "inverse", label: "濃い面で使う" }),
-        ].join("\n\n"),
+          '<Button variant="primary" label="保存する" />',
+          '<Button variant="secondary" label="下書き保存" />',
+          '<Button variant="outline" label="キャンセル" />',
+          '<Button variant="ghost" label="詳しく見る" />',
+          '<Button variant="danger" label="削除する" />',
+          '<Button variant="inverse" label="濃い面で使う" />',
+        ].join("\n"),
         language: "jsx",
       },
     },
@@ -192,7 +97,7 @@ export const Variants = {
 
 export const Sizes = {
   render: () => (
-    <div className={styles["c-button-demo__row"]}>
+    <div className="sb-demo-row">
       <Button size="sm" label="Small" />
       <Button size="md" label="Medium" />
       <Button size="lg" label="Large" />
@@ -202,14 +107,14 @@ export const Sizes = {
     docs: {
       description: {
         story:
-          "標準はMediumです。\nSmallでも押せる範囲は44px四方を下回りません。",
+          "標準はMediumです。\nSmallは表の中など、置ける場所が限られる場合に使います。\nLargeは画面の主役の操作を大きく見せたい場合に使います。\nSmallでも押せる範囲は44px四方を下回りません。",
       },
       source: {
         code: [
-          buttonCode({ size: "sm", label: "Small" }),
-          buttonCode({ size: "md", label: "Medium" }),
-          buttonCode({ size: "lg", label: "Large" }),
-        ].join("\n\n"),
+          '<Button size="sm" label="Small" />',
+          '<Button size="md" label="Medium" />',
+          '<Button size="lg" label="Large" />',
+        ].join("\n"),
         language: "jsx",
       },
     },
@@ -218,7 +123,7 @@ export const Sizes = {
 
 export const States = {
   render: () => (
-    <div className={styles["c-button-demo__row"]}>
+    <div className="sb-demo-row">
       <Button label="通常" />
       <Button label="ホバー" state="hover" />
       <Button label="押下" state="active" />
@@ -231,50 +136,53 @@ export const States = {
     docs: {
       description: {
         story:
-          "状態は色だけでなく、輪郭や文言でも分かるようにします。\nフォーカスの輪郭は消しません。\n読み込み中は回転表示と進行中の文言を出し、disabledとaria-busyを付けます。",
+          "状態は色だけでなく、輪郭や文言でも分かるようにします。\nフォーカスの輪郭は消しません。\n無効は、押せない理由が画面の中で分かる場合に使います。\n読み込み中は回転表示と進行中の文言を出し、押せない状態にして二重送信を防ぎます。",
       },
       source: {
         code: [
-          buttonCode({ label: "通常" }),
-          buttonCode({ label: "無効", disabled: true }),
-          buttonCode({ label: "送信中…", loading: true }),
+          '<Button label="通常" />',
+          '<Button label="無効" disabled />',
+          '<Button label="送信中…" loading />',
           "",
           "// ホバー、押下、フォーカスはCSSの疑似クラスで表します。",
           "// 詳細はDocs末尾のCSSを参照してください。",
-        ].join("\n\n"),
+        ].join("\n"),
         language: "jsx",
       },
     },
   },
 };
 
-export const IconAndPlacement = {
-  name: "Icon and Placement",
+export const Icon = {
   render: () => (
-    <div className={styles["c-button-demo__section"]}>
+    <div className="sb-demo-section">
       <div>
-        <p className={styles["c-button-demo__caption"]}>アイコンは文字の補助として添えます。</p>
-        <div className={styles["c-button-demo__row"] + " " + styles["c-button-demo__extra-2"]}>
-          <Button label="追加する" showIcon />
-          <Button variant="outline" label="追加する" showIcon />
-        </div>
-      </div>
-      <div>
-        <p className={styles["c-button-demo__caption"]}>
-          ボタンを並べる時はPrimaryを一番左に置きます。
-        </p>
-        <div className={styles["c-button-demo__row"] + " " + styles["c-button-demo__extra-3"]}>
+        <p className="sb-demo-caption">アイコンなしが標準です。</p>
+        <div className="sb-demo-row sb-demo-offset">
           <Button label="保存する" />
           <Button variant="outline" label="キャンセル" />
         </div>
       </div>
       <div>
-        <p className={styles["c-button-demo__caption"]}>
-          削除の確認では、Dangerを左に置き、キャンセルを右に置きます。
+        <p className="sb-demo-caption">
+          アイコンは文字の補助として、文言の前に添えます。
         </p>
-        <div className={styles["c-button-demo__row"] + " " + styles["c-button-demo__extra-4"]}>
-          <Button variant="danger" label="削除する" />
-          <Button variant="outline" label="キャンセル" />
+        <div className="sb-demo-row sb-demo-offset">
+          <Button label="追加する" icon="plus" />
+          <Button variant="outline" label="追加する" icon="plus" />
+          <Button variant="ghost" label="次へ" icon="arrow-right" />
+        </div>
+      </div>
+      <div>
+        <p className="sb-demo-caption">
+          アイコンのみは、意味が広く通じる操作に限ります。
+        </p>
+        <div className="sb-demo-row sb-demo-offset">
+          <Button variant="outline" icon="search" iconOnly ariaLabel="検索" />
+          <Button variant="outline" icon="settings" iconOnly ariaLabel="設定" />
+          <Button variant="outline" icon="close" iconOnly ariaLabel="閉じる" />
+          <Button size="sm" variant="outline" icon="search" iconOnly ariaLabel="検索" />
+          <Button size="lg" variant="outline" icon="search" iconOnly ariaLabel="検索" />
         </div>
       </div>
     </div>
@@ -283,17 +191,14 @@ export const IconAndPlacement = {
     docs: {
       description: {
         story:
-          "アイコンだけでは意味を伝えず、動作の文言を必ず添えます。\n装飾のアイコンは読み上げの対象から外します。\n並び順は画面ごとに変えません。",
+          "アイコンだけでは意味を伝えず、動作の文言を必ず添えるのが標準です。\n装飾のアイコンは読み上げの対象から外します。\nアイコンのみにする場合は、検索や閉じるなど意味が広く通じる操作に限り、ariaLabelで操作名を必ず付けます。\nアイコンのみのボタンも、押せる範囲は44px四方を下回りません。",
       },
       source: {
         code: [
-          buttonCode({ label: "追加する", showIcon: true }),
-          buttonCode({ variant: "outline", label: "追加する", showIcon: true }),
-          buttonCode({ variant: "primary", label: "保存する" }),
-          buttonCode({ variant: "outline", label: "キャンセル" }),
-          buttonCode({ variant: "danger", label: "削除する" }),
-          buttonCode({ variant: "outline", label: "キャンセル" }),
-        ].join("\n\n"),
+          '<Button label="保存する" />',
+          '<Button label="追加する" icon="plus" />',
+          '<Button variant="outline" icon="search" iconOnly ariaLabel="検索" />',
+        ].join("\n"),
         language: "jsx",
       },
     },

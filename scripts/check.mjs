@@ -951,6 +951,84 @@ for (const name of componentNames) {
 summary.push(["component description guards", descriptionGuards]);
 
 /* ------------------------------------------------------------------ */
+/* 14. Rebuilt components: remake rules                                */
+/* ------------------------------------------------------------------ */
+
+/* Components rebuilt from scratch in v5 follow the remake rules:
+ * no Controls / argTypes, every story carries a usage description,
+ * module CSS uses variable names only (no fallback values), and
+ * Storybook-only demo classes use the sb- prefix and live in
+ * storybook-only.css. Extend this list as each component is rebuilt;
+ * components not yet rebuilt are not held to these guards yet. */
+const rebuiltComponents = ["Button"];
+let rebuiltGuards = 0;
+
+for (const name of rebuiltComponents) {
+  const storiesPath = join(componentsDir, name, `${name}.stories.jsx`);
+  const moduleCssPath = join(componentsDir, name, `${name}.module.css`);
+  const stories = existsSync(storiesPath) ? read(storiesPath) : "";
+  const moduleCss = existsSync(moduleCssPath)
+    ? stripCssComments(read(moduleCssPath))
+    : "";
+
+  for (const banned of ["Controls", "argTypes"]) {
+    rebuiltGuards += 1;
+    if (stories.includes(banned)) {
+      fail(
+        "14. Rebuilt components",
+        `${name}: stories contain ${banned} (controls are not used)`,
+      );
+    }
+  }
+
+  const storyNames = [
+    ...stories.matchAll(/export const (\w+) = \{/g),
+  ].map((match) => match[1]);
+  const storyDescriptions = (
+    stories.match(/description:\s*\{\s*story:/g) ?? []
+  ).length;
+  rebuiltGuards += 1;
+  if (storyNames.length === 0 || storyDescriptions < storyNames.length) {
+    fail(
+      "14. Rebuilt components",
+      `${name}: ${storyNames.length} stories but ${storyDescriptions} usage descriptions (every story needs one)`,
+    );
+  }
+
+  for (const match of moduleCss.matchAll(/var\(\s*(--[a-zA-Z0-9-]+)\s*,/g)) {
+    rebuiltGuards += 1;
+    fail(
+      "14. Rebuilt components",
+      `${name}: var(${match[1]}, ...) has a fallback value (variable name only)`,
+    );
+  }
+  rebuiltGuards += 1;
+
+  for (const banned of ["-demo", ".sb-"]) {
+    rebuiltGuards += 1;
+    if (moduleCss.includes(banned)) {
+      fail(
+        "14. Rebuilt components",
+        `${name}: module CSS contains ${banned} (demo classes belong in storybook-only.css as sb-)`,
+      );
+    }
+  }
+}
+
+/* Selectors containing sb- live only in storybook-only.css. */
+for (const cssPath of walk(srcDir, (path) => path.endsWith(".css"))) {
+  if (cssPath === join(stylesDir, "storybook-only.css")) continue;
+  rebuiltGuards += 1;
+  if (/\.sb-/.test(stripCssComments(read(cssPath)))) {
+    fail(
+      "14. Rebuilt components",
+      `${rel(cssPath)}: contains an sb- selector (all sb- selectors belong in storybook-only.css)`,
+    );
+  }
+}
+summary.push(["rebuilt component guards", rebuiltGuards]);
+
+/* ------------------------------------------------------------------ */
 /* Report                                                              */
 /* ------------------------------------------------------------------ */
 
