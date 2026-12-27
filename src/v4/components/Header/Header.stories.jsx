@@ -28,6 +28,7 @@ const headerCode = ({
   showSearch = true,
   showAction = true,
   sticky = false,
+  mobile = false,
 } = {}) =>
   [
     "<Header",
@@ -38,6 +39,7 @@ const headerCode = ({
     `  showSearch={${showSearch}}`,
     `  showAction={${showAction}}`,
     `  sticky={${sticky}}`,
+    `  mobile={${mobile}}`,
     "/>",
   ].join("\n");
 
@@ -96,6 +98,10 @@ const meta = {
       control: "boolean",
       description: "スクロールしても上部に残します。",
     },
+    mobile: {
+      control: "boolean",
+      description: "スマートフォンの形で表示します。",
+    },
   },
   args: {
     variant: "light",
@@ -106,6 +112,7 @@ const meta = {
     showSearch: true,
     showAction: true,
     sticky: false,
+    mobile: false,
   },
 };
 
@@ -156,10 +163,10 @@ export const Mobile = {
   render: () => (
     <div className={styles["c-header-demo__section"]}>
       <div className={styles["c-header-demo__mobile-frame"]}>
-        <Header />
+        <Header mobile />
       </div>
       <div className={styles["c-header-demo__mobile-frame"]}>
-        <Header variant="dark" />
+        <Header mobile variant="dark" />
       </div>
     </div>
   ),
@@ -170,7 +177,10 @@ export const Mobile = {
           "スマートフォンでは右端の3本線からドロワーを開きます。\nドロワーの中では移動先を縦に並べます。\n開閉の状態はaria-expandedで示します。",
       },
       source: {
-        code: [headerCode(), headerCode({ variant: "dark" })].join("\n\n"),
+        code: [
+          headerCode({ mobile: true }),
+          headerCode({ mobile: true, variant: "dark" }),
+        ].join("\n\n"),
         language: "jsx",
       },
     },

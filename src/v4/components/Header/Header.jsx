@@ -23,6 +23,7 @@ export const Header = ({
   showSearch = true,
   showAction = true,
   sticky = false,
+  mobile = false,
 }) => {
   const [open, setOpen] = useState(false);
   const dark = variant === "dark";
@@ -107,6 +108,7 @@ export const Header = ({
         styles["c-header"],
         dark ? styles["c-header--dark"] : "",
         sticky ? styles["c-header--sticky"] : "",
+        mobile ? styles["c-header--mobile"] : "",
       ]
         .filter(Boolean)
         .join(" ")}

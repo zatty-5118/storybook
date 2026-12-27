@@ -1,14 +1,13 @@
 /* Header: full width, inner capped at 1120px and centred. PC puts
  * the logo on the left and the menu on the right; below 768px the
  * menu moves into a drawer opened from the hamburger at the right
- * end. The switch is a container query on the header itself, so it
- * follows the width the header is given. */
+ * end. The switch is a media query at 768px; the c-header--mobile
+ * class forces the smartphone form for previews. */
 .c-header {
   background: var(--cl-white-50, #ffffff);
   border-bottom: 1px solid var(--cl-border-default, #dddddd);
   box-sizing: border-box;
   color: var(--cl-text-primary, #333333);
-  container-type: inline-size;
   font-family: var(
     --ty-font-sans,
     "Noto Sans JP",
@@ -315,7 +314,7 @@
 }
 
 /* Smartphone form: logo left, hamburger at the right end. */
-@container (max-width: 767px) {
+@media (max-width: 767px) {
   .c-header__inner {
     gap: var(--sp-12, 12px);
     min-height: 56px;
@@ -340,10 +339,34 @@
   }
 }
 
+/* Forced smartphone form, for previews at any viewport width. */
+.c-header.c-header--mobile .c-header__inner {
+  gap: var(--sp-12, 12px);
+  min-height: 56px;
+  padding-inline: var(--sp-16, 16px);
+}
+
+.c-header.c-header--mobile .c-header__logo-image {
+  height: 32px;
+  max-width: 150px;
+}
+
+.c-header.c-header--mobile .c-header__nav {
+  display: none;
+}
+
+.c-header.c-header--mobile .c-header__actions .c-header__action {
+  display: none;
+}
+
+.c-header.c-header--mobile .c-header__menu-button-wrap {
+  display: inline-flex;
+}
+
 /* PC form never shows the drawer, even if it was left open. */
-@container (min-width: 768px) {
-  .c-header__backdrop,
-  .c-header__drawer {
+@media (min-width: 768px) {
+  .c-header:not(.c-header--mobile) .c-header__backdrop,
+  .c-header:not(.c-header--mobile) .c-header__drawer {
     display: none;
   }
 }
