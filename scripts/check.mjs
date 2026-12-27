@@ -586,6 +586,9 @@ const touchAllowlist = [
   ["InputRange/InputRange.module.css", ".c-input-range__control::-moz-range-track", "visual track inside a 44px range control"],
   ["InputRange/InputRange.module.css", ".c-input-range__control::-moz-range-progress", "visual progress inside a 44px range control"],
   ["InputRange/InputRange.module.css", ".c-input-range__control::-moz-range-thumb", "visual thumb inside a 44px range control"],
+  ["Header/Header.module.css", ".c-header__segment .c-header__segment-button", "compact segment toggle beside the logo (32px); known exception"],
+  ["Header/Header.module.css", ".c-header.c-header--mobile .c-header__segment .c-header__segment-button", "compact segment toggle beside the logo (30px); known exception"],
+  ["Header/Header.module.css", ".c-header__utility .c-header__utility-link, .c-header__utility .c-header__utility-search", "small utility text links in the PC header row (32px); known exception"],
 ];
 
 const buttonLikePattern =
@@ -729,7 +732,7 @@ const normalizedControls = [
   ["Accordion/Accordion.module.css", ".c-accordion__button"],
   ["Tag/Tag.module.css", ".c-tag__remove"],
   ["Table/Table.module.css", ".c-table__sort-button"],
-  ["Header/Header.module.css", ".c-header__actions .c-header__icon-button"],
+  ["Header/Header.module.css", ".c-header__menu-button-wrap .c-header__menu-button"],
   ["InputText/InputText.module.css", ".c-input-text__control"],
   ["InputSelect/InputSelect.module.css", ".c-input-select__control"],
   ["InputTextarea/InputTextarea.module.css", ".c-input-textarea__control"],
@@ -1085,6 +1088,10 @@ for (const required of [
   ".c-header__menu-button-wrap",
   ".c-header__drawer",
   ".c-header__logo-image",
+  ".c-header__segment",
+  ".c-header__corner",
+  "background: #004098",
+  "background: #ffd900",
 ]) {
   headerGuards += 1;
   if (!headerCss.includes(required)) {
@@ -1105,6 +1112,40 @@ for (const required of [
   }
 }
 summary.push(["header layout guards", headerGuards]);
+
+/* Footer: SNS band, light blue-grey body, contact card, dark blue
+ * copyright band, inner capped at 1120px. */
+let footerGuards = 0;
+const footerCss = read(join(componentsDir, "Footer", "Footer.module.css"));
+const footerJsx = read(join(componentsDir, "Footer", "Footer.jsx"));
+for (const required of [
+  "width: 100%",
+  "max-width: 1120px",
+  "margin: 0 auto",
+  ".c-footer__sns",
+  ".c-footer__contact-card",
+  ".c-footer__copyright-band",
+  "background: #e3edf6",
+  "background: #004098",
+  "@media (max-width: 767px)",
+]) {
+  footerGuards += 1;
+  if (!footerCss.includes(required)) {
+    fail("14. Footer layout", `Footer/Footer.module.css: missing "${required}"`);
+  }
+}
+for (const required of [
+  "https://zatty-5118.github.io/portfolio/images/footer/footer_sb_logo.svg",
+  "公式SNS",
+  "お問い合わせ",
+  'aria-label="ページトップへ"',
+]) {
+  footerGuards += 1;
+  if (!footerJsx.includes(required)) {
+    fail("14. Footer layout", `Footer/Footer.jsx: missing "${required}"`);
+  }
+}
+summary.push(["footer layout guards", footerGuards]);
 
 /* ------------------------------------------------------------------ */
 /* Report                                                              */

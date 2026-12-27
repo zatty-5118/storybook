@@ -13,16 +13,17 @@ import styles from "./Footer.module.css";
 import cssSource from "./Footer.module.css?raw";
 
 const componentDescription = [
-  "サイト名と補助的な移動先を、画面の下部に示す部品です。",
+  "ロゴと補助的な移動先を、画面の下部に示す部品です。",
   "",
   "本文を読み終えた後に、次の移動先や連絡先や規約へ進む場面に使います。",
   "",
-  "サイト名と説明を左に置き、移動先はまとまりごとに並べ、規約や著作権表示は最下部に分けます。狭い画面では縦に並べます。",
+  "白いSNS帯の下に薄い青灰色の面を置き、白いお問い合わせカードと移動先の列を並べ、最下部は濃い青い帯に著作権表示を置きます。狭い画面では縦に積み、移動先は2列にします。",
 ].join("\n");
 
 const footerCode = ({
   variant = "light",
   siteName = "zatty",
+  logoSrc = "https://zatty-5118.github.io/portfolio/images/footer/footer_sb_logo.svg",
   description = "デザインと実装の基準をまとめた、zatty Design Systemです。",
   copyright = "© 2026 zatty",
   showNav = true,
@@ -34,6 +35,7 @@ const footerCode = ({
     "<Footer",
     `  variant=${JSON.stringify(variant)}`,
     `  siteName=${JSON.stringify(siteName)}`,
+    `  logoSrc=${JSON.stringify(logoSrc)}`,
     `  description=${JSON.stringify(description)}`,
     `  copyright=${JSON.stringify(copyright)}`,
     `  showNav={${showNav}}`,
@@ -49,7 +51,7 @@ const meta = {
   component: Footer,
   tags: ["autodocs"],
   parameters: {
-    layout: "centered",
+    layout: "fullscreen",
     docs: {
       description: {
         component: componentDescription,
@@ -76,7 +78,11 @@ const meta = {
     },
     siteName: {
       control: "text",
-      description: "左に置くサイト名です。",
+      description: "ロゴ画像の代替テキストです。",
+    },
+    logoSrc: {
+      control: "text",
+      description: "下部に置くロゴ画像です。",
     },
     description: {
       control: "text",
@@ -106,6 +112,8 @@ const meta = {
   args: {
     variant: "light",
     siteName: "zatty",
+    logoSrc:
+      "https://zatty-5118.github.io/portfolio/images/footer/footer_sb_logo.svg",
     description: "デザインと実装の基準をまとめた、zatty Design Systemです。",
     copyright: "© 2026 zatty",
     showNav: true,
@@ -144,7 +152,7 @@ export const Variants = {
     docs: {
       description: {
         story:
-          "基本は明るい面に置きます。\n暗い面では文字と境界線を明るくします。\n移動先が少ない画面では、サイト名と規約だけでも使えます。",
+          "基本は明るい面に置きます。\n暗い面では文字と境界線を明るくします。\n移動先が少ない画面では、ロゴと規約だけでも使えます。",
       },
       source: {
         code: [
@@ -161,15 +169,19 @@ export const Variants = {
 export const Mobile = {
   render: () => (
     <div className={styles["c-footer-demo__section"]}>
-      <Footer mobile />
-      <Footer mobile variant="dark" />
+      <div className={styles["c-footer-demo__mobile-frame"]}>
+        <Footer mobile />
+      </div>
+      <div className={styles["c-footer-demo__mobile-frame"]}>
+        <Footer mobile variant="dark" />
+      </div>
     </div>
   ),
   parameters: {
     docs: {
       description: {
         story:
-          "狭い画面では、説明と移動先を縦に並べます。\n移動先のまとまりは2列にし、文字が窮屈にならない幅を保ちます。\n規約は著作権表示の下に置きます。",
+          "狭い画面では、お問い合わせカードを全幅にし、移動先と規約は2列に並べます。\nロゴと標語は中央に積みます。\n著作権表示は濃い青い帯の中央に置きます。",
       },
       source: {
         code: [footerCode({ mobile: true }), footerCode({ mobile: true, variant: "dark" })].join(
@@ -185,9 +197,7 @@ export const Usage = {
   render: () => (
     <div className={styles["c-footer-demo__section"]}>
       <Footer
-        siteName="デザイン室"
         description="小さなチームのための、デザインと実装の記録です。"
-        copyright="© 2026 デザイン室"
         showSocial={false}
       />
       <Footer description="" showNav={false} showLegal={false} />
@@ -202,9 +212,7 @@ export const Usage = {
       source: {
         code: [
           footerCode({
-            siteName: "デザイン室",
             description: "小さなチームのための、デザインと実装の記録です。",
-            copyright: "© 2026 デザイン室",
             showSocial: false,
           }),
           footerCode({ description: "", showNav: false, showLegal: false }),

@@ -12,6 +12,11 @@ const navItems = [
   { label: "お問い合わせ", href: "/contact", current: false },
 ];
 
+const segmentItems = [
+  { label: "コンポーネント", value: "components" },
+  { label: "ガイドライン", value: "guidelines" },
+];
+
 const focusButtonIn = (wrap) => {
   wrap?.querySelector("button")?.focus();
 };
@@ -27,6 +32,7 @@ export const Header = ({
   mobile = false,
 }) => {
   const [open, setOpen] = useState(false);
+  const [segment, setSegment] = useState("components");
   const [portalTarget, setPortalTarget] = useState(null);
   const dark = variant === "dark";
   const generatedId = useId().replaceAll(":", "");
@@ -106,47 +112,17 @@ export const Header = ({
     }
   }, [open, portalTarget]);
 
-  const navList = (drawer) => (
-    <ul
-      className={[
-        styles["c-header__list"],
-        drawer ? styles["c-header__list--drawer"] : "",
-      ]
-        .filter(Boolean)
-        .join(" ")}
-    >
-      {navItems.map((item) => (
-        <li key={item.label}>
-          <Link
-            variant={dark ? "inverse" : "subtle"}
-            href={item.href}
-            ariaCurrent={item.current ? "page" : undefined}
-            onClick={(event) => {
-              event.preventDefault();
-              setOpen(false);
-            }}
-            className={[
-              styles["c-header__link"],
-              item.current ? styles["is-current"] : "",
-            ]
-              .filter(Boolean)
-              .join(" ")}
-          >
-            {item.label}
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
+  const prevent = (event) => event.preventDefault();
+  const preventAndClose = (event) => {
+    event.preventDefault();
+    setOpen(false);
+  };
 
   const logo = (
     <Link
       variant={dark ? "inverse" : "subtle"}
       href="/"
-      onClick={(event) => {
-        event.preventDefault();
-        setOpen(false);
-      }}
+      onClick={preventAndClose}
       className={styles["c-header__logo"]}
     >
       <img
@@ -155,6 +131,27 @@ export const Header = ({
         className={styles["c-header__logo-image"]}
       />
     </Link>
+  );
+
+  const segmentPill = (
+    <div className={styles["c-header__segment"]} role="group" aria-label="表示の切り替え">
+      {segmentItems.map((item) => (
+        <button
+          key={item.value}
+          type="button"
+          aria-pressed={segment === item.value}
+          onClick={() => setSegment(item.value)}
+          className={[
+            styles["c-header__segment-button"],
+            segment === item.value ? styles["is-selected"] : "",
+          ]
+            .filter(Boolean)
+            .join(" ")}
+        >
+          {item.label}
+        </button>
+      ))}
+    </div>
   );
 
   const drawerNode =
@@ -184,6 +181,7 @@ export const Header = ({
         >
           <div className={styles["c-header__drawer-head"]}>
             {logo}
+            {segmentPill}
             <span
               ref={closeButtonWrapRef}
               className={styles["c-header__close-button-wrap"]}
@@ -195,29 +193,64 @@ export const Header = ({
                 icon={<Icon name="close" size={24} />}
                 ariaLabel="メニューを閉じる"
                 onClick={() => setOpen(false)}
-                className={styles["c-header__icon-button"]}
+                className={styles["c-header__close-button"]}
               />
             </span>
           </div>
-          <nav
-            aria-label="主要な移動先"
-            className={styles["c-header__drawer-nav"]}
-          >
-            {navList(true)}
-          </nav>
-          {showAction ? (
-            <Link
-              variant="inverse"
-              href="/signup"
-              onClick={(event) => {
-                event.preventDefault();
-                setOpen(false);
-              }}
-              className={styles["c-header__drawer-action"]}
-            >
-              始める
-            </Link>
-          ) : null}
+          <div className={styles["c-header__drawer-body"]}>
+            <div className={styles["c-header__drawer-actions"]}>
+              <Link
+                variant="subtle"
+                href="/login"
+                onClick={preventAndClose}
+                className={styles["c-header__drawer-login"]}
+              >
+                ログイン
+              </Link>
+              {showAction ? (
+                <Link
+                  variant="inverse"
+                  href="/signup"
+                  onClick={preventAndClose}
+                  className={styles["c-header__drawer-signup"]}
+                >
+                  始める
+                </Link>
+              ) : null}
+            </div>
+            <nav aria-label="主要な移動先">
+              <ul className={styles["c-header__drawer-list"]}>
+                {navItems.map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      variant={dark ? "inverse" : "subtle"}
+                      href={item.href}
+                      ariaCurrent={item.current ? "page" : undefined}
+                      onClick={preventAndClose}
+                      className={[
+                        styles["c-header__drawer-link"],
+                        item.current ? styles["is-current"] : "",
+                      ]
+                        .filter(Boolean)
+                        .join(" ")}
+                    >
+                      <span>{item.label}</span>
+                      <Icon name="chevron-right" size={20} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            {showSearch ? (
+              <button
+                type="button"
+                className={styles["c-header__drawer-search"]}
+              >
+                <Icon name="search" size={20} />
+                <span>検索</span>
+              </button>
+            ) : null}
+          </div>
         </div>
       </div>
     ) : null;
@@ -235,51 +268,96 @@ export const Header = ({
     >
       <div className={styles["c-header__inner"]}>
         {logo}
+        {segmentPill}
+        <div className={styles["c-header__right"]}>
+          <div className={styles["c-header__utility"]}>
+            <Link
+              variant={dark ? "inverse" : "subtle"}
+              href="/login"
+              onClick={prevent}
+              className={styles["c-header__utility-link"]}
+            >
+              <Icon name="user" size={16} />
+              <span>ログイン</span>
+            </Link>
+            {showAction ? (
+              <Link
+                variant={dark ? "inverse" : "subtle"}
+                href="/signup"
+                onClick={prevent}
+                className={styles["c-header__utility-link"]}
+              >
+                始める
+              </Link>
+            ) : null}
+            <Link
+              variant={dark ? "inverse" : "subtle"}
+              href="/faq"
+              onClick={prevent}
+              className={styles["c-header__utility-link"]}
+            >
+              よくあるご質問
+            </Link>
+            {showSearch ? (
+              <button
+                type="button"
+                className={styles["c-header__utility-search"]}
+              >
+                <Icon name="search" size={16} />
+                <span>検索</span>
+              </button>
+            ) : null}
+          </div>
+          {showNav ? (
+            <nav aria-label="主要な移動先" className={styles["c-header__nav"]}>
+              <ul className={styles["c-header__list"]}>
+                {navItems.map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      variant={dark ? "inverse" : "subtle"}
+                      href={item.href}
+                      ariaCurrent={item.current ? "page" : undefined}
+                      onClick={prevent}
+                      className={[
+                        styles["c-header__link"],
+                        item.current ? styles["is-current"] : "",
+                      ]
+                        .filter(Boolean)
+                        .join(" ")}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : null}
+        </div>
         {showNav ? (
-          <nav aria-label="主要な移動先" className={styles["c-header__nav"]}>
-            {navList(false)}
-          </nav>
-        ) : null}
-        <div className={styles["c-header__actions"]}>
-          {showSearch ? (
+          <span
+            ref={menuButtonWrapRef}
+            className={styles["c-header__menu-button-wrap"]}
+          >
             <Button
               variant="ghost"
               size="sm"
               iconOnly
-              icon={<Icon name="search" size={20} />}
-              ariaLabel="検索"
-              className={styles["c-header__icon-button"]}
+              icon={<Icon name="menu" size={24} />}
+              ariaLabel="メニューを開く"
+              aria-expanded={open}
+              aria-controls={drawerId}
+              onClick={() => setOpen(true)}
+              className={styles["c-header__menu-button"]}
             />
-          ) : null}
-          {showAction ? (
-            <Link
-              variant="inverse"
-              href="/signup"
-              onClick={(event) => event.preventDefault()}
-              className={styles["c-header__action"]}
-            >
-              始める
-            </Link>
-          ) : null}
-          {showNav ? (
-            <span
-              ref={menuButtonWrapRef}
-              className={styles["c-header__menu-button-wrap"]}
-            >
-              <Button
-                variant="ghost"
-                size="sm"
-                iconOnly
-                icon={<Icon name="menu" size={24} />}
-                ariaLabel="メニューを開く"
-                aria-expanded={open}
-                aria-controls={drawerId}
-                onClick={() => setOpen(true)}
-                className={styles["c-header__menu-button"]}
-              />
-            </span>
-          ) : null}
-        </div>
+          </span>
+        ) : null}
+      </div>
+      <div aria-hidden="true" className={styles["c-header__corner"]}>
+        <span className={styles["c-header__corner-text"]}>
+          zatty
+          <br />
+          Design System
+        </span>
       </div>
       {drawerNode
         ? portalTarget
