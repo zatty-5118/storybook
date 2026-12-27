@@ -1,0 +1,111 @@
+.c-link {
+  align-items: center;
+  border-radius: var(--rd-4);
+  box-sizing: border-box;
+  color: var(--cl-link-default);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--ty-font-sans);
+  gap: var(--sp-4);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition:
+    color var(--mo-response) var(--mo-ease-standard),
+    text-decoration-thickness var(--mo-response) var(--mo-ease-standard);
+}
+
+/* バリエーション */
+.c-link--subtle {
+  color: var(--cl-text-primary);
+}
+
+.c-link--inverse {
+  color: var(--cl-text-inverse);
+}
+
+.c-link--icon-only {
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  text-decoration-line: none;
+}
+
+/* ステータス */
+.c-link:visited,
+.c-link.is-visited {
+  color: var(--cl-link-visited);
+}
+
+.c-link--subtle:visited,
+.c-link--subtle.is-visited {
+  color: var(--cl-text-secondary);
+}
+
+.c-link--inverse:visited,
+.c-link--inverse.is-visited {
+  color: var(--cl-text-inverse);
+}
+
+.c-link:hover,
+.c-link.is-hover {
+  color: var(--cl-link-hover);
+  text-decoration-thickness: 2px;
+}
+
+.c-link--subtle:hover,
+.c-link--subtle.is-hover {
+  color: var(--cl-primary-active);
+}
+
+.c-link--inverse:hover,
+.c-link--inverse.is-hover {
+  color: var(--cl-primary-soft);
+}
+
+.c-link:active,
+.c-link.is-active {
+  color: var(--cl-primary-active);
+  text-decoration-thickness: 2px;
+}
+
+.c-link--inverse:active,
+.c-link--inverse.is-active {
+  color: var(--cl-primary-soft-hover);
+}
+
+.c-link:focus-visible,
+.c-link.is-focus {
+  outline: 2px solid var(--cl-focus-ring);
+  outline-offset: 2px;
+}
+
+.c-link.is-disabled {
+  color: var(--cl-text-disabled);
+  cursor: not-allowed;
+  pointer-events: none;
+  text-decoration-line: none;
+}
+
+.c-link__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.c-link__sr-only {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-link {
+    transition: none;
+  }
+}
