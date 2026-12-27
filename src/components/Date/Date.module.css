@@ -1,0 +1,165 @@
+.c-date {
+  box-sizing: border-box;
+  display: grid;
+  font-family: var(--ty-font-sans);
+  gap: var(--sp-8);
+  min-width: 0;
+  width: 100%;
+}
+
+.c-date__label {
+  align-items: center;
+  color: var(--cl-text-primary);
+  display: flex;
+  font-size: 16px;
+  font-weight: 700;
+  gap: var(--sp-8);
+  line-height: 1.5;
+}
+
+.c-date__required {
+  background: var(--cl-error-default);
+  border-radius: var(--rd-4);
+  color: var(--cl-text-inverse);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 0 var(--sp-4);
+}
+
+.c-date__hint {
+  color: var(--cl-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.c-date__control {
+  align-items: center;
+  background: var(--cl-white-50);
+  border: 1px solid var(--cl-border-strong);
+  border-radius: var(--rd-control);
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--sp-8);
+  min-height: 48px;
+  padding: 0 var(--sp-12);
+  transition:
+    border-color var(--mo-response) var(--mo-ease-standard),
+    box-shadow var(--mo-response) var(--mo-ease-standard);
+  width: 100%;
+}
+
+.c-date__control:hover,
+.c-date__control.is-hover {
+  border-color: var(--cl-text-secondary);
+}
+
+.c-date__control:focus-within,
+.c-date__control.is-focus {
+  border-color: var(--cl-primary);
+  box-shadow: 0 0 0 3px var(--cl-primary-soft);
+}
+
+.c-date__control.is-error {
+  border-color: var(--cl-error-default);
+}
+
+.c-date__control.is-error:focus-within {
+  box-shadow: 0 0 0 3px var(--cl-primary-soft);
+}
+
+.c-date__control.is-readonly {
+  background: var(--cl-gray-50);
+}
+
+.c-date__control.is-disabled {
+  background: var(--cl-gray-100);
+  border-color: var(--cl-border-default);
+}
+
+.c-date__input {
+  appearance: none;
+  background: transparent;
+  border: none;
+  box-sizing: border-box;
+  color: var(--cl-text-primary);
+  flex: 1;
+  font-family: var(--ty-font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  min-width: 0;
+  outline: none;
+  padding: 10px 0;
+}
+
+.c-date__input::placeholder {
+  color: var(--cl-text-disabled);
+}
+
+.c-date__input:disabled {
+  color: var(--cl-text-disabled);
+  cursor: not-allowed;
+}
+
+.c-date__icon {
+  color: var(--cl-text-secondary);
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.c-date__toggle {
+  align-items: center;
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-radius: var(--rd-4);
+  color: var(--cl-text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  flex-shrink: 0;
+  height: 44px;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  width: 44px;
+}
+
+.c-date__toggle:hover:not(:disabled) {
+  color: var(--cl-text-primary);
+}
+
+.c-date__toggle:focus-visible {
+  outline: 2px solid var(--cl-focus-ring);
+  outline-offset: 2px;
+}
+
+.c-date__toggle:disabled {
+  color: var(--cl-text-disabled);
+  cursor: not-allowed;
+}
+
+.c-date__error {
+  align-items: center;
+  color: var(--cl-error-default);
+  display: flex;
+  font-size: 14px;
+  gap: var(--sp-4);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.c-date__error-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-date__control {
+    transition: none;
+  }
+}
+
+.c-date__input::-webkit-calendar-picker-indicator {
+  display: none;
+}
