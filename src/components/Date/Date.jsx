@@ -64,7 +64,7 @@ export const DateField = (props) => {
   };
 
   const fieldClasses = [
-    styles["c-date__field"],
+    styles["c-date__control"],
     error ? styles["is-error"] : "",
     disabled ? styles["is-disabled"] : "",
     readOnly ? styles["is-readonly"] : "",
