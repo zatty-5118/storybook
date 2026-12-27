@@ -28,7 +28,7 @@ const headerCode = ({
   showSearch = true,
   showAction = true,
   sticky = false,
-  mobile = false,
+  sp = false,
 } = {}) =>
   [
     "<Header",
@@ -39,7 +39,7 @@ const headerCode = ({
     `  showSearch={${showSearch}}`,
     `  showAction={${showAction}}`,
     `  sticky={${sticky}}`,
-    `  mobile={${mobile}}`,
+    `  sp={${sp}}`,
     "/>",
   ].join("\n");
 
@@ -98,7 +98,7 @@ const meta = {
       control: "boolean",
       description: "スクロールしても上部に残します。",
     },
-    mobile: {
+    sp: {
       control: "boolean",
       description: "スマートフォンの形で表示します。",
     },
@@ -112,7 +112,7 @@ const meta = {
     showSearch: true,
     showAction: true,
     sticky: false,
-    mobile: false,
+    sp: false,
   },
 };
 
@@ -159,14 +159,14 @@ export const Variants = {
   },
 };
 
-export const Mobile = {
+export const sp = {
   render: () => (
     <div className={styles["c-header-demo__section"]}>
-      <div className={styles["c-header-demo__mobile-frame"]}>
-        <Header mobile />
+      <div className={styles["c-header-demo__sp-frame"]}>
+        <Header sp />
       </div>
-      <div className={styles["c-header-demo__mobile-frame"]}>
-        <Header mobile variant="dark" />
+      <div className={styles["c-header-demo__sp-frame"]}>
+        <Header sp variant="dark" />
       </div>
     </div>
   ),
@@ -178,8 +178,8 @@ export const Mobile = {
       },
       source: {
         code: [
-          headerCode({ mobile: true }),
-          headerCode({ mobile: true, variant: "dark" }),
+          headerCode({ sp: true }),
+          headerCode({ sp: true, variant: "dark" }),
         ].join("\n\n"),
         language: "jsx",
       },

@@ -1,6 +1,5 @@
 .c-link {
   align-items: center;
-  border-radius: var(--rd-4, 4px);
   color: var(--cl-link-default, #0b57d0);
   display: inline-flex;
   font-family: var(

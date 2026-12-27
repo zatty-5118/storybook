@@ -1,5 +1,6 @@
-import "../src/v4/tokens.css";
-import "../src/v4/common.css";
+import "../src/v4/styles/vendor/reset.css";
+import "../src/v4/styles/tokens.css";
+// import "../src/v4/common.css";
 
 /** @type { import('@storybook/react-vite').Preview } */
 const preview = {
