@@ -49,6 +49,14 @@
     width: 100%;
 }
 
+.sb-demo-form {
+    width: min(720px, calc(100vw - 48px));
+}
+
+.sb-components-inner-sp .sb-demo-form {
+    width: 100%;
+}
+
 .sb-demo-settings {
     display: grid;
 }
