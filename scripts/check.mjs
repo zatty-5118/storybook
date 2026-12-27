@@ -122,10 +122,12 @@ for (const name of componentNames) {
   const storiesPath = join(dir, `${name}.stories.jsx`);
   if (existsSync(storiesPath)) {
     const stories = read(storiesPath);
-    if (!stories.includes(`title: "Components/${name}"`)) {
+    const expectedTitle =
+      name === "Text" ? "Components/Input/Text" : `Components/${name}`;
+    if (!stories.includes(`title: "${expectedTitle}"`)) {
       fail(
         "1. Component structure",
-        `${rel(storiesPath)}: title is not "Components/${name}"`,
+        `${rel(storiesPath)}: title is not "${expectedTitle}"`,
       );
     }
     if (!/tags:\s*\[[^\]]*"autodocs"/.test(stories)) {
@@ -960,7 +962,7 @@ summary.push(["component description guards", descriptionGuards]);
  * Storybook-only demo classes use the sb- prefix and live in
  * storybook-only.css. Extend this list as each component is rebuilt;
  * components not yet rebuilt are not held to these guards yet. */
-const rebuiltComponents = ["Button", "Toast", "Link"];
+const rebuiltComponents = ["Button", "Toast", "Link", "Text"];
 let rebuiltGuards = 0;
 
 for (const name of rebuiltComponents) {
