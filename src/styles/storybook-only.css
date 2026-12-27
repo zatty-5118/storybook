@@ -7,7 +7,7 @@
     min-height: 200px;
 }
 .sb-components-inner-sp {
-    width: 375px;
+    width: min(375px, 100%);
     margin: 0 auto;
 }
 
