@@ -122,7 +122,7 @@ for (const name of componentNames) {
   const storiesPath = join(dir, `${name}.stories.jsx`);
   if (existsSync(storiesPath)) {
     const stories = read(storiesPath);
-    const inputComponents = ["Text", "Textarea", "Select"];
+    const inputComponents = ["Text", "Textarea", "Select", "Checkbox"];
     const expectedTitle = inputComponents.includes(name)
       ? `Components/Input/${name}`
       : `Components/${name}`;
@@ -476,7 +476,13 @@ summary.push(["files with motion", motionFiles]);
  * [file suffix, selector, reason]. Anything new below 44px must be
  * fixed or justified here. Empty in v5 so far; unused entries fail,
  * so stale exceptions cannot pile up. */
-const touchAllowlist = [];
+const touchAllowlist = [
+  [
+    "Checkbox/Checkbox.module.css",
+    ".c-checkbox__input",
+    "the 24px box sits in a 44px label row that is the tap target",
+  ],
+];
 
 const buttonLikePattern =
   /(?:^|[-_])(button|link|trigger|close|remove|tab|option|control|input|switch|checkbox|radio|select|tag|chip|action)(?:$|[-_])/;
@@ -964,7 +970,7 @@ summary.push(["component description guards", descriptionGuards]);
  * Storybook-only demo classes use the sb- prefix and live in
  * storybook-only.css. Extend this list as each component is rebuilt;
  * components not yet rebuilt are not held to these guards yet. */
-const rebuiltComponents = ["Button", "Toast", "Link", "Text", "Textarea", "Select"];
+const rebuiltComponents = ["Button", "Toast", "Link", "Text", "Textarea", "Select", "Checkbox"];
 let rebuiltGuards = 0;
 
 for (const name of rebuiltComponents) {
