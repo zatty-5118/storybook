@@ -18,7 +18,7 @@
   min-width: 0;
 }
 
-@container (min-width: 400px) {
+@container (min-width: 560px) {
   .c-form__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -64,7 +64,7 @@
   justify-content: flex-end;
 }
 
-@container (max-width: 399px) {
+@container (max-width: 559px) {
   .c-form__actions > * {
     flex: 1;
   }
