@@ -209,6 +209,14 @@
   text-decoration: none;
 }
 
+/* Drawer host: keeps the header classes for the drawer styles when
+ * the drawer is portalled out of the header element. */
+.c-header.c-header__drawer-host {
+  background: transparent;
+  border-bottom: 0;
+  width: auto;
+}
+
 /* Drawer: only the smartphone form opens it. */
 .c-header__backdrop {
   -webkit-appearance: none;

@@ -1097,6 +1097,7 @@ for (const required of [
   "aria-expanded={open}",
   "aria-controls={drawerId}",
   'role="dialog"',
+  "createPortal",
 ]) {
   headerGuards += 1;
   if (!headerJsx.includes(required)) {
