@@ -1010,12 +1010,12 @@ for (const required of [".c-toast-host", ".c-modal-host", ".c-drawer-host", "bod
 summary.push(["class-only jsx guards", classOnlyGuards]);
 
 /* ------------------------------------------------------------------ */
-/* 13. Component descriptions: definition, scene, design, intent     */
+/* 13. Component descriptions: definition, scene, design             */
 /* ------------------------------------------------------------------ */
 
-/* The opening description of every component is limited to four
+/* The opening description of every component is limited to three
  * paragraphs in this order: what the component is, the scene it is
- * used in, how it is designed, and the intent behind that design.
+ * used in, and how it is designed.
  * Implementation detail (prop names, aria wiring, naming and token
  * boilerplate) does not belong in the opening description. */
 let descriptionGuards = 0;
@@ -1034,10 +1034,10 @@ for (const name of componentNames) {
   );
   const paragraphs = lines.join("\n").split("\n\n");
   descriptionGuards += 1;
-  if (paragraphs.length !== 4 || paragraphs.some((paragraph) => !paragraph)) {
+  if (paragraphs.length !== 3 || paragraphs.some((paragraph) => !paragraph)) {
     fail(
       "13. Component descriptions",
-      `${name}: description must be 4 paragraphs (definition, scene, design, intent), got ${paragraphs.length}`,
+      `${name}: description must be 3 paragraphs (definition, scene, design), got ${paragraphs.length}`,
     );
   }
   for (const banned of [
@@ -1058,7 +1058,7 @@ for (const name of componentNames) {
     if (lines.some((line) => line.includes(banned))) {
       fail(
         "13. Component descriptions",
-        `${name}: description contains "${banned}" (opening text is definition, scene, design, intent only)`,
+        `${name}: description contains "${banned}" (opening text is definition, scene, design only)`,
       );
     }
   }
