@@ -1,0 +1,205 @@
+.c-file {
+  box-sizing: border-box;
+  display: grid;
+  font-family: var(--ty-font-sans);
+  gap: var(--sp-8);
+  min-width: 0;
+  width: 100%;
+}
+
+.c-file__label {
+  align-items: center;
+  color: var(--cl-text-primary);
+  display: flex;
+  font-size: 16px;
+  font-weight: 700;
+  gap: var(--sp-8);
+  line-height: 1.5;
+}
+
+.c-file__required {
+  background: var(--cl-error-default);
+  border-radius: var(--rd-4);
+  color: var(--cl-white-50);
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 0 var(--sp-4);
+}
+
+.c-file__hint {
+  color: var(--cl-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.c-file__drop {
+  align-items: center;
+  background: var(--cl-gray-50);
+  border: 2px dashed var(--cl-border-strong);
+  border-radius: var(--rd-control);
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--sp-8);
+  justify-items: center;
+  padding: var(--sp-24) var(--sp-16);
+  text-align: center;
+  transition:
+    border-color var(--mo-response) var(--mo-ease-standard),
+    background-color var(--mo-response) var(--mo-ease-standard),
+    box-shadow var(--mo-response) var(--mo-ease-standard);
+  width: 100%;
+}
+
+.c-file__drop:hover:not(.is-disabled),
+.c-file__drop.is-hover {
+  border-color: var(--cl-text-secondary);
+}
+
+.c-file__drop:focus-within,
+.c-file__drop.is-focus {
+  border-color: var(--cl-primary);
+  box-shadow: 0 0 0 3px var(--cl-primary-soft);
+}
+
+.c-file__drop.is-dragging {
+  background: var(--cl-primary-soft);
+  border-color: var(--cl-primary);
+}
+
+.c-file__drop.is-error {
+  border-color: var(--cl-error-default);
+}
+
+.c-file__drop.is-disabled {
+  background: var(--cl-gray-100);
+  border-color: var(--cl-border-default);
+}
+
+.c-file__icon {
+  color: var(--cl-text-secondary);
+  display: inline-flex;
+}
+
+.c-file__drop.is-disabled .c-file__icon {
+  color: var(--cl-text-disabled);
+}
+
+.c-file__guide {
+  color: var(--cl-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.c-file__drop.is-disabled .c-file__guide {
+  color: var(--cl-text-disabled);
+}
+
+.c-file__input {
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  position: absolute;
+  width: 1px;
+}
+
+.c-file__list {
+  display: grid;
+  gap: var(--sp-8);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.c-file__item {
+  align-items: center;
+  background: var(--cl-white-50);
+  border: 1px solid var(--cl-border-default);
+  border-radius: var(--rd-control);
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--sp-8);
+  min-height: 48px;
+  padding: var(--sp-4) var(--sp-8) var(--sp-4) var(--sp-12);
+  width: 100%;
+}
+
+.c-file__item-icon {
+  color: var(--cl-success-default);
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.c-file__item-name {
+  color: var(--cl-text-primary);
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.5;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.c-file__item-size {
+  color: var(--cl-text-secondary);
+  flex-shrink: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.c-file__remove {
+  align-items: center;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: var(--cl-text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  flex-shrink: 0;
+  height: 44px;
+  justify-content: center;
+  padding: 0;
+  transition:
+    background-color var(--mo-response) var(--mo-ease-standard),
+    color var(--mo-response) var(--mo-ease-standard);
+  width: 44px;
+}
+
+.c-file__remove:hover:not(:disabled) {
+  background: var(--cl-gray-100);
+  color: var(--cl-text-primary);
+}
+
+.c-file__remove:focus-visible {
+  outline: 2px solid var(--cl-focus-ring);
+  outline-offset: 2px;
+}
+
+.c-file__remove:disabled {
+  color: var(--cl-text-disabled);
+  cursor: not-allowed;
+}
+
+.c-file__error {
+  align-items: center;
+  color: var(--cl-error-default);
+  display: flex;
+  font-size: 14px;
+  gap: var(--sp-4);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.c-file__error-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-file__drop,
+  .c-file__remove {
+    transition: none;
+  }
+}
