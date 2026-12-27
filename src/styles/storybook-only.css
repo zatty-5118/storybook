@@ -1,0 +1,11 @@
+/* Storybookでのみ使用するstyle
+    クラスを命名する場合は接頭辞sb-を付ける
+*/
+.sb-components-inner-sp,
+.sb-components-inner-pc {
+    min-height: 200px;
+}
+.sb-components-inner-sp {
+    width: 375px;
+    margin: 0 auto;
+}

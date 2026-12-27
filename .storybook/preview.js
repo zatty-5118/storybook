@@ -1,9 +1,40 @@
-import "../src/v4/styles/vendor/reset.css";
-import "../src/v4/styles/tokens.css";
-// import "../src/v4/common.css";
+import React from "react";
+import "../src/styles/vendor/reset.css";
+import "../src/styles/storybook-only.css";
+import "../src/styles/tokens.css";
 
 /** @type { import('@storybook/react-vite').Preview } */
 const preview = {
+  globalTypes: {
+    deviceType: {
+      name: "デバイスタイプ",
+      description: "表示デバイスの切り替え",
+      defaultValue: "pc",
+      toolbar: {
+        icon: "mobile",
+        items: [
+          { value: "pc", title: "PC" },
+          { value: "sp", title: "SP" },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
+
+  decorators: [
+    (Story, context) => {
+      const isSP = context.globals.deviceType === "sp";
+
+      return React.createElement(
+        "div",
+        {
+          className: isSP ? "sb-components-inner-sp" : "sb-components-inner-pc",
+        },
+        React.createElement(Story)
+      );
+    },
+  ],
+
   parameters: {
     controls: {
       matchers: {

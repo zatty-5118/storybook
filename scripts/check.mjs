@@ -16,8 +16,8 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CATEGORIES, TYPES } from "../src/v4/catalog/types.js";
-import { composeDesignMd } from "../src/v4/catalog/composeDesignMd.js";
+import { CATEGORIES, TYPES } from "../src/catalog/types.js";
+import { composeDesignMd } from "../src/catalog/composeDesignMd.js";
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const srcDir = join(rootDir, "src", "v4");
@@ -686,7 +686,7 @@ const previewPath = join(rootDir, ".storybook", "preview.js");
 let normalizationRules = 0;
 
 if (!existsSync(commonPath)) {
-  fail("9. Normalization", "src/v4/common.css: missing");
+  fail("9. Normalization", "src/common.css: missing");
 } else {
   const commonCss = read(commonPath);
   const requiredSnippets = [
@@ -706,17 +706,17 @@ if (!existsSync(commonPath)) {
   for (const snippet of requiredSnippets) {
     normalizationRules += 1;
     if (!commonCss.includes(snippet)) {
-      fail("9. Normalization", `src/v4/common.css: missing "${snippet}"`);
+      fail("9. Normalization", `src/common.css: missing "${snippet}"`);
     }
   }
 }
 
 const previewJs = read(previewPath);
-const tokensImport = previewJs.indexOf('import "../src/v4/tokens.css"');
-const commonImport = previewJs.indexOf('import "../src/v4/common.css"');
+const tokensImport = previewJs.indexOf('import "../src/tokens.css"');
+const commonImport = previewJs.indexOf('import "../src/common.css"');
 normalizationRules += 1;
 if (commonImport === -1) {
-  fail("9. Normalization", ".storybook/preview.js: does not import src/v4/common.css");
+  fail("9. Normalization", ".storybook/preview.js: does not import src/common.css");
 } else if (tokensImport === -1 || commonImport < tokensImport) {
   fail(
     "9. Normalization",
