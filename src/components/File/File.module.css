@@ -53,7 +53,7 @@
   width: 100%;
 }
 
-.c-file__drop:hover:not(.is-disabled),
+.c-file__drop:hover:not(.is-disabled):not(.is-error):not(.is-dragging),
 .c-file__drop.is-hover {
   border-color: var(--cl-text-secondary);
 }
