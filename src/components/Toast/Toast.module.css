@@ -56,7 +56,7 @@
   animation-name: c-toast-notification-hold;
 }
 
-.c-toast__text {
+.c-toast__panel .c-toast__text {
   color: var(--cl-text-inverse);
   font-size: 14px;
   line-height: 1.6;
