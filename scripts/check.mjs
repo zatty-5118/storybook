@@ -792,16 +792,28 @@ summary.push(["input font sizes checked", inputFontSizes]);
 /* 10. Toast is the top-edge notification banner                       */
 /* ------------------------------------------------------------------ */
 
-/* The Toast matches the Genshin admin app notification banner: fixed
- * to the top edge at full width, frosted glass (blur 12px), rounded
- * bottom corners only (12px), soft shadow, a 28px round status icon,
- * a 2px variant border with no top border, 14px/1.6 text, and the
+/* The Toast is a top-edge notification banner: fixed to the top,
+ * centred with left: 50% and translate, width 100% up to 1000px,
+ * frosted glass (blur 12px, saturate 160%) over a dark 20%
+ * translucent fill with inverse text, rounded bottom corners only
+ * (12px), soft shadow, a 28px round status icon, a 2px variant
+ * border with no top border, title 16px and body 12px, and the
  * notification-in keyframes stretched by duration. No demo box, no
- * corner placement, no close button. */
+ * corner placement, no close button. Comments are stripped before
+ * checking so a commented-out alternative cannot satisfy a guard. */
 const toastCssPath = join(componentsDir, "Toast", "Toast.module.css");
-const toastCss = read(toastCssPath);
+const toastCss = read(toastCssPath).replace(/\/\*[\s\S]*?\*\//g, "");
 let toastGuards = 0;
-for (const banned of ["640px", "220px", "bottom-right", "420px"]) {
+for (const banned of [
+  "640px",
+  "220px",
+  "bottom-right",
+  "420px",
+  "left: 0",
+  "right: 0",
+  "background: color-mix(in srgb, var(--cl-white-50, #ffffff) 60%, transparent)",
+  "background: color-mix(in srgb, var(--cl-gray-900, #111111) 60%, transparent)",
+]) {
   toastGuards += 1;
   if (toastCss.includes(banned)) {
     fail(
@@ -813,14 +825,19 @@ for (const banned of ["640px", "220px", "bottom-right", "420px"]) {
 const toastRequired = [
   "position: fixed",
   "top: 0",
-  "left: 0",
-  "right: 0",
+  "left: 50%",
+  "translate: -50% 0",
   "width: 100%",
+  "max-width: 1000px",
   "z-index: var(--z-toast, 500)",
   "backdrop-filter: blur(12px) saturate(160%)",
   "-webkit-backdrop-filter: blur(12px) saturate(160%)",
-  "background: color-mix(in srgb, var(--cl-white-50, #ffffff) 60%, transparent)",
-  "background: color-mix(in srgb, var(--cl-gray-900, #111111) 60%, transparent)",
+  "background: color-mix(in srgb, var(--cl-gray-900, #111111) 20%, transparent)",
+  "color: var(--cl-text-inverse, #ffffff)",
+  ".c-toast__panel strong",
+  "font-size: var(--ty-size-16)",
+  ".c-toast__panel p",
+  "font-size: var(--ty-size-12)",
   "border-radius: 0 0 12px 12px",
   "box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15)",
   "border-top: none",

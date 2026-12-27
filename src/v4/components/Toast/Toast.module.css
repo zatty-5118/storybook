@@ -5,16 +5,15 @@
   width: 100%;
 }
 
-/* Notification banner fixed to the top edge at full width, matching
- * the Genshin admin app: frosted glass (blur 12px, saturate 160%, 60% translucent fill), rounded bottom
+/* Notification banner fixed to the top edge and centred, width
+ * 100% up to 1000px: frosted glass (blur 12px, saturate 160%) over
+ * a dark 20% translucent fill with inverse text, rounded bottom
  * corners only (12px), soft shadow, a 28px round status icon, and a
  * 2px variant border with no top border. The animation is the
  * notification-in keyframes (fade in while sliding from -12px, hold,
- * fade back out); duration stretches the same keyframes. The glass
- * fill is the surface token made translucent so the text stays
- * readable in light and dark. Plain portable CSS: fixed against
- * the device viewport, with no host-specific selectors, so
- * it displays the same in any host page. */
+ * fade back out); duration stretches the same keyframes. Plain
+ * portable CSS: fixed against the device viewport, with no
+ * host-specific selectors, so it displays the same in any host page. */
 .c-toast__panel {
   --toast-duration: 3000ms;
   align-items: center;
