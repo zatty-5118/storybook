@@ -1,4 +1,3 @@
-import { Button } from "../Button/Button.jsx";
 import styles from "./Form.module.css";
 
 /* Form layout assembled from the input components. On narrow
@@ -42,27 +41,8 @@ export const FormSection = ({ title, description, children }) => (
   </fieldset>
 );
 
-export const FormActions = ({
-  submitLabel = "送信する",
-  cancelLabel,
-  submitting = false,
-  onCancel,
-}) => (
-  <div className={styles["c-form__actions"]}>
-    {cancelLabel ? (
-      <Button
-        variant="outline"
-        label={cancelLabel}
-        disabled={submitting}
-        onClick={onCancel}
-      />
-    ) : null}
-    <Button
-      type="submit"
-      label={submitting ? "送信中" : submitLabel}
-      loading={submitting}
-    />
-  </div>
+export const FormActions = ({ children }) => (
+  <div className={styles["c-form__actions"]}>{children}</div>
 );
 
 export default Form;

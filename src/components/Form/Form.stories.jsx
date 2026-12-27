@@ -13,6 +13,7 @@ import { Textarea } from "../Textarea/Textarea.jsx";
 import { Select } from "../Select/Select.jsx";
 import { Checkbox } from "../Checkbox/Checkbox.jsx";
 import { DateField } from "../Date/Date.jsx";
+import { Button } from "../Button/Button.jsx";
 import cssSource from "./Form.module.css?raw";
 
 const componentDescription = [
@@ -73,7 +74,9 @@ const ValidationForm = () => {
           </FormItem>
         </FormGrid>
         {done ? <p className="sb-demo-caption">送信できました。</p> : null}
-        <FormActions submitLabel="送信する" />
+        <FormActions>
+          <Button type="submit" label="送信する" />
+        </FormActions>
       </Form>
     </div>
   );
@@ -130,7 +133,9 @@ export const Default = {
             />
           </FormItem>
         </FormGrid>
-        <FormActions submitLabel="ログイン" />
+        <FormActions>
+          <Button type="submit" label="ログイン" />
+        </FormActions>
       </Form>
     </div>
   ),
@@ -164,7 +169,9 @@ export const Default = {
           "      />",
           "    </FormItem>",
           "  </FormGrid>",
-          "  <FormActions submitLabel=\"ログイン\" />",
+          "  <FormActions>",
+          "    <Button type=\"submit\" label=\"ログイン\" />",
+          "  </FormActions>",
           "</Form>",
         ].join("\n"),
         language: "jsx",
@@ -194,7 +201,9 @@ export const Layout = {
             <Textarea label="備考" placeholder="自由に書いてください" />
           </FormItem>
         </FormGrid>
-        <FormActions submitLabel="保存する" />
+        <FormActions>
+          <Button type="submit" label="保存する" />
+        </FormActions>
       </Form>
     </div>
   ),
@@ -224,7 +233,9 @@ export const Layout = {
           "      <Textarea label=\"備考\" placeholder=\"自由に書いてください\" />",
           "    </FormItem>",
           "  </FormGrid>",
-          "  <FormActions submitLabel=\"保存する\" />",
+          "  <FormActions>",
+          "    <Button type=\"submit\" label=\"保存する\" />",
+          "  </FormActions>",
           "</Form>",
         ].join("\n"),
         language: "jsx",
@@ -269,7 +280,9 @@ export const Validation = {
           "      />",
           "    </FormItem>",
           "  </FormGrid>",
-          "  <FormActions submitLabel=\"送信する\" />",
+          "  <FormActions>",
+          "    <Button type=\"submit\" label=\"送信する\" />",
+          "  </FormActions>",
           "</Form>",
         ].join("\n"),
         language: "jsx",
@@ -283,10 +296,16 @@ export const Actions = {
     <div className="sb-demo-form">
       <div className="sb-demo-section">
         <Form>
-          <FormActions submitLabel="保存する" cancelLabel="キャンセル" />
+          <FormActions>
+            <Button variant="outline" label="キャンセル" />
+            <Button type="submit" label="保存する" />
+          </FormActions>
         </Form>
         <Form>
-          <FormActions submitLabel="保存する" cancelLabel="キャンセル" submitting />
+          <FormActions>
+            <Button variant="outline" label="キャンセル" disabled />
+            <Button type="submit" label="送信中" loading />
+          </FormActions>
         </Form>
       </div>
     </div>
@@ -300,11 +319,17 @@ export const Actions = {
       source: {
         code: [
           "<Form>",
-          "  <FormActions submitLabel=\"保存する\" cancelLabel=\"キャンセル\" />",
+          "  <FormActions>",
+          "    <Button variant=\"outline\" label=\"キャンセル\" />",
+          "    <Button type=\"submit\" label=\"保存する\" />",
+          "  </FormActions>",
           "</Form>",
           "",
           "<Form>",
-          "  <FormActions submitLabel=\"保存する\" cancelLabel=\"キャンセル\" submitting />",
+          "  <FormActions>",
+          "    <Button variant=\"outline\" label=\"キャンセル\" disabled />",
+          "    <Button type=\"submit\" label=\"送信中\" loading />",
+          "  </FormActions>",
           "</Form>",
         ].join("\n"),
         language: "jsx",
@@ -342,7 +367,10 @@ export const Sections = {
             <DateField label="希望日" />
           </FormItem>
         </FormSection>
-        <FormActions submitLabel="申し込む" cancelLabel="キャンセル" />
+        <FormActions>
+          <Button variant="outline" label="キャンセル" />
+          <Button type="submit" label="申し込む" />
+        </FormActions>
       </Form>
     </div>
   ),
@@ -385,7 +413,10 @@ export const Sections = {
           "      <DateField label=\"希望日\" />",
           "    </FormItem>",
           "  </FormSection>",
-          "  <FormActions submitLabel=\"申し込む\" cancelLabel=\"キャンセル\" />",
+          "  <FormActions>",
+          "    <Button variant=\"outline\" label=\"キャンセル\" />",
+          "    <Button type=\"submit\" label=\"申し込む\" />",
+          "  </FormActions>",
           "</Form>",
         ].join("\n"),
         language: "jsx",
@@ -423,7 +454,10 @@ export const Usage = {
             <Checkbox label="個人情報の取り扱いに同意する" />
           </FormItem>
         </FormGrid>
-        <FormActions submitLabel="送信する" cancelLabel="キャンセル" />
+        <FormActions>
+          <Button variant="outline" label="キャンセル" />
+          <Button type="submit" label="送信する" />
+        </FormActions>
       </Form>
     </div>
   ),
@@ -470,7 +504,10 @@ export const Usage = {
           "      <Checkbox label=\"個人情報の取り扱いに同意する\" />",
           "    </FormItem>",
           "  </FormGrid>",
-          "  <FormActions submitLabel=\"送信する\" cancelLabel=\"キャンセル\" />",
+          "  <FormActions>",
+          "    <Button variant=\"outline\" label=\"キャンセル\" />",
+          "    <Button type=\"submit\" label=\"送信する\" />",
+          "  </FormActions>",
           "</Form>",
         ].join("\n"),
         language: "jsx",
