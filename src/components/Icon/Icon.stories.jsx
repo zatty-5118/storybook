@@ -3,7 +3,6 @@ import {
   Subtitle,
   Description,
   Primary,
-  Controls,
   Stories,
   Heading,
   Source,
@@ -45,6 +44,30 @@ const iconNames = [
   "download",
   "upload",
   "info",
+  "arrow-up",
+  "arrow-down",
+  "chevron-left",
+  "chevron-up",
+  "warning",
+  "success",
+  "error",
+  "help",
+  "eye",
+  "eye-off",
+  "lock",
+  "copy",
+  "link",
+  "bell",
+  "filter",
+  "more",
+  "sun",
+  "moon",
+  "map-pin",
+  "phone",
+  "share",
+  "bookmark",
+  "refresh",
+  "globe",
 ];
 
 const iconComponentNames = {
@@ -72,6 +95,30 @@ const iconComponentNames = {
   download: "Download",
   upload: "Upload",
   info: "Info",
+  "arrow-up": "ArrowUp",
+  "arrow-down": "ArrowDown",
+  "chevron-left": "ChevronLeft",
+  "chevron-up": "ChevronUp",
+  warning: "TriangleAlert",
+  success: "CircleCheck",
+  error: "CircleX",
+  help: "CircleHelp",
+  eye: "Eye",
+  "eye-off": "EyeOff",
+  lock: "Lock",
+  copy: "Copy",
+  link: "Link",
+  bell: "Bell",
+  filter: "Filter",
+  more: "Ellipsis",
+  sun: "Sun",
+  moon: "Moon",
+  "map-pin": "MapPin",
+  phone: "Phone",
+  share: "Share2",
+  bookmark: "Bookmark",
+  refresh: "RefreshCw",
+  globe: "Globe",
 };
 
 const iconCode = ({ name = "home", size = 24, stroke = 2 } = {}) =>
@@ -100,7 +147,6 @@ const meta = {
           <Subtitle />
           <Description />
           <Primary />
-          <Controls />
           <Stories />
           <Heading>CSS</Heading>
           <Source code={cssSource} language="css" />
@@ -108,42 +154,21 @@ const meta = {
       ),
     },
   },
-  argTypes: {
-    name: {
-      control: "select",
-      options: iconNames,
-      description: "アイコンの名前です。",
-    },
-    size: {
-      control: "radio",
-      options: [16, 20, 24, 32],
-      description: "アイコンの大きさです。標準は24pxです。",
-    },
-    stroke: {
-      control: "radio",
-      options: [1.5, 2],
-      description: "線の太さです。標準は2です。",
-    },
-  },
-  args: {
-    name: "home",
-    size: 24,
-    stroke: 2,
-  },
 };
 
 export default meta;
 
 export const Default = {
+  render: () => <Icon name="home" size={24} stroke={2} />,
   parameters: {
     docs: {
       description: {
         story:
-          "Controlsで名前と大きさと線の太さを切り替えて確認します。\nShow codeはControlsの値に連動します。",
+          "標準の大きさは24px、線の太さは2です。\n名前で絵柄を選び、文言の横に添えて使います。\n絵柄の一覧はGalleryで確認します。",
       },
       source: {
+        code: iconCode({ name: "home", size: 24, stroke: 2 }),
         language: "jsx",
-        transform: (_code, storyContext) => iconCode(storyContext.args),
       },
     },
   },
