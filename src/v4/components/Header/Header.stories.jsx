@@ -49,7 +49,7 @@ const meta = {
   component: Header,
   tags: ["autodocs"],
   parameters: {
-    layout: "centered",
+    layout: "fullscreen",
     docs: {
       description: {
         component: componentDescription,
