@@ -127,8 +127,19 @@
   }
 }
 
-/* Portal host in the top document: global class, CSS-side only. */
+/* Portal host in the top document: global class, CSS-side only.
+ * The banner references tokens by name only, so the host carries
+ * the token values the panel needs when it is portaled into a
+ * document that does not load tokens.css. */
 :global(.c-toast-host) {
+  --cl-gray-900: #111111;
+  --cl-info-default: #1c6692;
+  --cl-text-inverse: #ffffff;
+  --cl-warning-default: #8a5a00;
+  --ty-font-sans: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  --ty-size-12: 12px;
+  --ty-size-16: 16px;
+  --z-toast: 500;
   position: fixed;
   inset: 0;
   z-index: 2147483647;
