@@ -2,14 +2,11 @@ import {
   Title,
   Subtitle,
   Description,
-  Primary,
-  Controls,
   Stories,
   Heading,
   Source,
 } from "@storybook/addon-docs/blocks";
 import { Toast } from "./Toast.jsx";
-import styles from "./Toast.module.css";
 import cssSource from "./Toast.module.css?raw";
 
 const componentDescription = [
@@ -39,7 +36,6 @@ const toastCode = ({
     "/>",
   ].join("\n");
 
-
 const meta = {
   title: "Components/Toast",
   component: Toast,
@@ -55,8 +51,6 @@ const meta = {
           <Title />
           <Subtitle />
           <Description />
-          <Primary />
-          <Controls />
           <Stories />
           <Heading>CSS</Heading>
           <Source code={cssSource} language="css" />
@@ -64,47 +58,21 @@ const meta = {
       ),
     },
   },
-  argTypes: {
-    title: { control: "text", description: "通知の見出しです。" },
-    message: { control: "text", description: "通知の本文です。" },
-    triggerLabel: { control: "text", description: "通知を表示するボタンの文言です。" },
-    variant: {
-      control: "select",
-      options: ["info", "success", "warning", "error"],
-      description: "通知の種類です。",
-    },
-    duration: {
-      control: { type: "number", min: 0, step: 1000 },
-      description: "自動で閉じるまでの時間です。0にすると自動で閉じません。",
-    },
-    defaultOpen: {
-      control: "boolean",
-      description: "最初から表示している状態です。",
-    },
-  },
-  args: {
-    title: "保存しました",
-    message: "入力した内容を保存しました。",
-    triggerLabel: "通知を表示",
-    variant: "success",
-    duration: 3000,
-    defaultOpen: false,
-  },
 };
 
 export default meta;
 
 export const Default = {
-  render: (args) => <Toast {...args} />,
+  render: () => <Toast />,
   parameters: {
     docs: {
       description: {
         story:
-          "Controlsで文言と種類を切り替えて確認します。\nボタンを押すと上端に通知バナーを表示します。\nShow codeはControlsの値に連動します。",
+          "標準の成功通知です。\nボタンを押すと画面上端に通知バナーを表示し、3秒で自動的に消えます。\n表示している間は、ボタンは押せません。",
       },
       source: {
+        code: toastCode(),
         language: "jsx",
-        transform: (_code, storyContext) => toastCode(storyContext.args),
       },
     },
   },
@@ -112,7 +80,7 @@ export const Default = {
 
 export const Variants = {
   render: () => (
-    <div className={styles["c-toast-demo__section"]}>
+    <div className="sb-demo-section">
       <Toast
         title="新しいお知らせがあります"
         message="内容を確認してください。"
@@ -170,7 +138,7 @@ export const Variants = {
 
 export const States = {
   render: () => (
-    <div className={styles["c-toast-demo__section"]}>
+    <div className="sb-demo-section">
       <Toast triggerLabel="最初から表示" defaultOpen duration={6000} />
       <Toast
         title="削除しました"
@@ -178,13 +146,19 @@ export const States = {
         triggerLabel="長めの通知を表示"
         duration={6000}
       />
+      <Toast
+        title="送信しました"
+        message="受け付けた内容は、確認のメールでもお知らせします。"
+        triggerLabel="短めの通知を表示"
+        duration={1500}
+      />
     </div>
   ),
   parameters: {
     docs: {
       description: {
         story:
-          "一定時間で自動的に消えます。\ndurationを0にすると消えずに残るため、実使用では画面を覆い続けます。\n閉じるボタンはありません。",
+          "表示している間はボタンが押せず、一定時間で自動的に消えます。\ndurationで表示時間を変えられます。0にすると消えずに残るため、実使用では画面を覆い続けます。\n閉じるボタンはありません。",
       },
       source: {
         code: [
@@ -195,6 +169,12 @@ export const States = {
             triggerLabel: "長めの通知を表示",
             duration: 6000,
           }),
+          toastCode({
+            title: "送信しました",
+            message: "受け付けた内容は、確認のメールでもお知らせします。",
+            triggerLabel: "短めの通知を表示",
+            duration: 1500,
+          }),
         ].join("\n\n"),
         language: "jsx",
       },
@@ -204,7 +184,7 @@ export const States = {
 
 export const Usage = {
   render: () => (
-    <div className={styles["c-toast-demo__section"]}>
+    <div className="sb-demo-section">
       <Toast
         title="送信しました"
         message="受け付けた内容は、確認のメールでもお知らせします。"

@@ -21,7 +21,7 @@ import styles from "./Toast.module.css";
 const variantIcons = {
   success: "check",
   info: "info",
-  warning: "info",
+  warning: "warning",
   error: "close",
 };
 
@@ -55,8 +55,8 @@ export const Toast = (props) => {
     duration = 3000,
     defaultOpen = false,
   } = props;
-  const [isOpen, setIsOpen] = useState(false);
-  const [openCount, setOpenCount] = useState(0);
+  const [isOpen, setIsOpen] = useState(defaultOpen);
+  const [openCount, setOpenCount] = useState(defaultOpen ? 1 : 0);
   const [portalTarget, setPortalTarget] = useState(null);
   const timerRef = useRef(null);
 
