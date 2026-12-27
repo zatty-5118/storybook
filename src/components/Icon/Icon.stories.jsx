@@ -2,7 +2,6 @@ import {
   Title,
   Subtitle,
   Description,
-  Primary,
   Stories,
   Heading,
   Source,
@@ -146,7 +145,6 @@ const meta = {
           <Title />
           <Subtitle />
           <Description />
-          <Primary />
           <Stories />
           <Heading>CSS</Heading>
           <Source code={cssSource} language="css" />
