@@ -1,6 +1,6 @@
 .c-toast {
   box-sizing: border-box;
-  font-family: var(--ty-font-sans, "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif);
+  font-family: var(--ty-font-sans);
   min-width: 0;
   width: 100%;
 }
@@ -23,17 +23,15 @@
   animation-timing-function: ease-in-out;
   backdrop-filter: blur(12px) saturate(160%);
   -webkit-backdrop-filter: blur(12px) saturate(160%);
-  background: color-mix(in srgb, var(--cl-gray-900, #111111) 20%, transparent);
-  color: var(--cl-text-inverse, #ffffff);
-  /* background: color-mix(in srgb, var(--cl-white-50, #ffffff) 20%, transparent);
-  color: var(--cl-text-primary, #333333); */
-  border: 2px solid var(--cl-info-default, #1c6692);
+  background: color-mix(in srgb, var(--cl-gray-900) 20%, transparent);
+  color: var(--cl-text-inverse);
+  border: 2px solid var(--cl-info-default);
   border-radius: 0 0 12px 12px;
   border-top: none;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
   box-sizing: border-box;
   display: flex;
-  font-family: var(--ty-font-sans, "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif);
+  font-family: var(--ty-font-sans);
   gap: 12px;
   padding: calc(env(safe-area-inset-top, 0px) + 14px) calc(env(safe-area-inset-right, 0px) + 18px) 14px calc(env(safe-area-inset-left, 0px) + 18px);
   pointer-events: none;
@@ -43,7 +41,7 @@
   translate: -50% 0;
   width: 100%;
   max-width: 1000px;
-  z-index: var(--z-toast, 500);
+  z-index: var(--z-toast);
 }
 
 .c-toast__panel strong {
@@ -58,7 +56,8 @@
   animation-name: c-toast-notification-hold;
 }
 
-.c-toast__text {
+.c-toast__panel .c-toast__text {
+  color: var(--cl-text-inverse);
   font-size: 14px;
   line-height: 1.6;
   margin: 0;
@@ -67,7 +66,7 @@
 
 .c-toast__icon {
   align-items: center;
-  background-color: var(--cl-info-default, #1c6692);
+  background-color: var(--cl-info-default);
   border-radius: 50%;
   color: #ffffff;
   display: flex;
@@ -79,11 +78,11 @@
 }
 
 .c-toast__panel--info {
-  border-color: var(--cl-info-default, #1c6692);
+  border-color: var(--cl-info-default);
 }
 
 .c-toast__panel--info .c-toast__icon {
-  background-color: var(--cl-info-default, #1c6692);
+  background-color: var(--cl-info-default);
 }
 
 .c-toast__panel--success {
@@ -95,11 +94,11 @@
 }
 
 .c-toast__panel--warning {
-  border-color: var(--cl-warning-default, #8a5a00);
+  border-color: var(--cl-warning-default);
 }
 
 .c-toast__panel--warning .c-toast__icon {
-  background-color: var(--cl-warning-default, #8a5a00);
+  background-color: var(--cl-warning-default);
 }
 
 .c-toast__panel--error {
@@ -123,29 +122,25 @@
   100% { opacity: 1; transform: translateY(0); }
 }
 
-/* @media (prefers-color-scheme: dark) {
-  .c-toast__panel {
-    background: color-mix(in srgb, var(--cl-gray-900, #111111) 20%, transparent);
-    color: var(--cl-text-inverse, #ffffff);
-  }
-} */
-
 @media (prefers-reduced-motion: reduce) {
   .c-toast__panel {
     animation: none;
   }
 }
 
-/* Story demo layout (class-only; no inline styles in jsx). */
-.c-toast-demo__section {
-  display: flex;
-  flex-direction: column;
-  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
-  gap: 32px;
-}
-
-/* Portal host in the top document: global class, CSS-side only. */
+/* Portal host in the top document: global class, CSS-side only.
+ * The banner references tokens by name only, so the host carries
+ * the token values the panel needs when it is portaled into a
+ * document that does not load tokens.css. */
 :global(.c-toast-host) {
+  --cl-gray-900: #111111;
+  --cl-info-default: #1c6692;
+  --cl-text-inverse: #ffffff;
+  --cl-warning-default: #8a5a00;
+  --ty-font-sans: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  --ty-size-12: 12px;
+  --ty-size-16: 16px;
+  --z-toast: 500;
   position: fixed;
   inset: 0;
   z-index: 2147483647;

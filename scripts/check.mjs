@@ -743,11 +743,11 @@ if (!existsSync(toastCssPath)) {
     "translate: -50% 0",
     "width: 100%",
     "max-width: 1000px",
-    "z-index: var(--z-toast, 500)",
+    "z-index: var(--z-toast)",
     "backdrop-filter: blur(12px) saturate(160%)",
     "-webkit-backdrop-filter: blur(12px) saturate(160%)",
-    "background: color-mix(in srgb, var(--cl-gray-900, #111111) 20%, transparent)",
-    "color: var(--cl-text-inverse, #ffffff)",
+    "background: color-mix(in srgb, var(--cl-gray-900) 20%, transparent)",
+    "color: var(--cl-text-inverse)",
     ".c-toast__panel strong",
     "font-size: var(--ty-size-16)",
     ".c-toast__panel p",
@@ -960,7 +960,7 @@ summary.push(["component description guards", descriptionGuards]);
  * Storybook-only demo classes use the sb- prefix and live in
  * storybook-only.css. Extend this list as each component is rebuilt;
  * components not yet rebuilt are not held to these guards yet. */
-const rebuiltComponents = ["Button"];
+const rebuiltComponents = ["Button", "Toast"];
 let rebuiltGuards = 0;
 
 for (const name of rebuiltComponents) {
