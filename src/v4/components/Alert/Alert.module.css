@@ -1,7 +1,6 @@
 .c-alert {
   align-items: flex-start;
   border: 1px solid var(--cl-info-default, #1c6692);
-  border-left: 4px solid var(--cl-info-default, #1c6692);
   border-radius: var(--rd-card, 12px);
   box-sizing: border-box;
   color: var(--cl-text-primary, #333333);

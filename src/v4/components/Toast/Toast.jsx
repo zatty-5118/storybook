@@ -55,7 +55,7 @@ export const Toast = (props) => {
     duration = 3000,
     defaultOpen = false,
   } = props;
-  const [isOpen, setIsOpen] = useState(defaultOpen);
+  const [isOpen, setIsOpen] = useState(false);
   const [openCount, setOpenCount] = useState(0);
   const [portalTarget, setPortalTarget] = useState(null);
   const timerRef = useRef(null);
@@ -151,7 +151,7 @@ export const Toast = (props) => {
       </span>
       <p className={styles["c-toast__text"]}>
         {title ? <strong>{title}</strong> : null}
-        {title && message ? " " : null}
+        {title && message ? " " : null} <br/>
         {message}
       </p>
     </div>
@@ -159,7 +159,7 @@ export const Toast = (props) => {
 
   return (
     <div className={styles["c-toast"]}>
-      <Button variant="outline" label={triggerLabel} onClick={open} />
+      <Button variant="outline" label={triggerLabel} onClick={open} disabled={isOpen} />
       {bannerNode && portalTarget
         ? createPortal(bannerNode, portalTarget)
         : null}

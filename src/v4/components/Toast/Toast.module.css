@@ -24,24 +24,35 @@
   animation-timing-function: ease-in-out;
   backdrop-filter: blur(12px) saturate(160%);
   -webkit-backdrop-filter: blur(12px) saturate(160%);
-  background: color-mix(in srgb, var(--cl-white-50, #ffffff) 60%, transparent);
+  background: color-mix(in srgb, var(--cl-gray-900, #111111) 20%, transparent);
+  color: var(--cl-text-inverse, #ffffff);
+  /* background: color-mix(in srgb, var(--cl-white-50, #ffffff) 20%, transparent);
+  color: var(--cl-text-primary, #333333); */
   border: 2px solid var(--cl-info-default, #1c6692);
   border-radius: 0 0 12px 12px;
   border-top: none;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
   box-sizing: border-box;
-  color: var(--cl-text-primary, #333333);
   display: flex;
   font-family: var(--ty-font-sans, "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif);
   gap: 12px;
-  left: 0;
   padding: calc(env(safe-area-inset-top, 0px) + 14px) calc(env(safe-area-inset-right, 0px) + 18px) 14px calc(env(safe-area-inset-left, 0px) + 18px);
   pointer-events: none;
   position: fixed;
-  right: 0;
   top: 0;
+  left: 50%;
+  translate: -50% 0;
   width: 100%;
+  max-width: 1000px;
   z-index: var(--z-toast, 500);
+}
+
+.c-toast__panel strong {
+  font-size: var(--ty-size-16);
+}
+
+.c-toast__panel p {
+  font-size: var(--ty-size-12);
 }
 
 .c-toast__panel.is-persistent {
@@ -113,12 +124,12 @@
   100% { opacity: 1; transform: translateY(0); }
 }
 
-@media (prefers-color-scheme: dark) {
+/* @media (prefers-color-scheme: dark) {
   .c-toast__panel {
-    background: color-mix(in srgb, var(--cl-gray-900, #111111) 60%, transparent);
+    background: color-mix(in srgb, var(--cl-gray-900, #111111) 20%, transparent);
     color: var(--cl-text-inverse, #ffffff);
   }
-}
+} */
 
 @media (prefers-reduced-motion: reduce) {
   .c-toast__panel {
