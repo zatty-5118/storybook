@@ -41,5 +41,5 @@
 }
 
 .sb-demo-field {
-    width: min(420px, 100%);
+    width: min(420px, calc(100vw - 48px));
 }
