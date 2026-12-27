@@ -1,5 +1,6 @@
 /* Storybookでのみ使用するstyle
     クラスを命名する場合は接頭辞sb-を付ける
+    セレクタにsb-が入るものは全てこのファイルに記述する
 */
 .sb-components-inner-sp,
 .sb-components-inner-pc {
@@ -8,4 +9,33 @@
 .sb-components-inner-sp {
     width: 375px;
     margin: 0 auto;
+}
+
+/* ストーリーのデモ用レイアウト */
+.sb-demo-row {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    font-family: var(--ty-font-sans);
+    gap: 16px;
+}
+.sb-demo-section {
+    display: grid;
+    font-family: var(--ty-font-sans);
+    gap: 24px;
+}
+.sb-demo-caption {
+    color: var(--cl-text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+.sb-demo-offset {
+    margin-top: 12px;
+}
+.sb-demo-dark {
+    background: var(--cl-gray-900);
+    border-radius: var(--rd-control);
+    display: inline-flex;
+    padding: 8px;
 }

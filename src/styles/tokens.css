@@ -152,6 +152,7 @@
   /* Error */
   --cl-error-default: #ec0000;
   --cl-error-hover: #ce0000;
+  --cl-error-active: #b00000;
 
   /* Warning */
   --cl-warning-default: #8a5a00;

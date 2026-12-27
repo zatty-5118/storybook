@@ -4,86 +4,75 @@
   align-items: center;
   background: transparent;
   border: 1px solid transparent;
-  border-radius: var(--rd-control, 8px);
+  border-radius: var(--rd-control);
   box-sizing: border-box;
-  color: var(--cl-text-primary, #333333);
+  color: var(--cl-text-primary);
   cursor: pointer;
   display: inline-flex;
-  font-family: var(
-    --ty-font-sans,
-    "Noto Sans JP",
-    "Zen Kaku Gothic New",
-    "Hiragino Kaku Gothic ProN",
-    "Hiragino Sans",
-    "Yu Gothic",
-    Meiryo,
-    sans-serif
-  );
+  font-family: var(--ty-font-sans);
   font-size: 16px;
   font-weight: 700;
-  gap: var(--sp-8, 8px);
+  gap: var(--sp-8);
   justify-content: center;
   line-height: 1.5;
   margin: 0;
   min-height: 48px;
-  padding: 10px var(--sp-24, 24px);
+  padding: 10px var(--sp-24);
   text-decoration: none;
   transition:
-    background-color var(--mo-response, 150ms)
-      var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
-    border-color var(--mo-response, 150ms)
-      var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
-    color var(--mo-response, 150ms)
-      var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1)),
-    transform var(--mo-response, 150ms)
-      var(--mo-ease-standard, cubic-bezier(0.22, 1, 0.36, 1));
+    background-color var(--mo-response) var(--mo-ease-standard),
+    border-color var(--mo-response) var(--mo-ease-standard),
+    color var(--mo-response) var(--mo-ease-standard),
+    transform var(--mo-response) var(--mo-ease-standard);
 }
 
+/* バリエーション */
 .c-button--primary {
-  background: var(--cl-primary, #1c6692);
-  color: var(--cl-on-primary, #ffffff);
+  background: var(--cl-primary);
+  color: var(--cl-on-primary);
 }
 
 .c-button--secondary {
-  background: var(--cl-primary-soft, #e4eef4);
-  color: var(--cl-primary-active, #0f384f);
+  background: var(--cl-primary-soft);
+  color: var(--cl-primary-active);
 }
 
 .c-button--outline {
-  background: var(--cl-white-50, #ffffff);
-  border-color: var(--cl-border-strong, #999999);
-  color: var(--cl-text-primary, #333333);
+  background: var(--cl-white-50);
+  border-color: var(--cl-border-strong);
+  color: var(--cl-text-primary);
 }
 
 .c-button--ghost {
   background: transparent;
-  color: var(--cl-primary-active, #0f384f);
+  color: var(--cl-primary-active);
 }
 
 .c-button--danger {
-  background: var(--cl-error-default, #ec0000);
-  color: var(--cl-text-inverse, #ffffff);
+  background: var(--cl-error-default);
+  color: var(--cl-text-inverse);
 }
 
 /* 濃い面・primary面の上で使う反転primary */
 .c-button--inverse {
-  background: var(--cl-primary-inverse, #ffffff);
-  color: var(--cl-on-primary-inverse, #1c6692);
+  background: var(--cl-primary-inverse);
+  color: var(--cl-on-primary-inverse);
 }
 
+/* ステータス */
 .c-button--primary:hover:not(:disabled),
 .c-button--primary.is-hover {
-  background: var(--cl-primary-hover, #154e6f);
+  background: var(--cl-primary-hover);
 }
 
 .c-button--danger:hover:not(:disabled),
 .c-button--danger.is-hover {
-  background: var(--cl-error-hover, #ce0000);
+  background: var(--cl-error-hover);
 }
 
 .c-button--inverse:hover:not(:disabled),
 .c-button--inverse.is-hover {
-  background: var(--cl-primary-soft, #e4eef4);
+  background: var(--cl-primary-soft);
 }
 
 .c-button--secondary:hover:not(:disabled),
@@ -92,24 +81,24 @@
 .c-button--outline.is-hover,
 .c-button--ghost:hover:not(:disabled),
 .c-button--ghost.is-hover {
-  background: var(--cl-primary-soft-hover, #d7e7f0);
+  background: var(--cl-primary-soft-hover);
 }
 
 .c-button--primary:active:not(:disabled),
 .c-button--primary.is-active {
-  background: var(--cl-primary-active, #0f384f);
+  background: var(--cl-primary-active);
   transform: translateY(1px);
 }
 
 .c-button--danger:active:not(:disabled),
 .c-button--danger.is-active {
-  background: #b00000;
+  background: var(--cl-error-active);
   transform: translateY(1px);
 }
 
 .c-button--inverse:active:not(:disabled),
 .c-button--inverse.is-active {
-  background: var(--cl-primary-soft-active, #c5e0ef);
+  background: var(--cl-primary-soft-active);
   transform: translateY(1px);
 }
 
@@ -119,21 +108,20 @@
 .c-button--outline.is-active,
 .c-button--ghost:active:not(:disabled),
 .c-button--ghost.is-active {
-  background: var(--cl-primary-soft-active, #c5e0ef);
+  background: var(--cl-primary-soft-active);
   transform: translateY(1px);
 }
 
 .c-button:focus-visible,
 .c-button.is-focus {
-  outline: 2px solid var(--cl-focus-ring, #1c6692);
+  outline: 2px solid var(--cl-focus-ring);
   outline-offset: 2px;
 }
 
-.c-button:disabled:not(.c-button--loading),
-.c-button.is-disabled {
-  background: var(--cl-gray-100, #eeeeee);
-  border-color: var(--cl-border-default, #dddddd);
-  color: var(--cl-text-disabled, #999999);
+.c-button:disabled:not(.c-button--loading) {
+  background: var(--cl-gray-100);
+  border-color: var(--cl-border-default);
+  color: var(--cl-text-disabled);
   cursor: not-allowed;
   transform: none;
 }
@@ -142,10 +130,11 @@
   cursor: not-allowed;
 }
 
+/* サイズ */
 .c-button--sm {
   font-size: 14px;
   min-height: 44px;
-  padding: var(--sp-8, 8px) var(--sp-16, 16px);
+  padding: var(--sp-8) var(--sp-16);
 }
 
 .c-button--md {
@@ -156,7 +145,15 @@
 .c-button--lg {
   font-size: 18px;
   min-height: 56px;
-  padding: 12px var(--sp-32, 32px);
+  padding: 12px var(--sp-32);
+}
+
+/* アイコン */
+.c-button__icon {
+  align-items: center;
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
 }
 
 .c-button--icon-only {
@@ -176,13 +173,6 @@
 .c-button--lg.c-button--icon-only {
   min-width: 56px;
   width: 56px;
-}
-
-.c-button__icon {
-  align-items: center;
-  display: inline-flex;
-  flex: none;
-  justify-content: center;
 }
 
 .c-button__spinner {
@@ -211,39 +201,4 @@
   .c-button__spinner {
     animation-duration: 1600ms;
   }
-}
-
-/* Story demo layout (class-only; no inline styles in jsx). */
-.c-button-demo__row {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
-  gap: 16px;
-}
-.c-button-demo__section {
-  display: grid;
-  font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
-  gap: 24px;
-}
-.c-button-demo__caption {
-  color: #666666;
-  font-size: 14px;
-  line-height: 1.7;
-  margin: 0;
-}
-.c-button-demo__extra-1 {
-  background: #1c2733;
-  border-radius: 8px;
-  display: inline-flex;
-  padding: 8px;
-}
-.c-button-demo__extra-2 {
-  margin-top: 12px;
-}
-.c-button-demo__extra-3 {
-  margin-top: 12px;
-}
-.c-button-demo__extra-4 {
-  margin-top: 12px;
 }
