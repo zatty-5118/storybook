@@ -39,3 +39,7 @@
     display: inline-flex;
     padding: 8px;
 }
+
+.sb-demo-field {
+    width: min(420px, 100%);
+}
