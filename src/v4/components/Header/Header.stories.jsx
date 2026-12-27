@@ -13,31 +13,31 @@ import styles from "./Header.module.css";
 import cssSource from "./Header.module.css?raw";
 
 const componentDescription = [
-  "サイト名と主要な移動先を、画面の上部に示す部品です。",
+  "サイトのロゴと主要な移動先を、画面の上部に示す部品です。",
   "",
   "どのページでも同じ位置に置き、サイトの入口と現在地を示す場面に使います。",
   "",
-  "サイト名を左に置き、移動先と操作は右にまとめ、現在地は色と太さと下線で示します。狭い画面でも、横並びの関係を保ちます。",
+  "ヘッダーは画面幅いっぱいに広げ、中身は最大1120pxに収めて中央に置きます。PCでは左にロゴ、右にメニューを並べ、スマートフォンでは右端の3本線からドロワーを開きます。",
 ].join("\n");
 
 const headerCode = ({
   variant = "light",
   siteName = "zatty",
+  logoSrc = "https://zatty-5118.github.io/portfolio/images/footer/footer_sb_logo.svg",
   showNav = true,
   showSearch = true,
   showAction = true,
   sticky = false,
-  mobile = false,
 } = {}) =>
   [
     "<Header",
     `  variant=${JSON.stringify(variant)}`,
     `  siteName=${JSON.stringify(siteName)}`,
+    `  logoSrc=${JSON.stringify(logoSrc)}`,
     `  showNav={${showNav}}`,
     `  showSearch={${showSearch}}`,
     `  showAction={${showAction}}`,
     `  sticky={${sticky}}`,
-    `  mobile={${mobile}}`,
     "/>",
   ].join("\n");
 
@@ -74,7 +74,11 @@ const meta = {
     },
     siteName: {
       control: "text",
-      description: "左に置くサイト名です。",
+      description: "ロゴ画像の代替テキストです。",
+    },
+    logoSrc: {
+      control: "text",
+      description: "左に置くロゴ画像です。",
     },
     showNav: {
       control: "boolean",
@@ -92,19 +96,16 @@ const meta = {
       control: "boolean",
       description: "スクロールしても上部に残します。",
     },
-    mobile: {
-      control: "boolean",
-      description: "狭い画面の形で表示します。",
-    },
   },
   args: {
     variant: "light",
     siteName: "zatty",
+    logoSrc:
+      "https://zatty-5118.github.io/portfolio/images/footer/footer_sb_logo.svg",
     showNav: true,
     showSearch: true,
     showAction: true,
     sticky: false,
-    mobile: false,
   },
 };
 
@@ -137,7 +138,7 @@ export const Variants = {
     docs: {
       description: {
         story:
-          "基本は明るい面に置きます。\n暗い面では文字と境界線を明るくします。\n移動先が少ない画面では、サイト名だけでも使えます。",
+          "基本は明るい面に置きます。\n暗い面では文字と境界線を明るくします。\n移動先が少ない画面では、ロゴだけでも使えます。",
       },
       source: {
         code: [
@@ -154,20 +155,22 @@ export const Variants = {
 export const Mobile = {
   render: () => (
     <div className={styles["c-header-demo__section"]}>
-      <Header mobile />
-      <Header mobile variant="dark" />
+      <div className={styles["c-header-demo__mobile-frame"]}>
+        <Header />
+      </div>
+      <div className={styles["c-header-demo__mobile-frame"]}>
+        <Header variant="dark" />
+      </div>
     </div>
   ),
   parameters: {
     docs: {
       description: {
         story:
-          "狭い画面では移動先をメニューボタンの下にまとめます。\nボタンを押すと移動先が開きます。\n開閉の状態はaria-expandedで示します。",
+          "スマートフォンでは右端の3本線からドロワーを開きます。\nドロワーの中では移動先を縦に並べます。\n開閉の状態はaria-expandedで示します。",
       },
       source: {
-        code: [headerCode({ mobile: true }), headerCode({ mobile: true, variant: "dark" })].join(
-          "\n\n",
-        ),
+        code: [headerCode(), headerCode({ variant: "dark" })].join("\n\n"),
         language: "jsx",
       },
     },
@@ -178,7 +181,7 @@ export const Usage = {
   render: () => (
     <div className={styles["c-header-demo__section"]}>
       <Header sticky />
-      <Header siteName="デザイン室" showSearch={false} />
+      <Header showSearch={false} />
     </div>
   ),
   parameters: {
@@ -190,7 +193,7 @@ export const Usage = {
       source: {
         code: [
           headerCode({ sticky: true }),
-          headerCode({ siteName: "デザイン室", showSearch: false }),
+          headerCode({ showSearch: false }),
         ].join("\n\n"),
         language: "jsx",
       },

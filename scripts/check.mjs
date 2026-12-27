@@ -935,7 +935,7 @@ const qualityGuards = [
   ["guidelines/design/ComponentGuidelines.mdx", ["部品・トークン・パターン・状態を全面的に使い", "横スクロールする状態はNG"]],
   ["common.css", ["overflow-x: clip", "ページ全体の横スクロールは禁止（NG）"]],
   ["components/Table/Table.module.css", ["overflow-x: auto", "min-width: 0", "width: 100%"]],
-  ["components/Header/Header.module.css", ["white-space: nowrap", "overflow-x: auto", "flex-wrap: nowrap", "min-width: 0"]],
+  ["components/Header/Header.module.css", ["white-space: nowrap", "flex-wrap: nowrap", "min-width: 0", "max-width: 1120px"]],
   ["components/Footer/Footer.module.css", ["white-space: nowrap", "min-width: 0"]],
   ["components/Navigation/Navigation.module.css", ["white-space: nowrap", "overflow-x: auto", "flex-wrap: nowrap"]],
   ["components/Breadcrumb/Breadcrumb.module.css", ["white-space: nowrap", "overflow-x: auto", "flex-wrap: nowrap"]],
@@ -1064,6 +1064,46 @@ for (const name of componentNames) {
   }
 }
 summary.push(["component description guards", descriptionGuards]);
+
+/* ------------------------------------------------------------------ */
+/* 14. Header: full width, 1120px inner, logo left, drawer on mobile */
+/* ------------------------------------------------------------------ */
+
+/* The header itself is width: 100%, its inner is capped at 1120px
+ * with margin: 0 auto, the logo image is the portfolio footer logo,
+ * PC puts the logo left and the menu right, and below 768px the
+ * hamburger at the right end opens a drawer. */
+let headerGuards = 0;
+const headerCss = read(join(componentsDir, "Header", "Header.module.css"));
+const headerJsx = read(join(componentsDir, "Header", "Header.jsx"));
+for (const required of [
+  "width: 100%",
+  "max-width: 1120px",
+  "margin: 0 auto",
+  "container-type: inline-size",
+  "@container (max-width: 767px)",
+  ".c-header__menu-button-wrap",
+  ".c-header__drawer",
+  ".c-header__logo-image",
+]) {
+  headerGuards += 1;
+  if (!headerCss.includes(required)) {
+    fail("14. Header layout", `Header/Header.module.css: missing "${required}"`);
+  }
+}
+for (const required of [
+  "https://zatty-5118.github.io/portfolio/images/footer/footer_sb_logo.svg",
+  'ariaLabel="メニューを開く"',
+  "aria-expanded={open}",
+  "aria-controls={drawerId}",
+  'role="dialog"',
+]) {
+  headerGuards += 1;
+  if (!headerJsx.includes(required)) {
+    fail("14. Header layout", `Header/Header.jsx: missing "${required}"`);
+  }
+}
+summary.push(["header layout guards", headerGuards]);
 
 /* ------------------------------------------------------------------ */
 /* Report                                                              */

@@ -1,8 +1,14 @@
+/* Header: full width, inner capped at 1120px and centred. PC puts
+ * the logo on the left and the menu on the right; below 768px the
+ * menu moves into a drawer opened from the hamburger at the right
+ * end. The switch is a container query on the header itself, so it
+ * follows the width the header is given. */
 .c-header {
   background: var(--cl-white-50, #ffffff);
   border-bottom: 1px solid var(--cl-border-default, #dddddd);
   box-sizing: border-box;
   color: var(--cl-text-primary, #333333);
+  container-type: inline-size;
   font-family: var(
     --ty-font-sans,
     "Noto Sans JP",
@@ -29,35 +35,35 @@
   z-index: var(--z-sticky, 200);
 }
 
-.c-header.c-header--mobile {
-  width: 100%;
-}
-
 .c-header__inner {
   align-items: center;
   box-sizing: border-box;
   display: flex;
   flex-wrap: nowrap;
-  gap: clamp(var(--sp-8, 8px), 2%, var(--sp-24, 24px));
+  gap: var(--sp-24, 24px);
+  margin: 0 auto;
+  max-width: 1120px;
   min-height: 64px;
   min-width: 0;
-  padding-inline: clamp(var(--sp-12, 12px), 3%, var(--sp-24, 24px));
-}
-
-.c-header__inner.c-header__inner--mobile {
-  gap: var(--sp-12, 12px);
-  min-height: 56px;
-  padding-inline: var(--sp-16, 16px);
+  padding-inline: var(--sp-24, 24px);
+  width: 100%;
 }
 
 .c-header .c-header__logo {
+  align-items: center;
   color: inherit;
+  display: inline-flex;
   flex: none;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.5;
+  min-height: 44px;
   text-decoration: none;
-  white-space: nowrap;
+}
+
+.c-header__logo-image {
+  display: block;
+  height: 36px;
+  max-width: 180px;
+  object-fit: contain;
+  width: auto;
 }
 
 .c-header__nav {
@@ -66,46 +72,20 @@
   min-width: 0;
 }
 
-.c-header__nav.c-header__nav--mobile {
-  display: none;
-  margin-inline-start: 0;
-}
-
-.c-header__nav.c-header__nav--mobile.is-open {
-  border-top: 1px solid var(--cl-border-default, #dddddd);
-  display: block;
-  padding: var(--sp-8, 8px) var(--sp-16, 16px) var(--sp-16, 16px);
-}
-
-.c-header--dark .c-header__nav.c-header__nav--mobile.is-open {
-  border-top-color: var(--cl-gray-700, #444444);
-}
-
 .c-header__list {
   align-items: center;
   display: flex;
   flex-wrap: nowrap;
   gap: var(--sp-8, 8px);
+  justify-content: flex-end;
   list-style: none;
   margin: 0;
   min-width: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
   padding: 0;
-  scrollbar-width: none;
-}
-
-.c-header__list::-webkit-scrollbar {
-  display: none;
 }
 
 .c-header__list > li {
   flex: none;
-}
-
-.c-header__list.c-header__list--mobile {
-  align-items: stretch;
-  flex-direction: column;
 }
 
 .c-header__list .c-header__link {
@@ -145,6 +125,10 @@
   display: flex;
   flex: none;
   gap: var(--sp-8, 8px);
+  margin-inline-start: auto;
+}
+
+.c-header__nav + .c-header__actions {
   margin-inline-start: 0;
 }
 
@@ -166,20 +150,49 @@
   width: 44px;
 }
 
+.c-header__drawer-head .c-header__icon-button,
+.c-header__menu-button-wrap .c-header__menu-button {
+  -webkit-appearance: none;
+  appearance: none;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--rd-control, 8px);
+  color: inherit;
+  display: inline-flex;
+  height: 44px;
+  font: inherit;
+  justify-content: center;
+  margin: 0;
+  min-height: 44px;
+  padding: 0;
+  width: 44px;
+}
+
 .c-header__actions .c-header__icon-button:hover:not(:disabled),
-.c-header__actions .c-header__icon-button:active:not(:disabled) {
+.c-header__actions .c-header__icon-button:active:not(:disabled),
+.c-header__drawer-head .c-header__icon-button:hover:not(:disabled),
+.c-header__drawer-head .c-header__icon-button:active:not(:disabled),
+.c-header__menu-button-wrap .c-header__menu-button:hover:not(:disabled),
+.c-header__menu-button-wrap .c-header__menu-button:active:not(:disabled) {
   background: transparent;
   color: inherit;
   transform: none;
 }
 
-.c-header__actions .c-header__action {
+.c-header__menu-button-wrap {
+  display: none;
+}
+
+.c-header__actions .c-header__action,
+.c-header__drawer .c-header__drawer-action {
   align-items: center;
   background: var(--cl-primary, #1c6692);
   border-radius: var(--rd-control, 8px);
   color: var(--cl-on-primary, #ffffff);
   display: inline-flex;
   font-weight: 700;
+  justify-content: center;
   line-height: 1.5;
   min-height: 44px;
   padding-inline: var(--sp-16, 16px);
@@ -189,9 +202,99 @@
 
 .c-header__actions .c-header__action:hover,
 .c-header__actions .c-header__action:active,
-.c-header__actions .c-header__action:visited {
+.c-header__actions .c-header__action:visited,
+.c-header__drawer .c-header__drawer-action:hover,
+.c-header__drawer .c-header__drawer-action:active,
+.c-header__drawer .c-header__drawer-action:visited {
   color: var(--cl-text-inverse, #ffffff);
   text-decoration: none;
+}
+
+/* Drawer: only the smartphone form opens it. */
+.c-header__backdrop {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(17, 17, 17, 0.45);
+  border: 0;
+  cursor: pointer;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  position: fixed;
+  z-index: var(--z-overlay, 300);
+}
+
+.c-header__drawer {
+  animation: c-header-drawer-in 240ms ease-out;
+  background: var(--cl-white-50, #ffffff);
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.18);
+  box-sizing: border-box;
+  color: var(--cl-text-primary, #333333);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-16, 16px);
+  height: 100dvh;
+  max-width: 320px;
+  overflow-y: auto;
+  padding: var(--sp-8, 8px) var(--sp-16, 16px) var(--sp-24, 24px);
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: min(320px, 88%);
+  z-index: var(--z-modal, 400);
+}
+
+.c-header--dark .c-header__drawer {
+  background: var(--cl-gray-900, #111111);
+  color: var(--cl-text-inverse, #ffffff);
+}
+
+@keyframes c-header-drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-header__drawer {
+    animation: none;
+  }
+}
+
+.c-header__drawer-head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  min-height: 56px;
+}
+
+.c-header__close-button-wrap {
+  display: inline-flex;
+  flex: none;
+}
+
+.c-header__list.c-header__list--drawer {
+  align-items: stretch;
+  flex-direction: column;
+  gap: var(--sp-4, 4px);
+  justify-content: flex-start;
+}
+
+.c-header__list--drawer .c-header__link {
+  justify-content: flex-start;
+  padding-inline: var(--sp-12, 12px);
+}
+
+.c-header__list--drawer .c-header__link.is-current {
+  box-shadow: inset 3px 0 0 var(--cl-primary, #1c6692);
+}
+
+.c-header__drawer .c-header__drawer-action {
+  margin-top: auto;
+  width: 100%;
 }
 
 .c-header .c-header__logo:active,
@@ -203,48 +306,45 @@
 .c-header .c-header__logo:focus-visible,
 .c-header__list .c-header__link:focus-visible,
 .c-header__actions .c-header__icon-button:focus-visible,
-.c-header__actions .c-header__action:focus-visible {
+.c-header__drawer-head .c-header__icon-button:focus-visible,
+.c-header__menu-button-wrap .c-header__menu-button:focus-visible,
+.c-header__actions .c-header__action:focus-visible,
+.c-header__drawer .c-header__drawer-action:focus-visible {
   outline: 2px solid var(--cl-focus-ring, #1c6692);
   outline-offset: 2px;
 }
 
-@media (max-width: 767px) {
+/* Smartphone form: logo left, hamburger at the right end. */
+@container (max-width: 767px) {
   .c-header__inner {
-    gap: var(--sp-8, 8px);
+    gap: var(--sp-12, 12px);
     min-height: 56px;
-    padding-inline: var(--sp-12, 12px);
+    padding-inline: var(--sp-16, 16px);
   }
 
-  .c-header .c-header__logo {
-    font-size: 17px;
+  .c-header__logo-image {
+    height: 32px;
+    max-width: 150px;
   }
 
-  .c-header__list {
-    gap: 0;
-  }
-
-  .c-header__list .c-header__link {
-    font-size: 14px;
-    padding-inline: var(--sp-8, 8px);
+  .c-header__nav {
+    display: none;
   }
 
   .c-header__actions .c-header__action {
     display: none;
   }
+
+  .c-header__menu-button-wrap {
+    display: inline-flex;
+  }
 }
 
-@media (max-width: 420px) {
-  .c-header__inner {
-    padding-inline: var(--sp-8, 8px);
-  }
-
-  .c-header .c-header__logo {
-    font-size: 16px;
-  }
-
-  .c-header__list .c-header__link {
-    font-size: 13px;
-    padding-inline: 6px;
+/* PC form never shows the drawer, even if it was left open. */
+@container (min-width: 768px) {
+  .c-header__backdrop,
+  .c-header__drawer {
+    display: none;
   }
 }
 
@@ -253,5 +353,10 @@
   display: grid;
   font-family: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
   gap: 24px;
-  justify-items: start;
+  width: 100%;
+}
+
+.c-header-demo__mobile-frame {
+  margin-inline: auto;
+  width: min(390px, 100%);
 }
