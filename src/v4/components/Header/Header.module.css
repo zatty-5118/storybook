@@ -338,7 +338,7 @@
     display: inline-flex;
   }
 
-  .c-header__actions {
+  .c-header .c-header__nav + .c-header__actions {
     margin-inline-start: auto;
   }
 }
