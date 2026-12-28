@@ -1,0 +1,115 @@
+.c-pagination {
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  font-family: var(--ty-font-sans);
+  gap: var(--sp-8);
+  max-width: 100%;
+}
+
+.c-pagination__list {
+  align-items: center;
+  display: flex;
+  gap: var(--sp-8);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.c-pagination__move {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--rd-control);
+  box-sizing: border-box;
+  color: var(--cl-primary);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--ty-font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  gap: var(--sp-4);
+  line-height: 1.5;
+  min-height: 44px;
+  padding: var(--sp-8);
+  transition: background var(--mo-response) var(--mo-ease-standard);
+  white-space: nowrap;
+}
+
+.c-pagination__move:hover:not(:disabled) {
+  background: var(--cl-primary-soft);
+}
+
+.c-pagination__move:focus-visible {
+  outline: 2px solid var(--cl-focus-ring);
+  outline-offset: 2px;
+}
+
+.c-pagination__move:disabled {
+  color: var(--cl-text-disabled);
+  cursor: not-allowed;
+}
+
+.c-pagination__page {
+  align-items: center;
+  background: var(--cl-white-50);
+  border: 1px solid var(--cl-border-strong);
+  border-radius: var(--rd-control);
+  box-sizing: border-box;
+  color: var(--cl-text-primary);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--ty-font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  height: 44px;
+  justify-content: center;
+  line-height: 1;
+  min-width: 44px;
+  padding: 0 var(--sp-8);
+  transition:
+    background var(--mo-response) var(--mo-ease-standard),
+    color var(--mo-response) var(--mo-ease-standard);
+}
+
+.c-pagination__page:hover {
+  background: var(--cl-primary-soft);
+  color: var(--cl-primary);
+}
+
+.c-pagination__page:focus-visible {
+  outline: 2px solid var(--cl-focus-ring);
+  outline-offset: 2px;
+}
+
+.c-pagination__page.is-current {
+  background: var(--cl-primary);
+  border-color: var(--cl-primary);
+  color: var(--cl-text-inverse);
+}
+
+.c-pagination__page.is-current:hover {
+  background: var(--cl-primary-hover);
+  color: var(--cl-text-inverse);
+}
+
+.c-pagination__ellipsis {
+  align-items: center;
+  color: var(--cl-text-secondary);
+  display: inline-flex;
+  font-size: 14px;
+  height: 44px;
+  justify-content: center;
+  min-width: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-pagination__move,
+  .c-pagination__page {
+    transition: none;
+  }
+}
+
+.c-pagination.is-compact .c-pagination__edge {
+  display: none;
+}
