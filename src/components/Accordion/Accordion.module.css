@@ -1,0 +1,101 @@
+.c-accordion {
+  border: 1px solid var(--cl-border-default);
+  border-radius: var(--rd-card);
+  box-sizing: border-box;
+  font-family: var(--ty-font-sans);
+  max-width: 100%;
+  overflow: hidden;
+  width: 100%;
+}
+
+.c-accordion__item + .c-accordion__item {
+  border-top: 1px solid var(--cl-border-default);
+}
+
+.c-accordion__title {
+  margin: 0;
+}
+
+.c-accordion__heading {
+  align-items: center;
+  background: var(--cl-white-50);
+  border: 0;
+  box-sizing: border-box;
+  color: var(--cl-text-primary);
+  cursor: pointer;
+  display: flex;
+  font-family: var(--ty-font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  gap: var(--sp-12);
+  line-height: 1.5;
+  min-height: 56px;
+  padding: var(--sp-16);
+  text-align: left;
+  transition: background var(--mo-response) var(--mo-ease-standard);
+  width: 100%;
+}
+
+.c-accordion__heading:hover:not(:disabled),
+.c-accordion__heading.is-hover {
+  background: var(--cl-primary-soft);
+}
+
+.c-accordion__heading:focus-visible,
+.c-accordion__heading.is-focus {
+  outline: 2px solid var(--cl-focus-ring);
+  outline-offset: -2px;
+}
+
+.c-accordion__heading.is-open {
+  color: var(--cl-primary);
+}
+
+.c-accordion__heading:disabled {
+  color: var(--cl-text-disabled);
+  cursor: not-allowed;
+}
+
+.c-accordion__label {
+  flex: 1;
+}
+
+.c-accordion__chevron {
+  display: inline-flex;
+  flex: none;
+  transition: transform var(--mo-toggle) var(--mo-ease-standard);
+}
+
+.c-accordion__heading.is-open .c-accordion__chevron {
+  transform: rotate(180deg);
+}
+
+.c-accordion__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--mo-toggle) var(--mo-ease-standard);
+}
+
+.c-accordion__panel.is-open {
+  grid-template-rows: 1fr;
+}
+
+.c-accordion__panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.c-accordion__content {
+  color: var(--cl-text-primary);
+  font-size: 15px;
+  line-height: 1.7;
+  padding: 0 var(--sp-16) var(--sp-16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-accordion__heading,
+  .c-accordion__chevron,
+  .c-accordion__panel {
+    transition: none;
+  }
+}
