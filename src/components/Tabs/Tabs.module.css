@@ -234,7 +234,7 @@
 }
 
 .c-tabs.is-pill .c-tabs__tab {
-  transition: color 0s linear 125ms;
+  transition: color var(--mo-toggle) var(--mo-ease-standard);
 }
 
 .c-tabs.is-pill .c-tabs__indicator {
