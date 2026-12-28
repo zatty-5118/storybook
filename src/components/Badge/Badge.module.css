@@ -1,0 +1,53 @@
+.c-badge {
+  align-items: center;
+  border-radius: var(--rd-pill);
+  box-sizing: border-box;
+  display: inline-flex;
+  font-family: var(--ty-font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  gap: var(--sp-4);
+  line-height: 1.5;
+  min-height: 24px;
+  padding: 2px var(--sp-8);
+  white-space: nowrap;
+}
+
+.c-badge.is-default {
+  background: var(--cl-primary-soft);
+  color: var(--cl-primary);
+}
+
+.c-badge.is-success {
+  background: var(--cl-success-default);
+  color: var(--cl-text-inverse);
+}
+
+.c-badge.is-warning {
+  background: var(--cl-warning-default);
+  color: var(--cl-text-inverse);
+}
+
+.c-badge.is-error {
+  background: var(--cl-error-default);
+  color: var(--cl-text-inverse);
+}
+
+.c-badge.is-info {
+  background: var(--cl-info-default);
+  color: var(--cl-text-inverse);
+}
+
+.c-badge.is-count {
+  justify-content: center;
+  min-width: 24px;
+  padding: 2px var(--sp-4);
+}
+
+.c-badge__dot {
+  background: currentColor;
+  border-radius: 50%;
+  flex: none;
+  height: 8px;
+  width: 8px;
+}

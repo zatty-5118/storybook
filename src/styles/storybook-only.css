@@ -108,3 +108,14 @@
     }
 }
 
+
+.sb-demo-badge-anchor {
+    display: inline-flex;
+    position: relative;
+}
+
+.sb-demo-badge-corner {
+    position: absolute;
+    right: -12px;
+    top: -10px;
+}
