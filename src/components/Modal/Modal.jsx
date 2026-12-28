@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Icon } from "../Icon/Icon.jsx";
 import styles from "./Modal.module.css";
 
@@ -6,6 +7,20 @@ import styles from "./Modal.module.css";
  * the bottom edge with only its top corners rounded. Content
  * is passed as children. Styles live only in
  * Modal.module.css; this file uses class names only. */
+
+const ensureModalStyles = (targetDocument) => {
+  if (targetDocument.querySelector("[data-modal-style]")) return;
+  const marker = targetDocument.createElement("meta");
+  marker.setAttribute("data-modal-style", "");
+  (targetDocument.head ?? targetDocument.documentElement).appendChild(marker);
+  document.head
+    .querySelectorAll('style, link[rel="stylesheet"]')
+    .forEach((node) => {
+      (targetDocument.head ?? targetDocument.documentElement).appendChild(
+        node.cloneNode(true),
+      );
+    });
+};
 
 const sizeClasses = {
   sm: "is-sm",
@@ -26,6 +41,7 @@ export const Modal = (props) => {
 
   const [mounted, setMounted] = useState(open);
   const [closing, setClosing] = useState(false);
+  const [portalTarget, setPortalTarget] = useState(null);
   const closeRef = useRef(null);
   const titleId = useId().replace(/:/g, "");
 
@@ -64,7 +80,33 @@ export const Modal = (props) => {
     };
   }, [open, onClose]);
 
-  if (!mounted) {
+  useEffect(() => {
+    if (!mounted) {
+      setPortalTarget(null);
+      return undefined;
+    }
+    let host = null;
+    try {
+      const topWindow = window.top;
+      if (topWindow && topWindow !== window && topWindow.document?.body) {
+        const topDocument = topWindow.document;
+        ensureModalStyles(topDocument);
+        host = topDocument.createElement("div");
+        host.setAttribute("data-modal-host", "");
+        topDocument.body.appendChild(host);
+        setPortalTarget(host);
+        return () => {
+          host?.remove();
+        };
+      }
+    } catch {
+      host = null;
+    }
+    setPortalTarget(document.body);
+    return undefined;
+  }, [mounted]);
+
+  if (!mounted || !portalTarget) {
     return null;
   }
 
@@ -84,7 +126,7 @@ export const Modal = (props) => {
     .filter(Boolean)
     .join(" ");
 
-  return (
+  return createPortal(
     <div
       className={overlayClasses}
       onMouseDown={(event) => {
@@ -119,7 +161,8 @@ export const Modal = (props) => {
         </div>
         <div className={styles["c-modal__content"]}>{children}</div>
       </div>
-    </div>
+    </div>,
+    portalTarget,
   );
 };
 
