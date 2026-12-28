@@ -1,0 +1,98 @@
+/* Storybookでのみ使用するstyle
+    クラスを命名する場合は接頭辞sb-を付ける
+    セレクタにsb-が入るものは全てこのファイルに記述する
+*/
+.sb-components-inner-sp,
+.sb-components-inner-pc {
+    min-height: 200px;
+}
+.sb-components-inner-sp {
+    width: 375px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+/* ストーリーのデモ用レイアウト */
+.sb-demo-row {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    font-family: var(--ty-font-sans);
+    gap: 16px;
+}
+.sb-demo-section {
+    display: grid;
+    font-family: var(--ty-font-sans);
+    gap: 24px;
+}
+.sb-demo-caption {
+    color: var(--cl-text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+.sb-demo-offset {
+    margin-top: 12px;
+}
+.sb-demo-dark {
+    background: var(--cl-gray-900);
+    border-radius: var(--rd-control);
+    display: inline-flex;
+    padding: 8px;
+}
+
+.sb-demo-field {
+    width: min(420px, calc(100vw - 48px));
+}
+
+.sb-components-inner-sp .sb-demo-field {
+    width: 100%;
+}
+
+.sb-demo-form {
+    width: min(720px, calc(100vw - 48px));
+}
+
+.sb-components-inner-sp .sb-demo-form {
+    width: 100%;
+}
+
+.sb-components-inner-pc .sb-demo-form {
+    width: 720px;
+}
+
+.sb-demo-settings {
+    display: grid;
+}
+
+.sb-demo-settings > * + * {
+    border-top: 1px solid var(--cl-border-default);
+}
+
+.sb-demo-color-preview {
+    align-items: center;
+    border-radius: var(--rd-control);
+    color: var(--cl-white-50);
+    display: inline-flex;
+    font-family: var(--ty-font-sans);
+    font-size: 16px;
+    font-weight: 700;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 24px;
+    transition: background-color var(--mo-response) var(--mo-ease-standard);
+}
+
+.sb-demo-color-preview-blue { background: var(--cl-primary); }
+.sb-demo-color-preview-green { background: var(--cl-success-default); }
+.sb-demo-color-preview-amber { background: var(--cl-warning-default); }
+.sb-demo-color-preview-red { background: var(--cl-error-default); }
+.sb-demo-color-preview-purple { background: #7b4ba8; }
+.sb-demo-color-preview-black { background: var(--cl-gray-900); }
+
+@media (prefers-reduced-motion: reduce) {
+    .sb-demo-color-preview {
+        transition: none;
+    }
+}
+
