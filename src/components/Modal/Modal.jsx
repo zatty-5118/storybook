@@ -58,7 +58,7 @@ export const Modal = (props) => {
     const timer = setTimeout(() => {
       setMounted(false);
       setClosing(false);
-    }, 250);
+    }, 400);
     return () => clearTimeout(timer);
   }, [open, mounted]);
 

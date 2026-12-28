@@ -57,7 +57,7 @@
 }
 
 .c-modal.is-bottom.is-closing .c-modal__panel {
-  animation: c-modal-slide-down var(--mo-toggle) var(--mo-ease-standard) forwards;
+  animation: c-modal-slide-down var(--mo-modal) var(--mo-ease-standard) forwards;
 }
 
 .c-modal__header {
