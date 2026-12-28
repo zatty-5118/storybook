@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from "react";
+import { Children, isValidElement, useId, useRef, useState } from "react";
 import { Badge } from "../Badge/Badge.jsx";
 import { Icon } from "../Icon/Icon.jsx";
 import styles from "./Tabs.module.css";
@@ -13,15 +13,21 @@ const stateClasses = {
   focus: "is-focus",
 };
 
+export const Tab = () => null;
+
 export const Tabs = (props) => {
   const {
-    items = [],
+    children,
     value,
     defaultValue,
     variant = "underline",
     onChange,
     className = "",
   } = props;
+
+  const items = Children.toArray(children)
+    .filter(isValidElement)
+    .map((child) => ({ ...child.props, content: child.props.children }));
 
   const [innerValue, setInnerValue] = useState(
     defaultValue ?? items[0]?.value,

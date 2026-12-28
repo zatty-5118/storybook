@@ -6,7 +6,7 @@ import {
   Heading,
   Source,
 } from "@storybook/addon-docs/blocks";
-import { Tabs } from "./Tabs.jsx";
+import { Tab, Tabs } from "./Tabs.jsx";
 import cssSource from "./Tabs.module.css?raw";
 
 const componentDescription = [
@@ -46,13 +46,11 @@ export default meta;
 export const Default = {
   render: () => (
     <div className="sb-demo-form">
-      <Tabs
-        items={[
-          { value: "all", label: "すべて", content: "すべての記事を表示しています。" },
-          { value: "articles", label: "記事", content: "記事だけを表示しています。" },
-          { value: "photos", label: "写真", content: "写真だけを表示しています。" },
-        ]}
-      />
+      <Tabs>
+        <Tab value="all" label="すべて">すべての記事を表示しています。</Tab>
+        <Tab value="articles" label="記事">記事だけを表示しています。</Tab>
+        <Tab value="photos" label="写真">写真だけを表示しています。</Tab>
+      </Tabs>
     </div>
   ),
   parameters: {
@@ -63,13 +61,11 @@ export const Default = {
       },
       source: {
         code: [
-          "<Tabs",
-          "  items={[",
-          '    { value: "all", label: "すべて", content: "すべての記事を表示しています。" },',
-          '    { value: "articles", label: "記事", content: "記事だけを表示しています。" },',
-          '    { value: "photos", label: "写真", content: "写真だけを表示しています。" },',
-          "  ]}",
-          "/>",
+          "<Tabs>",
+          '    <Tab value="all" label="すべて">すべての記事を表示しています。</Tab>',
+          '    <Tab value="articles" label="記事">記事だけを表示しています。</Tab>',
+          '    <Tab value="photos" label="写真">写真だけを表示しています。</Tab>',
+          "</Tabs>",
         ].join("\n"),
         language: "jsx",
       },
@@ -80,14 +76,11 @@ export const Default = {
 export const Sliding = {
   render: () => (
     <div className="sb-demo-form">
-      <Tabs
-        variant="sliding"
-        items={[
-          { value: "all", label: "すべて", content: "すべての記事を表示しています。" },
-          { value: "articles", label: "記事", content: "記事だけを表示しています。" },
-          { value: "photos", label: "写真", content: "写真だけを表示しています。" },
-        ]}
-      />
+      <Tabs variant="sliding">
+        <Tab value="all" label="すべて">すべての記事を表示しています。</Tab>
+        <Tab value="articles" label="記事">記事だけを表示しています。</Tab>
+        <Tab value="photos" label="写真">写真だけを表示しています。</Tab>
+      </Tabs>
     </div>
   ),
   parameters: {
@@ -98,14 +91,11 @@ export const Sliding = {
       },
       source: {
         code: [
-          "<Tabs",
-          '  variant="sliding"',
-          "  items={[",
-          '    { value: "all", label: "すべて", content: "すべての記事を表示しています。" },',
-          '    { value: "articles", label: "記事", content: "記事だけを表示しています。" },',
-          '    { value: "photos", label: "写真", content: "写真だけを表示しています。" },',
-          "  ]}",
-          "/>",
+          '<Tabs variant="sliding">',
+          '    <Tab value="all" label="すべて">すべての記事を表示しています。</Tab>',
+          '    <Tab value="articles" label="記事">記事だけを表示しています。</Tab>',
+          '    <Tab value="photos" label="写真">写真だけを表示しています。</Tab>',
+          "</Tabs>",
         ].join("\n"),
         language: "jsx",
       },
@@ -116,15 +106,12 @@ export const Sliding = {
 export const Pill = {
   render: () => (
     <div className="sb-demo-form">
-      <Tabs
-        variant="pill"
-        items={[
-          { value: "works", label: "Works", content: "制作物を表示しています。" },
-          { value: "profile", label: "Profile", content: "自己紹介を表示しています。" },
-          { value: "skills", label: "Skills", content: "スキルを表示しています。" },
-          { value: "news", label: "News", content: "お知らせを表示しています。" },
-        ]}
-      />
+      <Tabs variant="pill">
+        <Tab value="works" label="Works">制作物を表示しています。</Tab>
+        <Tab value="profile" label="Profile">自己紹介を表示しています。</Tab>
+        <Tab value="skills" label="Skills">スキルを表示しています。</Tab>
+        <Tab value="news" label="News">お知らせを表示しています。</Tab>
+      </Tabs>
     </div>
   ),
   parameters: {
@@ -135,15 +122,12 @@ export const Pill = {
       },
       source: {
         code: [
-          "<Tabs",
-          '  variant="pill"',
-          "  items={[",
-          '    { value: "works", label: "Works", content: "制作物を表示しています。" },',
-          '    { value: "profile", label: "Profile", content: "自己紹介を表示しています。" },',
-          '    { value: "skills", label: "Skills", content: "スキルを表示しています。" },',
-          '    { value: "news", label: "News", content: "お知らせを表示しています。" },',
-          "  ]}",
-          "/>",
+          '<Tabs variant="pill">',
+          '    <Tab value="works" label="Works">制作物を表示しています。</Tab>',
+          '    <Tab value="profile" label="Profile">自己紹介を表示しています。</Tab>',
+          '    <Tab value="skills" label="Skills">スキルを表示しています。</Tab>',
+          '    <Tab value="news" label="News">お知らせを表示しています。</Tab>',
+          "</Tabs>",
         ].join("\n"),
         language: "jsx",
       },
@@ -154,13 +138,11 @@ export const Pill = {
 export const WithBadge = {
   render: () => (
     <div className="sb-demo-form">
-      <Tabs
-        items={[
-          { value: "all", label: "すべて", content: "すべての通知を表示しています。" },
-          { value: "unread", label: "未読", badge: 12, content: "未読の通知を表示しています。" },
-          { value: "read", label: "既読", content: "既読の通知を表示しています。" },
-        ]}
-      />
+      <Tabs>
+        <Tab value="all" label="すべて">すべての通知を表示しています。</Tab>
+        <Tab value="unread" label="未読" badge={12}>未読の通知を表示しています。</Tab>
+        <Tab value="read" label="既読">既読の通知を表示しています。</Tab>
+      </Tabs>
     </div>
   ),
   parameters: {
@@ -171,13 +153,11 @@ export const WithBadge = {
       },
       source: {
         code: [
-          "<Tabs",
-          "  items={[",
-          '    { value: "all", label: "すべて", content: "すべての通知を表示しています。" },',
-          '    { value: "unread", label: "未読", badge: 12, content: "未読の通知を表示しています。" },',
-          '    { value: "read", label: "既読", content: "既読の通知を表示しています。" },',
-          "  ]}",
-          "/>",
+          "<Tabs>",
+          '    <Tab value="all" label="すべて">すべての通知を表示しています。</Tab>',
+          '    <Tab value="unread" label="未読" badge={12}>未読の通知を表示しています。</Tab>',
+          '    <Tab value="read" label="既読">既読の通知を表示しています。</Tab>',
+          "</Tabs>",
         ].join("\n"),
         language: "jsx",
       },
@@ -188,13 +168,11 @@ export const WithBadge = {
 export const WithIcon = {
   render: () => (
     <div className="sb-demo-form">
-      <Tabs
-        items={[
-          { value: "home", label: "ホーム", icon: "home", content: "ホームの内容です。" },
-          { value: "search", label: "検索", icon: "search", content: "検索の内容です。" },
-          { value: "user", label: "アカウント", icon: "user", content: "アカウントの内容です。" },
-        ]}
-      />
+      <Tabs>
+        <Tab value="home" label="ホーム" icon="home">ホームの内容です。</Tab>
+        <Tab value="search" label="検索" icon="search">検索の内容です。</Tab>
+        <Tab value="user" label="アカウント" icon="user">アカウントの内容です。</Tab>
+      </Tabs>
     </div>
   ),
   parameters: {
@@ -205,13 +183,11 @@ export const WithIcon = {
       },
       source: {
         code: [
-          "<Tabs",
-          "  items={[",
-          '    { value: "home", label: "ホーム", icon: "home", content: "ホームの内容です。" },',
-          '    { value: "search", label: "検索", icon: "search", content: "検索の内容です。" },',
-          '    { value: "user", label: "アカウント", icon: "user", content: "アカウントの内容です。" },',
-          "  ]}",
-          "/>",
+          "<Tabs>",
+          '    <Tab value="home" label="ホーム" icon="home">ホームの内容です。</Tab>',
+          '    <Tab value="search" label="検索" icon="search">検索の内容です。</Tab>',
+          '    <Tab value="user" label="アカウント" icon="user">アカウントの内容です。</Tab>',
+          "</Tabs>",
         ].join("\n"),
         language: "jsx",
       },
@@ -222,16 +198,13 @@ export const WithIcon = {
 export const States = {
   render: () => (
     <div className="sb-demo-form">
-      <Tabs
-        defaultValue="selected"
-        items={[
-          { value: "normal", label: "通常", content: "通常の内容です。" },
-          { value: "hover", label: "ホバー", state: "hover", content: "ホバーの内容です。" },
-          { value: "focus", label: "フォーカス", state: "focus", content: "フォーカスの内容です。" },
-          { value: "selected", label: "選択済み", content: "選択済みの内容です。" },
-          { value: "disabled", label: "無効", disabled: true, content: "無効の内容です。" },
-        ]}
-      />
+      <Tabs defaultValue="selected">
+        <Tab value="normal" label="通常">通常の内容です。</Tab>
+        <Tab value="hover" label="ホバー" state="hover">ホバーの内容です。</Tab>
+        <Tab value="focus" label="フォーカス" state="focus">フォーカスの内容です。</Tab>
+        <Tab value="selected" label="選択済み">選択済みの内容です。</Tab>
+        <Tab value="disabled" label="無効" disabled>無効の内容です。</Tab>
+      </Tabs>
     </div>
   ),
   parameters: {
@@ -242,14 +215,11 @@ export const States = {
       },
       source: {
         code: [
-          "<Tabs",
-          '  defaultValue="selected"',
-          "  items={[",
-          '    { value: "normal", label: "通常", content: "通常の内容です。" },',
-          '    { value: "selected", label: "選択済み", content: "選択済みの内容です。" },',
-          '    { value: "disabled", label: "無効", disabled: true, content: "無効の内容です。" },',
-          "  ]}",
-          "/>",
+          '<Tabs defaultValue="selected">',
+          '    <Tab value="normal" label="通常">通常の内容です。</Tab>',
+          '    <Tab value="selected" label="選択済み">選択済みの内容です。</Tab>',
+          '    <Tab value="disabled" label="無効" disabled>無効の内容です。</Tab>',
+          "</Tabs>",
         ].join("\n"),
         language: "jsx",
       },
@@ -260,16 +230,14 @@ export const States = {
 export const ManyTabs = {
   render: () => (
     <div className="sb-demo-field">
-      <Tabs
-        items={[
-          { value: "all", label: "すべて", content: "すべての内容です。" },
-          { value: "frontend", label: "フロントエンド", content: "フロントエンドの内容です。" },
-          { value: "design", label: "デザイン", content: "デザインの内容です。" },
-          { value: "accessibility", label: "アクセシビリティ", content: "アクセシビリティの内容です。" },
-          { value: "performance", label: "パフォーマンス", content: "パフォーマンスの内容です。" },
-          { value: "other", label: "その他", content: "その他の内容です。" },
-        ]}
-      />
+      <Tabs>
+        <Tab value="all" label="すべて">すべての内容です。</Tab>
+        <Tab value="frontend" label="フロントエンド">フロントエンドの内容です。</Tab>
+        <Tab value="design" label="デザイン">デザインの内容です。</Tab>
+        <Tab value="accessibility" label="アクセシビリティ">アクセシビリティの内容です。</Tab>
+        <Tab value="performance" label="パフォーマンス">パフォーマンスの内容です。</Tab>
+        <Tab value="other" label="その他">その他の内容です。</Tab>
+      </Tabs>
     </div>
   ),
   parameters: {
@@ -280,16 +248,14 @@ export const ManyTabs = {
       },
       source: {
         code: [
-          "<Tabs",
-          "  items={[",
-          '    { value: "all", label: "すべて", content: "すべての内容です。" },',
-          '    { value: "frontend", label: "フロントエンド", content: "フロントエンドの内容です。" },',
-          '    { value: "design", label: "デザイン", content: "デザインの内容です。" },',
-          '    { value: "accessibility", label: "アクセシビリティ", content: "アクセシビリティの内容です。" },',
-          '    { value: "performance", label: "パフォーマンス", content: "パフォーマンスの内容です。" },',
-          '    { value: "other", label: "その他", content: "その他の内容です。" },',
-          "  ]}",
-          "/>",
+          "<Tabs>",
+          '    <Tab value="all" label="すべて">すべての内容です。</Tab>',
+          '    <Tab value="frontend" label="フロントエンド">フロントエンドの内容です。</Tab>',
+          '    <Tab value="design" label="デザイン">デザインの内容です。</Tab>',
+          '    <Tab value="accessibility" label="アクセシビリティ">アクセシビリティの内容です。</Tab>',
+          '    <Tab value="performance" label="パフォーマンス">パフォーマンスの内容です。</Tab>',
+          '    <Tab value="other" label="その他">その他の内容です。</Tab>',
+          "</Tabs>",
         ].join("\n"),
         language: "jsx",
       },
@@ -300,14 +266,11 @@ export const ManyTabs = {
 export const Usage = {
   render: () => (
     <div className="sb-demo-form">
-      <Tabs
-        variant="sliding"
-        items={[
-          { value: "new", label: "新着", content: "新しい記事から順に表示しています。" },
-          { value: "popular", label: "人気", content: "読まれている記事から順に表示しています。" },
-          { value: "old", label: "古い順", content: "古い記事から順に表示しています。" },
-        ]}
-      />
+      <Tabs variant="sliding">
+        <Tab value="new" label="新着">新しい記事から順に表示しています。</Tab>
+        <Tab value="popular" label="人気">読まれている記事から順に表示しています。</Tab>
+        <Tab value="old" label="古い順">古い記事から順に表示しています。</Tab>
+      </Tabs>
     </div>
   ),
   parameters: {
@@ -318,14 +281,11 @@ export const Usage = {
       },
       source: {
         code: [
-          "<Tabs",
-          '  variant="sliding"',
-          "  items={[",
-          '    { value: "new", label: "新着", content: "新しい記事から順に表示しています。" },',
-          '    { value: "popular", label: "人気", content: "読まれている記事から順に表示しています。" },',
-          '    { value: "old", label: "古い順", content: "古い記事から順に表示しています。" },',
-          "  ]}",
-          "/>",
+          '<Tabs variant="sliding">',
+          '    <Tab value="new" label="新着">新しい記事から順に表示しています。</Tab>',
+          '    <Tab value="popular" label="人気">読まれている記事から順に表示しています。</Tab>',
+          '    <Tab value="old" label="古い順">古い記事から順に表示しています。</Tab>',
+          "</Tabs>",
         ].join("\n"),
         language: "jsx",
       },

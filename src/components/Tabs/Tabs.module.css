@@ -224,3 +224,11 @@
 .c-tabs.is-pill .c-tabs__indicator.is-count-8 {
   width: calc((100% - var(--sp-8)) / 8);
 }
+
+.c-tabs.is-pill .c-tabs__tab:active {
+  color: var(--cl-black-600);
+}
+
+.c-tabs.is-pill .c-tabs__tab.is-selected:active {
+  color: var(--cl-text-inverse);
+}
