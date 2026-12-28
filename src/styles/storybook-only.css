@@ -61,6 +61,18 @@
     width: 720px;
 }
 
+.sb-demo-wide {
+    width: min(960px, calc(100vw - 48px));
+}
+
+.sb-components-inner-sp .sb-demo-wide {
+    width: 100%;
+}
+
+.sb-components-inner-pc .sb-demo-wide {
+    width: 960px;
+}
+
 .sb-demo-settings {
     display: grid;
 }
@@ -95,3 +107,4 @@
         transition: none;
     }
 }
+
