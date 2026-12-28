@@ -1,0 +1,117 @@
+.c-card {
+  background: var(--cl-white-50);
+  border-radius: var(--rd-card);
+  box-sizing: border-box;
+  color: var(--cl-text-primary);
+  display: grid;
+  font-family: var(--ty-font-sans);
+  min-width: 0;
+  overflow: hidden;
+  text-decoration: none;
+  transition:
+    box-shadow var(--mo-response) var(--mo-ease-standard),
+    transform var(--mo-response) var(--mo-ease-standard);
+  width: 100%;
+}
+
+.c-card.is-outline {
+  border: 1px solid var(--cl-border-default);
+}
+
+.c-card.is-shadow {
+  border: 1px solid var(--cl-border-default);
+  box-shadow: var(--sh-card);
+}
+
+.c-card.is-filled {
+  background: var(--cl-primary-soft);
+  border: 1px solid transparent;
+}
+
+.c-card.is-clickable {
+  cursor: pointer;
+}
+
+.c-card.is-clickable:hover,
+.c-card.is-hover {
+  box-shadow: var(--sh-hover);
+  transform: translateY(-2px);
+}
+
+.c-card.is-clickable:focus-visible,
+.c-card.is-focus {
+  outline: 2px solid var(--cl-focus-ring);
+  outline-offset: 2px;
+}
+
+.c-card.is-disabled {
+  opacity: 0.55;
+}
+
+.c-card__image {
+  align-items: center;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, var(--cl-primary), var(--cl-success-default));
+  color: var(--cl-white-50);
+  display: flex;
+  font-size: 16px;
+  font-weight: 700;
+  justify-content: center;
+  line-height: 1.5;
+}
+
+.c-card__body {
+  display: grid;
+  gap: var(--sp-8);
+  padding: var(--sp-16);
+}
+
+.c-card__title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.c-card__description {
+  color: var(--cl-text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.c-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-12);
+  margin-top: var(--sp-8);
+}
+
+.c-card-grid {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.c-card-grid__inner {
+  display: grid;
+  gap: var(--sp-16);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 560px) {
+  .c-card-grid__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 900px) {
+  .c-card-grid__inner {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-card {
+    transition: none;
+  }
+}
