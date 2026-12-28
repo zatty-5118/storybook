@@ -68,6 +68,14 @@ export const Pagination = (props) => {
         type="button"
         className={styles["c-pagination__move"]}
         disabled={current <= 1}
+        onClick={() => move(1)}
+      >
+        最初へ
+      </button>
+      <button
+        type="button"
+        className={styles["c-pagination__move"]}
+        disabled={current <= 1}
         onClick={() => move(current - 1)}
       >
         <Icon name="chevron-left" size={16} />
@@ -107,6 +115,14 @@ export const Pagination = (props) => {
       >
         次へ
         <Icon name="chevron-right" size={16} />
+      </button>
+      <button
+        type="button"
+        className={styles["c-pagination__move"]}
+        disabled={current >= total}
+        onClick={() => move(total)}
+      >
+        最後へ
       </button>
     </nav>
   );
