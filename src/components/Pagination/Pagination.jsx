@@ -10,7 +10,7 @@ import styles from "./Pagination.module.css";
 
 const pageItems = (current, total, compact) => {
   if (compact) {
-    const pages = [1, current - 1, current, current + 1, total].filter(
+    const pages = [current - 1, current, current + 1].filter(
       (page, index, list) =>
         page >= 1 && page <= total && list.indexOf(page) === index,
     );
