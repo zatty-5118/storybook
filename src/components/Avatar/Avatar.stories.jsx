@@ -44,7 +44,7 @@ const meta = {
 export default meta;
 
 export const Default = {
-  render: () => <Avatar name="宮崎" />,
+  render: () => <Avatar name="山田" />,
   parameters: {
     docs: {
       description: {
@@ -52,7 +52,7 @@ export const Default = {
           "頭文字を表示する基本形です。\n名前から最初の1文字を取ります。\n読み上げには名前を使います。",
       },
       source: {
-        code: '<Avatar name="宮崎" />',
+        code: '<Avatar name="山田" />',
         language: "jsx",
       },
     },
@@ -62,10 +62,10 @@ export const Default = {
 export const Sizes = {
   render: () => (
     <div className="sb-demo-row">
-      <Avatar name="宮崎" size="sm" />
-      <Avatar name="宮崎" size="md" />
-      <Avatar name="宮崎" size="lg" />
-      <Avatar name="宮崎" size="xl" />
+      <Avatar name="山田" size="sm" />
+      <Avatar name="山田" size="md" />
+      <Avatar name="山田" size="lg" />
+      <Avatar name="山田" size="xl" />
     </div>
   ),
   parameters: {
@@ -76,10 +76,10 @@ export const Sizes = {
       },
       source: {
         code: [
-          '<Avatar name="宮崎" size="sm" />',
-          '<Avatar name="宮崎" size="md" />',
-          '<Avatar name="宮崎" size="lg" />',
-          '<Avatar name="宮崎" size="xl" />',
+          '<Avatar name="山田" size="sm" />',
+          '<Avatar name="山田" size="md" />',
+          '<Avatar name="山田" size="lg" />',
+          '<Avatar name="山田" size="xl" />',
         ].join("\n"),
         language: "jsx",
       },
@@ -90,12 +90,12 @@ export const Sizes = {
 export const Variants = {
   render: () => (
     <div className="sb-demo-row">
-      <Avatar name="宮崎" color="blue" />
+      <Avatar name="山田" color="blue" />
       <Avatar name="佐藤" color="green" />
       <Avatar name="鈴木" color="amber" />
       <Avatar name="高橋" color="red" />
       <Avatar name="田中" color="purple" />
-      <Avatar name="宮崎" shape="square" />
+      <Avatar name="山田" shape="square" />
     </div>
   ),
   parameters: {
@@ -106,12 +106,12 @@ export const Variants = {
       },
       source: {
         code: [
-          '<Avatar name="宮崎" color="blue" />',
+          '<Avatar name="山田" color="blue" />',
           '<Avatar name="佐藤" color="green" />',
           '<Avatar name="鈴木" color="amber" />',
           '<Avatar name="高橋" color="red" />',
           '<Avatar name="田中" color="purple" />',
-          '<Avatar name="宮崎" shape="square" />',
+          '<Avatar name="山田" shape="square" />',
         ].join("\n"),
         language: "jsx",
       },
@@ -122,7 +122,7 @@ export const Variants = {
 export const Status = {
   render: () => (
     <div className="sb-demo-row">
-      <Avatar name="宮崎" status="online" />
+      <Avatar name="山田" status="online" />
       <Avatar name="佐藤" color="green" status="away" />
       <Avatar name="鈴木" color="amber" status="offline" />
     </div>
@@ -135,7 +135,7 @@ export const Status = {
       },
       source: {
         code: [
-          '<Avatar name="宮崎" status="online" />',
+          '<Avatar name="山田" status="online" />',
           '<Avatar name="佐藤" color="green" status="away" />',
           '<Avatar name="鈴木" color="amber" status="offline" />',
         ].join("\n"),
@@ -148,7 +148,7 @@ export const Status = {
 export const Group = {
   render: () => (
     <AvatarGroup max={3} total={6}>
-      <Avatar name="宮崎" color="blue" />
+      <Avatar name="山田" color="blue" />
       <Avatar name="佐藤" color="green" />
       <Avatar name="鈴木" color="amber" />
     </AvatarGroup>
@@ -162,7 +162,7 @@ export const Group = {
       source: {
         code: [
           "<AvatarGroup max={3} total={6}>",
-          '  <Avatar name="宮崎" color="blue" />',
+          '  <Avatar name="山田" color="blue" />',
           '  <Avatar name="佐藤" color="green" />',
           '  <Avatar name="鈴木" color="amber" />',
           "</AvatarGroup>",
@@ -178,9 +178,9 @@ export const Usage = {
     <div className="sb-demo-field">
       <div className="sb-demo-section">
         <div className="sb-demo-row">
-          <Avatar name="宮崎" size="lg" status="online" />
+          <Avatar name="山田" size="lg" status="online" />
           <div>
-            <strong>宮崎</strong>
+            <strong>山田</strong>
             <div>フロントエンドエンジニア</div>
           </div>
         </div>
@@ -203,9 +203,9 @@ export const Usage = {
       source: {
         code: [
           "<div>",
-          '  <Avatar name="宮崎" size="lg" status="online" />',
+          '  <Avatar name="山田" size="lg" status="online" />',
           "  <div>",
-          "    <strong>宮崎</strong>",
+          "    <strong>山田</strong>",
           "    <div>フロントエンドエンジニア</div>",
           "  </div>",
           "</div>",
