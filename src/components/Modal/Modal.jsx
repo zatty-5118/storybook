@@ -54,7 +54,7 @@ export const Modal = (props) => {
     }
     const timer = setTimeout(() => {
       setMounted(false);
-    }, 400);
+    }, 600);
     return () => clearTimeout(timer);
   }, [open, mounted]);
 
@@ -136,6 +136,11 @@ export const Modal = (props) => {
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
         className={panelClasses}
+        onAnimationEnd={() => {
+          if (!open) {
+            setMounted(false);
+          }
+        }}
       >
         <div className={styles["c-modal__header"]}>
           {title ? (
