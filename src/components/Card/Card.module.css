@@ -20,7 +20,7 @@
 
 .c-card.is-shadow {
   border: 1px solid var(--cl-border-default);
-  box-shadow: var(--sh-card);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.06);
 }
 
 .c-card.is-filled {
@@ -34,7 +34,7 @@
 
 .c-card.is-clickable:hover,
 .c-card.is-hover {
-  box-shadow: var(--sh-hover);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
   transform: translateY(-2px);
 }
 
