@@ -17,7 +17,7 @@
 }
 
 .c-modal.is-closing {
-  animation: c-modal-fade-out var(--mo-toggle) var(--mo-ease-standard) forwards;
+  animation: none;
 }
 
 .c-modal__panel {
@@ -41,7 +41,7 @@
 }
 
 .c-modal.is-closing .c-modal__panel {
-  animation: c-modal-pop-out var(--mo-toggle) var(--mo-ease-standard) forwards;
+  animation: c-modal-pop-out var(--mo-modal) var(--mo-ease-standard) forwards;
 }
 
 .c-modal.is-bottom {
