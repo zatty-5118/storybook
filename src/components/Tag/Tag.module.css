@@ -1,0 +1,107 @@
+.c-tag {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--rd-pill);
+  box-sizing: border-box;
+  display: inline-flex;
+  font-family: var(--ty-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  gap: var(--sp-4);
+  line-height: 1.5;
+  min-height: 36px;
+  padding: 4px var(--sp-12);
+  transition:
+    background var(--mo-response) var(--mo-ease-standard),
+    color var(--mo-response) var(--mo-ease-standard);
+  white-space: nowrap;
+}
+
+button.c-tag {
+  cursor: pointer;
+}
+
+.c-tag.is-soft {
+  background: var(--cl-primary-soft);
+  color: var(--cl-primary);
+}
+
+.c-tag.is-outline {
+  background: var(--cl-white-50);
+  border-color: var(--cl-border-strong);
+  color: var(--cl-text-primary);
+}
+
+.c-tag.is-filled {
+  background: var(--cl-primary);
+  color: var(--cl-text-inverse);
+}
+
+button.c-tag:hover:not(:disabled),
+.c-tag.is-hover {
+  background: var(--cl-primary-soft-hover);
+}
+
+button.c-tag.is-filled:hover:not(:disabled) {
+  background: var(--cl-primary-hover);
+}
+
+button.c-tag:focus-visible,
+.c-tag.is-focus {
+  outline: 2px solid var(--cl-focus-ring);
+  outline-offset: 2px;
+}
+
+.c-tag.is-selected {
+  background: var(--cl-primary);
+  color: var(--cl-text-inverse);
+}
+
+button.c-tag.is-selected:hover:not(:disabled) {
+  background: var(--cl-primary-hover);
+}
+
+.c-tag.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.c-tag__remove {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  height: 28px;
+  justify-content: center;
+  margin-right: -6px;
+  padding: 0;
+  width: 28px;
+}
+
+.c-tag__remove:hover:not(:disabled) {
+  background: var(--cl-primary-soft-hover);
+}
+
+.c-tag.is-filled .c-tag__remove:hover:not(:disabled),
+.c-tag.is-selected .c-tag__remove:hover:not(:disabled) {
+  background: var(--cl-primary-hover);
+}
+
+.c-tag__remove:focus-visible {
+  outline: 2px solid var(--cl-focus-ring);
+  outline-offset: 1px;
+}
+
+.c-tag__remove:disabled {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-tag {
+    transition: none;
+  }
+}

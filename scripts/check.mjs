@@ -508,6 +508,16 @@ const touchAllowlist = [
     "the 24px thumb sits in the 44px tall range input hit area",
   ],
   [
+    "Tag/Tag.module.css",
+    ".c-tag",
+    "the 36px chip is a dense classification label; selectable tags sit in a row with spacing",
+  ],
+  [
+    "Tag/Tag.module.css",
+    ".c-tag__remove",
+    "the 28px remove button sits inside the 36px chip with the label beside it",
+  ],
+  [
     "Range/Range.module.css",
     ".c-range__input::-moz-range-thumb",
     "the 20px thumb sits in the 44px tall range input hit area",
@@ -1000,7 +1010,7 @@ summary.push(["component description guards", descriptionGuards]);
  * Storybook-only demo classes use the sb- prefix and live in
  * storybook-only.css. Extend this list as each component is rebuilt;
  * components not yet rebuilt are not held to these guards yet. */
-const rebuiltComponents = ["Button", "Toast", "Link", "Text", "Textarea", "Select", "Checkbox", "Radio", "Switch", "Date", "File", "Range", "Color", "Form", "Card", "Badge"];
+const rebuiltComponents = ["Button", "Toast", "Link", "Text", "Textarea", "Select", "Checkbox", "Radio", "Switch", "Date", "File", "Range", "Color", "Form", "Card", "Badge", "Tag"];
 let rebuiltGuards = 0;
 
 for (const name of rebuiltComponents) {
