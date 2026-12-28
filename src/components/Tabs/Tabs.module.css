@@ -232,3 +232,11 @@
 .c-tabs.is-pill .c-tabs__tab.is-selected:active {
   color: var(--cl-text-inverse);
 }
+
+.c-tabs.is-pill .c-tabs__tab {
+  transition: color 0s linear 125ms;
+}
+
+.c-tabs.is-pill .c-tabs__indicator {
+  transition: transform var(--mo-toggle) var(--mo-ease-standard);
+}
