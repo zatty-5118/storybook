@@ -298,14 +298,14 @@ export const Actions = {
       <div className="sb-demo-section">
         <Form>
           <div className={styles["c-form__actions"]}>
-            <Button variant="outline" label="キャンセル" />
             <Button type="submit" label="保存する" />
+            <Button variant="outline" label="キャンセル" />
           </div>
         </Form>
         <Form>
           <div className={styles["c-form__actions"]}>
-            <Button variant="outline" label="キャンセル" disabled />
             <Button type="submit" label="送信中" loading />
+            <Button variant="outline" label="キャンセル" disabled />
           </div>
         </Form>
       </div>
@@ -315,7 +315,7 @@ export const Actions = {
     docs: {
       description: {
         story:
-          "キャンセルと送信を並べ、送信を右に置きます。\n送信中は読み込みの表示に変わり、押せなくなります。\nスマートフォンでは、ボタンが横いっぱいに広がります。",
+          "保存とキャンセルを並べ、中央に置きます。\n送信中は読み込みの表示に変わり、押せなくなります。\nスマートフォンでは、ボタンが横いっぱいに広がります。",
       },
       source: {
         code: [
@@ -369,8 +369,8 @@ export const Sections = {
           </FormItem>
         </FormSection>
         <div className={styles["c-form__actions"]}>
-          <Button variant="outline" label="キャンセル" />
           <Button type="submit" label="申し込む" />
+          <Button variant="outline" label="キャンセル" />
         </div>
       </Form>
     </div>
@@ -456,8 +456,8 @@ export const Usage = {
           </FormItem>
         </FormGrid>
         <div className={styles["c-form__actions"]}>
-          <Button variant="outline" label="キャンセル" />
           <Button type="submit" label="送信する" />
+          <Button variant="outline" label="キャンセル" />
         </div>
       </Form>
     </div>
