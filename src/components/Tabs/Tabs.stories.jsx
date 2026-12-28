@@ -113,6 +113,44 @@ export const Sliding = {
   },
 };
 
+export const Pill = {
+  render: () => (
+    <div className="sb-demo-form">
+      <Tabs
+        variant="pill"
+        items={[
+          { value: "works", label: "Works", content: "制作物を表示しています。" },
+          { value: "profile", label: "Profile", content: "自己紹介を表示しています。" },
+          { value: "skills", label: "Skills", content: "スキルを表示しています。" },
+          { value: "news", label: "News", content: "お知らせを表示しています。" },
+        ]}
+      />
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "ピル型の入れ物の中で、黒い背景が追従する形です。\nポートフォリオの下部ナビゲーションと同じタイプです。\n選択中は白文字になります。",
+      },
+      source: {
+        code: [
+          "<Tabs",
+          '  variant="pill"',
+          "  items={[",
+          '    { value: "works", label: "Works", content: "制作物を表示しています。" },',
+          '    { value: "profile", label: "Profile", content: "自己紹介を表示しています。" },',
+          '    { value: "skills", label: "Skills", content: "スキルを表示しています。" },',
+          '    { value: "news", label: "News", content: "お知らせを表示しています。" },',
+          "  ]}",
+          "/>",
+        ].join("\n"),
+        language: "jsx",
+      },
+    },
+  },
+};
+
 export const WithBadge = {
   render: () => (
     <div className="sb-demo-form">

@@ -63,6 +63,7 @@ export const Tabs = (props) => {
   const rootClasses = [
     styles["c-tabs"],
     variant === "sliding" ? styles["is-sliding"] : "",
+    variant === "pill" ? styles["is-pill"] : "",
     className,
   ]
     .filter(Boolean)
@@ -114,7 +115,7 @@ export const Tabs = (props) => {
             </button>
           );
         })}
-        {variant === "sliding" ? (
+        {variant === "sliding" || variant === "pill" ? (
           <span className={indicatorClasses} aria-hidden="true" />
         ) : null}
       </div>
