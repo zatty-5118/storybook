@@ -154,3 +154,7 @@
     transition: none;
   }
 }
+
+.c-modal.is-bottom.is-closing {
+  animation: c-modal-fade-out var(--mo-modal) var(--mo-ease-standard) forwards;
+}

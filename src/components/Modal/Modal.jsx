@@ -40,7 +40,6 @@ export const Modal = (props) => {
   } = props;
 
   const [mounted, setMounted] = useState(open);
-  const [closing, setClosing] = useState(false);
   const [portalTarget, setPortalTarget] = useState(null);
   const closeRef = useRef(null);
   const titleId = useId().replace(/:/g, "");
@@ -48,16 +47,13 @@ export const Modal = (props) => {
   useEffect(() => {
     if (open) {
       setMounted(true);
-      setClosing(false);
       return undefined;
     }
     if (!mounted) {
       return undefined;
     }
-    setClosing(true);
     const timer = setTimeout(() => {
       setMounted(false);
-      setClosing(false);
     }, 400);
     return () => clearTimeout(timer);
   }, [open, mounted]);
@@ -113,7 +109,7 @@ export const Modal = (props) => {
   const overlayClasses = [
     styles["c-modal"],
     variant === "bottom" ? styles["is-bottom"] : "",
-    closing ? styles["is-closing"] : "",
+    !open ? styles["is-closing"] : "",
     className,
   ]
     .filter(Boolean)
