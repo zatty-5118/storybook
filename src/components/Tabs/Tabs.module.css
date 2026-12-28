@@ -240,3 +240,9 @@
 .c-tabs.is-pill .c-tabs__indicator {
   transition: transform var(--mo-toggle) var(--mo-ease-standard);
 }
+
+.c-tabs.is-pill .c-tabs__tab.is-selected:hover,
+.c-tabs.is-pill .c-tabs__tab.is-selected:active,
+.c-tabs.is-pill .c-tabs__tab.is-selected:focus {
+  background: transparent;
+}
