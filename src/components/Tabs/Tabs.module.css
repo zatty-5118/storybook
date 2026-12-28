@@ -96,7 +96,7 @@
   z-index: 1;
 }
 
-.c-tabs.is-pill .c-tabs__tab:hover:not(:disabled) {
+.c-tabs.is-pill .c-tabs__tab:hover:not(:disabled):not(.is-selected) {
   background: transparent;
   color: var(--cl-black-600);
 }
@@ -225,7 +225,7 @@
   width: calc((100% - var(--sp-8)) / 8);
 }
 
-.c-tabs.is-pill .c-tabs__tab:active {
+.c-tabs.is-pill .c-tabs__tab:active:not(.is-selected) {
   color: var(--cl-black-600);
 }
 
