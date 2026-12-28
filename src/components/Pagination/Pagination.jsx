@@ -58,7 +58,11 @@ export const Pagination = (props) => {
     items.push({ type: "page", value: pageNumber, key: `page-${pageNumber}` });
   });
 
-  const navClasses = [styles["c-pagination"], className]
+  const navClasses = [
+    styles["c-pagination"],
+    compact ? styles["is-compact"] : "",
+    className,
+  ]
     .filter(Boolean)
     .join(" ");
 
@@ -66,7 +70,7 @@ export const Pagination = (props) => {
     <nav className={navClasses} aria-label="ページ送り">
       <button
         type="button"
-        className={styles["c-pagination__move"]}
+        className={`${styles["c-pagination__move"]} ${styles["c-pagination__edge"]}`}
         disabled={current <= 1}
         onClick={() => move(1)}
       >
@@ -118,7 +122,7 @@ export const Pagination = (props) => {
       </button>
       <button
         type="button"
-        className={styles["c-pagination__move"]}
+        className={`${styles["c-pagination__move"]} ${styles["c-pagination__edge"]}`}
         disabled={current >= total}
         onClick={() => move(total)}
       >

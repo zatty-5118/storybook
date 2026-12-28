@@ -109,3 +109,7 @@
     transition: none;
   }
 }
+
+.c-pagination.is-compact .c-pagination__edge {
+  display: none;
+}
