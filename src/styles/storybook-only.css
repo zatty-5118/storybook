@@ -119,3 +119,11 @@
     right: -12px;
     top: -10px;
 }
+
+.sb-layout-pc [class*="c-hamburger-menu__panel"] {
+  width: 400px;
+}
+
+.sb-layout-sp [class*="c-hamburger-menu__panel"] {
+  width: min(320px, 85%);
+}
