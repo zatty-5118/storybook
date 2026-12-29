@@ -139,26 +139,6 @@ export const WithNavigation = {
   },
 };
 
-export const States = {
-  render: () => <Demo />,
-  parameters: {
-    docs: {
-      description: {
-        story:
-          "開いている、閉じているの見え方です。\n開くときも閉じるときも横へ動きます。\n背景を押しても閉じます。",
-      },
-      source: {
-        code: [
-          "<HamburgerMenu open={open} onClose={() => setOpen(false)}>",
-          "  <p>メニューの中身です。</p>",
-          "</HamburgerMenu>",
-        ].join("\n"),
-        language: "jsx",
-      },
-    },
-  },
-};
-
 const UsageDemo = () => {
   const [open, setOpen] = useState(false);
 
