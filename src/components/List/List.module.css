@@ -168,12 +168,17 @@ a.c-list__link:focus-visible {
 }
 
 .c-list.is-numbered .c-list__link::before {
-  color: var(--cl-primary);
+  color: inherit;
   content: counter(list-number) ".";
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 400;
   left: 0;
   line-height: 1.5;
   position: absolute;
   top: 0;
+}
+
+.c-list.is-bulleted .c-list__title,
+.c-list.is-numbered .c-list__title {
+  font-weight: 400;
 }
