@@ -1012,7 +1012,7 @@ summary.push(["component description guards", descriptionGuards]);
  * Storybook-only demo classes use the sb- prefix and live in
  * storybook-only.css. Extend this list as each component is rebuilt;
  * components not yet rebuilt are not held to these guards yet. */
-const rebuiltComponents = ["Button", "Toast", "Link", "Text", "Textarea", "Select", "Checkbox", "Radio", "Switch", "Date", "File", "Range", "Color", "Form", "Card", "Badge", "Tag", "Avatar", "Navigation", "Breadcrumb", "Pagination", "Tabs", "Accordion", "Modal", "Tooltip", "Alert", "Table", "HamburgerMenu", "Header"];
+const rebuiltComponents = ["Button", "Toast", "Link", "Text", "Textarea", "Select", "Checkbox", "Radio", "Switch", "Date", "File", "Range", "Color", "Form", "Card", "Badge", "Tag", "Avatar", "Navigation", "Breadcrumb", "Pagination", "Tabs", "Accordion", "Modal", "Tooltip", "Alert", "Table", "HamburgerMenu", "Header", "Footer"];
 let rebuiltGuards = 0;
 
 for (const name of rebuiltComponents) {
