@@ -1,0 +1,110 @@
+.c-alert {
+  align-items: flex-start;
+  background: var(--cl-primary-soft);
+  border: 1px solid var(--cl-border-default);
+  border-radius: var(--rd-card);
+  box-sizing: border-box;
+  color: var(--cl-text-primary);
+  display: flex;
+  font-family: var(--ty-font-sans);
+  gap: var(--sp-12);
+  padding: var(--sp-16);
+  width: 100%;
+}
+
+.c-alert.is-success {
+  background: #e6f4ec;
+  border-color: var(--cl-success-default);
+}
+
+.c-alert.is-warning {
+  background: #fbf0d9;
+  border-color: var(--cl-warning-default);
+}
+
+.c-alert.is-error {
+  background: #fde8e8;
+  border-color: var(--cl-error-default);
+}
+
+.c-alert.is-info {
+  background: var(--cl-primary-soft);
+  border-color: var(--cl-primary);
+}
+
+.c-alert__icon {
+  color: var(--cl-text-secondary);
+  display: inline-flex;
+  flex: none;
+  line-height: 0;
+}
+
+.c-alert.is-success .c-alert__icon {
+  color: var(--cl-success-default);
+}
+
+.c-alert.is-warning .c-alert__icon {
+  color: var(--cl-warning-default);
+}
+
+.c-alert.is-error .c-alert__icon {
+  color: var(--cl-error-default);
+}
+
+.c-alert.is-info .c-alert__icon {
+  color: var(--cl-primary);
+}
+
+.c-alert__body {
+  display: grid;
+  flex: 1;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.c-alert__title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.c-alert__text {
+  color: var(--cl-text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.c-alert__action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-12);
+  padding-top: var(--sp-8);
+}
+
+.c-alert__close {
+  align-items: center;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: var(--rd-control);
+  color: var(--cl-text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  height: 44px;
+  justify-content: center;
+  margin: calc(var(--sp-8) * -1) calc(var(--sp-8) * -1) 0 0;
+  padding: 0;
+  width: 44px;
+}
+
+.c-alert__close:hover {
+  background: var(--cl-primary-soft);
+  color: var(--cl-text-primary);
+}
+
+.c-alert__close:focus-visible {
+  outline: 2px solid var(--cl-primary);
+  outline-offset: 2px;
+}
