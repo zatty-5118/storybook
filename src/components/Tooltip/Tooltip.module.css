@@ -1,7 +1,7 @@
 .c-tooltip {
-  display: inline-flex;
   font-family: var(--ty-font-sans);
-  position: relative;
+  inset: 0;
+  position: absolute;
 }
 
 .c-tooltip__bubble {

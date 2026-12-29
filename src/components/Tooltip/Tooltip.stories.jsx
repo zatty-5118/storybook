@@ -47,20 +47,21 @@ export default meta;
 export const Default = {
   render: () => (
     <div className="sb-demo-section">
-      <Tooltip trigger={<Button label="保存" />}>
-        保存します
-      </Tooltip>
+      <Button>
+          保存
+          <Tooltip>保存します</Tooltip>
+        </Button>
     </div>
   ),
   parameters: {
     docs: {
       description: {
         story:
-          "ホバーとフォーカスで上に出る基本形です。実際に触れて確かめられます。\n説明はchildrenで受けます。\n離れると消えます。",
+          "ホバーとフォーカスで上に出る基本形です。実際に触れて確かめられます。\nButtonの中に入れて使います。\n離れると消えます。",
       },
       source: {
         code: [
-          '<Tooltip trigger={<Button label="保存" />}>', '  保存します', "</Tooltip>",
+          '<Button>', '  保存', '  <Tooltip>保存します</Tooltip>', '</Button>',
         ].join("\n"),
         language: "jsx",
       },
@@ -72,18 +73,22 @@ export const Placement = {
   render: () => (
     <div className="sb-demo-section">
       <div className="sb-demo-row">
-        <Tooltip trigger={<Button variant="outline" label="上" />} placement="top">
-        上に出ます
-      </Tooltip>
-        <Tooltip trigger={<Button variant="outline" label="下" />} placement="bottom">
-        下に出ます
-      </Tooltip>
-        <Tooltip trigger={<Button variant="outline" label="左" />} placement="left">
-        左に出ます
-      </Tooltip>
-        <Tooltip trigger={<Button variant="outline" label="右" />} placement="right">
-        右に出ます
-      </Tooltip>
+        <Button variant="outline">
+          上
+          <Tooltip placement="top">上に出ます</Tooltip>
+        </Button>
+        <Button variant="outline">
+          下
+          <Tooltip placement="bottom">下に出ます</Tooltip>
+        </Button>
+        <Button variant="outline">
+          左
+          <Tooltip placement="left">左に出ます</Tooltip>
+        </Button>
+        <Button variant="outline">
+          右
+          <Tooltip placement="right">右に出ます</Tooltip>
+        </Button>
       </div>
     </div>
   ),
@@ -95,10 +100,10 @@ export const Placement = {
       },
       source: {
         code: [
-          '<Tooltip trigger={<Button variant="outline" label="上" />} placement="top">', '  上に出ます', "</Tooltip>",
-          '<Tooltip trigger={<Button variant="outline" label="下" />} placement="bottom">', '  下に出ます', "</Tooltip>",
-          '<Tooltip trigger={<Button variant="outline" label="左" />} placement="left">', '  左に出ます', "</Tooltip>",
-          '<Tooltip trigger={<Button variant="outline" label="右" />} placement="right">', '  右に出ます', "</Tooltip>",
+          '<Button variant="outline">', '  上', '  <Tooltip placement="top">上に出ます</Tooltip>', '</Button>',
+          '<Button variant="outline">', '  下', '  <Tooltip placement="bottom">下に出ます</Tooltip>', '</Button>',
+          '<Button variant="outline">', '  左', '  <Tooltip placement="left">左に出ます</Tooltip>', '</Button>',
+          '<Button variant="outline">', '  右', '  <Tooltip placement="right">右に出ます</Tooltip>', '</Button>',
         ].join("\n"),
         language: "jsx",
       },
@@ -110,15 +115,18 @@ export const WithIcon = {
   render: () => (
     <div className="sb-demo-section">
       <div className="sb-demo-row">
-        <Tooltip trigger={<Button variant="ghost" icon="settings" iconOnly ariaLabel="設定" />}>
-        設定を開きます
-      </Tooltip>
-        <Tooltip trigger={<Button variant="ghost" icon="trash" iconOnly ariaLabel="削除" />}>
-        削除します
-      </Tooltip>
-        <Tooltip trigger={<Button variant="ghost" icon="share" iconOnly ariaLabel="共有" />}>
-        共有します
-      </Tooltip>
+        <Button variant="ghost" icon="settings" ariaLabel="設定">
+          
+          <Tooltip>設定を開きます</Tooltip>
+        </Button>
+        <Button variant="ghost" icon="trash" ariaLabel="削除">
+          
+          <Tooltip>削除します</Tooltip>
+        </Button>
+        <Button variant="ghost" icon="share" ariaLabel="共有">
+          
+          <Tooltip>共有します</Tooltip>
+        </Button>
       </div>
     </div>
   ),
@@ -130,9 +138,9 @@ export const WithIcon = {
       },
       source: {
         code: [
-          '<Tooltip trigger={<Button variant="ghost" icon="settings" iconOnly ariaLabel="設定" />}>', '  設定を開きます', "</Tooltip>",
-          '<Tooltip trigger={<Button variant="ghost" icon="trash" iconOnly ariaLabel="削除" />}>', '  削除します', "</Tooltip>",
-          '<Tooltip trigger={<Button variant="ghost" icon="share" iconOnly ariaLabel="共有" />}>', '  共有します', "</Tooltip>",
+          '<Button variant="ghost" icon="settings" ariaLabel="設定">', '  <Tooltip>設定を開きます</Tooltip>', '</Button>',
+          '<Button variant="ghost" icon="trash" ariaLabel="削除">', '  <Tooltip>削除します</Tooltip>', '</Button>',
+          '<Button variant="ghost" icon="share" ariaLabel="共有">', '  <Tooltip>共有します</Tooltip>', '</Button>',
         ].join("\n"),
         language: "jsx",
       },
@@ -143,9 +151,10 @@ export const WithIcon = {
 export const LongText = {
   render: () => (
     <div className="sb-demo-section">
-      <Tooltip trigger={<Button variant="outline" label="自動保存" />}>
-        この設定を有効にすると、変更が自動で保存されるようになります。あとからいつでも切り替えられます。
-      </Tooltip>
+      <Button variant="outline">
+          自動保存
+          <Tooltip>この設定を有効にすると、変更が自動で保存されるようになります。あとからいつでも切り替えられます。</Tooltip>
+        </Button>
     </div>
   ),
   parameters: {
@@ -156,7 +165,7 @@ export const LongText = {
       },
       source: {
         code: [
-          '<Tooltip trigger={<Button variant="outline" label="自動保存" />}>', '  この設定を有効にすると、変更が自動で保存されるようになります。あとからいつでも切り替えられます。', "</Tooltip>",
+          '<Button variant="outline">', '  自動保存', '  <Tooltip>この設定を有効にすると、変更が自動で保存されるようになります。あとからいつでも切り替えられます。</Tooltip>', '</Button>',
         ].join("\n"),
         language: "jsx",
       },
@@ -167,9 +176,10 @@ export const LongText = {
 export const States = {
   render: () => (
     <div className="sb-demo-section">
-      <Tooltip trigger={<Button label="保存" />} defaultOpen>
-        出ている状態です
-      </Tooltip>
+      <Button>
+          保存
+          <Tooltip defaultOpen>出ている状態です</Tooltip>
+        </Button>
     </div>
   ),
   parameters: {
@@ -180,7 +190,7 @@ export const States = {
       },
       source: {
         code: [
-          '<Tooltip trigger={<Button label="保存" />} defaultOpen>', '  出ている状態です', "</Tooltip>",
+          '<Button>', '  保存', '  <Tooltip defaultOpen>出ている状態です</Tooltip>', '</Button>',
         ].join("\n"),
         language: "jsx",
       },
@@ -193,9 +203,10 @@ export const Usage = {
     <div className="sb-demo-section">
       <div className="sb-demo-row">
         <span>通知を受け取る</span>
-        <Tooltip trigger={<Button variant="ghost" icon="help" iconOnly ariaLabel="通知の説明" />}>
-        新しいお知らせが届いたときに通知します
-      </Tooltip>
+        <Button variant="ghost" icon="help" ariaLabel="通知の説明">
+          
+          <Tooltip>新しいお知らせが届いたときに通知します</Tooltip>
+        </Button>
       </div>
     </div>
   ),
@@ -208,7 +219,7 @@ export const Usage = {
       source: {
         code: [
           "<span>通知を受け取る</span>",
-          '<Tooltip trigger={<Button variant="ghost" icon="help" iconOnly ariaLabel="通知の説明" />}>', '  新しいお知らせが届いたときに通知します', "</Tooltip>",
+          '<Button variant="ghost" icon="help" ariaLabel="通知の説明">', '  <Tooltip>新しいお知らせが届いたときに通知します</Tooltip>', '</Button>',
         ].join("\n"),
         language: "jsx",
       },
