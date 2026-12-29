@@ -74,6 +74,36 @@ export const Default = {
   },
 };
 
+export const Bulleted = {
+  render: () => (
+    <div className="sb-demo-section">
+      <List variant="bulleted">
+        <ListItem title="申し込みは、毎月末で締め切ります。" />
+        <ListItem title="参加費は、当日にお支払いください。" />
+        <ListItem title="持ち物は、案内メールでお知らせします。" />
+      </List>
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "黒丸で並べる形です。\n短い項目を箇条書きにします。\n文章の中の列挙に使います。",
+      },
+      source: {
+        code: [
+          '<List variant="bulleted">',
+          '  <ListItem title="申し込みは、毎月末で締め切ります。" />',
+          '  <ListItem title="参加費は、当日にお支払いください。" />',
+          '  <ListItem title="持ち物は、案内メールでお知らせします。" />',
+          "</List>",
+        ].join("\n"),
+        language: "jsx",
+      },
+    },
+  },
+};
+
 export const WithIcon = {
   render: () => (
     <div className="sb-demo-section">

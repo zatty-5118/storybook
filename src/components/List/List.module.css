@@ -120,3 +120,30 @@ a.c-list__link:focus-visible {
     transition: none;
   }
 }
+
+.c-list.is-bulleted {
+  border-top: 0;
+  display: grid;
+  gap: var(--sp-8);
+}
+
+.c-list.is-bulleted .c-list__item {
+  border-bottom: 0;
+}
+
+.c-list.is-bulleted .c-list__link {
+  align-items: flex-start;
+  min-height: 0;
+  padding: 0 0 0 var(--sp-24);
+  position: relative;
+}
+
+.c-list.is-bulleted .c-list__link::before {
+  color: var(--cl-text-primary);
+  content: "●";
+  font-size: 8px;
+  left: var(--sp-8);
+  line-height: 1;
+  position: absolute;
+  top: 8px;
+}

@@ -6,9 +6,17 @@ import styles from "./List.module.css";
  * Styles live only in List.module.css; this file uses class names only. */
 
 export const List = (props) => {
-  const { children, className = "" } = props;
+  const { children, variant, className = "" } = props;
   return (
-    <ul className={[styles["c-list"], className].filter(Boolean).join(" ")}>
+    <ul
+      className={[
+        styles["c-list"],
+        variant === "bulleted" ? styles["is-bulleted"] : "",
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
       {children}
     </ul>
   );
