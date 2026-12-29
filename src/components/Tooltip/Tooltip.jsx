@@ -2,7 +2,7 @@ import { cloneElement, isValidElement, useId, useState } from "react";
 import styles from "./Tooltip.module.css";
 
 /* A short note shown while the trigger is hovered or focused.
- * The trigger is passed as children. Styles live only in
+ * The note is passed as children and the trigger as trigger. Styles live only in
  * Tooltip.module.css; this file uses class names only. */
 
 const placementClasses = {
@@ -14,7 +14,7 @@ const placementClasses = {
 
 export const Tooltip = (props) => {
   const {
-    label,
+    trigger,
     placement = "top",
     defaultOpen = false,
     children,
@@ -36,11 +36,11 @@ export const Tooltip = (props) => {
     .filter(Boolean)
     .join(" ");
 
-  const trigger = isValidElement(children)
-    ? cloneElement(children, {
+  const triggerNode = isValidElement(trigger)
+    ? cloneElement(trigger, {
         "aria-describedby": open ? tooltipId : undefined,
       })
-    : children;
+    : trigger;
 
   return (
     <span
@@ -50,9 +50,9 @@ export const Tooltip = (props) => {
       onFocus={() => setOpen(true)}
       onBlur={() => setOpen(false)}
     >
-      {trigger}
+      {triggerNode}
       <span id={tooltipId} role="tooltip" className={bubbleClasses}>
-        {label}
+        {children}
       </span>
     </span>
   );
