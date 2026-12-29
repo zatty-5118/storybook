@@ -1,0 +1,41 @@
+.c-empty-state {
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--ty-font-sans);
+  padding: var(--sp-48) var(--sp-24);
+  text-align: center;
+  width: 100%;
+}
+
+.c-empty-state__icon {
+  align-items: center;
+  background: var(--cl-primary-soft);
+  border-radius: 999px;
+  color: var(--cl-primary);
+  display: inline-flex;
+  height: 72px;
+  justify-content: center;
+  width: 72px;
+}
+
+.c-empty-state__title {
+  color: var(--cl-text-primary);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: var(--sp-24) 0 0;
+}
+
+.c-empty-state__description {
+  color: var(--cl-text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: var(--sp-8) 0 0;
+  max-width: 420px;
+}
+
+.c-empty-state__action {
+  margin-top: var(--sp-24);
+}
