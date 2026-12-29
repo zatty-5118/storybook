@@ -127,3 +127,20 @@
 .sb-layout-sp [class*="c-hamburger-menu__panel"] {
   width: min(320px, 85%);
 }
+
+.sb-layout-pc [class*="c-header__nav"] {
+  display: block;
+}
+
+.sb-layout-pc [class*="c-header__menu-button"] {
+  display: none;
+}
+
+.sb-layout-sp [class*="c-header__nav"],
+.sb-layout-sp [class*="c-header__action"] {
+  display: none;
+}
+
+.sb-layout-sp [class*="c-header__menu-button"] {
+  display: block;
+}
