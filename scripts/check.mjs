@@ -150,7 +150,11 @@ summary.push(["components", componentNames.join(", ") || "none"]);
 /* Shared CSS inventory                                                */
 /* ------------------------------------------------------------------ */
 
-const cssFiles = walk(componentsDir, (path) => path.endsWith(".module.css"));
+const patternsDir = join(srcDir, "patterns");
+const cssFiles = [
+  ...walk(componentsDir, (path) => path.endsWith(".module.css")),
+  ...walk(patternsDir, (path) => path.endsWith(".module.css")),
+];
 const cssByFile = new Map(cssFiles.map((path) => [path, read(path)]));
 const rulesByFile = new Map(
   cssFiles.map((path) => [path, parseCssRules(cssByFile.get(path))]),
@@ -1081,6 +1085,71 @@ for (const cssPath of walk(srcDir, (path) => path.endsWith(".css"))) {
   }
 }
 summary.push(["rebuilt component guards", rebuiltGuards]);
+
+/* ------------------------------------------------------------------ */
+/* 15. LP section patterns                                             */
+/* ------------------------------------------------------------------ */
+
+/* Patterns are compositions of existing components, not new
+ * components. They follow the same class-only jsx and
+ * no-fallback token rules, and every section story carries a
+ * usage description. */
+let patternGuards = 0;
+const lpDir = join(patternsDir, "lp");
+const lpFiles = ["LpSections.jsx", "LpSections.module.css", "LpSections.stories.jsx"];
+for (const file of lpFiles) {
+  patternGuards += 1;
+  if (!existsSync(join(lpDir, file))) {
+    fail("15. LP patterns", `${rel(join(lpDir, file))}: missing`);
+  }
+}
+const lpJsx = existsSync(join(lpDir, "LpSections.jsx"))
+  ? read(join(lpDir, "LpSections.jsx"))
+  : "";
+const lpCss = existsSync(join(lpDir, "LpSections.module.css"))
+  ? read(join(lpDir, "LpSections.module.css"))
+  : "";
+const lpStories = existsSync(join(lpDir, "LpSections.stories.jsx"))
+  ? read(join(lpDir, "LpSections.stories.jsx"))
+  : "";
+
+patternGuards += 1;
+if (!lpStories.includes('title: "Patterns/LPセクション"')) {
+  fail("15. LP patterns", 'LpSections.stories.jsx: title is not "Patterns/LPセクション"');
+}
+for (const section of ["Hero", "Features", "Steps", "Pricing", "Testimonials", "Stats", "Faq", "CtaBand"]) {
+  patternGuards += 1;
+  if (!new RegExp(`export const ${section}\\b`).test(lpStories)) {
+    fail("15. LP patterns", `LpSections.stories.jsx: no ${section} story`);
+  }
+}
+const lpStoryCount = [...lpStories.matchAll(/^export const \w+/gm)].length;
+const lpDescriptionCount = [...lpStories.matchAll(/story\(/g)].length;
+patternGuards += 1;
+if (lpStoryCount === 0 || lpDescriptionCount < lpStoryCount) {
+  fail(
+    "15. LP patterns",
+    `${lpStoryCount} section stories but ${lpDescriptionCount} usage descriptions (every section needs one)`,
+  );
+}
+patternGuards += 1;
+if (/\bstyle\s*=/.test(lpJsx) || /\bstyle\s*=/.test(lpStories)) {
+  fail("15. LP patterns", "LpSections jsx contains style= (class names only)");
+}
+for (const match of lpCss.matchAll(/var\(\s*(--[a-zA-Z0-9-]+)\s*,/g)) {
+  patternGuards += 1;
+  fail(
+    "15. LP patterns",
+    `var(${match[1]}, ...) has a fallback value (variable name only)`,
+  );
+}
+patternGuards += 1;
+for (const tokenName of ["--ty-hero", "--ty-leading-hero", "--sp-section-lp", "--ar-wide", "--ar-standard", "--ar-square", "--ar-portrait"]) {
+  if (!tokenValues.has(tokenName)) {
+    fail("15. LP patterns", `tokens.css: ${tokenName} is missing`);
+  }
+}
+summary.push(["LP pattern guards", patternGuards]);
 
 /* ------------------------------------------------------------------ */
 /* Report                                                              */
