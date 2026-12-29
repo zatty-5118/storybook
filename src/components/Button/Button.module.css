@@ -7,6 +7,7 @@
   border-radius: var(--rd-control);
   box-sizing: border-box;
   color: var(--cl-text-primary);
+  position: relative;
   cursor: pointer;
   display: inline-flex;
   font-family: var(--ty-font-sans);
