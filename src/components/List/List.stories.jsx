@@ -74,65 +74,7 @@ export const Default = {
   },
 };
 
-export const Bulleted = {
-  render: () => (
-    <div className="sb-demo-section">
-      <List variant="bulleted">
-        <ListItem title="申し込みは、毎月末で締め切ります。" />
-        <ListItem title="参加費は、当日にお支払いください。" />
-        <ListItem title="持ち物は、案内メールでお知らせします。" />
-      </List>
-    </div>
-  ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          "黒丸で並べる形です。\n短い項目を箇条書きにします。\n文章の中の列挙に使います。",
-      },
-      source: {
-        code: [
-          '<List variant="bulleted">',
-          '  <ListItem title="申し込みは、毎月末で締め切ります。" />',
-          '  <ListItem title="参加費は、当日にお支払いください。" />',
-          '  <ListItem title="持ち物は、案内メールでお知らせします。" />',
-          "</List>",
-        ].join("\n"),
-        language: "jsx",
-      },
-    },
-  },
-};
 
-export const Numbered = {
-  render: () => (
-    <div className="sb-demo-section">
-      <List variant="numbered">
-        <ListItem title="申し込みフォームに入力します。" />
-        <ListItem title="確認メールを開いて、リンクを押します。" />
-        <ListItem title="パスワードを設定して、完了です。" />
-      </List>
-    </div>
-  ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          "数字で並べる形です。\n順番がある手順に使います。\n数字は自動で振られます。",
-      },
-      source: {
-        code: [
-          '<List variant="numbered">',
-          '  <ListItem title="申し込みフォームに入力します。" />',
-          '  <ListItem title="確認メールを開いて、リンクを押します。" />',
-          '  <ListItem title="パスワードを設定して、完了です。" />',
-          "</List>",
-        ].join("\n"),
-        language: "jsx",
-      },
-    },
-  },
-};
 
 export const WithIcon = {
   render: () => (
@@ -276,6 +218,66 @@ export const States = {
           '  <ListItem href="#" state="hover" title="ホバー" description="指やマウスが乗った状態です。" />',
           '  <ListItem href="#" selected title="選択中" description="今開いている項目です。" />',
           '  <ListItem href="#" disabled title="無効" description="今は選べない項目です。" />',
+          "</List>",
+        ].join("\n"),
+        language: "jsx",
+      },
+    },
+  },
+};
+
+export const Bulleted = {
+  render: () => (
+    <div className="sb-demo-section">
+      <List variant="bulleted">
+        <ListItem title="申し込みは、毎月末で締め切ります。" />
+        <ListItem title="参加費は、当日にお支払いください。" />
+        <ListItem title="持ち物は、案内メールでお知らせします。" />
+      </List>
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "黒丸で並べる形です。\n短い項目を箇条書きにします。\n文章の中の列挙に使います。",
+      },
+      source: {
+        code: [
+          '<List variant="bulleted">',
+          '  <ListItem title="申し込みは、毎月末で締め切ります。" />',
+          '  <ListItem title="参加費は、当日にお支払いください。" />',
+          '  <ListItem title="持ち物は、案内メールでお知らせします。" />',
+          "</List>",
+        ].join("\n"),
+        language: "jsx",
+      },
+    },
+  },
+};
+
+export const Numbered = {
+  render: () => (
+    <div className="sb-demo-section">
+      <List variant="numbered">
+        <ListItem title="申し込みフォームに入力します。" />
+        <ListItem title="確認メールを開いて、リンクを押します。" />
+        <ListItem title="パスワードを設定して、完了です。" />
+      </List>
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "数字で並べる形です。\n順番がある手順に使います。\n数字は自動で振られます。",
+      },
+      source: {
+        code: [
+          '<List variant="numbered">',
+          '  <ListItem title="申し込みフォームに入力します。" />',
+          '  <ListItem title="確認メールを開いて、リンクを押します。" />',
+          '  <ListItem title="パスワードを設定して、完了です。" />',
           "</List>",
         ].join("\n"),
         language: "jsx",
