@@ -104,6 +104,36 @@ export const Bulleted = {
   },
 };
 
+export const Numbered = {
+  render: () => (
+    <div className="sb-demo-section">
+      <List variant="numbered">
+        <ListItem title="申し込みフォームに入力します。" />
+        <ListItem title="確認メールを開いて、リンクを押します。" />
+        <ListItem title="パスワードを設定して、完了です。" />
+      </List>
+    </div>
+  ),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "数字で並べる形です。\n順番がある手順に使います。\n数字は自動で振られます。",
+      },
+      source: {
+        code: [
+          '<List variant="numbered">',
+          '  <ListItem title="申し込みフォームに入力します。" />',
+          '  <ListItem title="確認メールを開いて、リンクを押します。" />',
+          '  <ListItem title="パスワードを設定して、完了です。" />',
+          "</List>",
+        ].join("\n"),
+        language: "jsx",
+      },
+    },
+  },
+};
+
 export const WithIcon = {
   render: () => (
     <div className="sb-demo-section">

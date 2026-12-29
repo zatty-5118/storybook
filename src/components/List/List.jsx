@@ -12,6 +12,7 @@ export const List = (props) => {
       className={[
         styles["c-list"],
         variant === "bulleted" ? styles["is-bulleted"] : "",
+        variant === "numbered" ? styles["is-numbered"] : "",
         className,
       ]
         .filter(Boolean)

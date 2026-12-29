@@ -147,3 +147,33 @@ a.c-list__link:focus-visible {
   position: absolute;
   top: 8px;
 }
+
+.c-list.is-numbered {
+  border-top: 0;
+  counter-reset: list-number;
+  display: grid;
+  gap: var(--sp-8);
+}
+
+.c-list.is-numbered .c-list__item {
+  border-bottom: 0;
+  counter-increment: list-number;
+}
+
+.c-list.is-numbered .c-list__link {
+  align-items: flex-start;
+  min-height: 0;
+  padding: 0 0 0 var(--sp-32);
+  position: relative;
+}
+
+.c-list.is-numbered .c-list__link::before {
+  color: var(--cl-primary);
+  content: counter(list-number) ".";
+  font-size: 16px;
+  font-weight: 700;
+  left: 0;
+  line-height: 1.5;
+  position: absolute;
+  top: 0;
+}
