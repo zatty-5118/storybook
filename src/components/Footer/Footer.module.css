@@ -15,7 +15,7 @@
 .c-footer__inner {
   box-sizing: border-box;
   margin: 0 auto;
-  max-width: 1120px;
+  max-width: 1200px;
   padding: var(--sp-48) var(--sp-24) var(--sp-24);
   width: 100%;
 }
