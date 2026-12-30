@@ -23,7 +23,7 @@ const patternDescription = [
   "",
   "世界観を覚えてもらうブランドサイトで使います。必要なセクションだけを写して、作例の文言と数値を差し替えます。人名・数値はすべて作例です。",
   "",
-  "プライマリーは深い墨色に金茶の差し色で、見出しは既存の明朝トークンを使います。余白を大きく取り、図版を主役にし、見出しは左寄せで番号と英字ラベルと細い罫線を添えます。コンテンツの面は最大1200px、文章の面は最大720pxです。上部ツールバーのPC／SPでレイアウトを切り替えられ、SPでは列が縦に積み重なります。",
+  "プライマリーは深い墨色に金茶の差し色で、見出しは既存の明朝トークンを使います。骨格は他のテーマと違い、セクションの区切りも番号ラベルも罫線も色の帯も置きません。大きな図版と短い言葉が非対称にずれながら流れ、余白で間を作ります。料金もFAQも置かず、最後は静かな導線1つだけです。コンテンツの面は最大1200pxです。上部ツールバーのPC／SPでレイアウトを切り替えられ、SPではずれを弱めて縦に積みます。"
 ].join("\n");
 
 const meta = {
@@ -88,7 +88,7 @@ export const Overview = story(
       <BrandOverview />
     </div>
   ),
-  "ブランドサイト全体を通しで見る形です。\n高さを出した枠の中でスクロールします。ヒーロー、世界観、こだわり、事例、CTAの順に並びます。\n各セクションの組み方は下の個別ストーリーに載せています。上部ツールバーのPC／SPでレイアウトを切り替えられます。",
+  "ブランドサイト全体を通しで見る形です。\n高さを出した枠の中でスクロールします。区切りのない流れの中で、図版と言葉がずれながら続きます。\n各セクションの組み方は下の個別ストーリーに載せています。上部ツールバーのPC／SPでレイアウトを切り替えられます。",
   `export const BrandOverview = () => (
   <div className="c-theme c-theme--brand">
     <BrandHeroSection />
@@ -106,72 +106,45 @@ export const Hero = story(
       <BrandHeroSection />
     </div>
   ),
-  "ページの最初に置く世界観の面です。\n淡色の面に英字ラベルと罫線、明朝体の大きな見出しを左寄せで置きます。CTAは主と副の2つまで置きます。\n広い幅では図版が少しだけ見出しの下へ入り込み、狭い幅では重なりを外して縦に積みます。図版は角丸のない16:9の面にキャプションを添える形です。",
+  "ページの最初に置く世界観の面です。\nブランド名と明朝体の大きな見出し、縦書きの英字ラベル、右へ寄せた縦長の図版で構成します。見出しは図版の上へ少し重なり、導線はリンク1つだけです。\nボタンで急がせず、世界観のまま読み進めてもらう形です。SPでは縦書きラベルを消し、重なりを外します。",
   `import { Avatar } from "../../components/Avatar/Avatar.jsx";
-import { Button } from "../../components/Button/Button.jsx";
 import { Icon } from "../../components/Icon/Icon.jsx";
-
-const Eyebrow = ({ index, label, inverse = false }) => (
-  <p className={inverse ? "c-theme-eyebrow c-theme-eyebrow--inverse" : "c-theme-eyebrow"}>
-    <span className="c-theme-eyebrow__label">
-      {index ? \`\${index} — \` : null}
-      {label}
-    </span>
-    <span className="c-theme-eyebrow__rule" aria-hidden="true" />
-  </p>
-);
-
-const SectionHeading = ({ index, eyebrow, title, lead }) => (
-  <div className="c-theme-heading">
-    <Eyebrow index={index} label={eyebrow} />
-    <h2 className="c-theme-heading__title">{title}</h2>
-    {lead ? <p className="c-theme-heading__lead">{lead}</p> : null}
-  </div>
-);
+import { Link } from "../../components/Link/Link.jsx";
 
 const Phrase = ({ children }) => (
-  <span className="c-theme-heading__title-phrase">{children}</span>
+  <span className="c-theme-phrase">{children}</span>
 );
 
-const padIndex = (index) => String(index + 1).padStart(2, "0");
-
 export const BrandHeroSection = () => (
-  <section className={"c-theme-hero"}>
-    <div className={"c-theme-hero__inner"}>
-      <Eyebrow label="Brand（作例）" />
-      <div className={"c-theme-hero__grid"}>
-        <div className={"c-theme-hero__body"}>
-          <h2 className={"c-theme-hero__title"}>
-            <span className={"c-theme-hero__title-phrase"}>
-              静けさに、
-            </span>
-            <br />
-            <span className={"c-theme-hero__title-phrase"}>
-              かたちを。
-            </span>
-          </h2>
-          <p className={"c-theme-hero__lead"}>
-            ブランドの世界観を伝える紹介文を置きます。
-            商品の説明より先に、どんな時間を届けるのかを伝えます。
-          </p>
-          <div className={"c-theme-hero__actions"}>
-            <Button size="lg" icon="arrow-right">
-              コレクションを見る
-            </Button>
-            <Button size="lg" variant="outline">
-              ブランドについて
-            </Button>
-          </div>
+  <section className={"c-brand-hero"}>
+    <div className={"c-brand-hero__inner"}>
+      <p className={"c-brand-hero__mark"}>Atelier（作例）</p>
+      <p className={"c-brand-hero__side"} aria-hidden="true">
+        Spring Collection
+      </p>
+      <h2 className={"c-brand-hero__title"}>
+        <Phrase>静けさに、</Phrase>
+        <br />
+        <Phrase>かたちを。</Phrase>
+      </h2>
+      <figure className={"c-brand-hero__figure"}>
+        <div className={"c-brand-hero__visual"} aria-hidden="true">
+          <Icon name="sun" size={32} />
         </div>
-        <figure className={"c-theme-hero__figure"}>
-          <div className={"c-theme-hero__visual"} aria-hidden="true">
-            <Icon name="sun" size={32} />
-          </div>
-          <figcaption className={"c-theme-hero__caption"}>
-            Fig. 01 — キービジュアル（16:9、作例）
-          </figcaption>
-        </figure>
-      </div>
+        <figcaption className={"c-brand-caption"}>
+          キービジュアル（3:4、作例）
+        </figcaption>
+      </figure>
+      <p className={"c-brand-hero__lead"}>
+        商品の説明より先に、
+        <br />
+        どんな時間を届けるのかを。
+      </p>
+      <p className={"c-brand-hero__link"}>
+        <Link href="#" icon="arrow-right">
+          コレクションを見る
+        </Link>
+      </p>
     </div>
   </section>
 );
@@ -186,49 +159,37 @@ export const World = story(
       <BrandWorldSection />
     </div>
   ),
-  "世界観を短い文章で伝える形です。\n文章の面は最大720pxに収め、説明を増やさず言葉と余白の比率で空気を作ります。",
+  "世界観を短い文章で伝える形です。\n見出しも罫線も置かず、狭い文章の列と右へ寄せた大きな図版だけを余白でつなぎます。\n説明を増やさず、言葉と余白の比率で空気を作ります。",
   `import { Avatar } from "../../components/Avatar/Avatar.jsx";
-import { Button } from "../../components/Button/Button.jsx";
 import { Icon } from "../../components/Icon/Icon.jsx";
-
-const Eyebrow = ({ index, label, inverse = false }) => (
-  <p className={inverse ? "c-theme-eyebrow c-theme-eyebrow--inverse" : "c-theme-eyebrow"}>
-    <span className="c-theme-eyebrow__label">
-      {index ? \`\${index} — \` : null}
-      {label}
-    </span>
-    <span className="c-theme-eyebrow__rule" aria-hidden="true" />
-  </p>
-);
-
-const SectionHeading = ({ index, eyebrow, title, lead }) => (
-  <div className="c-theme-heading">
-    <Eyebrow index={index} label={eyebrow} />
-    <h2 className="c-theme-heading__title">{title}</h2>
-    {lead ? <p className="c-theme-heading__lead">{lead}</p> : null}
-  </div>
-);
+import { Link } from "../../components/Link/Link.jsx";
 
 const Phrase = ({ children }) => (
-  <span className="c-theme-heading__title-phrase">{children}</span>
+  <span className="c-theme-phrase">{children}</span>
 );
 
-const padIndex = (index) => String(index + 1).padStart(2, "0");
-
 export const BrandWorldSection = () => (
-  <section className={"c-theme-section"}>
-    <div className={"c-theme-section__inner-narrow"}>
-      <SectionHeading
-        index="01"
-        eyebrow="World"
-        title={
-          <>
-            <Phrase>余白のなかで、</Phrase>
-            <Phrase>素材が語る</Phrase>
-          </>
-        }
-        lead="世界観の文章は短く置き、読み手の想像に委ねます。説明を増やすより、言葉と余白の比率で空気を作ります。"
-      />
+  <section className={"c-brand-flow"}>
+    <div className={"c-brand-flow__inner"}>
+      <div className={"c-brand-world__text"}>
+        <h2 className={"c-brand-world__title"}>
+          <Phrase>余白のなかで、</Phrase>
+          <br />
+          <Phrase>素材が語る</Phrase>
+        </h2>
+        <p className={"c-brand-body"}>
+          世界観の文章は短く置き、読み手の想像に委ねます。
+          説明を増やすより、言葉と余白の比率で空気を作ります。
+        </p>
+      </div>
+      <figure className={"c-brand-world__figure"}>
+        <div className={"c-brand-world__visual"} aria-hidden="true">
+          <Icon name="moon" size={32} />
+        </div>
+        <figcaption className={"c-brand-caption"}>
+          工房の様子（16:9、作例）
+        </figcaption>
+      </figure>
     </div>
   </section>
 );
@@ -243,75 +204,61 @@ export const Craft = story(
       <BrandCraftSection />
     </div>
   ),
-  "こだわりを番号付きの索引として並べる形です。\nカードの枠は使わず、01・02・03の番号と罫線だけで区切ります。番号と英字ラベルには金茶の差し色を使います。\nアイコンはIconコンポーネントを使います。",
+  "こだわりを、図版と文章の行で交互にずらして並べる形です。\n番号も罫線もカードの枠も使わず、行ごとに左右と寄せを変えて格子に揃えないのが要点です。\nアイコンはIconコンポーネントを使います。",
   `import { Avatar } from "../../components/Avatar/Avatar.jsx";
-import { Button } from "../../components/Button/Button.jsx";
 import { Icon } from "../../components/Icon/Icon.jsx";
-
-const Eyebrow = ({ index, label, inverse = false }) => (
-  <p className={inverse ? "c-theme-eyebrow c-theme-eyebrow--inverse" : "c-theme-eyebrow"}>
-    <span className="c-theme-eyebrow__label">
-      {index ? \`\${index} — \` : null}
-      {label}
-    </span>
-    <span className="c-theme-eyebrow__rule" aria-hidden="true" />
-  </p>
-);
-
-const SectionHeading = ({ index, eyebrow, title, lead }) => (
-  <div className="c-theme-heading">
-    <Eyebrow index={index} label={eyebrow} />
-    <h2 className="c-theme-heading__title">{title}</h2>
-    {lead ? <p className="c-theme-heading__lead">{lead}</p> : null}
-  </div>
-);
+import { Link } from "../../components/Link/Link.jsx";
 
 const Phrase = ({ children }) => (
-  <span className="c-theme-heading__title-phrase">{children}</span>
+  <span className="c-theme-phrase">{children}</span>
 );
-
-const padIndex = (index) => String(index + 1).padStart(2, "0");
 
 const crafts = [
   {
     icon: "sun",
     title: "素材を選ぶ",
     description: "産地と作り手が見える素材だけを使います（作例）。",
+    caption: "素材（4:3、作例）",
   },
   {
     icon: "settings",
     title: "手で仕上げる",
     description: "最後の仕上げは人の手で行い、個体差を残します（作例）。",
+    caption: "仕上げの工程（4:3、作例）",
   },
   {
     icon: "refresh",
     title: "長く使える形",
     description: "修理を受け付け、使い続ける前提で設計します（作例）。",
+    caption: "修理の様子（4:3、作例）",
   },
 ];
 
 export const BrandCraftSection = () => (
-  <section className={"c-theme-section"}>
-    <div className={"c-theme-section__inner"}>
-      <SectionHeading
-        index="02"
-        eyebrow="Craft"
-        title={<Phrase>こだわりの3つ</Phrase>}
-        lead="こだわりは3件前後に絞り、番号と罫線だけで区切ります。"
-      />
-      <div className={"c-theme-index"}>
-        {crafts.map((craft, index) => (
-          <article key={craft.title} className={"c-theme-index__item"}>
-            <p className={"c-theme-index__number"}>{padIndex(index)}</p>
-            <h3 className={"c-theme-index__title"}>
-              <span className={"c-theme-index__icon"}>
-                <Icon name={craft.icon} size={20} />
-              </span>
-              {craft.title}
-            </h3>
-            <p className={"c-theme-index__description"}>
-              {craft.description}
-            </p>
+  <section className={"c-brand-flow"}>
+    <div className={"c-brand-flow__inner"}>
+      <h2 className={"c-brand-craft__title"}>
+        <Phrase>こだわりは、</Phrase>
+        <Phrase>3つだけ</Phrase>
+      </h2>
+      <div className={"c-brand-craft__rows"}>
+        {crafts.map((craft) => (
+          <article key={craft.title} className={"c-brand-craft__row"}>
+            <figure className={"c-brand-craft__figure"}>
+              <div
+                className={"c-brand-craft__visual"}
+                aria-hidden="true"
+              >
+                <Icon name={craft.icon} size={28} />
+              </div>
+              <figcaption className={"c-brand-caption"}>
+                {craft.caption}
+              </figcaption>
+            </figure>
+            <div className={"c-brand-craft__text"}>
+              <h3 className={"c-brand-craft__name"}>{craft.title}</h3>
+              <p className={"c-brand-body"}>{craft.description}</p>
+            </div>
           </article>
         ))}
       </div>
@@ -329,34 +276,14 @@ export const Voices = story(
       <BrandVoicesSection />
     </div>
   ),
-  "愛用者の声です。\n声は明朝体の引用として大きく置き、話者はAvatarと人名のキャプションとして下へ添えます。人名は山田・佐藤・鈴木の作例であり、実在の声ではありません。",
+  "愛用者の声です。\n最初の声を大きく置き、残りは寄せを変えて漂わせます。話者はAvatarと人名のキャプションとして下へ添えます。人名は山田・佐藤・鈴木の作例であり、実在の声ではありません。",
   `import { Avatar } from "../../components/Avatar/Avatar.jsx";
-import { Button } from "../../components/Button/Button.jsx";
 import { Icon } from "../../components/Icon/Icon.jsx";
-
-const Eyebrow = ({ index, label, inverse = false }) => (
-  <p className={inverse ? "c-theme-eyebrow c-theme-eyebrow--inverse" : "c-theme-eyebrow"}>
-    <span className="c-theme-eyebrow__label">
-      {index ? \`\${index} — \` : null}
-      {label}
-    </span>
-    <span className="c-theme-eyebrow__rule" aria-hidden="true" />
-  </p>
-);
-
-const SectionHeading = ({ index, eyebrow, title, lead }) => (
-  <div className="c-theme-heading">
-    <Eyebrow index={index} label={eyebrow} />
-    <h2 className="c-theme-heading__title">{title}</h2>
-    {lead ? <p className="c-theme-heading__lead">{lead}</p> : null}
-  </div>
-);
+import { Link } from "../../components/Link/Link.jsx";
 
 const Phrase = ({ children }) => (
-  <span className="c-theme-heading__title-phrase">{children}</span>
+  <span className="c-theme-phrase">{children}</span>
 );
-
-const padIndex = (index) => String(index + 1).padStart(2, "0");
 
 const voices = [
   {
@@ -380,25 +307,26 @@ const voices = [
 ];
 
 export const BrandVoicesSection = () => (
-  <section className={"c-theme-section"}>
-    <div className={"c-theme-section__inner"}>
-      <SectionHeading
-        index="03"
-        eyebrow="Voices"
-        title={<Phrase>使っている人の声</Phrase>}
-        lead="人名と肩書きは作例です。実在の声を載せるときは許可と出典を確認します。"
-      />
-      <div className={"c-theme-voices"}>
+  <section className={"c-brand-flow"}>
+    <div className={"c-brand-flow__inner"}>
+      <h2 className={"c-brand-voices__title"}>
+        <Phrase>使っている人の、</Phrase>
+        <Phrase>声</Phrase>
+      </h2>
+      <p className={"c-brand-voices__note"}>
+        人名と肩書きは作例です。実在の声を載せるときは許可と出典を確認します。
+      </p>
+      <div className={"c-brand-voices__list"}>
         {voices.map((item) => (
-          <figure key={item.name} className={"c-theme-voice"}>
-            <blockquote className={"c-theme-voice__quote"}>
+          <figure key={item.name} className={"c-brand-voice"}>
+            <blockquote className={"c-brand-voice__quote"}>
               {item.quote}
             </blockquote>
-            <figcaption className={"c-theme-person"}>
+            <figcaption className={"c-brand-person"}>
               <Avatar name={item.name} color={item.color} />
               <div>
-                <p className={"c-theme-person__name"}>{item.name}</p>
-                <p className={"c-theme-person__role"}>{item.role}</p>
+                <p className={"c-brand-person__name"}>{item.name}</p>
+                <p className={"c-brand-person__role"}>{item.role}</p>
               </div>
             </figcaption>
           </figure>
@@ -418,56 +346,32 @@ export const Cta = story(
       <BrandCtaSection />
     </div>
   ),
-  "ページの最後に置くCTAの帯です。\n墨色の面に英字ラベルと罫線と大きな見出しを左寄せで置き、次に押すボタンは1つに絞ります。",
+  "ページの最後に置く静かな導線です。\n色の帯は使わず、白地の中央に金茶の点と明朝体の見出しとリンク1つだけを置きます。",
   `import { Avatar } from "../../components/Avatar/Avatar.jsx";
-import { Button } from "../../components/Button/Button.jsx";
 import { Icon } from "../../components/Icon/Icon.jsx";
-
-const Eyebrow = ({ index, label, inverse = false }) => (
-  <p className={inverse ? "c-theme-eyebrow c-theme-eyebrow--inverse" : "c-theme-eyebrow"}>
-    <span className="c-theme-eyebrow__label">
-      {index ? \`\${index} — \` : null}
-      {label}
-    </span>
-    <span className="c-theme-eyebrow__rule" aria-hidden="true" />
-  </p>
-);
-
-const SectionHeading = ({ index, eyebrow, title, lead }) => (
-  <div className="c-theme-heading">
-    <Eyebrow index={index} label={eyebrow} />
-    <h2 className="c-theme-heading__title">{title}</h2>
-    {lead ? <p className="c-theme-heading__lead">{lead}</p> : null}
-  </div>
-);
+import { Link } from "../../components/Link/Link.jsx";
 
 const Phrase = ({ children }) => (
-  <span className="c-theme-heading__title-phrase">{children}</span>
+  <span className="c-theme-phrase">{children}</span>
 );
 
-const padIndex = (index) => String(index + 1).padStart(2, "0");
-
 export const BrandCtaSection = () => (
-  <section className={"c-theme-cta"}>
-    <div className={"c-theme-cta__inner"}>
-      <Eyebrow index="04" label="Collection" inverse />
-      <h2 className={"c-theme-cta__title"}>
-        <span className={"c-theme-cta__title-phrase"}>
-          新しい季節の
-        </span>
+  <section className={"c-brand-closing"}>
+    <div className={"c-brand-closing__inner"}>
+      <p className={"c-brand-closing__dot"} aria-hidden="true" />
+      <h2 className={"c-brand-closing__title"}>
+        <Phrase>新しい季節の</Phrase>
         <br />
-        <span className={"c-theme-cta__title-phrase"}>
-          コレクションへ
-        </span>
+        <Phrase>コレクションへ</Phrase>
       </h2>
-      <p className={"c-theme-cta__lead"}>
-        最後は導線を1つに絞り、世界観のまま次へ進めます。
+      <p className={"c-brand-body"}>
+        最後は導線を1つだけ、静かに置きます。
       </p>
-      <div className={"c-theme-cta__actions"}>
-        <Button size="lg" variant="inverse" icon="arrow-right">
+      <p className={"c-brand-closing__link"}>
+        <Link href="#" icon="arrow-right">
           コレクションを見る
-        </Button>
-      </div>
+        </Link>
+      </p>
     </div>
   </section>
 );

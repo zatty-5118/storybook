@@ -1,574 +1,32 @@
-/* Four site themes composed from the existing components,
- * in an editorial style: left-aligned headings with a numbered
- * English eyebrow label and a hairline rule, items divided by
- * rules instead of cards, and generous whitespace.
- * Layout rules that keep the page from looking templated:
- * boxes only in pricing, colour fields only in the hero and
- * the closing CTA band, and one overlap only, where the hero
- * figure slides under the headline on wide containers.
- * Whitespace runs in three steps everywhere: section padding
- * (large), heading to body (medium), item to item (small).
- * Widths follow the parent: the content face is at most
- * --gr-max-content and the reading face --gr-max-reading.
- * Each section is a container, and heading sizes use cqw so
+/* Four site themes composed from the existing components.
+ * The themes differ in skeleton, not only in colour:
+ * brand drifts without section dividers, large figures and
+ * short serif phrases at uneven offsets; corporate is a
+ * whole site frame — header, breadcrumb, even cards, a
+ * profile table, a dated news list and a large footer;
+ * campaign pushes towards applying — a deadline band,
+ * coupon tickets, arrow-joined steps, struck-through
+ * prices, repeated CTAs and a sticky bar; admin is dense
+ * screens. Each theme swaps the primary tokens for its own
+ * set (defined in tokens.css), so Button, Badge, Accordion
+ * and the rest follow without being changed. Fonts stay
+ * within the Storybook tokens: sans for body and admin,
+ * display for headings and numerals, serif for brand.
+ * Sections are containers and heading sizes use cqw, so
  * they follow the section width, not the window: inside the
  * 375px SP frame of a wide window, vw sizes stay large and
- * spill. Grids use auto-fit with a min() floor so a 375px
- * parent stacks every column without horizontal overflow. */
+ * spill. */
 
 .c-theme {
   font-family: var(--ty-font-sans);
 }
 
-.c-theme-section {
-  container-type: inline-size;
-  font-family: var(--ty-font-sans);
-  padding-inline: var(--sp-page-edge);
-}
-
-/* Block padding sits on the inner, a descendant of the
- * container, so --sp-section-lp (cqw) follows the section
- * width instead of the window: in a 375px frame inside a wide
- * window, vw padding stayed at its maximum and the sections
- * looked stretched out. */
-.c-theme-section__inner {
-  display: grid;
-  gap: var(--sp-64);
-  margin: 0 auto;
-  max-width: var(--gr-max-content);
-  padding-block: var(--sp-section-lp);
-}
-
-.c-theme-section__inner-narrow {
-  display: grid;
-  gap: var(--sp-64);
-  margin: 0 auto;
-  max-width: var(--gr-max-reading);
-  padding-block: var(--sp-section-lp);
-}
-
-/* Eyebrow: small tracked-out English label plus a hairline rule
- * that runs to the edge of the content face. */
-.c-theme-eyebrow {
-  align-items: center;
-  display: flex;
-  gap: var(--sp-16);
-  margin: 0;
-  width: 100%;
-}
-
-.c-theme-eyebrow__label {
-  color: var(--cl-primary);
-  font-family: var(--ty-font-display);
-  font-size: var(--ty-caption);
-  font-weight: var(--ty-weight-bold);
-  letter-spacing: var(--ty-tracking-eyebrow);
-  line-height: var(--ty-leading-min);
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.c-theme-eyebrow__rule {
-  background: var(--cl-border-default);
-  flex: 1;
-  height: 1px;
-}
-
-.c-theme-eyebrow--inverse .c-theme-eyebrow__label {
-  color: var(--cl-on-primary);
-}
-
-.c-theme-eyebrow--inverse .c-theme-eyebrow__rule {
-  background: var(--cl-on-primary);
-  opacity: 0.4;
-}
-
-/* Section heading: left aligned, type carries the section. */
-.c-theme-heading {
-  display: grid;
-  gap: var(--sp-24);
-  justify-items: start;
-  text-align: left;
-}
-
-.c-theme-heading__title {
-  color: var(--cl-text-primary);
-  font-family: var(--ty-font-display);
-  /* Same scale as --ty-heading-1, against the section width. */
-  font-size: clamp(28px, 6cqw, var(--ty-size-40));
-  font-weight: var(--ty-weight-bold);
-  letter-spacing: var(--ty-tracking-heading);
-  line-height: var(--ty-leading-heading);
-  margin: 0;
-  max-width: var(--gr-max-reading);
-}
-
 /* Keep each phrase of a heading on one line so a narrow
  * viewport breaks between phrases, never inside a word. */
-.c-theme-heading__title-phrase {
+.c-theme-phrase {
   display: inline-block;
   white-space: nowrap;
 }
-
-.c-theme-heading__lead {
-  color: var(--cl-text-secondary);
-  font-size: var(--ty-body);
-  line-height: var(--ty-leading-body);
-  margin: 0;
-  max-width: var(--gr-max-reading);
-}
-
-/* Hero: the first of the two colour fields. Eyebrow rule
- * across the top, then the copy; on wide containers the
- * figure slides under the headline, the page's one overlap.
- * The figure is a sharp rectangle with a caption, like a
- * plate in a magazine. */
-.c-theme-hero {
-  background: var(--cl-primary-soft);
-  container-type: inline-size;
-  font-family: var(--ty-font-sans);
-  overflow-x: clip;
-  padding-inline: var(--sp-page-edge);
-}
-
-.c-theme-hero__inner {
-  display: grid;
-  gap: var(--sp-64);
-  margin: 0 auto;
-  max-width: var(--gr-max-content);
-  padding-block: var(--sp-section-lp);
-}
-
-.c-theme-hero__grid {
-  align-items: start;
-  display: grid;
-  gap: var(--sp-64);
-  grid-template-columns: minmax(0, 1fr);
-}
-
-@container (min-width: 900px) {
-  .c-theme-hero__grid {
-    align-items: center;
-    gap: 0;
-    grid-template-columns: repeat(12, 1fr);
-  }
-
-  .c-theme-hero__body {
-    grid-column: 1 / 8;
-    grid-row: 1;
-    position: relative;
-    z-index: 1;
-  }
-
-  /* The figure starts at column 6 and is pulled 4cqw further
-   * left, so the first headline phrase crosses its left edge
-   * by about one character (measured at the 1200px content
-   * face: phrase ends 494px from the inner left, figure
-   * starts at 436px). The lead and note are capped short of
-   * the figure's left edge at every wide width.
-   * These selectors carry the grid class as well: the base
-   * .c-theme-hero__lead / __figure rules sit after this block in
-   * the file, so at equal specificity their max-width and
-   * margin would win and the cap would never apply (the lead
-   * ran the full column width and crossed the figure). */
-  .c-theme-hero__grid .c-theme-hero__figure {
-    grid-column: 6 / 13;
-    grid-row: 1;
-    margin-inline-start: -4cqw;
-  }
-
-  .c-theme-hero__grid .c-theme-hero__lead,
-  .c-theme-hero__grid .c-theme-hero__actions,
-  .c-theme-hero__grid .c-theme-hero__note {
-    max-width: min(400px, 33cqw);
-  }
-}
-
-.c-theme-hero__body {
-  display: grid;
-  gap: var(--sp-32);
-  justify-items: start;
-  min-width: 0;
-}
-
-.c-theme-hero__title {
-  color: var(--cl-text-primary);
-  font-family: var(--ty-font-display);
-  /* Same scale as --ty-hero, against the section width. */
-  font-size: clamp(36px, 6cqw, var(--ty-size-72));
-  font-weight: var(--ty-weight-bold);
-  letter-spacing: var(--ty-tracking-heading);
-  line-height: var(--ty-leading-hero);
-  margin: 0;
-  max-width: 100%;
-}
-
-/* Keep each phrase of the hero title on one line so a narrow
- * viewport never drops a trailing character (く。) alone onto
- * the next line. */
-.c-theme-hero__title-phrase {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-.c-theme-hero__lead {
-  color: var(--cl-text-secondary);
-  font-size: var(--ty-body-large);
-  line-height: var(--ty-leading-body);
-  margin: 0;
-  max-width: min(var(--gr-max-reading), 100%);
-}
-
-.c-theme-hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-16);
-  max-width: 100%;
-}
-
-.c-theme-hero__note {
-  color: var(--cl-text-secondary);
-  font-size: var(--ty-caption);
-  letter-spacing: var(--ty-tracking-caption);
-  line-height: var(--ty-leading-body);
-  margin: 0;
-  max-width: 100%;
-}
-
-.c-theme-hero__figure {
-  display: grid;
-  gap: var(--sp-12);
-  margin: 0;
-  min-width: 0;
-}
-
-.c-theme-hero__visual {
-  align-items: center;
-  aspect-ratio: var(--ar-wide);
-  background: var(--cl-white-50);
-  color: var(--cl-primary);
-  display: grid;
-  place-content: center;
-  width: 100%;
-}
-
-.c-theme-hero__caption {
-  border-top: 1px solid var(--cl-border-default);
-  color: var(--cl-text-secondary);
-  font-size: var(--ty-caption);
-  letter-spacing: var(--ty-tracking-caption);
-  line-height: var(--ty-leading-body);
-  padding-top: var(--sp-12);
-}
-
-/* Features: an index of numbered entries. No card frames;
- * a hairline above each entry does the dividing. */
-.c-theme-index {
-  display: grid;
-  gap: var(--sp-48) var(--gr-gap-wide);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-}
-
-.c-theme-index__item {
-  border-top: 1px solid var(--cl-border-strong);
-  display: grid;
-  gap: var(--sp-16);
-  justify-items: start;
-  padding-top: var(--sp-24);
-}
-
-.c-theme-index__number {
-  color: var(--cl-primary);
-  font-family: var(--ty-font-display);
-  font-size: var(--ty-size-32);
-  font-weight: var(--ty-weight-bold);
-  letter-spacing: var(--ty-tracking-heading);
-  line-height: var(--ty-leading-min);
-  margin: 0;
-}
-
-.c-theme-index__title {
-  align-items: center;
-  color: var(--cl-text-primary);
-  display: flex;
-  font-size: var(--ty-heading-4);
-  font-weight: var(--ty-weight-bold);
-  gap: var(--sp-12);
-  line-height: var(--ty-leading-heading);
-  margin: 0;
-}
-
-.c-theme-index__icon {
-  color: var(--cl-primary);
-  display: inline-flex;
-}
-
-.c-theme-index__description {
-  color: var(--cl-text-secondary);
-  font-size: var(--ty-body);
-  line-height: var(--ty-leading-body);
-  margin: 0;
-}
-
-/* Narrow containers: the index stacks, so the row gap drops
- * from the wide three-column spacing to the small step of
- * the rhythm, and the heading-to-body gap drops one step.
- * Without this, each stacked entry sat in a screenful of
- * whitespace. */
-@container (max-width: 600px) {
-  .c-theme-section__inner,
-  .c-theme-section__inner-narrow {
-    gap: var(--sp-48);
-  }
-
-  .c-theme-index {
-    gap: var(--sp-32);
-  }
-
-  .c-theme-index__item {
-    gap: var(--sp-12);
-    padding-top: var(--sp-16);
-  }
-}
-
-/* Steps: full-width ruled rows, large numerals in the margin. */
-.c-theme-steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.c-theme-steps__item {
-  align-items: start;
-  border-top: 1px solid var(--cl-border-default);
-  display: grid;
-  gap: var(--sp-24);
-  grid-template-columns: auto 1fr;
-  padding: var(--sp-32) 0;
-}
-
-.c-theme-steps__item:last-child {
-  border-bottom: 1px solid var(--cl-border-default);
-}
-
-.c-theme-steps__number {
-  color: var(--cl-primary);
-  font-family: var(--ty-font-display);
-  font-size: var(--ty-size-40);
-  font-weight: var(--ty-weight-bold);
-  letter-spacing: var(--ty-tracking-heading);
-  line-height: var(--ty-leading-min);
-  margin: 0;
-  min-width: 2ch;
-}
-
-.c-theme-steps__body {
-  display: grid;
-  gap: var(--sp-8);
-  justify-items: start;
-}
-
-.c-theme-steps__title {
-  color: var(--cl-text-primary);
-  font-size: var(--ty-heading-4);
-  font-weight: var(--ty-weight-bold);
-  line-height: var(--ty-leading-heading);
-  margin: 0;
-}
-
-.c-theme-steps__description {
-  color: var(--cl-text-secondary);
-  font-size: var(--ty-body);
-  line-height: var(--ty-leading-body);
-  margin: 0;
-  max-width: var(--gr-max-reading);
-}
-
-/* Pricing: the one boxed section, built on the Card
- * component. The recommended plan is marked by a thick
- * primary top rule, the badge, and the price colour. */
-.c-theme-plans {
-  display: grid;
-  gap: var(--sp-48) var(--gr-gap-wide);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-}
-
-.c-theme-plan {
-  height: 100%;
-}
-
-.c-theme-plan--recommended {
-  border-top: 3px solid var(--cl-primary);
-}
-
-.c-theme-plan__detail {
-  align-items: start;
-  display: grid;
-  gap: var(--sp-16);
-  justify-items: start;
-  padding-top: var(--sp-8);
-  width: 100%;
-}
-
-.c-theme-plan__price {
-  color: var(--cl-text-primary);
-  font-family: var(--ty-font-display);
-  font-size: var(--ty-heading-2);
-  font-weight: var(--ty-weight-bold);
-  letter-spacing: var(--ty-tracking-heading);
-  line-height: var(--ty-leading-heading);
-  margin: 0;
-}
-
-.c-theme-plan--recommended .c-theme-plan__price {
-  color: var(--cl-primary);
-}
-
-
-
-/* Testimonials: serif pull-quotes above a hairline, with the
- * speaker credited underneath like a magazine caption. */
-.c-theme-voices {
-  display: grid;
-  gap: var(--sp-48) var(--gr-gap-wide);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-}
-
-.c-theme-voice {
-  border-top: 1px solid var(--cl-border-strong);
-  display: grid;
-  gap: var(--sp-24);
-  grid-template-rows: 1fr auto;
-  margin: 0;
-  padding-top: var(--sp-24);
-}
-
-.c-theme-voice__quote {
-  color: var(--cl-text-primary);
-  font-family: var(--ty-font-serif);
-  font-size: var(--ty-heading-5);
-  line-height: var(--ty-leading-body);
-  margin: 0;
-}
-
-.c-theme-person {
-  align-items: center;
-  display: flex;
-  gap: var(--sp-12);
-}
-
-.c-theme-person__name {
-  color: var(--cl-text-primary);
-  font-size: var(--ty-body);
-  font-weight: var(--ty-weight-bold);
-  line-height: var(--ty-leading-heading);
-  margin: 0;
-}
-
-.c-theme-person__role {
-  color: var(--cl-text-secondary);
-  font-size: var(--ty-caption);
-  letter-spacing: var(--ty-tracking-caption);
-  line-height: var(--ty-leading-body);
-  margin: 0;
-}
-
-/* Stats: oversized numerals on ruled columns, left aligned. */
-.c-theme-stats {
-  display: grid;
-  gap: var(--sp-48) var(--gr-gap-wide);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
-}
-
-.c-theme-stats__item {
-  border-top: 1px solid var(--cl-border-strong);
-  display: grid;
-  gap: var(--sp-12);
-  justify-items: start;
-  padding-top: var(--sp-24);
-}
-
-.c-theme-stats__value {
-  color: var(--cl-text-primary);
-  font-family: var(--ty-font-display);
-  /* Same scale as --ty-heading-1, against the section width,
-   * and never split a value from its unit. */
-  font-size: clamp(28px, 6cqw, var(--ty-size-40));
-  white-space: nowrap;
-  font-weight: var(--ty-weight-bold);
-  letter-spacing: var(--ty-tracking-heading);
-  line-height: var(--ty-leading-min);
-  margin: 0;
-}
-
-.c-theme-stats__label {
-  color: var(--cl-text-secondary);
-  font-size: var(--ty-caption);
-  letter-spacing: var(--ty-tracking-caption);
-  line-height: var(--ty-leading-body);
-  margin: 0;
-}
-
-/* Closing band: the second colour field, primary, but left
- * aligned with the same eyebrow rule and oversized type as
- * the rest of the page. */
-.c-theme-cta {
-  background: var(--cl-primary);
-  container-type: inline-size;
-  font-family: var(--ty-font-sans);
-  padding-inline: var(--sp-page-edge);
-}
-
-.c-theme-cta__inner {
-  display: grid;
-  gap: var(--sp-32);
-  justify-items: start;
-  margin: 0 auto;
-  max-width: var(--gr-max-content);
-  padding-block: var(--sp-section-lp);
-  text-align: left;
-}
-
-.c-theme-cta__title {
-  color: var(--cl-on-primary);
-  font-family: var(--ty-font-display);
-  /* Same scale as --ty-hero, against the section width. */
-  font-size: clamp(36px, 6cqw, var(--ty-size-72));
-  font-weight: var(--ty-weight-bold);
-  letter-spacing: var(--ty-tracking-heading);
-  line-height: var(--ty-leading-hero);
-  margin: 0;
-}
-
-.c-theme-cta__title-phrase {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-.c-theme-cta__lead {
-  color: var(--cl-on-primary);
-  font-size: var(--ty-body-large);
-  line-height: var(--ty-leading-body);
-  margin: 0;
-  max-width: min(var(--gr-max-reading), 100%);
-}
-
-.c-theme-cta__actions {
-  max-width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-16);
-}
-
-/* ============================================================
- * Themes: the same components, recoloured per site type.
- * A theme class on the pattern root swaps the primary tokens
- * for that theme's set (defined in tokens.css), so Button,
- * Badge, Accordion and the rest follow without being changed.
- * Fonts stay within the Storybook tokens: sans for body and
- * admin, display for headings and numerals, serif only where
- * the brand theme asks for it.
- * ============================================================ */
 
 .c-theme--brand {
   --cl-primary: var(--cl-theme-brand-primary);
@@ -620,40 +78,695 @@
   --cl-link-hover: var(--cl-theme-admin-primary-hover);
 }
 
-/* Brand: serif headings, wider whitespace, the gold-brown
- * accent only on the eyebrow label and numerals. */
-.c-theme--brand .c-theme-hero__title,
-.c-theme--brand .c-theme-heading__title,
-.c-theme--brand .c-theme-cta__title {
+/* ============================================================
+ * Brand: no dividers, no bands, no numbered labels. Figures
+ * and short serif phrases sit at uneven offsets and the
+ * whitespace between them does the separating.
+ * ============================================================ */
+
+.c-brand-hero,
+.c-brand-flow,
+.c-brand-closing {
+  container-type: inline-size;
+  font-family: var(--ty-font-sans);
+  overflow-x: clip;
+  padding-inline: var(--sp-page-edge);
+}
+
+.c-brand-hero__inner,
+.c-brand-flow__inner,
+.c-brand-closing__inner {
+  margin: 0 auto;
+  max-width: var(--gr-max-content);
+  position: relative;
+}
+
+.c-brand-hero__inner {
+  padding-block: clamp(64px, 10cqw, 128px) clamp(48px, 8cqw, 96px);
+}
+
+.c-brand-flow__inner {
+  padding-block: clamp(48px, 9cqw, 128px);
+}
+
+.c-brand-caption {
+  color: var(--cl-text-secondary);
+  font-size: var(--ty-caption);
+  letter-spacing: var(--ty-tracking-caption);
+  line-height: var(--ty-leading-body);
+  padding-top: var(--sp-12);
+}
+
+.c-brand-body {
+  color: var(--cl-text-secondary);
+  font-size: var(--ty-body);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+  max-width: 34em;
+}
+
+.c-brand-hero__mark {
+  color: var(--cl-text-primary);
   font-family: var(--ty-font-serif);
+  font-size: var(--ty-body-large);
+  letter-spacing: var(--ty-tracking-eyebrow);
+  margin: 0 0 clamp(48px, 8cqw, 96px);
+}
+
+/* A vertical English label down the right edge, like a
+ * magazine folio. Hidden when the frame is narrow. */
+.c-brand-hero__side {
+  color: var(--cl-theme-brand-accent);
+  display: none;
+  font-family: var(--ty-font-display);
+  font-size: var(--ty-caption);
+  font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-eyebrow);
+  margin: 0;
+  position: absolute;
+  right: 0;
+  text-transform: uppercase;
+  top: clamp(64px, 10cqw, 128px);
+  writing-mode: vertical-rl;
+}
+
+.c-brand-hero__title {
+  color: var(--cl-text-primary);
+  font-family: var(--ty-font-serif);
+  font-size: clamp(40px, 8cqw, 96px);
   font-weight: var(--ty-weight-medium);
   letter-spacing: var(--ty-tracking-body);
+  line-height: var(--ty-leading-hero);
+  margin: 0;
+  position: relative;
+  z-index: 1;
 }
 
-.c-theme--brand .c-theme-eyebrow__label,
-.c-theme--brand .c-theme-index__number,
-.c-theme--brand .c-theme-steps__number {
+/* The figure is pulled right and up under the title's second
+ * line on wide containers; on narrow ones it simply follows
+ * the title, offset to the right. */
+.c-brand-hero__figure {
+  margin: var(--sp-48) 0 0 auto;
+  max-width: min(560px, 88%);
+}
+
+.c-brand-hero__visual {
+  align-items: center;
+  aspect-ratio: var(--ar-portrait);
+  background: var(--cl-primary-soft);
   color: var(--cl-theme-brand-accent);
+  display: grid;
+  place-content: center;
+  width: 100%;
 }
 
-.c-theme--brand .c-theme-section__inner,
-.c-theme--brand .c-theme-section__inner-narrow,
-.c-theme--brand .c-theme-hero__inner,
-.c-theme--brand .c-theme-cta__inner {
-  padding-block: clamp(80px, 12cqw, 160px);
+.c-brand-hero__lead {
+  color: var(--cl-text-primary);
+  font-family: var(--ty-font-serif);
+  font-size: var(--ty-heading-5);
+  line-height: var(--ty-leading-body);
+  margin: clamp(48px, 8cqw, 96px) 0 0;
 }
 
-/* Campaign: the deadline and the offer figures carry the
- * page, in the display face at hero scale. */
-.c-theme-deadline {
-  align-items: baseline;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-12) var(--sp-24);
+.c-brand-hero__link {
+  font-size: var(--ty-body-large);
+  margin: var(--sp-32) 0 0;
+}
+
+@container (min-width: 900px) {
+  .c-brand-hero__side {
+    display: block;
+  }
+
+  .c-brand-hero__figure {
+    margin-right: 6%;
+    margin-top: clamp(-220px, -16cqw, -140px);
+    max-width: 38%;
+  }
+
+  .c-brand-hero__lead {
+    margin-left: 8%;
+  }
+
+  .c-brand-hero__link {
+    margin-left: 8%;
+  }
+}
+
+/* World: a narrow text column left of centre, then a wide
+ * figure pushed right and overlapping the whitespace. */
+.c-brand-world__text {
+  display: grid;
+  gap: var(--sp-32);
+  justify-items: start;
+  max-width: 560px;
+}
+
+.c-brand-world__title,
+.c-brand-craft__title,
+.c-brand-voices__title {
+  color: var(--cl-text-primary);
+  font-family: var(--ty-font-serif);
+  font-size: clamp(32px, 5cqw, var(--ty-size-56));
+  font-weight: var(--ty-weight-medium);
+  letter-spacing: var(--ty-tracking-body);
+  line-height: var(--ty-leading-hero);
   margin: 0;
 }
 
-.c-theme-deadline__value {
+.c-brand-world__figure {
+  margin: clamp(48px, 8cqw, 96px) 0 0 auto;
+  max-width: 78%;
+}
+
+.c-brand-world__visual {
+  align-items: center;
+  aspect-ratio: var(--ar-wide);
+  background: var(--cl-primary-soft);
+  color: var(--cl-theme-brand-accent);
+  display: grid;
+  place-content: center;
+  width: 100%;
+}
+
+@container (min-width: 900px) {
+  .c-brand-world__text {
+    margin-left: 12%;
+  }
+}
+
+/* Craft: alternating figure-and-text rows at uneven offsets,
+ * no numbers and no rules between them. */
+.c-brand-craft__title {
+  margin-bottom: clamp(48px, 8cqw, 96px);
+}
+
+.c-brand-craft__rows {
+  display: grid;
+  gap: clamp(64px, 10cqw, 128px);
+}
+
+.c-brand-craft__row {
+  align-items: center;
+  display: grid;
+  gap: var(--sp-32);
+}
+
+.c-brand-craft__figure {
+  margin: 0;
+  max-width: 88%;
+}
+
+.c-brand-craft__visual {
+  align-items: center;
+  aspect-ratio: var(--ar-standard);
+  background: var(--cl-primary-soft);
+  color: var(--cl-theme-brand-accent);
+  display: grid;
+  place-content: center;
+  width: 100%;
+}
+
+.c-brand-craft__text {
+  display: grid;
+  gap: var(--sp-16);
+  justify-items: start;
+}
+
+.c-brand-craft__name {
+  color: var(--cl-text-primary);
+  font-family: var(--ty-font-serif);
+  font-size: var(--ty-heading-3);
+  font-weight: var(--ty-weight-medium);
+  line-height: var(--ty-leading-heading);
+  margin: 0;
+}
+
+@container (min-width: 900px) {
+  .c-brand-craft__row {
+    gap: var(--sp-64);
+    grid-template-columns: 5fr 4fr;
+  }
+
+  .c-brand-craft__figure {
+    max-width: none;
+  }
+
+  /* Every second row flips and shifts right, so the column
+   * of rows never lines up into a grid. */
+  .c-brand-craft__row:nth-child(even) {
+    grid-template-columns: 4fr 5fr;
+    margin-left: 12%;
+  }
+
+  .c-brand-craft__row:nth-child(even) .c-brand-craft__figure {
+    order: 2;
+  }
+
+  .c-brand-craft__row:nth-child(3) {
+    margin-right: 16%;
+  }
+}
+
+/* Voices: one large quote, then smaller ones drifting at
+ * different indents. No rules, no equal columns. */
+.c-brand-voices__title {
+  margin-bottom: var(--sp-24);
+}
+
+.c-brand-voices__note {
+  color: var(--cl-text-secondary);
+  font-size: var(--ty-caption);
+  letter-spacing: var(--ty-tracking-caption);
+  line-height: var(--ty-leading-body);
+  margin: 0 0 clamp(48px, 8cqw, 80px);
+  max-width: 34em;
+}
+
+.c-brand-voices__list {
+  display: grid;
+  gap: clamp(48px, 8cqw, 96px);
+}
+
+.c-brand-voice {
+  display: grid;
+  gap: var(--sp-24);
+  justify-items: start;
+  margin: 0;
+  max-width: 640px;
+}
+
+.c-brand-voice__quote {
+  color: var(--cl-text-primary);
+  font-family: var(--ty-font-serif);
+  font-size: var(--ty-heading-4);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+}
+
+.c-brand-voice:first-child .c-brand-voice__quote {
+  font-size: clamp(28px, 4cqw, var(--ty-size-40));
+  line-height: var(--ty-leading-heading);
+}
+
+.c-brand-person {
+  align-items: center;
+  display: flex;
+  gap: var(--sp-12);
+}
+
+.c-brand-person__name {
+  color: var(--cl-text-primary);
+  font-size: var(--ty-body);
+  font-weight: var(--ty-weight-bold);
+  line-height: var(--ty-leading-heading);
+  margin: 0;
+}
+
+.c-brand-person__role {
+  color: var(--cl-text-secondary);
+  font-size: var(--ty-caption);
+  letter-spacing: var(--ty-tracking-caption);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+}
+
+@container (min-width: 900px) {
+  .c-brand-voice:nth-child(2) {
+    justify-self: end;
+    margin-right: 8%;
+  }
+
+  .c-brand-voice:nth-child(3) {
+    margin-left: 20%;
+  }
+}
+
+/* Closing: quiet and centred, one link only. The gold dot
+ * is the whole decoration. */
+.c-brand-closing__inner {
+  display: grid;
+  gap: var(--sp-32);
+  justify-items: center;
+  padding-block: clamp(96px, 14cqw, 192px);
+  text-align: center;
+}
+
+.c-brand-closing__dot {
+  background: var(--cl-theme-brand-accent);
+  border-radius: var(--rd-pill);
+  height: 8px;
+  margin: 0;
+  width: 8px;
+}
+
+.c-brand-closing__title {
+  color: var(--cl-text-primary);
+  font-family: var(--ty-font-serif);
+  font-size: clamp(36px, 6cqw, var(--ty-size-72));
+  font-weight: var(--ty-weight-medium);
+  letter-spacing: var(--ty-tracking-body);
+  line-height: var(--ty-leading-hero);
+  margin: 0;
+}
+
+.c-brand-closing__link {
+  font-size: var(--ty-body-large);
+  margin: 0;
+}
+
+/* ============================================================
+ * Corporate: a whole site frame. Header and breadcrumb on
+ * top, even cards, figures on a soft panel beside a profile
+ * table, a dated news list, entry cards and a large footer.
+ * Headings are plain: a small English label over the title,
+ * left aligned, the same every time so pages are scannable.
+ * ============================================================ */
+
+.c-corp-head,
+.c-corp-section,
+.c-corp-closing {
+  container-type: inline-size;
+  font-family: var(--ty-font-sans);
+}
+
+.c-corp-head__inner,
+.c-corp-section__inner {
+  margin: 0 auto;
+  max-width: var(--gr-max-content);
+  padding-inline: var(--sp-page-edge);
+}
+
+.c-corp-head__inner {
+  display: grid;
+  gap: var(--sp-32);
+  padding-block: var(--sp-24) var(--sp-64);
+}
+
+.c-corp-head__title-block {
+  border-left: 4px solid var(--cl-primary);
+  display: grid;
+  gap: var(--sp-16);
+  justify-items: start;
+  padding-left: var(--sp-24);
+}
+
+.c-corp-head__title {
+  color: var(--cl-text-primary);
+  font-family: var(--ty-font-display);
+  font-size: clamp(32px, 5cqw, var(--ty-size-56));
+  font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-heading);
+  margin: 0;
+}
+
+.c-corp-head__lead {
+  color: var(--cl-text-secondary);
+  font-size: var(--ty-body-large);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+  max-width: var(--gr-max-reading);
+}
+
+.c-corp-section__inner {
+  display: grid;
+  gap: var(--sp-48);
+  padding-block: var(--sp-64);
+}
+
+.c-corp-heading {
+  display: grid;
+  gap: var(--sp-8);
+  justify-items: start;
+}
+
+.c-corp-heading__label {
+  color: var(--cl-primary);
+  font-family: var(--ty-font-display);
+  font-size: var(--ty-caption);
+  font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-eyebrow);
+  line-height: var(--ty-leading-min);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.c-corp-heading__title {
+  color: var(--cl-text-primary);
+  font-family: var(--ty-font-display);
+  font-size: clamp(28px, 4cqw, var(--ty-size-40));
+  font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-heading);
+  margin: 0;
+}
+
+.c-corp-heading__lead {
+  color: var(--cl-text-secondary);
+  font-size: var(--ty-body);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+  max-width: var(--gr-max-reading);
+}
+
+.c-corp-business__more {
+  align-items: center;
+  color: var(--cl-primary);
+  display: inline-flex;
+  font-size: var(--ty-body);
+  font-weight: var(--ty-weight-bold);
+  gap: var(--sp-8);
+  line-height: var(--ty-leading-body);
+}
+
+/* Figures on one soft panel, divided by hairlines. */
+.c-corp-figures {
+  background: var(--cl-primary-soft);
+  border-radius: var(--rd-card);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--sp-16) var(--sp-32);
+}
+
+.c-corp-figures__item {
+  display: grid;
+  gap: var(--sp-8);
+  justify-items: start;
+  padding-block: var(--sp-16);
+}
+
+.c-corp-figures__item + .c-corp-figures__item {
+  border-top: 1px solid var(--cl-border-default);
+}
+
+.c-corp-figures__value {
+  color: var(--cl-primary);
+  font-family: var(--ty-font-display);
+  font-size: clamp(28px, 4cqw, var(--ty-size-40));
+  font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-min);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.c-corp-figures__label {
+  color: var(--cl-text-secondary);
+  font-size: var(--ty-caption);
+  letter-spacing: var(--ty-tracking-caption);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+}
+
+@container (min-width: 640px) {
+  .c-corp-figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .c-corp-figures__item:nth-child(2) {
+    border-top: 0;
+  }
+}
+
+@container (min-width: 960px) {
+  .c-corp-figures {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .c-corp-figures__item + .c-corp-figures__item {
+    border-left: 1px solid var(--cl-border-default);
+    border-top: 0;
+    padding-left: var(--sp-32);
+  }
+}
+
+/* News: date, tag, title and a chevron on ruled rows. */
+.c-corp-news {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.c-corp-news__item {
+  align-items: center;
+  border-top: 1px solid var(--cl-border-default);
+  display: grid;
+  gap: var(--sp-8) var(--sp-24);
+  grid-template-columns: auto auto 1fr auto;
+  padding: var(--sp-24) 0;
+}
+
+.c-corp-news__item:last-child {
+  border-bottom: 1px solid var(--cl-border-default);
+}
+
+.c-corp-news__date {
+  color: var(--cl-text-secondary);
+  font-family: var(--ty-font-display);
+  font-size: var(--ty-body-small);
+  line-height: var(--ty-leading-min);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.c-corp-news__title {
+  color: var(--cl-text-primary);
+  font-size: var(--ty-body);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+  min-width: 0;
+}
+
+.c-corp-news__chevron {
+  color: var(--cl-primary);
+  display: inline-flex;
+}
+
+.c-corp-news__more {
+  justify-self: end;
+  margin: 0;
+}
+
+@container (max-width: 600px) {
+  .c-corp-news__item {
+    grid-template-columns: auto auto 1fr;
+  }
+
+  .c-corp-news__title {
+    grid-column: 1 / -1;
+    order: 4;
+  }
+
+  .c-corp-news__chevron {
+    justify-self: end;
+  }
+}
+
+/* Entry cards above the footer: recruit and contact side by
+ * side, then the Footer component carries the site map. */
+.c-corp-entry {
+  display: grid;
+  gap: var(--gr-gap-wide);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 720px) {
+  .c-corp-entry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ============================================================
+ * Campaign: built to move the reader to apply. A deadline
+ * band on top, a centred hero with the offer price, coupon
+ * tickets, steps joined by arrows, struck-through prices,
+ * the CTA repeated, notes spelled out, and a sticky bar.
+ * Headings are centred with a red badge, unlike the other
+ * themes' left-aligned or drifting headings.
+ * ============================================================ */
+
+.c-camp-hero,
+.c-camp-section,
+.c-camp-closing {
+  container-type: inline-size;
+  font-family: var(--ty-font-sans);
+}
+
+.c-camp-deadline-band {
+  align-items: center;
+  background: var(--cl-primary);
+  color: var(--cl-on-primary);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--ty-body-large);
+  gap: var(--sp-8) var(--sp-16);
+  justify-content: center;
+  line-height: var(--ty-leading-body);
+  margin: 0;
+  padding: var(--sp-16) var(--sp-page-edge);
+  text-align: center;
+}
+
+.c-camp-deadline-band__rest {
+  background: var(--cl-on-primary);
+  border-radius: var(--rd-pill);
+  color: var(--cl-primary);
+  font-family: var(--ty-font-display);
+  font-weight: var(--ty-weight-bold);
+  padding: var(--sp-4) var(--sp-16);
+  white-space: nowrap;
+}
+
+.c-camp-hero {
+  background: var(--cl-primary-soft);
+}
+
+.c-camp-hero__inner {
+  display: grid;
+  gap: var(--sp-32);
+  justify-items: center;
+  margin: 0 auto;
+  max-width: var(--gr-max-reading);
+  padding: var(--sp-64) var(--sp-page-edge);
+  text-align: center;
+}
+
+.c-camp-hero__title {
+  color: var(--cl-text-primary);
+  font-family: var(--ty-font-display);
+  font-size: clamp(40px, 8cqw, var(--ty-size-72));
+  font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-hero);
+  margin: 0;
+}
+
+.c-camp-hero__offer {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-12) var(--sp-16);
+  justify-content: center;
+  margin: 0;
+}
+
+.c-camp-price__before {
+  color: var(--cl-text-secondary);
+  font-family: var(--ty-font-display);
+  font-size: var(--ty-heading-4);
+  line-height: var(--ty-leading-min);
+  margin: 0;
+  text-decoration: line-through;
+  white-space: nowrap;
+}
+
+.c-camp-hero__arrow {
+  color: var(--cl-primary);
+  display: inline-flex;
+}
+
+.c-camp-hero__price {
   color: var(--cl-primary);
   font-family: var(--ty-font-display);
   font-size: clamp(32px, 6cqw, var(--ty-size-56));
@@ -663,57 +776,365 @@
   white-space: nowrap;
 }
 
-.c-theme-deadline__label {
+.c-camp-hero__lead {
+  color: var(--cl-text-secondary);
+  font-size: var(--ty-body-large);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+}
+
+.c-camp-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-16);
+  justify-content: center;
+}
+
+.c-camp-note {
+  color: var(--cl-text-secondary);
+  font-size: var(--ty-caption);
+  letter-spacing: var(--ty-tracking-caption);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+}
+
+.c-camp-section__inner,
+.c-camp-section__inner-narrow {
+  display: grid;
+  gap: var(--sp-48);
+  margin: 0 auto;
+  max-width: var(--gr-max-content);
+  padding: var(--sp-64) var(--sp-page-edge);
+}
+
+.c-camp-section__inner-narrow {
+  max-width: var(--gr-max-reading);
+}
+
+.c-camp-heading {
+  display: grid;
+  gap: var(--sp-16);
+  justify-items: center;
+  text-align: center;
+}
+
+.c-camp-heading__title {
+  color: var(--cl-text-primary);
+  font-family: var(--ty-font-display);
+  font-size: clamp(32px, 5cqw, var(--ty-size-56));
+  font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-heading);
+  margin: 0;
+}
+
+.c-camp-heading__lead {
   color: var(--cl-text-secondary);
   font-size: var(--ty-body);
   line-height: var(--ty-leading-body);
-}
-
-/* Corporate news list: date, tag, title on ruled rows. */
-.c-theme-news {
-  list-style: none;
   margin: 0;
-  padding: 0;
+  max-width: var(--gr-max-reading);
 }
 
-.c-theme-news__item {
-  align-items: center;
-  border-top: 1px solid var(--cl-border-default);
+/* Benefits as coupon tickets: a dashed edge, a perforated
+ * stub on the right carrying the saving, and punched holes
+ * on the perforation line. */
+.c-camp-coupons {
   display: grid;
-  gap: var(--sp-8) var(--sp-24);
-  grid-template-columns: auto auto 1fr;
-  padding: var(--sp-24) 0;
+  gap: var(--gr-gap-wide);
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.c-theme-news__item:last-child {
-  border-bottom: 1px solid var(--cl-border-default);
+.c-camp-coupon {
+  background: var(--cl-white-50);
+  border: 2px dashed var(--cl-primary);
+  border-radius: var(--rd-card);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  overflow: hidden;
+  position: relative;
 }
 
-.c-theme-news__date {
+.c-camp-coupon__body {
+  display: grid;
+  gap: var(--sp-12);
+  justify-items: start;
+  padding: var(--sp-32);
+}
+
+.c-camp-coupon__title {
+  color: var(--cl-text-primary);
+  font-size: var(--ty-heading-4);
+  font-weight: var(--ty-weight-bold);
+  line-height: var(--ty-leading-heading);
+  margin: 0;
+}
+
+.c-camp-coupon__description {
   color: var(--cl-text-secondary);
-  font-family: var(--ty-font-display);
-  font-size: var(--ty-body-small);
+  font-size: var(--ty-body);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+}
+
+.c-camp-coupon__stub {
+  align-content: center;
+  background: var(--cl-primary-soft);
+  border-left: 2px dashed var(--cl-primary);
+  display: grid;
+  gap: var(--sp-4);
+  justify-items: center;
+  padding: var(--sp-24);
+  position: relative;
+  text-align: center;
+}
+
+/* Punched holes on the perforation, top and bottom. */
+.c-camp-coupon__stub::before,
+.c-camp-coupon__stub::after {
+  background: var(--cl-white-50);
+  border: 2px dashed var(--cl-primary);
+  border-radius: var(--rd-pill);
+  content: "";
+  height: 20px;
+  left: -12px;
+  position: absolute;
+  width: 20px;
+}
+
+.c-camp-coupon__stub::before {
+  top: -12px;
+}
+
+.c-camp-coupon__stub::after {
+  bottom: -12px;
+}
+
+.c-camp-coupon__value-label {
+  color: var(--cl-text-secondary);
+  font-size: var(--ty-caption);
+  letter-spacing: var(--ty-tracking-caption);
   line-height: var(--ty-leading-min);
   margin: 0;
   white-space: nowrap;
 }
 
-.c-theme-news__title {
+.c-camp-coupon__value {
+  color: var(--cl-primary);
+  font-family: var(--ty-font-display);
+  font-size: var(--ty-size-40);
+  font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-min);
+  margin: 0;
+  white-space: nowrap;
+}
+
+@container (min-width: 960px) {
+  .c-camp-coupons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Steps in a row joined by arrows; stacked with downward
+ * arrows on narrow containers. */
+.c-camp-steps {
+  display: grid;
+  gap: var(--sp-48);
+  grid-template-columns: minmax(0, 1fr);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.c-camp-steps__item {
+  background: var(--cl-primary-soft);
+  border-radius: var(--rd-card);
+  display: grid;
+  gap: var(--sp-12);
+  justify-items: center;
+  padding: var(--sp-32);
+  position: relative;
+  text-align: center;
+}
+
+.c-camp-steps__number {
+  align-items: center;
+  background: var(--cl-primary);
+  border-radius: var(--rd-pill);
+  color: var(--cl-on-primary);
+  display: grid;
+  font-family: var(--ty-font-display);
+  font-size: var(--ty-heading-4);
+  font-weight: var(--ty-weight-bold);
+  height: 48px;
+  line-height: var(--ty-leading-min);
+  margin: 0;
+  place-content: center;
+  width: 48px;
+}
+
+.c-camp-steps__title {
   color: var(--cl-text-primary);
+  font-size: var(--ty-heading-4);
+  font-weight: var(--ty-weight-bold);
+  line-height: var(--ty-leading-heading);
+  margin: 0;
+}
+
+.c-camp-steps__description {
+  color: var(--cl-text-secondary);
   font-size: var(--ty-body);
   line-height: var(--ty-leading-body);
   margin: 0;
-  min-width: 0;
 }
 
-@container (max-width: 600px) {
-  .c-theme-news__item {
-    grid-template-columns: auto auto;
+.c-camp-steps__arrow {
+  bottom: -36px;
+  color: var(--cl-primary);
+  display: inline-flex;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%) rotate(90deg);
+}
+
+@container (min-width: 900px) {
+  .c-camp-steps {
+    gap: var(--sp-64);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .c-theme-news__title {
-    grid-column: 1 / -1;
+  .c-camp-steps__arrow {
+    bottom: auto;
+    left: auto;
+    right: -44px;
+    top: 50%;
+    transform: translateY(-50%);
   }
+}
+
+/* Pricing: struck-through usual price over the campaign
+ * price, the recommended plan edged in red. */
+.c-camp-plans {
+  display: grid;
+  gap: var(--gr-gap-wide);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.c-camp-plan {
+  height: 100%;
+}
+
+.c-camp-plan--recommended {
+  border: 2px solid var(--cl-primary);
+}
+
+.c-camp-plan__detail {
+  align-items: start;
+  display: grid;
+  gap: var(--sp-12);
+  justify-items: start;
+  padding-top: var(--sp-8);
+  width: 100%;
+}
+
+.c-camp-plan__price {
+  color: var(--cl-primary);
+  font-family: var(--ty-font-display);
+  font-size: var(--ty-size-40);
+  font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-min);
+  margin: 0;
+  white-space: nowrap;
+}
+
+@container (min-width: 960px) {
+  .c-camp-plans {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* The notes are part of the skeleton: conditions spelled
+ * out in small print under the offer. */
+.c-camp-notes {
+  color: var(--cl-text-secondary);
+  display: grid;
+  font-size: var(--ty-caption);
+  gap: var(--sp-4);
+  letter-spacing: var(--ty-tracking-caption);
+  line-height: var(--ty-leading-body);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Closing band: solid red, centred, deadline repeated. */
+.c-camp-closing {
+  background: var(--cl-primary);
+}
+
+.c-camp-closing__inner {
+  display: grid;
+  gap: var(--sp-32);
+  justify-items: center;
+  margin: 0 auto;
+  max-width: var(--gr-max-reading);
+  padding: var(--sp-64) var(--sp-page-edge);
+  text-align: center;
+}
+
+.c-camp-closing__deadline {
+  background: var(--cl-on-primary);
+  border-radius: var(--rd-pill);
+  color: var(--cl-primary);
+  font-family: var(--ty-font-display);
+  font-weight: var(--ty-weight-bold);
+  line-height: var(--ty-leading-min);
+  margin: 0;
+  padding: var(--sp-8) var(--sp-24);
+}
+
+.c-camp-closing__title {
+  color: var(--cl-on-primary);
+  font-family: var(--ty-font-display);
+  font-size: clamp(36px, 6cqw, var(--ty-size-72));
+  font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-hero);
+  margin: 0;
+}
+
+.c-camp-closing .c-camp-notes {
+  color: var(--cl-on-primary);
+  justify-items: center;
+}
+
+/* Sticky bar: sticks to the bottom of the overview scroll
+ * frame while the page scrolls under it. */
+.c-camp-sticky {
+  align-items: center;
+  background: var(--cl-white-50);
+  border-top: 2px solid var(--cl-primary);
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-12) var(--sp-24);
+  justify-content: center;
+  padding: var(--sp-16) var(--sp-page-edge);
+  position: sticky;
+  z-index: 2;
+}
+
+.c-camp-sticky__text {
+  color: var(--cl-text-primary);
+  font-size: var(--ty-body-large);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+}
+
+.c-camp-sticky__text strong {
+  color: var(--cl-primary);
 }
 
 /* Admin: denser screens. A screen is a headed panel area,
@@ -881,35 +1302,20 @@
   gap: var(--sp-12);
 }
 
-/* Column counts are explicit per container width: auto-fit
- * alone left an empty fourth track beside three items at the
- * 1200px content face. */
-.c-theme-index,
-.c-theme-plans,
-.c-theme-voices,
-.c-theme-stats,
+
+/* Admin stat cards: explicit column counts per container
+ * width, so auto-fit never leaves an empty track. */
 .c-theme-cards {
   grid-template-columns: minmax(0, 1fr);
 }
 
 @container (min-width: 640px) {
-  .c-theme-index,
-  .c-theme-plans,
-  .c-theme-voices,
-  .c-theme-stats,
   .c-theme-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @container (min-width: 960px) {
-  .c-theme-index,
-  .c-theme-plans,
-  .c-theme-voices {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .c-theme-stats,
   .c-theme-cards {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }

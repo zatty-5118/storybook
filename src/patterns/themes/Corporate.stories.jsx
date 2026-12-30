@@ -6,11 +6,11 @@ import {
 } from "@storybook/addon-docs/blocks";
 import {
   CorporateOverview,
-  CorporateHeroSection,
+  CorporateHeaderSection,
   CorporateBusinessSection,
-  CorporateFiguresSection,
+  CorporateCompanySection,
   CorporateNewsSection,
-  CorporateCtaSection,
+  CorporateFooterSection,
 } from "./Corporate.jsx";
 import styles from "./Themes.module.css";
 
@@ -21,9 +21,9 @@ import styles from "./Themes.module.css";
 const patternDescription = [
   "コーポレートサイトを、既存コンポーネントの組み合わせで組んだ作例です。全体と各セクションの順に載せています。",
   "",
-  "会社・事業・お知らせ・採用を伝えるコーポレートサイトで使います。必要なセクションだけを写して、作例の文言と数値を差し替えます。数値・日付はすべて作例です。",
+  "会社と事業を伝えるコーポレートサイトで使います。必要なセクションだけを写して、作例の文言と数値を差し替えます。人名・数値はすべて作例です。",
   "",
-  "プライマリーは信頼の青で、白地に罫線で情報を整理し、見出しは左寄せで番号と英字ラベルと細い罫線を添えます。コンテンツの面は最大1200px、文章の面は最大720pxです。上部ツールバーのPC／SPでレイアウトを切り替えられ、SPでは列が縦に積み重なります。",
+  "プライマリーは信頼の青です。骨格は他のテーマと違い、サイトの枠そのものを持ちます。Headerとパンくずとページタイトル、均等な事業カード、数字のパネルと会社概要の表、日付付きのお知らせリスト、採用と問い合わせの入口、大きなFooterの順です。見出しは英字ラベルと題名の左寄せで毎回同じ形にし、情報を探しやすくします。コンテンツの面は最大1200pxです。上部ツールバーのPC／SPでレイアウトを切り替えられ、SPではナビがハンバーガーメニューになり、列が縦に積み重なります。"
 ].join("\n");
 
 const meta = {
@@ -88,96 +88,78 @@ export const Overview = story(
       <CorporateOverview />
     </div>
   ),
-  "コーポレートサイト全体を通しで見る形です。\n高さを出した枠の中でスクロールします。ヒーロー、事業紹介、数字で見る会社、お知らせ、採用・問い合わせへの導線の順に並びます。\n各セクションの組み方は下の個別ストーリーに載せています。上部ツールバーのPC／SPでレイアウトを切り替えられます。",
+  "コーポレートサイト全体を通しで見る形です。\n高さを出した枠の中でスクロールします。HeaderからFooterまで、サイトの枠を通しで確認できます。\n各セクションの組み方は下の個別ストーリーに載せています。上部ツールバーのPC／SPでレイアウトを切り替えられます。",
   `export const CorporateOverview = () => (
   <div className="c-theme c-theme--corporate">
-    <CorporateHeroSection />
+    <CorporateHeaderSection />
     <CorporateBusinessSection />
-    <CorporateFiguresSection />
+    <CorporateCompanySection />
     <CorporateNewsSection />
-    <CorporateCtaSection />
+    <CorporateFooterSection />
   </div>
 );`,
 );
 
-export const Hero = story(
+export const Header = story(
   () => (
     <div className={`${styles["c-theme"]} ${styles["c-theme--corporate"]}`}>
-      <CorporateHeroSection />
+      <CorporateHeaderSection />
     </div>
   ),
-  "ページの最初に置く会社の顔です。\n淡色の面に英字ラベルと罫線、大きな見出しを左寄せで置き、会社が何をしているのかを最初の一文で伝えます。CTAは主と副の2つまで置きます。\n広い幅では図版が少しだけ見出しの下へ入り込み、狭い幅では重なりを外して縦に積みます。",
+  "サイトの枠の上部です。\nHeaderコンポーネントのロゴとナビと問い合わせボタン、その下にBreadcrumbと、左に青い縦線を付けたページタイトルを置きます。\n現在地とページの主題が最初に分かる形です。SPではナビがハンバーガーメニューになります。",
   `import { Badge } from "../../components/Badge/Badge.jsx";
+import { Breadcrumb } from "../../components/Breadcrumb/Breadcrumb.jsx";
 import { Button } from "../../components/Button/Button.jsx";
+import { Card, CardGrid } from "../../components/Card/Card.jsx";
+import { Footer } from "../../components/Footer/Footer.jsx";
+import { Header } from "../../components/Header/Header.jsx";
 import { Icon } from "../../components/Icon/Icon.jsx";
-
-const Eyebrow = ({ index, label, inverse = false }) => (
-  <p className={inverse ? "c-theme-eyebrow c-theme-eyebrow--inverse" : "c-theme-eyebrow"}>
-    <span className="c-theme-eyebrow__label">
-      {index ? \`\${index} — \` : null}
-      {label}
-    </span>
-    <span className="c-theme-eyebrow__rule" aria-hidden="true" />
-  </p>
-);
-
-const SectionHeading = ({ index, eyebrow, title, lead }) => (
-  <div className="c-theme-heading">
-    <Eyebrow index={index} label={eyebrow} />
-    <h2 className="c-theme-heading__title">{title}</h2>
-    {lead ? <p className="c-theme-heading__lead">{lead}</p> : null}
-  </div>
-);
+import { Link } from "../../components/Link/Link.jsx";
+import {
 
 const Phrase = ({ children }) => (
-  <span className="c-theme-heading__title-phrase">{children}</span>
+  <span className="c-theme-phrase">{children}</span>
 );
 
-const padIndex = (index) => String(index + 1).padStart(2, "0");
+const navItems = [
+  { value: "business", label: "事業紹介", href: "#" },
+  { value: "company", label: "会社情報", href: "#" },
+  { value: "news", label: "お知らせ", href: "#" },
+  { value: "recruit", label: "採用情報", href: "#" },
+];
 
-export const CorporateHeroSection = () => (
-  <section className={"c-theme-hero"}>
-    <div className={"c-theme-hero__inner"}>
-      <Eyebrow label="Corporate（作例）" />
-      <div className={"c-theme-hero__grid"}>
-        <div className={"c-theme-hero__body"}>
-          <h2 className={"c-theme-hero__title"}>
-            <span className={"c-theme-hero__title-phrase"}>
-              事業を通じて、
-            </span>
-            <br />
-            <span className={"c-theme-hero__title-phrase"}>
-              社会へ。
-            </span>
-          </h2>
-          <p className={"c-theme-hero__lead"}>
-            会社が何をしているのかを、最初の一文で伝える紹介文を置きます。
-            事業・実績・お知らせへ迷わず進める導線にします。
-          </p>
-          <div className={"c-theme-hero__actions"}>
-            <Button size="lg" icon="arrow-right">
-              事業紹介を見る
-            </Button>
-            <Button size="lg" variant="outline">
-              会社概要
-            </Button>
-          </div>
-        </div>
-        <figure className={"c-theme-hero__figure"}>
-          <div className={"c-theme-hero__visual"} aria-hidden="true">
-            <Icon name="globe" size={32} />
-          </div>
-          <figcaption className={"c-theme-hero__caption"}>
-            Fig. 01 — 本社イメージ（16:9、作例）
-          </figcaption>
-        </figure>
+export const CorporateHeaderSection = () => (
+  <section className={"c-corp-head"}>
+    <Header
+      logo="会社名（作例）"
+      items={navItems}
+      current="business"
+      action={<Button icon="mail">お問い合わせ</Button>}
+    />
+    <div className={"c-corp-head__inner"}>
+      <Breadcrumb
+        items={[
+          { label: "ホーム", href: "#" },
+          { label: "事業紹介", href: "#" },
+          { label: "事業一覧" },
+        ]}
+      />
+      <div className={"c-corp-head__title-block"}>
+        <h2 className={"c-corp-head__title"}>
+          <Phrase>事業を通じて、</Phrase>
+          <Phrase>社会へ。</Phrase>
+        </h2>
+        <p className={"c-corp-head__lead"}>
+          会社が何をしているのかを、最初の一文で伝えます。
+          事業・会社情報・お知らせへ、迷わず進める導線にします。
+        </p>
       </div>
     </div>
   </section>
 );
 
 /* Rendered inside the theme root so the theme primary applies:
-   <div className="c-theme c-theme--corporate"><CorporateHeroSection /></div> */`,
+   <div className="c-theme c-theme--corporate"><CorporateHeaderSection /></div> */`,
 );
 
 export const Business = story(
@@ -186,81 +168,67 @@ export const Business = story(
       <CorporateBusinessSection />
     </div>
   ),
-  "事業を番号付きの索引として並べる形です。\nカードの枠は使わず、01・02・03の番号と罫線だけで区切り、各事業の詳細ページへつなぎます。\nアイコンはIconコンポーネントを使います。",
+  "事業紹介です。\n事業は均等なCardで並べ、カード全体が詳細ページへのリンクになります。\nブランドテーマのようにずらさず、揃えて並べるのがコーポレートの骨格です。",
   `import { Badge } from "../../components/Badge/Badge.jsx";
+import { Breadcrumb } from "../../components/Breadcrumb/Breadcrumb.jsx";
 import { Button } from "../../components/Button/Button.jsx";
+import { Card, CardGrid } from "../../components/Card/Card.jsx";
+import { Footer } from "../../components/Footer/Footer.jsx";
+import { Header } from "../../components/Header/Header.jsx";
 import { Icon } from "../../components/Icon/Icon.jsx";
-
-const Eyebrow = ({ index, label, inverse = false }) => (
-  <p className={inverse ? "c-theme-eyebrow c-theme-eyebrow--inverse" : "c-theme-eyebrow"}>
-    <span className="c-theme-eyebrow__label">
-      {index ? \`\${index} — \` : null}
-      {label}
-    </span>
-    <span className="c-theme-eyebrow__rule" aria-hidden="true" />
-  </p>
-);
-
-const SectionHeading = ({ index, eyebrow, title, lead }) => (
-  <div className="c-theme-heading">
-    <Eyebrow index={index} label={eyebrow} />
-    <h2 className="c-theme-heading__title">{title}</h2>
-    {lead ? <p className="c-theme-heading__lead">{lead}</p> : null}
-  </div>
-);
+import { Link } from "../../components/Link/Link.jsx";
+import {
 
 const Phrase = ({ children }) => (
-  <span className="c-theme-heading__title-phrase">{children}</span>
+  <span className="c-theme-phrase">{children}</span>
 );
-
-const padIndex = (index) => String(index + 1).padStart(2, "0");
 
 const businesses = [
   {
-    icon: "settings",
     title: "事業A（作例）",
     description: "事業の内容と、誰の課題を解くのかを2行で書きます。",
+    icon: "settings",
   },
   {
-    icon: "globe",
     title: "事業B（作例）",
     description: "事業の内容と、提供範囲を2行で書きます。",
+    icon: "globe",
   },
   {
-    icon: "bell",
     title: "事業C（作例）",
     description: "事業の内容と、強みを2行で書きます。",
+    icon: "bell",
   },
 ];
 
 export const CorporateBusinessSection = () => (
-  <section className={"c-theme-section"}>
-    <div className={"c-theme-section__inner"}>
-      <SectionHeading
-        index="01"
-        eyebrow="Business"
-        title={<Phrase>事業紹介</Phrase>}
-        lead="事業は番号と罫線で区切り、各事業の詳細ページへつなぎます。"
-      />
-      <div className={"c-theme-index"}>
-        {businesses.map((business, index) => (
-          <article
-            key={business.title}
-            className={"c-theme-index__item"}
-          >
-            <p className={"c-theme-index__number"}>{padIndex(index)}</p>
-            <h3 className={"c-theme-index__title"}>
-              <span className={"c-theme-index__icon"}>
-                <Icon name={business.icon} size={20} />
-              </span>
-              {business.title}
-            </h3>
-            <p className={"c-theme-index__description"}>
-              {business.description}
-            </p>
-          </article>
-        ))}
+  <section className={"c-corp-section"}>
+    <div className={"c-corp-section__inner"}>
+      <div className={"c-corp-heading"}>
+        <p className={"c-corp-heading__label"}>Business</p>
+        <h2 className={"c-corp-heading__title"}>
+          <Phrase>事業紹介</Phrase>
+        </h2>
+        <p className={"c-corp-heading__lead"}>
+          事業は均等なカードで並べ、各事業の詳細ページへつなぎます。
+        </p>
       </div>
+      <CardGrid>
+        {businesses.map((business) => (
+          <Card
+            key={business.title}
+            title={business.title}
+            description={business.description}
+            href="#"
+          >
+            <span className={"c-corp-business__more"}>
+              <Icon name={business.icon} size={18} />
+              詳しく見る
+              <Icon name="arrow-right" size={18} />
+            </span>
+          </Card>
+        ))}
+      </CardGrid>
     </div>
   </section>
 );
@@ -269,76 +237,85 @@ export const CorporateBusinessSection = () => (
    <div className="c-theme c-theme--corporate"><CorporateBusinessSection /></div> */`,
 );
 
-export const Figures = story(
+export const Company = story(
   () => (
     <div className={`${styles["c-theme"]} ${styles["c-theme--corporate"]}`}>
-      <CorporateFiguresSection />
+      <CorporateCompanySection />
     </div>
   ),
-  "会社の規模を数値で示す形です。\n数字は大きく左寄せで置き、罫線と小さなラベルで区切ります。数値はすべて作例であり、実績ではありません。\n実物を載せるときは時点と出典を添えます。",
+  "会社情報です。\n数字は淡色のパネルに罫線で区切って並べ、会社概要はTableコンポーネントの表組みにします。\n数値と概要は作例であり、実物を載せるときは時点と出典を添えます。",
   `import { Badge } from "../../components/Badge/Badge.jsx";
+import { Breadcrumb } from "../../components/Breadcrumb/Breadcrumb.jsx";
 import { Button } from "../../components/Button/Button.jsx";
+import { Card, CardGrid } from "../../components/Card/Card.jsx";
+import { Footer } from "../../components/Footer/Footer.jsx";
+import { Header } from "../../components/Header/Header.jsx";
 import { Icon } from "../../components/Icon/Icon.jsx";
-
-const Eyebrow = ({ index, label, inverse = false }) => (
-  <p className={inverse ? "c-theme-eyebrow c-theme-eyebrow--inverse" : "c-theme-eyebrow"}>
-    <span className="c-theme-eyebrow__label">
-      {index ? \`\${index} — \` : null}
-      {label}
-    </span>
-    <span className="c-theme-eyebrow__rule" aria-hidden="true" />
-  </p>
-);
-
-const SectionHeading = ({ index, eyebrow, title, lead }) => (
-  <div className="c-theme-heading">
-    <Eyebrow index={index} label={eyebrow} />
-    <h2 className="c-theme-heading__title">{title}</h2>
-    {lead ? <p className="c-theme-heading__lead">{lead}</p> : null}
-  </div>
-);
+import { Link } from "../../components/Link/Link.jsx";
+import {
 
 const Phrase = ({ children }) => (
-  <span className="c-theme-heading__title-phrase">{children}</span>
+  <span className="c-theme-phrase">{children}</span>
 );
 
-const padIndex = (index) => String(index + 1).padStart(2, "0");
-
 const figures = [
-  { value: "設立 1998年", label: "創業（作例）" },
-  { value: "従業員 480名", label: "連結（作例）" },
-  { value: "拠点 12か所", label: "国内・海外（作例）" },
-  { value: "売上 96億円", label: "前年度（作例）" },
+  { value: "1998年", label: "設立（作例）" },
+  { value: "480名", label: "従業員・連結（作例）" },
+  { value: "12か所", label: "拠点・国内と海外（作例）" },
+  { value: "96億円", label: "売上・前年度（作例）" },
 ];
 
-export const CorporateFiguresSection = () => (
-  <section className={"c-theme-section"}>
-    <div className={"c-theme-section__inner"}>
-      <SectionHeading
-        index="02"
-        eyebrow="Company in Numbers"
-        title={
-          <>
-            <Phrase>数字で見る</Phrase>
-            <Phrase>会社</Phrase>
-          </>
-        }
-        lead="数値はすべて作例です。実物を載せるときは時点と出典を添えます。"
-      />
-      <div className={"c-theme-stats"}>
+const profile = [
+  { term: "会社名", value: "株式会社サンプル（作例）" },
+  { term: "設立", value: "1998年4月（作例）" },
+  { term: "資本金", value: "3億円（作例）" },
+  { term: "代表者", value: "山田 太郎（作例）" },
+  { term: "所在地", value: "東京都千代田区（作例）" },
+  { term: "事業内容", value: "事業A・事業B・事業C（作例）" },
+];
+
+export const CorporateCompanySection = () => (
+  <section className={"c-corp-section"}>
+    <div className={"c-corp-section__inner"}>
+      <div className={"c-corp-heading"}>
+        <p className={"c-corp-heading__label"}>Company</p>
+        <h2 className={"c-corp-heading__title"}>
+          <Phrase>会社情報</Phrase>
+        </h2>
+        <p className={"c-corp-heading__lead"}>
+          数値と会社概要はすべて作例です。実物を載せるときは時点と出典を添えます。
+        </p>
+      </div>
+      <div className={"c-corp-figures"}>
         {figures.map((figure) => (
-          <div key={figure.label} className={"c-theme-stats__item"}>
-            <p className={"c-theme-stats__value"}>{figure.value}</p>
-            <p className={"c-theme-stats__label"}>{figure.label}</p>
+          <div key={figure.label} className={"c-corp-figures__item"}>
+            <p className={"c-corp-figures__value"}>{figure.value}</p>
+            <p className={"c-corp-figures__label"}>{figure.label}</p>
           </div>
         ))}
       </div>
+      <Table caption="会社概要（作例）" striped>
+        <TableHead>
+          <TableRow>
+            <TableHeaderCell>項目</TableHeaderCell>
+            <TableHeaderCell>内容</TableHeaderCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {profile.map((row) => (
+            <TableRow key={row.term}>
+              <TableCell>{row.term}</TableCell>
+              <TableCell>{row.value}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
     </div>
   </section>
 );
 
 /* Rendered inside the theme root so the theme primary applies:
-   <div className="c-theme c-theme--corporate"><CorporateFiguresSection /></div> */`,
+   <div className="c-theme c-theme--corporate"><CorporateCompanySection /></div> */`,
 );
 
 export const News = story(
@@ -347,34 +324,20 @@ export const News = story(
       <CorporateNewsSection />
     </div>
   ),
-  "お知らせを日付と分類と題名の行で並べる形です。\n分類はBadgeコンポーネントを使い、罫線で区切って一覧ページへつなぎます。日付と題名は作例です。",
+  "お知らせです。\n日付と分類のBadgeと題名と矢印を罫線の行で並べ、最後に一覧へのリンクを右へ置きます。\nSPでは題名が2行目へ回ります。",
   `import { Badge } from "../../components/Badge/Badge.jsx";
+import { Breadcrumb } from "../../components/Breadcrumb/Breadcrumb.jsx";
 import { Button } from "../../components/Button/Button.jsx";
+import { Card, CardGrid } from "../../components/Card/Card.jsx";
+import { Footer } from "../../components/Footer/Footer.jsx";
+import { Header } from "../../components/Header/Header.jsx";
 import { Icon } from "../../components/Icon/Icon.jsx";
-
-const Eyebrow = ({ index, label, inverse = false }) => (
-  <p className={inverse ? "c-theme-eyebrow c-theme-eyebrow--inverse" : "c-theme-eyebrow"}>
-    <span className="c-theme-eyebrow__label">
-      {index ? \`\${index} — \` : null}
-      {label}
-    </span>
-    <span className="c-theme-eyebrow__rule" aria-hidden="true" />
-  </p>
-);
-
-const SectionHeading = ({ index, eyebrow, title, lead }) => (
-  <div className="c-theme-heading">
-    <Eyebrow index={index} label={eyebrow} />
-    <h2 className="c-theme-heading__title">{title}</h2>
-    {lead ? <p className="c-theme-heading__lead">{lead}</p> : null}
-  </div>
-);
+import { Link } from "../../components/Link/Link.jsx";
+import {
 
 const Phrase = ({ children }) => (
-  <span className="c-theme-heading__title-phrase">{children}</span>
+  <span className="c-theme-phrase">{children}</span>
 );
-
-const padIndex = (index) => String(index + 1).padStart(2, "0");
 
 const news = [
   {
@@ -392,26 +355,39 @@ const news = [
     tag: "採用",
     title: "新卒採用のエントリー受付を開始しました（作例）",
   },
+  {
+    date: "2026.11.15",
+    tag: "お知らせ",
+    title: "本社移転のお知らせ（作例）",
+  },
 ];
 
 export const CorporateNewsSection = () => (
-  <section className={"c-theme-section"}>
-    <div className={"c-theme-section__inner"}>
-      <SectionHeading
-        index="03"
-        eyebrow="News"
-        title={<Phrase>お知らせ</Phrase>}
-        lead="日付と分類と題名だけを罫線の行で並べ、一覧ページへつなぎます。"
-      />
-      <ul className={"c-theme-news"}>
+  <section className={"c-corp-section"}>
+    <div className={"c-corp-section__inner"}>
+      <div className={"c-corp-heading"}>
+        <p className={"c-corp-heading__label"}>News</p>
+        <h2 className={"c-corp-heading__title"}>
+          <Phrase>お知らせ</Phrase>
+        </h2>
+      </div>
+      <ul className={"c-corp-news"}>
         {news.map((item) => (
-          <li key={item.title} className={"c-theme-news__item"}>
-            <p className={"c-theme-news__date"}>{item.date}</p>
+          <li key={item.title} className={"c-corp-news__item"}>
+            <p className={"c-corp-news__date"}>{item.date}</p>
             <Badge label={item.tag} variant="info" />
-            <p className={"c-theme-news__title"}>{item.title}</p>
+            <p className={"c-corp-news__title"}>{item.title}</p>
+            <span className={"c-corp-news__chevron"} aria-hidden="true">
+              <Icon name="chevron-right" size={18} />
+            </span>
           </li>
         ))}
       </ul>
+      <p className={"c-corp-news__more"}>
+        <Link href="#" icon="arrow-right">
+          お知らせ一覧を見る
+        </Link>
+      </p>
     </div>
   </section>
 );
@@ -420,69 +396,85 @@ export const CorporateNewsSection = () => (
    <div className="c-theme c-theme--corporate"><CorporateNewsSection /></div> */`,
 );
 
-export const Cta = story(
+export const Footer = story(
   () => (
     <div className={`${styles["c-theme"]} ${styles["c-theme--corporate"]}`}>
-      <CorporateCtaSection />
+      <CorporateFooterSection />
     </div>
   ),
-  "ページの最後に置く採用・問い合わせへの導線です。\n青の面に英字ラベルと罫線と大きな見出しを左寄せで置き、導線を2つ並べます。",
+  "ページの最後です。\n採用と問い合わせの入口カードを並べ、その下にFooterコンポーネントでサイトマップと著作権表示をまとめます。\nSPではフッターのリンク列がアコーディオンになります。",
   `import { Badge } from "../../components/Badge/Badge.jsx";
+import { Breadcrumb } from "../../components/Breadcrumb/Breadcrumb.jsx";
 import { Button } from "../../components/Button/Button.jsx";
+import { Card, CardGrid } from "../../components/Card/Card.jsx";
+import { Footer } from "../../components/Footer/Footer.jsx";
+import { Header } from "../../components/Header/Header.jsx";
 import { Icon } from "../../components/Icon/Icon.jsx";
+import { Link } from "../../components/Link/Link.jsx";
+import {
 
-const Eyebrow = ({ index, label, inverse = false }) => (
-  <p className={inverse ? "c-theme-eyebrow c-theme-eyebrow--inverse" : "c-theme-eyebrow"}>
-    <span className="c-theme-eyebrow__label">
-      {index ? \`\${index} — \` : null}
-      {label}
-    </span>
-    <span className="c-theme-eyebrow__rule" aria-hidden="true" />
-  </p>
-);
+const footerColumns = [
+  {
+    title: "事業紹介",
+    links: [
+      { label: "事業A", href: "#" },
+      { label: "事業B", href: "#" },
+      { label: "事業C", href: "#" },
+    ],
+  },
+  {
+    title: "会社情報",
+    links: [
+      { label: "会社概要", href: "#" },
+      { label: "沿革", href: "#" },
+      { label: "アクセス", href: "#" },
+    ],
+  },
+  {
+    title: "その他",
+    links: [
+      { label: "お知らせ", href: "#" },
+      { label: "採用情報", href: "#" },
+      { label: "お問い合わせ", href: "#" },
+    ],
+  },
+];
 
-const SectionHeading = ({ index, eyebrow, title, lead }) => (
-  <div className="c-theme-heading">
-    <Eyebrow index={index} label={eyebrow} />
-    <h2 className="c-theme-heading__title">{title}</h2>
-    {lead ? <p className="c-theme-heading__lead">{lead}</p> : null}
-  </div>
-);
-
-const Phrase = ({ children }) => (
-  <span className="c-theme-heading__title-phrase">{children}</span>
-);
-
-const padIndex = (index) => String(index + 1).padStart(2, "0");
-
-export const CorporateCtaSection = () => (
-  <section className={"c-theme-cta"}>
-    <div className={"c-theme-cta__inner"}>
-      <Eyebrow index="04" label="Recruit / Contact" inverse />
-      <h2 className={"c-theme-cta__title"}>
-        <span className={"c-theme-cta__title-phrase"}>
-          一緒に働く、
-        </span>
-        <br />
-        <span className={"c-theme-cta__title-phrase"}>
-          相談する
-        </span>
-      </h2>
-      <p className={"c-theme-cta__lead"}>
-        採用と問い合わせの導線を、最後に並べて置きます。
-      </p>
-      <div className={"c-theme-cta__actions"}>
-        <Button size="lg" variant="inverse" icon="arrow-right">
-          採用情報を見る
-        </Button>
-        <Button size="lg" variant="inverse">
-          お問い合わせ
-        </Button>
+export const CorporateFooterSection = () => (
+  <section className={"c-corp-closing"}>
+    <div className={"c-corp-section__inner"}>
+      <div className={"c-corp-entry"}>
+        <Card
+          title="採用情報"
+          description="一緒に働く仲間を募集しています（作例）。"
+          variant="filled"
+        >
+          <Button icon="arrow-right">採用情報を見る</Button>
+        </Card>
+        <Card
+          title="お問い合わせ"
+          description="事業やサービスについての相談を受け付けています（作例）。"
+          variant="filled"
+        >
+          <Button variant="outline" icon="mail">
+            お問い合わせ
+          </Button>
+        </Card>
       </div>
     </div>
+    <Footer
+      logo="会社名（作例）"
+      description="事業を通じて、社会へ。会社の説明文を短く置きます（作例）。"
+      columns={footerColumns}
+      copyright="© 2026 会社名（作例）"
+      legal={[
+        { label: "プライバシーポリシー", href: "#" },
+        { label: "サイトマップ", href: "#" },
+      ]}
+    />
   </section>
 );
 
 /* Rendered inside the theme root so the theme primary applies:
-   <div className="c-theme c-theme--corporate"><CorporateCtaSection /></div> */`,
+   <div className="c-theme c-theme--corporate"><CorporateFooterSection /></div> */`,
 );

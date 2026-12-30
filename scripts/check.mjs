@@ -1095,14 +1095,19 @@ summary.push(["rebuilt component guards", rebuiltGuards]);
  * no-fallback token rules, and every story carries a usage
  * description. Patterns are four site themes — brand,
  * corporate, campaign, admin — each with an overview and
- * its sections or screens, in that order. No CSS story: the
+ * its sections or screens, in that order. The themes differ
+ * in skeleton, not only in colour: brand drifts without
+ * dividers, corporate is a site frame with header and
+ * footer, campaign pushes towards applying with a deadline
+ * band, coupons and a sticky bar, and admin is dense
+ * screens. No CSS story: the
  * user asked for it to be removed, and it must not come back.
  * The former LP pattern was folded into the campaign theme. */
 let patternGuards = 0;
 const themesDir = join(patternsDir, "themes");
 const themeFiles = {
   Brand: ["Overview", "Hero", "World", "Craft", "Voices", "Cta"],
-  Corporate: ["Overview", "Hero", "Business", "Figures", "News", "Cta"],
+  Corporate: ["Overview", "Header", "Business", "Company", "News", "Footer"],
   Campaign: ["Overview", "Hero", "Benefits", "Steps", "Pricing", "Faq", "Cta"],
   Admin: ["Overview", "Dashboard", "List", "Detail", "Settings"],
 };
@@ -1208,7 +1213,7 @@ for (const match of themesCss.matchAll(/var\(\s*(--[a-zA-Z0-9-]+)\s*,/g)) {
 /* Show code shows the sections in full, with the existing
  * components visible as components, not folded away. */
 const allStories = Object.values(themeSources).map((s) => s.stories).join("\n");
-for (const snippet of ["<Button", "<Accordion", "<Avatar", "<Badge", "<Card", "<Icon", "<Table", "<Text", "<Select", "<Switch"]) {
+for (const snippet of ["<Button", "<Accordion", "<Avatar", "<Badge", "<Card", "<Icon", "<Table", "<Text", "<Select", "<Switch", "<Header", "<Footer", "<Breadcrumb"]) {
   patternGuards += 1;
   if (!allStories.includes(snippet)) {
     fail("15. Theme patterns", `theme stories: Show code is missing ${snippet}`);
@@ -1230,6 +1235,29 @@ for (const snippet of [".sb-pattern-overview", "overflow-y: auto", '[class*="sbd
 patternGuards += 1;
 if (storybookOnlyCss.includes(":has(.sb-pattern-overview)")) {
   fail("15. Theme patterns", "storybook-only.css: Show code cap must not depend on :has(.sb-pattern-overview)");
+}
+/* The skeletons must stay distinct: brand has no numbered
+ * eyebrow-and-rule heading and no colour band, corporate
+ * carries the site frame, and campaign carries the deadline
+ * band, coupons and sticky bar. */
+const skeletonGuards = [
+  ["Brand", ["c-brand-hero__side", "c-brand-craft__row", "c-brand-closing"], ["Eyebrow", "SectionHeading", "c-theme-cta", "c-camp-", "c-corp-"]],
+  ["Corporate", ["<Header", "<Breadcrumb", "<Footer", "<CardGrid", "<Table"], ["Eyebrow", "SectionHeading", "c-brand-", "c-camp-"]],
+  ["Campaign", ["c-camp-deadline-band", "c-camp-coupon", "c-camp-sticky", "c-camp-price__before"], ["Eyebrow", "SectionHeading", "c-brand-", "c-corp-"]],
+];
+for (const [theme, required, banned] of skeletonGuards) {
+  for (const snippet of required) {
+    patternGuards += 1;
+    if (!themeSources[theme].jsx.includes(snippet)) {
+      fail("15. Theme patterns", `${theme}.jsx: skeleton piece missing: ${snippet}`);
+    }
+  }
+  for (const snippet of banned) {
+    patternGuards += 1;
+    if (themeSources[theme].jsx.includes(snippet)) {
+      fail("15. Theme patterns", `${theme}.jsx: shared skeleton piece must stay out: ${snippet}`);
+    }
+  }
 }
 summary.push(["Theme pattern guards", patternGuards]);
 
