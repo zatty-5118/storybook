@@ -127,6 +127,14 @@
   margin: 0;
 }
 
+/* Keep each phrase of the hero title on one line so a narrow
+ * viewport never drops a trailing character (く。) alone onto
+ * the next line. */
+.c-lp-hero__title-phrase {
+  display: inline-block;
+  white-space: nowrap;
+}
+
 .c-lp-hero__lead {
   color: var(--cl-text-secondary);
   font-size: var(--ty-body-large);

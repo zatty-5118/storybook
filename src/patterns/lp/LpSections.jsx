@@ -47,9 +47,13 @@ export const HeroSection = () => (
       <div className={styles["c-lp-hero__grid"]}>
         <div className={styles["c-lp-hero__body"]}>
           <h2 className={styles["c-lp-hero__title"]}>
-            毎日の業務を、
+            <span className={styles["c-lp-hero__title-phrase"]}>
+              毎日の業務を、
+            </span>
             <br />
-            もっと軽く。
+            <span className={styles["c-lp-hero__title-phrase"]}>
+              もっと軽く。
+            </span>
           </h2>
           <p className={styles["c-lp-hero__lead"]}>
             予約・顧客・売上をひとつの画面で管理できるサービスの紹介文を置きます。
