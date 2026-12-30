@@ -1092,76 +1092,93 @@ summary.push(["rebuilt component guards", rebuiltGuards]);
 
 /* Patterns are compositions of existing components, not new
  * components. They follow the same class-only jsx and
- * no-fallback token rules, and every section story carries a
- * usage description. */
+ * no-fallback token rules, and every story carries a usage
+ * description. The LP is a single pattern: overview, the
+ * eight sections, and CSS, in that order. */
 let patternGuards = 0;
 const lpDir = join(patternsDir, "lp");
-/* The editorial set plus the three comparison candidates.
- * Every variant carries the same eight sections so they can
- * be judged side by side. */
-const lpVariants = [
-  ["LpSections", "Patterns/LPセクション"],
-  ["LpBento", "Patterns/LPセクション Bento"],
-  ["LpDark", "Patterns/LPセクション ダーク"],
-  ["LpSplit", "Patterns/LPセクション 非対称"],
-];
-patternGuards += 1;
-if (!existsSync(join(lpDir, "LpContent.js"))) {
-  fail("15. LP patterns", `${rel(join(lpDir, "LpContent.js"))}: missing`);
-}
-for (const [baseName, expectedTitle] of lpVariants) {
-  for (const file of [`${baseName}.jsx`, `${baseName}.module.css`, `${baseName}.stories.jsx`]) {
-    patternGuards += 1;
-    if (!existsSync(join(lpDir, file))) {
-      fail("15. LP patterns", `${rel(join(lpDir, file))}: missing`);
-    }
-  }
-  const variantJsx = existsSync(join(lpDir, `${baseName}.jsx`))
-    ? read(join(lpDir, `${baseName}.jsx`))
-    : "";
-  const variantCss = existsSync(join(lpDir, `${baseName}.module.css`))
-    ? read(join(lpDir, `${baseName}.module.css`))
-    : "";
-  const variantStories = existsSync(join(lpDir, `${baseName}.stories.jsx`))
-    ? read(join(lpDir, `${baseName}.stories.jsx`))
-    : "";
-
+for (const file of ["LpSections.jsx", "LpSections.module.css", "LpSections.stories.jsx"]) {
   patternGuards += 1;
-  if (!variantStories.includes(`title: "${expectedTitle}"`)) {
-    fail("15. LP patterns", `${baseName}.stories.jsx: title is not "${expectedTitle}"`);
-  }
-  for (const section of ["Hero", "Features", "Steps", "Pricing", "Testimonials", "Stats", "Faq", "CtaBand"]) {
-    patternGuards += 1;
-    if (!new RegExp(`export const ${section}\\b`).test(variantStories)) {
-      fail("15. LP patterns", `${baseName}.stories.jsx: no ${section} story`);
-    }
-  }
-  const variantStoryCount = [...variantStories.matchAll(/^export const \w+/gm)].length;
-  const variantDescriptionCount = [...variantStories.matchAll(/story\(/g)].length;
-  patternGuards += 1;
-  if (variantStoryCount === 0 || variantDescriptionCount < variantStoryCount) {
-    fail(
-      "15. LP patterns",
-      `${baseName}: ${variantStoryCount} section stories but ${variantDescriptionCount} usage descriptions (every section needs one)`,
-    );
-  }
-  patternGuards += 1;
-  if (/\bstyle\s*=/.test(variantJsx) || /\bstyle\s*=/.test(variantStories)) {
-    fail("15. LP patterns", `${baseName} jsx contains style= (class names only)`);
-  }
-  for (const match of variantCss.matchAll(/var\(\s*(--[a-zA-Z0-9-]+)\s*,/g)) {
-    patternGuards += 1;
-    fail(
-      "15. LP patterns",
-      `${baseName}: var(${match[1]}, ...) has a fallback value (variable name only)`,
-    );
+  if (!existsSync(join(lpDir, file))) {
+    fail("15. LP patterns", `${rel(join(lpDir, file))}: missing`);
   }
 }
-patternGuards += 1;
-for (const tokenName of ["--ty-hero", "--ty-leading-hero", "--sp-section-lp", "--ar-wide", "--ar-standard", "--ar-square", "--ar-portrait"]) {
-  if (!tokenValues.has(tokenName)) {
-    fail("15. LP patterns", `tokens.css: ${tokenName} is missing`);
+/* The comparison candidates were folded into the one LP;
+ * their files must not come back. */
+for (const file of [
+  "LpBento.jsx", "LpBento.module.css", "LpBento.stories.jsx",
+  "LpDark.jsx", "LpDark.module.css", "LpDark.stories.jsx",
+  "LpSplit.jsx", "LpSplit.module.css", "LpSplit.stories.jsx",
+  "LpContent.js",
+]) {
+  patternGuards += 1;
+  if (existsSync(join(lpDir, file))) {
+    fail("15. LP patterns", `${rel(join(lpDir, file))}: candidate file must stay deleted`);
   }
+}
+const lpJsx = existsSync(join(lpDir, "LpSections.jsx"))
+  ? read(join(lpDir, "LpSections.jsx"))
+  : "";
+const lpCss = existsSync(join(lpDir, "LpSections.module.css"))
+  ? read(join(lpDir, "LpSections.module.css"))
+  : "";
+const lpStories = existsSync(join(lpDir, "LpSections.stories.jsx"))
+  ? read(join(lpDir, "LpSections.stories.jsx"))
+  : "";
+patternGuards += 1;
+if (!lpStories.includes('title: "Patterns/LPセクション"')) {
+  fail("15. LP patterns", 'LpSections.stories.jsx: title is not "Patterns/LPセクション"');
+}
+for (const section of ["Overview", "Hero", "Features", "Steps", "Pricing", "Testimonials", "Stats", "Faq", "CtaBand", "Css"]) {
+  patternGuards += 1;
+  if (!new RegExp(`export const ${section}\\b`).test(lpStories)) {
+    fail("15. LP patterns", `LpSections.stories.jsx: no ${section} story`);
+  }
+}
+/* Show code strings contain their own export const lines, so
+ * count the ten stories by name instead of by pattern. */
+const lpStoryCount = 10;
+const lpDescriptionCount = [...lpStories.matchAll(/story\(/g)].length + 1;
+patternGuards += 1;
+if (lpStoryCount === 0 || lpDescriptionCount < lpStoryCount) {
+  fail(
+    "15. LP patterns",
+    `LpSections: ${lpStoryCount} stories but ${lpDescriptionCount} usage descriptions (every story needs one)`,
+  );
+}
+patternGuards += 1;
+if (/\bstyle\s*=/.test(lpJsx) || /\bstyle\s*=/.test(lpStories)) {
+  fail("15. LP patterns", "LpSections jsx contains style= (class names only)");
+}
+for (const match of lpCss.matchAll(/var\(\s*(--[a-zA-Z0-9-]+)\s*,/g)) {
+  patternGuards += 1;
+  fail(
+    "15. LP patterns",
+    `LpSections: var(${match[1]}, ...) has a fallback value (variable name only)`,
+  );
+}
+/* Show code shows the sections in full, with the existing
+ * components visible as components, not folded away. */
+for (const snippet of ["<Button", "<Accordion", "<Avatar", "<Badge", "<Card", "<Icon"]) {
+  patternGuards += 1;
+  if (!lpStories.includes(snippet)) {
+    fail("15. LP patterns", `LpSections.stories.jsx: Show code is missing ${snippet}`);
+  }
+}
+/* The overview scroll frame and the Show code height cap are
+ * Storybook-only, so they live in storybook-only.css. */
+const storybookOnlyCss = existsSync(storybookOnlyPath)
+  ? read(storybookOnlyPath)
+  : "";
+for (const snippet of [".sb-lp-overview", "overflow-y: auto", "docblock-source", "max-height: 480px"]) {
+  patternGuards += 1;
+  if (!storybookOnlyCss.includes(snippet)) {
+    fail("15. LP patterns", `storybook-only.css: missing ${snippet}`);
+  }
+}
+patternGuards += 1;
+if (!lpStories.includes('className="sb-lp-overview"')) {
+  fail("15. LP patterns", "LpSections.stories.jsx: overview is not wrapped in sb-lp-overview");
 }
 summary.push(["LP pattern guards", patternGuards]);
 

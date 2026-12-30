@@ -182,3 +182,20 @@
 .sb-layout-sp [class*="c-footer__links"][class*="is-open"] {
   display: grid;
 }
+
+/* LPパターン全体ストーリー: 高さを出した枠の中でスクロールさせる。
+   LP本体のCSSには入れず、Storybook専用としてここに持つ */
+.sb-lp-overview {
+    border: 1px solid var(--cl-border-default);
+    height: min(720px, 80vh);
+    overflow-y: auto;
+}
+
+/* LPパターンのShow codeは長くなるため、高さに上限を付けて
+   枠内スクロールにする。対象はLPのセクションを含むDocsだけに絞る。
+   Storybook側のクラスは属性セレクタで指し、sb-以外のクラスを書かない */
+[class*="sbdocs"]:has(.sb-lp-overview) [class*="docblock-source"],
+[class*="sbdocs"]:has([class*="c-lp-"]) [class*="docblock-source"] {
+    max-height: 480px;
+    overflow: auto;
+}

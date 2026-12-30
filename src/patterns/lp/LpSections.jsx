@@ -2,15 +2,19 @@ import { Accordion, AccordionItem } from "../../components/Accordion/Accordion.j
 import { Avatar } from "../../components/Avatar/Avatar.jsx";
 import { Badge } from "../../components/Badge/Badge.jsx";
 import { Button } from "../../components/Button/Button.jsx";
+import { Card } from "../../components/Card/Card.jsx";
 import { Icon } from "../../components/Icon/Icon.jsx";
 import styles from "./LpSections.module.css";
 
-/* LP section examples composed from the existing components.
- * Editorial style: left-aligned headings with a small English
- * eyebrow label and a hairline rule, numbered items divided by
+/* One LP composed from the existing components, in an
+ * editorial style: left-aligned headings with a numbered
+ * English eyebrow label and a hairline rule, items divided by
  * rules instead of cards, and generous whitespace so the type
- * itself carries the page. These are patterns, not new
- * components: copy a section and replace the sample copy.
+ * itself carries the page. The only boxed section is pricing;
+ * the only colour fields are the soft hero and the closing
+ * CTA band; the only overlap is the hero figure sliding under
+ * the headline on wide containers. This is a pattern, not a
+ * new component: copy a section and replace the sample copy.
  * Styles live only in LpSections.module.css; this file uses
  * class names only. */
 
@@ -108,7 +112,16 @@ export const FeaturesSection = () => (
       <SectionHeading
         index="01"
         eyebrow="Features"
-        title="現場の手間を減らす3つの仕組み"
+        title={
+          <>
+            <span className={styles["c-lp-heading__title-phrase"]}>
+              現場の手間を
+            </span>
+            <span className={styles["c-lp-heading__title-phrase"]}>
+              減らす3つの仕組み
+            </span>
+          </>
+        }
         lead="特徴は3件前後に絞り、機能名ではなく得られる結果で書きます。枠で囲わず、番号と罫線だけで区切ります。"
       />
       <div className={styles["c-lp-index"]}>
@@ -152,7 +165,11 @@ export const StepsSection = () => (
       <SectionHeading
         index="02"
         eyebrow="How It Works"
-        title="始めるまで3ステップ"
+        title={
+          <span className={styles["c-lp-heading__title-phrase"]}>
+            始めるまで3ステップ
+          </span>
+        }
         lead="申込から利用開始までの手順と、かかる手間を先に見せます。"
       />
       <ol className={styles["c-lp-steps"]}>
@@ -199,35 +216,41 @@ export const PricingSection = () => (
       <SectionHeading
         index="03"
         eyebrow="Pricing"
-        title="店舗の規模に合わせた料金"
-        lead="価格は作例です。税込・税抜の別と、無料期間の条件を必ず添えます。"
+        title={
+          <>
+            <span className={styles["c-lp-heading__title-phrase"]}>
+              店舗の規模に
+            </span>
+            <span className={styles["c-lp-heading__title-phrase"]}>
+              合わせた料金
+            </span>
+          </>
+        }
+        lead="価格は作例です。箱で囲むのは料金だけにし、推奨プランは1つだけ影とバッジと価格の色で示します。税込・税抜の別と、無料期間の条件を必ず添えます。"
       />
       <div className={styles["c-lp-plans"]}>
         {plans.map((plan) => (
-          <article
+          <Card
             key={plan.name}
+            title={plan.name}
+            description={plan.description}
+            variant={plan.recommended ? "shadow" : "outline"}
             className={
               plan.recommended
                 ? `${styles["c-lp-plan"]} ${styles["c-lp-plan--recommended"]}`
                 : styles["c-lp-plan"]
             }
           >
-            <div className={styles["c-lp-plan__head"]}>
-              <h3 className={styles["c-lp-plan__name"]}>{plan.name}</h3>
+            <div className={styles["c-lp-plan__detail"]}>
               {plan.recommended ? (
                 <Badge label="おすすめ" variant="success" />
               ) : null}
-            </div>
-            <p className={styles["c-lp-plan__price"]}>{plan.price}</p>
-            <p className={styles["c-lp-plan__description"]}>
-              {plan.description}
-            </p>
-            <div className={styles["c-lp-plan__action"]}>
+              <p className={styles["c-lp-plan__price"]}>{plan.price}</p>
               <Button variant={plan.recommended ? "primary" : "outline"}>
                 このプランで始める
               </Button>
             </div>
-          </article>
+          </Card>
         ))}
       </div>
     </div>
@@ -261,7 +284,11 @@ export const TestimonialsSection = () => (
       <SectionHeading
         index="04"
         eyebrow="Voices"
-        title="使っている人の声"
+        title={
+          <span className={styles["c-lp-heading__title-phrase"]}>
+            使っている人の声
+          </span>
+        }
         lead="人名と肩書きは作例です。実在の声を載せるときは許可と出典を確認します。"
       />
       <div className={styles["c-lp-voices"]}>
@@ -297,7 +324,16 @@ export const StatsSection = () => (
       <SectionHeading
         index="05"
         eyebrow="Results"
-        title="数字で見る導入の効果"
+        title={
+          <>
+            <span className={styles["c-lp-heading__title-phrase"]}>
+              数字で見る
+            </span>
+            <span className={styles["c-lp-heading__title-phrase"]}>
+              導入の効果
+            </span>
+          </>
+        }
         lead="数値はすべて作例です。実績を載せるときは集計期間と母数を添えます。"
       />
       <div className={styles["c-lp-stats"]}>
@@ -318,7 +354,11 @@ export const FaqSection = () => (
       <SectionHeading
         index="06"
         eyebrow="FAQ"
-        title="よくある質問"
+        title={
+          <span className={styles["c-lp-heading__title-phrase"]}>
+            よくある質問
+          </span>
+        }
         lead="申込前に多い疑問へ先に答え、問い合わせの手間を減らします。"
       />
       <Accordion defaultOpen={["trial"]}>
@@ -341,9 +381,13 @@ export const CtaSection = () => (
     <div className={styles["c-lp-cta__inner"]}>
       <Eyebrow index="07" label="Get Started" inverse />
       <h2 className={styles["c-lp-cta__title"]}>
-        まずは無料で
+        <span className={styles["c-lp-cta__title-phrase"]}>
+          まずは無料で
+        </span>
         <br />
-        試してみませんか
+        <span className={styles["c-lp-cta__title-phrase"]}>
+          試してみませんか
+        </span>
       </h2>
       <p className={styles["c-lp-cta__lead"]}>
         ページの最後では、次に押すボタンを1つに絞って置きます。
@@ -355,4 +399,20 @@ export const CtaSection = () => (
       </div>
     </div>
   </section>
+);
+
+/* The whole LP, top to bottom. The Storybook overview story
+ * wraps this in a fixed-height scroll frame (sb- class); the
+ * pattern itself is just the eight sections in order. */
+export const LpOverview = () => (
+  <div className={styles["c-lp"]}>
+    <HeroSection />
+    <FeaturesSection />
+    <StepsSection />
+    <PricingSection />
+    <TestimonialsSection />
+    <StatsSection />
+    <FaqSection />
+    <CtaSection />
+  </div>
 );

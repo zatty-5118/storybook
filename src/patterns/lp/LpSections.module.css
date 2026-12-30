@@ -1,13 +1,27 @@
-/* LP section patterns composed from the existing components,
- * in an editorial style: left-aligned headings, a small English
- * eyebrow label with a hairline rule, numbered items divided by
+/* One LP composed from the existing components, in an
+ * editorial style: left-aligned headings with a numbered
+ * English eyebrow label and a hairline rule, items divided by
  * rules instead of cards, and generous whitespace.
+ * Layout rules that keep the page from looking templated:
+ * boxes only in pricing, colour fields only in the hero and
+ * the closing CTA band, and one overlap only, where the hero
+ * figure slides under the headline on wide containers.
+ * Whitespace runs in three steps everywhere: section padding
+ * (large), heading to body (medium), item to item (small).
  * Widths follow the parent: the content face is at most
  * --gr-max-content and the reading face --gr-max-reading.
- * Grids use auto-fit with a min() floor so a 375px parent
- * stacks every column without horizontal overflow. */
+ * Each section is a container, and heading sizes use cqw so
+ * they follow the section width, not the window: inside the
+ * 375px SP frame of a wide window, vw sizes stay large and
+ * spill. Grids use auto-fit with a min() floor so a 375px
+ * parent stacks every column without horizontal overflow. */
+
+.c-lp {
+  font-family: var(--ty-font-sans);
+}
 
 .c-lp-section {
+  container-type: inline-size;
   font-family: var(--ty-font-sans);
   padding: var(--sp-section-lp) var(--sp-page-edge);
 }
@@ -73,12 +87,20 @@
 .c-lp-heading__title {
   color: var(--cl-text-primary);
   font-family: var(--ty-font-display);
-  font-size: var(--ty-heading-1);
+  /* Same scale as --ty-heading-1, against the section width. */
+  font-size: clamp(28px, 6cqw, var(--ty-size-40));
   font-weight: var(--ty-weight-bold);
   letter-spacing: var(--ty-tracking-heading);
   line-height: var(--ty-leading-heading);
   margin: 0;
   max-width: var(--gr-max-reading);
+}
+
+/* Keep each phrase of a heading on one line so a narrow
+ * viewport breaks between phrases, never inside a word. */
+.c-lp-heading__title-phrase {
+  display: inline-block;
+  white-space: nowrap;
 }
 
 .c-lp-heading__lead {
@@ -89,11 +111,16 @@
   max-width: var(--gr-max-reading);
 }
 
-/* Hero: eyebrow rule across the top, then an asymmetric
- * text / figure split. The figure is a sharp rectangle with a
- * caption, like a plate in a magazine. */
+/* Hero: the first of the two colour fields. Eyebrow rule
+ * across the top, then the copy; on wide containers the
+ * figure slides under the headline, the page's one overlap.
+ * The figure is a sharp rectangle with a caption, like a
+ * plate in a magazine. */
 .c-lp-hero {
+  background: var(--cl-primary-soft);
+  container-type: inline-size;
   font-family: var(--ty-font-sans);
+  overflow-x: clip;
   padding: var(--sp-section-lp) var(--sp-page-edge);
 }
 
@@ -108,23 +135,46 @@
   align-items: start;
   display: grid;
   gap: var(--sp-64);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 900px) {
+  .c-lp-hero__grid {
+    align-items: center;
+    gap: 0;
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .c-lp-hero__body {
+    grid-column: 1 / 8;
+    grid-row: 1;
+    position: relative;
+    z-index: 1;
+  }
+
+  .c-lp-hero__figure {
+    grid-column: 7 / 13;
+    grid-row: 1;
+  }
 }
 
 .c-lp-hero__body {
   display: grid;
   gap: var(--sp-32);
   justify-items: start;
+  min-width: 0;
 }
 
 .c-lp-hero__title {
   color: var(--cl-text-primary);
   font-family: var(--ty-font-display);
-  font-size: var(--ty-hero);
+  /* Same scale as --ty-hero, against the section width. */
+  font-size: clamp(36px, 6cqw, var(--ty-size-72));
   font-weight: var(--ty-weight-bold);
   letter-spacing: var(--ty-tracking-heading);
   line-height: var(--ty-leading-hero);
   margin: 0;
+  max-width: 100%;
 }
 
 /* Keep each phrase of the hero title on one line so a narrow
@@ -140,13 +190,14 @@
   font-size: var(--ty-body-large);
   line-height: var(--ty-leading-body);
   margin: 0;
-  max-width: var(--gr-max-reading);
+  max-width: min(var(--gr-max-reading), 100%);
 }
 
 .c-lp-hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-16);
+  max-width: 100%;
 }
 
 .c-lp-hero__note {
@@ -155,18 +206,20 @@
   letter-spacing: var(--ty-tracking-caption);
   line-height: var(--ty-leading-body);
   margin: 0;
+  max-width: 100%;
 }
 
 .c-lp-hero__figure {
   display: grid;
   gap: var(--sp-12);
   margin: 0;
+  min-width: 0;
 }
 
 .c-lp-hero__visual {
   align-items: center;
   aspect-ratio: var(--ar-wide);
-  background: var(--cl-primary-soft);
+  background: var(--cl-white-50);
   color: var(--cl-primary);
   display: grid;
   place-content: center;
@@ -284,8 +337,9 @@
   max-width: var(--gr-max-reading);
 }
 
-/* Pricing: ruled columns. The recommended plan is marked by a
- * thick primary rule and the badge, not by a raised card. */
+/* Pricing: the one boxed section, built on the Card
+ * component. The recommended plan is marked by a thick
+ * primary top rule, the badge, and the price colour. */
 .c-lp-plans {
   display: grid;
   gap: var(--sp-48) var(--gr-gap-wide);
@@ -293,31 +347,20 @@
 }
 
 .c-lp-plan {
-  border-top: 1px solid var(--cl-border-strong);
-  display: grid;
-  gap: var(--sp-16);
-  grid-template-rows: auto auto 1fr auto;
-  justify-items: start;
-  padding-top: var(--sp-24);
+  height: 100%;
 }
 
 .c-lp-plan--recommended {
   border-top: 3px solid var(--cl-primary);
 }
 
-.c-lp-plan__head {
-  align-items: center;
-  display: flex;
-  gap: var(--sp-12);
-}
-
-.c-lp-plan__name {
-  color: var(--cl-text-primary);
-  font-size: var(--ty-heading-5);
-  font-weight: var(--ty-weight-bold);
-  letter-spacing: var(--ty-tracking-caption);
-  line-height: var(--ty-leading-heading);
-  margin: 0;
+.c-lp-plan__detail {
+  align-items: start;
+  display: grid;
+  gap: var(--sp-16);
+  justify-items: start;
+  padding-top: var(--sp-8);
+  width: 100%;
 }
 
 .c-lp-plan__price {
@@ -334,16 +377,7 @@
   color: var(--cl-primary);
 }
 
-.c-lp-plan__description {
-  color: var(--cl-text-secondary);
-  font-size: var(--ty-body);
-  line-height: var(--ty-leading-body);
-  margin: 0;
-}
 
-.c-lp-plan__action {
-  padding-top: var(--sp-8);
-}
 
 /* Testimonials: serif pull-quotes above a hairline, with the
  * speaker credited underneath like a magazine caption. */
@@ -410,7 +444,10 @@
 .c-lp-stats__value {
   color: var(--cl-text-primary);
   font-family: var(--ty-font-display);
-  font-size: var(--ty-heading-1);
+  /* Same scale as --ty-heading-1, against the section width,
+   * and never split a value from its unit. */
+  font-size: clamp(28px, 6cqw, var(--ty-size-40));
+  white-space: nowrap;
   font-weight: var(--ty-weight-bold);
   letter-spacing: var(--ty-tracking-heading);
   line-height: var(--ty-leading-min);
@@ -425,10 +462,12 @@
   margin: 0;
 }
 
-/* Closing band: primary field, but left aligned with the same
- * eyebrow rule and oversized type as the rest of the page. */
+/* Closing band: the second colour field, primary, but left
+ * aligned with the same eyebrow rule and oversized type as
+ * the rest of the page. */
 .c-lp-cta {
   background: var(--cl-primary);
+  container-type: inline-size;
   font-family: var(--ty-font-sans);
   padding: var(--sp-section-lp) var(--sp-page-edge);
 }
@@ -445,11 +484,17 @@
 .c-lp-cta__title {
   color: var(--cl-on-primary);
   font-family: var(--ty-font-display);
-  font-size: var(--ty-hero);
+  /* Same scale as --ty-hero, against the section width. */
+  font-size: clamp(36px, 6cqw, var(--ty-size-72));
   font-weight: var(--ty-weight-bold);
   letter-spacing: var(--ty-tracking-heading);
   line-height: var(--ty-leading-hero);
   margin: 0;
+}
+
+.c-lp-cta__title-phrase {
+  display: inline-block;
+  white-space: nowrap;
 }
 
 .c-lp-cta__lead {
@@ -457,10 +502,11 @@
   font-size: var(--ty-body-large);
   line-height: var(--ty-leading-body);
   margin: 0;
-  max-width: var(--gr-max-reading);
+  max-width: min(var(--gr-max-reading), 100%);
 }
 
 .c-lp-cta__actions {
+  max-width: 100%;
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-16);
