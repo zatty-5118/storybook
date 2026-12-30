@@ -1093,8 +1093,9 @@ summary.push(["rebuilt component guards", rebuiltGuards]);
 /* Patterns are compositions of existing components, not new
  * components. They follow the same class-only jsx and
  * no-fallback token rules, and every story carries a usage
- * description. The LP is a single pattern: overview, the
- * eight sections, and CSS, in that order. */
+ * description. The LP is a single pattern: the overview and
+ * the eight sections, in that order. No CSS story: the user
+ * asked for it to be removed, and it must not come back. */
 let patternGuards = 0;
 const lpDir = join(patternsDir, "lp");
 for (const file of ["LpSections.jsx", "LpSections.module.css", "LpSections.stories.jsx"]) {
@@ -1129,15 +1130,15 @@ patternGuards += 1;
 if (!lpStories.includes('title: "Patterns/LPセクション"')) {
   fail("15. LP patterns", 'LpSections.stories.jsx: title is not "Patterns/LPセクション"');
 }
-for (const section of ["Overview", "Hero", "Features", "Steps", "Pricing", "Testimonials", "Stats", "Faq", "CtaBand", "Css"]) {
+for (const section of ["Overview", "Hero", "Features", "Steps", "Pricing", "Testimonials", "Stats", "Faq", "CtaBand"]) {
   patternGuards += 1;
   if (!new RegExp(`export const ${section}\\b`).test(lpStories)) {
     fail("15. LP patterns", `LpSections.stories.jsx: no ${section} story`);
   }
 }
 /* Show code strings contain their own export const lines, so
- * count the ten stories by name instead of by pattern. */
-const lpStoryCount = 10;
+ * count the nine stories by name instead of by pattern. */
+const lpStoryCount = 9;
 const lpDescriptionCount = [...lpStories.matchAll(/story\(/g)].length + 1;
 patternGuards += 1;
 if (lpStoryCount === 0 || lpDescriptionCount < lpStoryCount) {
@@ -1185,6 +1186,28 @@ if (storybookOnlyCss.includes(":has(.sb-lp-overview)")) {
 patternGuards += 1;
 if (!lpStories.includes('className="sb-lp-overview"')) {
   fail("15. LP patterns", "LpSections.stories.jsx: overview is not wrapped in sb-lp-overview");
+}
+/* The CSS story and the docs CSS block stay removed. */
+for (const banned of ["export const Css", "cssSource", "<Source", "sb-lp-css-source"]) {
+  patternGuards += 1;
+  if (lpStories.includes(banned) || storybookOnlyCss.includes(banned)) {
+    fail("15. LP patterns", `LP CSS display must stay removed: found ${banned}`);
+  }
+}
+/* PC/SP follows the toolbar: the stories carry sb-layout-pc /
+ * sb-layout-sp and the frame widths live in storybook-only.css,
+ * so choosing PC on a narrow screen still shows the PC layout. */
+for (const snippet of ["sb-layout-pc", "sb-layout-sp", "sb-lp-frame-pc", "sb-lp-frame-sp"]) {
+  patternGuards += 1;
+  if (!lpStories.includes(snippet)) {
+    fail("15. LP patterns", `LpSections.stories.jsx: missing PC/SP switch ${snippet}`);
+  }
+}
+for (const snippet of [".sb-lp-scroll", "overflow-x: auto", ".sb-layout-pc .sb-lp-frame-pc", "width: 1248px", ".sb-layout-sp .sb-lp-frame-sp", "width: 375px"]) {
+  patternGuards += 1;
+  if (!storybookOnlyCss.includes(snippet)) {
+    fail("15. LP patterns", `storybook-only.css: missing LP frame ${snippet}`);
+  }
 }
 summary.push(["LP pattern guards", patternGuards]);
 

@@ -3,8 +3,6 @@ import {
   Subtitle,
   Description,
   Stories,
-  Heading,
-  Source,
 } from "@storybook/addon-docs/blocks";
 import {
   LpOverview,
@@ -17,24 +15,44 @@ import {
   FaqSection,
   CtaSection,
 } from "./LpSections.jsx";
-import cssSource from "./LpSections.module.css?raw";
 
 /* Show code carries the full section markup, with the existing
  * components visible as components, so a section can be copied
- * as it is shown. Class names are written plainly here; the
- * styles themselves are in the CSS story at the end. */
+ * as it is shown. Class names are written plainly here. */
 
 const patternDescription = [
-  "商品・サービスのLPを、既存コンポーネントの組み合わせで組んだ作例です。全体、各セクション、CSSの順に載せています。",
+  "商品・サービスのLPを、既存コンポーネントの組み合わせで組んだ作例です。全体と各セクションの順に載せています。",
   "",
   "申込・問い合わせ・購入へつなぐLPで使います。必要なセクションだけを写して、作例の文言と数値を差し替えます。人名・価格・実績数値はすべて作例です。",
   "",
-  "編集誌風に、見出しは左寄せで番号と英字ラベルと細い罫線を添え、項目は番号と罫線で区切ります。箱で囲むのは料金だけ、色の面はヒーローの淡色と最後のCTAの帯だけ、重なりはヒーローの画像と見出しの1か所だけに絞ります。余白はセクション間・見出しと本文の間・要素同士の3段階を全セクションで守り、コンテンツの面は最大1200px、文章の面は最大720pxです。狭い幅では列が縦に積み重なり、横スクロールしません。",
+  "編集誌風に、見出しは左寄せで番号と英字ラベルと細い罫線を添え、項目は番号と罫線で区切ります。箱で囲むのは料金だけ、色の面はヒーローの淡色と最後のCTAの帯だけ、重なりはヒーローの画像と見出しの1か所だけに絞ります。余白はセクション間・見出しと本文の間・要素同士の3段階を全セクションで守り、コンテンツの面は最大1200px、文章の面は最大720pxです。上部ツールバーのPC／SPでレイアウトを切り替えられ、SPでは列が縦に積み重なります。",
 ].join("\n");
 
 const meta = {
   title: "Patterns/LPセクション",
   tags: ["autodocs"],
+  /* PC/SP follows the toolbar, not the window: the frame is
+   * given the layout width (1248px for PC, 375px for SP) and
+   * scrolls sideways inside a narrow screen, so choosing PC
+   * on a phone still shows the PC layout. The sb-layout-*
+   * classes mark the chosen layout, like Header and Footer;
+   * the frame styles live in storybook-only.css. */
+  decorators: [
+    (Story, context) => {
+      const isSP = context.globals.deviceType === "sp";
+      return (
+        <div
+          className={
+            isSP ? "sb-lp-scroll sb-layout-sp" : "sb-lp-scroll sb-layout-pc"
+          }
+        >
+          <div className={isSP ? "sb-lp-frame-sp" : "sb-lp-frame-pc"}>
+            <Story />
+          </div>
+        </div>
+      );
+    },
+  ],
   parameters: {
     docs: {
       description: {
@@ -46,8 +64,6 @@ const meta = {
           <Subtitle />
           <Description />
           <Stories />
-          <Heading>CSS</Heading>
-          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -90,7 +106,7 @@ export const Overview = story(
       <LpOverview />
     </div>
   ),
-  "LP全体を通しで見る形です。\n高さを出した枠の中でスクロールします。ヒーロー、特徴、使い方の流れ、料金、導入事例、数値の実績、FAQ、CTAの帯の順に並び、色の面は最初と最後だけ、箱は料金だけに絞ってあります。\n各セクションの組み方は下の個別ストーリーに、配置と余白と罫線のCSSは最後のCSSストーリーに載せています。",
+  "LP全体を通しで見る形です。\n高さを出した枠の中でスクロールします。ヒーロー、特徴、使い方の流れ、料金、導入事例、数値の実績、FAQ、CTAの帯の順に並び、色の面は最初と最後だけ、箱は料金だけに絞ってあります。\n各セクションの組み方は下の個別ストーリーに載せています。上部ツールバーのPC／SPでレイアウトを切り替えられます。",
   `import {
   HeroSection,
   FeaturesSection,
@@ -514,30 +530,3 @@ export const CtaSection = () => (
   </section>
 );`,
 );
-
-/* The CSS story itself is a plain pre, not the docs Source
- * block: Source needs the docs theme context (other
- * components only use it inside their docs page), so
- * rendering it in a story canvas can fail reading the theme
- * fonts. For the same reason this story is kept out of the
- * docs Stories list (!autodocs) and carries no docs.source:
- * in the docs page the CSS appears once, at the end, as a
- * Heading plus Source, exactly like the other components.
- * The frame and its height cap are Storybook-only (sb-). */
-export const Css = {
-  name: "CSS",
-  tags: ["!autodocs"],
-  render: () => (
-    <pre className="sb-lp-css-source">
-      <code>{cssSource}</code>
-    </pre>
-  ),
-  parameters: {
-    docs: {
-      description: {
-        story:
-          "LP全体の配置と余白と罫線を持つCSSです。\n部品自体の見た目は各コンポーネントのCSSが持ち、ここでは左寄せ見出しの型、箱を料金だけに絞る配置、色の面2か所、ヒーローの重なり、余白の3段階だけを決めます。\n見出しの大きさは入れ物の幅を基準にし、狭い枠の中でもはみ出しません。",
-      },
-    },
-  },
-};

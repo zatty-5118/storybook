@@ -208,17 +208,26 @@
     overflow: auto !important;
 }
 
-/* LPパターンのCSSストーリー: CSS本文を高さ上限付きの枠で見せる */
-.sb-lp-css-source {
-    background: var(--cl-gray-50);
-    border: 1px solid var(--cl-border-default);
-    border-radius: var(--rd-card);
-    color: var(--cl-text-primary);
-    font-family: var(--ty-family-mono);
-    font-size: 13px;
-    line-height: 1.6;
-    margin: 0;
-    max-height: 480px;
-    overflow: auto;
-    padding: 16px;
+/* LPパターンのPC／SP切り替え: レイアウトは画面幅ではなく
+   ツールバーの選択で決める。枠にレイアウト幅（PCは1248px、
+   SPは375px）を与え、狭い画面では枠の内側で横スクロール
+   させる。スマホでPCを選んでも、入れ物幅に引っ張られて
+   SPレイアウトのままにならない。1248pxはコンテンツ面
+   1200pxに左右の余白を足した幅で、ヒーローの2列と重なり、
+   特徴・料金の3列、実績の4列がそろう。
+   sb-layout-pc / sb-layout-sp はHeaderやFooterと同じく
+   選択中のレイアウトを示す印で、枠の幅はその内側で決まる */
+.sb-lp-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.sb-layout-pc .sb-lp-frame-pc {
+    margin: 0 auto;
+    width: 1248px;
+}
+
+.sb-layout-sp .sb-lp-frame-sp {
+    margin: 0 auto;
+    width: 375px;
 }
