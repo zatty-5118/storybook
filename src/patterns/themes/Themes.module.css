@@ -677,6 +677,24 @@
   }
 }
 
+/* The dark Footer inherits white text, but reset.css paints
+ * every p #333 directly, which beats inheritance and leaves
+ * the company name unreadable on black. Inherit again from
+ * the theme side, without touching the component. On wide
+ * frames the link columns also spread across the remaining
+ * width instead of huddling at the right edge with a wide
+ * empty centre. */
+.c-corp-footer p {
+  color: inherit;
+}
+
+@container (min-width: 720px) {
+  .c-corp-footer [class*="c-footer__columns"] {
+    flex: 1;
+    justify-content: space-between;
+  }
+}
+
 /* ============================================================
  * Campaign: built to move the reader to apply. A deadline
  * band on top, a centred hero with the offer price, coupon

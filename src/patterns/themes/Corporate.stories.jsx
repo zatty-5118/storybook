@@ -463,6 +463,7 @@ export const CorporateFooterSection = () => (
       </div>
     </div>
     <Footer
+      className="c-corp-footer"
       logo="会社名（作例）"
       description="事業を通じて、社会へ。会社の説明文を短く置きます（作例）。"
       columns={footerColumns}
