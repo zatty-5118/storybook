@@ -453,7 +453,7 @@ export const CampaignPricingSection = () => (
           >
             <div className={"c-theme-plan__detail"}>
               {plan.recommended ? (
-                <Badge label="おすすめ" variant="info" />
+                <Badge label="おすすめ" />
               ) : null}
               <p className={"c-theme-plan__price"}>{plan.price}</p>
               <Button variant={plan.recommended ? "primary" : "outline"}>

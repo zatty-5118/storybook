@@ -368,13 +368,13 @@ const voices = [
   {
     name: "佐藤さん",
     role: "愛用者（作例）",
-    color: "purple",
+    color: "amber",
     quote: "部屋に置くだけで、空気が少し静かになります。",
   },
   {
     name: "鈴木さん",
     role: "愛用者（作例）",
-    color: "amber",
+    color: "blue",
     quote: "贈り物に選んで、相手にも喜ばれました。",
   },
 ];
