@@ -193,9 +193,34 @@
 
 /* LPパターンのShow codeは長くなるため、高さに上限を付けて
    枠内スクロールにする。対象はLPのセクションを含むDocsだけに絞る。
-   Storybook側のクラスは属性セレクタで指し、sb-以外のクラスを書かない */
+   Storybook側のクラスは属性セレクタで指し、sb-以外のクラスを書かない。
+   Storybook側のemotionスタイルに負けないよう !important を付け、
+   内側の pre にも上限を付ける（外枠だけでは中身が伸びる） */
 [class*="sbdocs"]:has(.sb-lp-overview) [class*="docblock-source"],
-[class*="sbdocs"]:has([class*="c-lp-"]) [class*="docblock-source"] {
+[class*="sbdocs"]:has([class*="c-lp-"]) [class*="docblock-source"],
+[class*="sbdocs"]:has(.sb-lp-css-source) [class*="docblock-source"] {
+    max-height: 480px !important;
+    overflow: auto !important;
+}
+
+[class*="sbdocs"]:has(.sb-lp-overview) [class*="docblock-source"] pre,
+[class*="sbdocs"]:has([class*="c-lp-"]) [class*="docblock-source"] pre,
+[class*="sbdocs"]:has(.sb-lp-css-source) [class*="docblock-source"] pre {
+    max-height: 480px !important;
+    overflow: auto !important;
+}
+
+/* LPパターンのCSSストーリー: CSS本文を高さ上限付きの枠で見せる */
+.sb-lp-css-source {
+    background: var(--cl-gray-50);
+    border: 1px solid var(--cl-border-default);
+    border-radius: var(--rd-card);
+    color: var(--cl-text-primary);
+    font-family: var(--ty-family-mono);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
     max-height: 480px;
     overflow: auto;
+    padding: 16px;
 }

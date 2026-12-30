@@ -269,8 +269,11 @@
   --sp-gap-tight: clamp(4px, 1vw, 8px);
   --sp-gap: clamp(16px, 2vw, 24px);
   --sp-section: clamp(48px, 6vw, 64px);
-  /* LPセクション間の余白。操作画面の区切りには --sp-section を使う */
-  --sp-section-lp: clamp(64px, 10vw, 128px);
+  /* LPセクション間の余白。操作画面の区切りには --sp-section を使う。
+     入れ物の幅を基準にする（cqw）ため、狭い枠の中でも余白が
+     画面幅に引っ張られて膨らまない。入れ物が無い場所では
+     小さい方の画面幅を基準に同じ尺度で効く */
+  --sp-section-lp: clamp(64px, 10cqw, 128px);
   --sp-page-edge: clamp(16px, 4vw, 24px);
 
   /* ============================================================

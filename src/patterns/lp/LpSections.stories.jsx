@@ -3,7 +3,6 @@ import {
   Subtitle,
   Description,
   Stories,
-  Source,
 } from "@storybook/addon-docs/blocks";
 import {
   LpOverview,
@@ -332,7 +331,7 @@ export const PricingSection = () => (
           >
             <div className="c-lp-plan__detail">
               {plan.recommended ? (
-                <Badge label="おすすめ" variant="success" />
+                <Badge label="おすすめ" variant="info" />
               ) : null}
               <p className="c-lp-plan__price">{plan.price}</p>
               <Button variant={plan.recommended ? "primary" : "outline"}>
@@ -364,7 +363,7 @@ const testimonials = [
   {
     name: "佐藤さん",
     role: "整体院 院長（作例）",
-    color: "green",
+    color: "purple",
     quote: "リマインドのおかげで、無断キャンセルが目に見えて減りました。",
   },
   {
@@ -512,9 +511,18 @@ export const CtaSection = () => (
 );`,
 );
 
+/* The CSS is shown as a plain pre, not the docs Source block:
+ * Source needs the docs theme context (other components only
+ * use it inside their docs page), so rendering it in a story
+ * canvas fails reading the theme fonts. The frame and its
+ * height cap are Storybook-only (sb- class). */
 export const Css = {
   name: "CSS",
-  render: () => <Source code={cssSource} language="css" />,
+  render: () => (
+    <pre className="sb-lp-css-source">
+      <code>{cssSource}</code>
+    </pre>
+  ),
   parameters: {
     docs: {
       description: {

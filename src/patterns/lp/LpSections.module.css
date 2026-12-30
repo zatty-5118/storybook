@@ -23,14 +23,20 @@
 .c-lp-section {
   container-type: inline-size;
   font-family: var(--ty-font-sans);
-  padding: var(--sp-section-lp) var(--sp-page-edge);
+  padding-inline: var(--sp-page-edge);
 }
 
+/* Block padding sits on the inner, a descendant of the
+ * container, so --sp-section-lp (cqw) follows the section
+ * width instead of the window: in a 375px frame inside a wide
+ * window, vw padding stayed at its maximum and the sections
+ * looked stretched out. */
 .c-lp-section__inner {
   display: grid;
   gap: var(--sp-64);
   margin: 0 auto;
   max-width: var(--gr-max-content);
+  padding-block: var(--sp-section-lp);
 }
 
 .c-lp-section__inner-narrow {
@@ -38,6 +44,7 @@
   gap: var(--sp-64);
   margin: 0 auto;
   max-width: var(--gr-max-reading);
+  padding-block: var(--sp-section-lp);
 }
 
 /* Eyebrow: small tracked-out English label plus a hairline rule
@@ -121,7 +128,7 @@
   container-type: inline-size;
   font-family: var(--ty-font-sans);
   overflow-x: clip;
-  padding: var(--sp-section-lp) var(--sp-page-edge);
+  padding-inline: var(--sp-page-edge);
 }
 
 .c-lp-hero__inner {
@@ -129,6 +136,7 @@
   gap: var(--sp-64);
   margin: 0 auto;
   max-width: var(--gr-max-content);
+  padding-block: var(--sp-section-lp);
 }
 
 .c-lp-hero__grid {
@@ -152,9 +160,18 @@
     z-index: 1;
   }
 
+  /* The figure starts at column 6 so the headline phrase
+   * (about 42cqw wide) crosses its left edge by a few
+   * characters' worth of pixels, while the lead and note
+   * below are capped short of the figure. */
   .c-lp-hero__figure {
-    grid-column: 7 / 13;
+    grid-column: 6 / 13;
     grid-row: 1;
+  }
+
+  .c-lp-hero__lead,
+  .c-lp-hero__note {
+    max-width: min(480px, 38cqw);
   }
 }
 
@@ -282,6 +299,27 @@
   font-size: var(--ty-body);
   line-height: var(--ty-leading-body);
   margin: 0;
+}
+
+/* Narrow containers: the index stacks, so the row gap drops
+ * from the wide three-column spacing to the small step of
+ * the rhythm, and the heading-to-body gap drops one step.
+ * Without this, each stacked entry sat in a screenful of
+ * whitespace. */
+@container (max-width: 600px) {
+  .c-lp-section__inner,
+  .c-lp-section__inner-narrow {
+    gap: var(--sp-48);
+  }
+
+  .c-lp-index {
+    gap: var(--sp-32);
+  }
+
+  .c-lp-index__item {
+    gap: var(--sp-12);
+    padding-top: var(--sp-16);
+  }
 }
 
 /* Steps: full-width ruled rows, large numerals in the margin. */
@@ -469,7 +507,7 @@
   background: var(--cl-primary);
   container-type: inline-size;
   font-family: var(--ty-font-sans);
-  padding: var(--sp-section-lp) var(--sp-page-edge);
+  padding-inline: var(--sp-page-edge);
 }
 
 .c-lp-cta__inner {
@@ -478,6 +516,7 @@
   justify-items: start;
   margin: 0 auto;
   max-width: var(--gr-max-content);
+  padding-block: var(--sp-section-lp);
   text-align: left;
 }
 

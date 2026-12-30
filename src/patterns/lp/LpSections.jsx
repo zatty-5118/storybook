@@ -243,7 +243,7 @@ export const PricingSection = () => (
           >
             <div className={styles["c-lp-plan__detail"]}>
               {plan.recommended ? (
-                <Badge label="おすすめ" variant="success" />
+                <Badge label="おすすめ" variant="info" />
               ) : null}
               <p className={styles["c-lp-plan__price"]}>{plan.price}</p>
               <Button variant={plan.recommended ? "primary" : "outline"}>
@@ -267,7 +267,7 @@ const testimonials = [
   {
     name: "佐藤さん",
     role: "整体院 院長（作例）",
-    color: "green",
+    color: "purple",
     quote: "リマインドのおかげで、無断キャンセルが目に見えて減りました。",
   },
   {
