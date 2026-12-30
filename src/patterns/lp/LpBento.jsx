@@ -206,7 +206,16 @@ export const PricingSection = () => (
     <div className={styles["c-lp-bento-section__inner"]}>
       <SectionHeading
         badge="Pricing"
-        title="店舗の規模に合わせた料金"
+        title={
+          <>
+            <span className={styles["c-lp-bento-heading__title-phrase"]}>
+              店舗の規模に
+            </span>
+            <span className={styles["c-lp-bento-heading__title-phrase"]}>
+              合わせた料金
+            </span>
+          </>
+        }
         lead="価格は作例です。税込・税抜の別と、無料期間の条件を必ず添えます。"
       />
       <div className={styles["c-lp-bento-plans"]}>
@@ -256,7 +265,16 @@ export const TestimonialsSection = () => (
     <div className={styles["c-lp-bento-section__inner"]}>
       <SectionHeading
         badge="Voices"
-        title="使っている人の声"
+        title={
+          <>
+            <span className={styles["c-lp-bento-heading__title-phrase"]}>
+              使っている
+            </span>
+            <span className={styles["c-lp-bento-heading__title-phrase"]}>
+              人の声
+            </span>
+          </>
+        }
         lead="人名と肩書きは作例です。実在の声を載せるときは許可と出典を確認します。"
       />
       <div className={styles["c-lp-bento-grid"]}>
@@ -293,7 +311,16 @@ export const StatsSection = () => (
     <div className={styles["c-lp-bento-section__inner"]}>
       <SectionHeading
         badge="Results"
-        title="数字で見る導入の効果"
+        title={
+          <>
+            <span className={styles["c-lp-bento-heading__title-phrase"]}>
+              数字で見る
+            </span>
+            <span className={styles["c-lp-bento-heading__title-phrase"]}>
+              導入の効果
+            </span>
+          </>
+        }
         lead="数値はすべて作例です。実績を載せるときは集計期間と母数を添えます。"
       />
       <div className={styles["c-lp-bento-grid"]}>
@@ -322,7 +349,11 @@ export const FaqSection = () => (
     <div className={styles["c-lp-bento-section__inner-narrow"]}>
       <SectionHeading
         badge="FAQ"
-        title="よくある質問"
+        title={
+          <span className={styles["c-lp-bento-heading__title-phrase"]}>
+            よくある質問
+          </span>
+        }
         lead="申込前に多い疑問へ先に答え、問い合わせの手間を減らします。"
       />
       <div className={styles["c-lp-bento-faq"]}>
