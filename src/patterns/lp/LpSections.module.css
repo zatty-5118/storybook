@@ -160,18 +160,27 @@
     z-index: 1;
   }
 
-  /* The figure starts at column 6 so the headline phrase
-   * (about 42cqw wide) crosses its left edge by a few
-   * characters' worth of pixels, while the lead and note
-   * below are capped short of the figure. */
-  .c-lp-hero__figure {
+  /* The figure starts at column 6 and is pulled 4cqw further
+   * left, so the first headline phrase crosses its left edge
+   * by about one character (measured at the 1200px content
+   * face: phrase ends 494px from the inner left, figure
+   * starts at 436px). The lead and note are capped short of
+   * the figure's left edge at every wide width.
+   * These selectors carry the grid class as well: the base
+   * .c-lp-hero__lead / __figure rules sit after this block in
+   * the file, so at equal specificity their max-width and
+   * margin would win and the cap would never apply (the lead
+   * ran the full column width and crossed the figure). */
+  .c-lp-hero__grid .c-lp-hero__figure {
     grid-column: 6 / 13;
     grid-row: 1;
+    margin-inline-start: -4cqw;
   }
 
-  .c-lp-hero__lead,
-  .c-lp-hero__note {
-    max-width: min(480px, 38cqw);
+  .c-lp-hero__grid .c-lp-hero__lead,
+  .c-lp-hero__grid .c-lp-hero__actions,
+  .c-lp-hero__grid .c-lp-hero__note {
+    max-width: min(400px, 33cqw);
   }
 }
 

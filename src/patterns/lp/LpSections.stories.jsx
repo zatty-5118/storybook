@@ -3,6 +3,8 @@ import {
   Subtitle,
   Description,
   Stories,
+  Heading,
+  Source,
 } from "@storybook/addon-docs/blocks";
 import {
   LpOverview,
@@ -44,6 +46,8 @@ const meta = {
           <Subtitle />
           <Description />
           <Stories />
+          <Heading>CSS</Heading>
+          <Source code={cssSource} language="css" />
         </>
       ),
     },
@@ -511,13 +515,18 @@ export const CtaSection = () => (
 );`,
 );
 
-/* The CSS is shown as a plain pre, not the docs Source block:
- * Source needs the docs theme context (other components only
- * use it inside their docs page), so rendering it in a story
- * canvas fails reading the theme fonts. The frame and its
- * height cap are Storybook-only (sb- class). */
+/* The CSS story itself is a plain pre, not the docs Source
+ * block: Source needs the docs theme context (other
+ * components only use it inside their docs page), so
+ * rendering it in a story canvas can fail reading the theme
+ * fonts. For the same reason this story is kept out of the
+ * docs Stories list (!autodocs) and carries no docs.source:
+ * in the docs page the CSS appears once, at the end, as a
+ * Heading plus Source, exactly like the other components.
+ * The frame and its height cap are Storybook-only (sb-). */
 export const Css = {
   name: "CSS",
+  tags: ["!autodocs"],
   render: () => (
     <pre className="sb-lp-css-source">
       <code>{cssSource}</code>
@@ -529,7 +538,6 @@ export const Css = {
         story:
           "LP全体の配置と余白と罫線を持つCSSです。\n部品自体の見た目は各コンポーネントのCSSが持ち、ここでは左寄せ見出しの型、箱を料金だけに絞る配置、色の面2か所、ヒーローの重なり、余白の3段階だけを決めます。\n見出しの大きさは入れ物の幅を基準にし、狭い枠の中でもはみ出しません。",
       },
-      source: { code: cssSource, language: "css" },
     },
   },
 };

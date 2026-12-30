@@ -1170,7 +1170,7 @@ for (const snippet of ["<Button", "<Accordion", "<Avatar", "<Badge", "<Card", "<
 const storybookOnlyCss = existsSync(storybookOnlyPath)
   ? read(storybookOnlyPath)
   : "";
-for (const snippet of [".sb-lp-overview", "overflow-y: auto", "docblock-source", "max-height: 480px"]) {
+for (const snippet of [".sb-lp-overview", "overflow-y: auto", 'pre[class*="prismjs"]', "max-height: 480px"]) {
   patternGuards += 1;
   if (!storybookOnlyCss.includes(snippet)) {
     fail("15. LP patterns", `storybook-only.css: missing ${snippet}`);
