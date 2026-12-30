@@ -1,0 +1,916 @@
+/* Four site themes composed from the existing components,
+ * in an editorial style: left-aligned headings with a numbered
+ * English eyebrow label and a hairline rule, items divided by
+ * rules instead of cards, and generous whitespace.
+ * Layout rules that keep the page from looking templated:
+ * boxes only in pricing, colour fields only in the hero and
+ * the closing CTA band, and one overlap only, where the hero
+ * figure slides under the headline on wide containers.
+ * Whitespace runs in three steps everywhere: section padding
+ * (large), heading to body (medium), item to item (small).
+ * Widths follow the parent: the content face is at most
+ * --gr-max-content and the reading face --gr-max-reading.
+ * Each section is a container, and heading sizes use cqw so
+ * they follow the section width, not the window: inside the
+ * 375px SP frame of a wide window, vw sizes stay large and
+ * spill. Grids use auto-fit with a min() floor so a 375px
+ * parent stacks every column without horizontal overflow. */
+
+.c-theme {
+  font-family: var(--ty-font-sans);
+}
+
+.c-theme-section {
+  container-type: inline-size;
+  font-family: var(--ty-font-sans);
+  padding-inline: var(--sp-page-edge);
+}
+
+/* Block padding sits on the inner, a descendant of the
+ * container, so --sp-section-lp (cqw) follows the section
+ * width instead of the window: in a 375px frame inside a wide
+ * window, vw padding stayed at its maximum and the sections
+ * looked stretched out. */
+.c-theme-section__inner {
+  display: grid;
+  gap: var(--sp-64);
+  margin: 0 auto;
+  max-width: var(--gr-max-content);
+  padding-block: var(--sp-section-lp);
+}
+
+.c-theme-section__inner-narrow {
+  display: grid;
+  gap: var(--sp-64);
+  margin: 0 auto;
+  max-width: var(--gr-max-reading);
+  padding-block: var(--sp-section-lp);
+}
+
+/* Eyebrow: small tracked-out English label plus a hairline rule
+ * that runs to the edge of the content face. */
+.c-theme-eyebrow {
+  align-items: center;
+  display: flex;
+  gap: var(--sp-16);
+  margin: 0;
+  width: 100%;
+}
+
+.c-theme-eyebrow__label {
+  color: var(--cl-primary);
+  font-family: var(--ty-font-display);
+  font-size: var(--ty-caption);
+  font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-eyebrow);
+  line-height: var(--ty-leading-min);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.c-theme-eyebrow__rule {
+  background: var(--cl-border-default);
+  flex: 1;
+  height: 1px;
+}
+
+.c-theme-eyebrow--inverse .c-theme-eyebrow__label {
+  color: var(--cl-on-primary);
+}
+
+.c-theme-eyebrow--inverse .c-theme-eyebrow__rule {
+  background: var(--cl-on-primary);
+  opacity: 0.4;
+}
+
+/* Section heading: left aligned, type carries the section. */
+.c-theme-heading {
+  display: grid;
+  gap: var(--sp-24);
+  justify-items: start;
+  text-align: left;
+}
+
+.c-theme-heading__title {
+  color: var(--cl-text-primary);
+  font-family: var(--ty-font-display);
+  /* Same scale as --ty-heading-1, against the section width. */
+  font-size: clamp(28px, 6cqw, var(--ty-size-40));
+  font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-heading);
+  margin: 0;
+  max-width: var(--gr-max-reading);
+}
+
+/* Keep each phrase of a heading on one line so a narrow
+ * viewport breaks between phrases, never inside a word. */
+.c-theme-heading__title-phrase {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.c-theme-heading__lead {
+  color: var(--cl-text-secondary);
+  font-size: var(--ty-body);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+  max-width: var(--gr-max-reading);
+}
+
+/* Hero: the first of the two colour fields. Eyebrow rule
+ * across the top, then the copy; on wide containers the
+ * figure slides under the headline, the page's one overlap.
+ * The figure is a sharp rectangle with a caption, like a
+ * plate in a magazine. */
+.c-theme-hero {
+  background: var(--cl-primary-soft);
+  container-type: inline-size;
+  font-family: var(--ty-font-sans);
+  overflow-x: clip;
+  padding-inline: var(--sp-page-edge);
+}
+
+.c-theme-hero__inner {
+  display: grid;
+  gap: var(--sp-64);
+  margin: 0 auto;
+  max-width: var(--gr-max-content);
+  padding-block: var(--sp-section-lp);
+}
+
+.c-theme-hero__grid {
+  align-items: start;
+  display: grid;
+  gap: var(--sp-64);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 900px) {
+  .c-theme-hero__grid {
+    align-items: center;
+    gap: 0;
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .c-theme-hero__body {
+    grid-column: 1 / 8;
+    grid-row: 1;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* The figure starts at column 6 and is pulled 4cqw further
+   * left, so the first headline phrase crosses its left edge
+   * by about one character (measured at the 1200px content
+   * face: phrase ends 494px from the inner left, figure
+   * starts at 436px). The lead and note are capped short of
+   * the figure's left edge at every wide width.
+   * These selectors carry the grid class as well: the base
+   * .c-theme-hero__lead / __figure rules sit after this block in
+   * the file, so at equal specificity their max-width and
+   * margin would win and the cap would never apply (the lead
+   * ran the full column width and crossed the figure). */
+  .c-theme-hero__grid .c-theme-hero__figure {
+    grid-column: 6 / 13;
+    grid-row: 1;
+    margin-inline-start: -4cqw;
+  }
+
+  .c-theme-hero__grid .c-theme-hero__lead,
+  .c-theme-hero__grid .c-theme-hero__actions,
+  .c-theme-hero__grid .c-theme-hero__note {
+    max-width: min(400px, 33cqw);
+  }
+}
+
+.c-theme-hero__body {
+  display: grid;
+  gap: var(--sp-32);
+  justify-items: start;
+  min-width: 0;
+}
+
+.c-theme-hero__title {
+  color: var(--cl-text-primary);
+  font-family: var(--ty-font-display);
+  /* Same scale as --ty-hero, against the section width. */
+  font-size: clamp(36px, 6cqw, var(--ty-size-72));
+  font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-hero);
+  margin: 0;
+  max-width: 100%;
+}
+
+/* Keep each phrase of the hero title on one line so a narrow
+ * viewport never drops a trailing character (く。) alone onto
+ * the next line. */
+.c-theme-hero__title-phrase {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.c-theme-hero__lead {
+  color: var(--cl-text-secondary);
+  font-size: var(--ty-body-large);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+  max-width: min(var(--gr-max-reading), 100%);
+}
+
+.c-theme-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-16);
+  max-width: 100%;
+}
+
+.c-theme-hero__note {
+  color: var(--cl-text-secondary);
+  font-size: var(--ty-caption);
+  letter-spacing: var(--ty-tracking-caption);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+  max-width: 100%;
+}
+
+.c-theme-hero__figure {
+  display: grid;
+  gap: var(--sp-12);
+  margin: 0;
+  min-width: 0;
+}
+
+.c-theme-hero__visual {
+  align-items: center;
+  aspect-ratio: var(--ar-wide);
+  background: var(--cl-white-50);
+  color: var(--cl-primary);
+  display: grid;
+  place-content: center;
+  width: 100%;
+}
+
+.c-theme-hero__caption {
+  border-top: 1px solid var(--cl-border-default);
+  color: var(--cl-text-secondary);
+  font-size: var(--ty-caption);
+  letter-spacing: var(--ty-tracking-caption);
+  line-height: var(--ty-leading-body);
+  padding-top: var(--sp-12);
+}
+
+/* Features: an index of numbered entries. No card frames;
+ * a hairline above each entry does the dividing. */
+.c-theme-index {
+  display: grid;
+  gap: var(--sp-48) var(--gr-gap-wide);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.c-theme-index__item {
+  border-top: 1px solid var(--cl-border-strong);
+  display: grid;
+  gap: var(--sp-16);
+  justify-items: start;
+  padding-top: var(--sp-24);
+}
+
+.c-theme-index__number {
+  color: var(--cl-primary);
+  font-family: var(--ty-font-display);
+  font-size: var(--ty-size-32);
+  font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-min);
+  margin: 0;
+}
+
+.c-theme-index__title {
+  align-items: center;
+  color: var(--cl-text-primary);
+  display: flex;
+  font-size: var(--ty-heading-4);
+  font-weight: var(--ty-weight-bold);
+  gap: var(--sp-12);
+  line-height: var(--ty-leading-heading);
+  margin: 0;
+}
+
+.c-theme-index__icon {
+  color: var(--cl-primary);
+  display: inline-flex;
+}
+
+.c-theme-index__description {
+  color: var(--cl-text-secondary);
+  font-size: var(--ty-body);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+}
+
+/* Narrow containers: the index stacks, so the row gap drops
+ * from the wide three-column spacing to the small step of
+ * the rhythm, and the heading-to-body gap drops one step.
+ * Without this, each stacked entry sat in a screenful of
+ * whitespace. */
+@container (max-width: 600px) {
+  .c-theme-section__inner,
+  .c-theme-section__inner-narrow {
+    gap: var(--sp-48);
+  }
+
+  .c-theme-index {
+    gap: var(--sp-32);
+  }
+
+  .c-theme-index__item {
+    gap: var(--sp-12);
+    padding-top: var(--sp-16);
+  }
+}
+
+/* Steps: full-width ruled rows, large numerals in the margin. */
+.c-theme-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.c-theme-steps__item {
+  align-items: start;
+  border-top: 1px solid var(--cl-border-default);
+  display: grid;
+  gap: var(--sp-24);
+  grid-template-columns: auto 1fr;
+  padding: var(--sp-32) 0;
+}
+
+.c-theme-steps__item:last-child {
+  border-bottom: 1px solid var(--cl-border-default);
+}
+
+.c-theme-steps__number {
+  color: var(--cl-primary);
+  font-family: var(--ty-font-display);
+  font-size: var(--ty-size-40);
+  font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-min);
+  margin: 0;
+  min-width: 2ch;
+}
+
+.c-theme-steps__body {
+  display: grid;
+  gap: var(--sp-8);
+  justify-items: start;
+}
+
+.c-theme-steps__title {
+  color: var(--cl-text-primary);
+  font-size: var(--ty-heading-4);
+  font-weight: var(--ty-weight-bold);
+  line-height: var(--ty-leading-heading);
+  margin: 0;
+}
+
+.c-theme-steps__description {
+  color: var(--cl-text-secondary);
+  font-size: var(--ty-body);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+  max-width: var(--gr-max-reading);
+}
+
+/* Pricing: the one boxed section, built on the Card
+ * component. The recommended plan is marked by a thick
+ * primary top rule, the badge, and the price colour. */
+.c-theme-plans {
+  display: grid;
+  gap: var(--sp-48) var(--gr-gap-wide);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.c-theme-plan {
+  height: 100%;
+}
+
+.c-theme-plan--recommended {
+  border-top: 3px solid var(--cl-primary);
+}
+
+.c-theme-plan__detail {
+  align-items: start;
+  display: grid;
+  gap: var(--sp-16);
+  justify-items: start;
+  padding-top: var(--sp-8);
+  width: 100%;
+}
+
+.c-theme-plan__price {
+  color: var(--cl-text-primary);
+  font-family: var(--ty-font-display);
+  font-size: var(--ty-heading-2);
+  font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-heading);
+  margin: 0;
+}
+
+.c-theme-plan--recommended .c-theme-plan__price {
+  color: var(--cl-primary);
+}
+
+
+
+/* Testimonials: serif pull-quotes above a hairline, with the
+ * speaker credited underneath like a magazine caption. */
+.c-theme-voices {
+  display: grid;
+  gap: var(--sp-48) var(--gr-gap-wide);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.c-theme-voice {
+  border-top: 1px solid var(--cl-border-strong);
+  display: grid;
+  gap: var(--sp-24);
+  grid-template-rows: 1fr auto;
+  margin: 0;
+  padding-top: var(--sp-24);
+}
+
+.c-theme-voice__quote {
+  color: var(--cl-text-primary);
+  font-family: var(--ty-font-serif);
+  font-size: var(--ty-heading-5);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+}
+
+.c-theme-person {
+  align-items: center;
+  display: flex;
+  gap: var(--sp-12);
+}
+
+.c-theme-person__name {
+  color: var(--cl-text-primary);
+  font-size: var(--ty-body);
+  font-weight: var(--ty-weight-bold);
+  line-height: var(--ty-leading-heading);
+  margin: 0;
+}
+
+.c-theme-person__role {
+  color: var(--cl-text-secondary);
+  font-size: var(--ty-caption);
+  letter-spacing: var(--ty-tracking-caption);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+}
+
+/* Stats: oversized numerals on ruled columns, left aligned. */
+.c-theme-stats {
+  display: grid;
+  gap: var(--sp-48) var(--gr-gap-wide);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+
+.c-theme-stats__item {
+  border-top: 1px solid var(--cl-border-strong);
+  display: grid;
+  gap: var(--sp-12);
+  justify-items: start;
+  padding-top: var(--sp-24);
+}
+
+.c-theme-stats__value {
+  color: var(--cl-text-primary);
+  font-family: var(--ty-font-display);
+  /* Same scale as --ty-heading-1, against the section width,
+   * and never split a value from its unit. */
+  font-size: clamp(28px, 6cqw, var(--ty-size-40));
+  white-space: nowrap;
+  font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-min);
+  margin: 0;
+}
+
+.c-theme-stats__label {
+  color: var(--cl-text-secondary);
+  font-size: var(--ty-caption);
+  letter-spacing: var(--ty-tracking-caption);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+}
+
+/* Closing band: the second colour field, primary, but left
+ * aligned with the same eyebrow rule and oversized type as
+ * the rest of the page. */
+.c-theme-cta {
+  background: var(--cl-primary);
+  container-type: inline-size;
+  font-family: var(--ty-font-sans);
+  padding-inline: var(--sp-page-edge);
+}
+
+.c-theme-cta__inner {
+  display: grid;
+  gap: var(--sp-32);
+  justify-items: start;
+  margin: 0 auto;
+  max-width: var(--gr-max-content);
+  padding-block: var(--sp-section-lp);
+  text-align: left;
+}
+
+.c-theme-cta__title {
+  color: var(--cl-on-primary);
+  font-family: var(--ty-font-display);
+  /* Same scale as --ty-hero, against the section width. */
+  font-size: clamp(36px, 6cqw, var(--ty-size-72));
+  font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-hero);
+  margin: 0;
+}
+
+.c-theme-cta__title-phrase {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.c-theme-cta__lead {
+  color: var(--cl-on-primary);
+  font-size: var(--ty-body-large);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+  max-width: min(var(--gr-max-reading), 100%);
+}
+
+.c-theme-cta__actions {
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-16);
+}
+
+/* ============================================================
+ * Themes: the same components, recoloured per site type.
+ * A theme class on the pattern root swaps the primary tokens
+ * for that theme's set (defined in tokens.css), so Button,
+ * Badge, Accordion and the rest follow without being changed.
+ * Fonts stay within the Storybook tokens: sans for body and
+ * admin, display for headings and numerals, serif only where
+ * the brand theme asks for it.
+ * ============================================================ */
+
+.c-theme--brand {
+  --cl-primary: var(--cl-theme-brand-primary);
+  --cl-primary-hover: var(--cl-theme-brand-primary-hover);
+  --cl-primary-active: var(--cl-theme-brand-primary-active);
+  --cl-primary-soft: var(--cl-theme-brand-primary-soft);
+  --cl-primary-soft-hover: var(--cl-theme-brand-primary-soft-hover);
+  --cl-primary-soft-active: var(--cl-theme-brand-primary-soft-active);
+  --cl-on-primary-inverse: var(--cl-theme-brand-primary);
+  --cl-focus-ring: var(--cl-theme-brand-primary);
+  --cl-link-default: var(--cl-theme-brand-accent);
+  --cl-link-hover: var(--cl-theme-brand-primary);
+}
+
+.c-theme--corporate {
+  --cl-primary: var(--cl-theme-corporate-primary);
+  --cl-primary-hover: var(--cl-theme-corporate-primary-hover);
+  --cl-primary-active: var(--cl-theme-corporate-primary-active);
+  --cl-primary-soft: var(--cl-theme-corporate-primary-soft);
+  --cl-primary-soft-hover: var(--cl-theme-corporate-primary-soft-hover);
+  --cl-primary-soft-active: var(--cl-theme-corporate-primary-soft-active);
+  --cl-on-primary-inverse: var(--cl-theme-corporate-primary);
+  --cl-focus-ring: var(--cl-theme-corporate-primary);
+}
+
+.c-theme--campaign {
+  --cl-primary: var(--cl-theme-campaign-primary);
+  --cl-primary-hover: var(--cl-theme-campaign-primary-hover);
+  --cl-primary-active: var(--cl-theme-campaign-primary-active);
+  --cl-primary-soft: var(--cl-theme-campaign-primary-soft);
+  --cl-primary-soft-hover: var(--cl-theme-campaign-primary-soft-hover);
+  --cl-primary-soft-active: var(--cl-theme-campaign-primary-soft-active);
+  --cl-on-primary-inverse: var(--cl-theme-campaign-primary);
+  --cl-focus-ring: var(--cl-theme-campaign-primary);
+  --cl-link-default: var(--cl-theme-campaign-primary);
+  --cl-link-hover: var(--cl-theme-campaign-primary-hover);
+}
+
+.c-theme--admin {
+  --cl-primary: var(--cl-theme-admin-primary);
+  --cl-primary-hover: var(--cl-theme-admin-primary-hover);
+  --cl-primary-active: var(--cl-theme-admin-primary-active);
+  --cl-primary-soft: var(--cl-theme-admin-primary-soft);
+  --cl-primary-soft-hover: var(--cl-theme-admin-primary-soft-hover);
+  --cl-primary-soft-active: var(--cl-theme-admin-primary-soft-active);
+  --cl-on-primary-inverse: var(--cl-theme-admin-primary);
+  --cl-focus-ring: var(--cl-theme-admin-primary);
+  --cl-link-default: var(--cl-theme-admin-primary);
+  --cl-link-hover: var(--cl-theme-admin-primary-hover);
+}
+
+/* Brand: serif headings, wider whitespace, the gold-brown
+ * accent only on the eyebrow label and numerals. */
+.c-theme--brand .c-theme-hero__title,
+.c-theme--brand .c-theme-heading__title,
+.c-theme--brand .c-theme-cta__title {
+  font-family: var(--ty-font-serif);
+  font-weight: var(--ty-weight-medium);
+  letter-spacing: var(--ty-tracking-body);
+}
+
+.c-theme--brand .c-theme-eyebrow__label,
+.c-theme--brand .c-theme-index__number,
+.c-theme--brand .c-theme-steps__number {
+  color: var(--cl-theme-brand-accent);
+}
+
+.c-theme--brand .c-theme-section__inner,
+.c-theme--brand .c-theme-section__inner-narrow,
+.c-theme--brand .c-theme-hero__inner,
+.c-theme--brand .c-theme-cta__inner {
+  padding-block: clamp(80px, 12cqw, 160px);
+}
+
+/* Campaign: the deadline and the offer figures carry the
+ * page, in the display face at hero scale. */
+.c-theme-deadline {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-12) var(--sp-24);
+  margin: 0;
+}
+
+.c-theme-deadline__value {
+  color: var(--cl-primary);
+  font-family: var(--ty-font-display);
+  font-size: clamp(32px, 6cqw, var(--ty-size-56));
+  font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-min);
+  white-space: nowrap;
+}
+
+.c-theme-deadline__label {
+  color: var(--cl-text-secondary);
+  font-size: var(--ty-body);
+  line-height: var(--ty-leading-body);
+}
+
+/* Corporate news list: date, tag, title on ruled rows. */
+.c-theme-news {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.c-theme-news__item {
+  align-items: center;
+  border-top: 1px solid var(--cl-border-default);
+  display: grid;
+  gap: var(--sp-8) var(--sp-24);
+  grid-template-columns: auto auto 1fr;
+  padding: var(--sp-24) 0;
+}
+
+.c-theme-news__item:last-child {
+  border-bottom: 1px solid var(--cl-border-default);
+}
+
+.c-theme-news__date {
+  color: var(--cl-text-secondary);
+  font-family: var(--ty-font-display);
+  font-size: var(--ty-body-small);
+  line-height: var(--ty-leading-min);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.c-theme-news__title {
+  color: var(--cl-text-primary);
+  font-size: var(--ty-body);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+  min-width: 0;
+}
+
+@container (max-width: 600px) {
+  .c-theme-news__item {
+    grid-template-columns: auto auto;
+  }
+
+  .c-theme-news__title {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Admin: denser screens. A screen is a headed panel area,
+ * not a marketing section: smaller padding, a toolbar row
+ * for search and filters, and stat cards in a row. */
+.c-theme-screen {
+  background: var(--cl-gray-50);
+  container-type: inline-size;
+  font-family: var(--ty-font-sans);
+  padding-inline: var(--sp-page-edge);
+}
+
+.c-theme-screen__inner {
+  display: grid;
+  gap: var(--sp-32);
+  margin: 0 auto;
+  max-width: var(--gr-max-content);
+  padding-block: var(--sp-48);
+}
+
+.c-theme-screen__head {
+  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-16) var(--sp-24);
+  justify-content: space-between;
+}
+
+.c-theme-screen__title {
+  color: var(--cl-text-primary);
+  font-family: var(--ty-font-display);
+  font-size: clamp(24px, 4cqw, var(--ty-size-32));
+  font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-heading);
+  margin: 0;
+}
+
+.c-theme-screen__lead {
+  color: var(--cl-text-secondary);
+  font-size: var(--ty-body-small);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+  max-width: var(--gr-max-reading);
+}
+
+.c-theme-toolbar {
+  align-items: end;
+  display: grid;
+  gap: var(--sp-16);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.c-theme-toolbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-12);
+}
+
+.c-theme-cards {
+  display: grid;
+  gap: var(--gr-gap-wide);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.c-theme-card-stat {
+  display: grid;
+  gap: var(--sp-8);
+  justify-items: start;
+  padding-top: var(--sp-8);
+}
+
+.c-theme-card-stat__value {
+  color: var(--cl-primary);
+  font-family: var(--ty-font-display);
+  font-size: var(--ty-size-32);
+  font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-min);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.c-theme-card-stat__label {
+  color: var(--cl-text-secondary);
+  font-size: var(--ty-caption);
+  letter-spacing: var(--ty-tracking-caption);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+}
+
+.c-theme-panel {
+  background: var(--cl-white-50);
+  border: 1px solid var(--cl-border-default);
+  border-radius: var(--rd-card);
+  display: grid;
+  gap: var(--sp-24);
+  padding: var(--sp-32);
+}
+
+.c-theme-panel__title {
+  color: var(--cl-text-primary);
+  font-size: var(--ty-heading-5);
+  font-weight: var(--ty-weight-bold);
+  line-height: var(--ty-leading-heading);
+  margin: 0;
+}
+
+.c-theme-rows {
+  display: grid;
+  margin: 0;
+}
+
+.c-theme-rows__item {
+  align-items: center;
+  border-top: 1px solid var(--cl-border-default);
+  display: grid;
+  gap: var(--sp-8) var(--sp-24);
+  grid-template-columns: 160px 1fr;
+  padding: var(--sp-16) 0;
+}
+
+.c-theme-rows__item:last-child {
+  border-bottom: 1px solid var(--cl-border-default);
+}
+
+.c-theme-rows__term {
+  color: var(--cl-text-secondary);
+  font-size: var(--ty-body-small);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+}
+
+.c-theme-rows__value {
+  align-items: center;
+  color: var(--cl-text-primary);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--ty-body);
+  gap: var(--sp-12);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+  min-width: 0;
+}
+
+@container (max-width: 600px) {
+  .c-theme-rows__item {
+    grid-template-columns: 1fr;
+  }
+
+  .c-theme-panel {
+    padding: var(--sp-24);
+  }
+}
+
+.c-theme-form {
+  display: grid;
+  gap: var(--sp-24);
+  max-width: var(--gr-max-reading);
+}
+
+.c-theme-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-12);
+}
+
+/* Column counts are explicit per container width: auto-fit
+ * alone left an empty fourth track beside three items at the
+ * 1200px content face. */
+.c-theme-index,
+.c-theme-plans,
+.c-theme-voices,
+.c-theme-stats,
+.c-theme-cards {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 640px) {
+  .c-theme-index,
+  .c-theme-plans,
+  .c-theme-voices,
+  .c-theme-stats,
+  .c-theme-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 960px) {
+  .c-theme-index,
+  .c-theme-plans,
+  .c-theme-voices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .c-theme-stats,
+  .c-theme-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

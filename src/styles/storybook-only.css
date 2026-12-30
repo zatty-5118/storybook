@@ -183,16 +183,16 @@
   display: grid;
 }
 
-/* LPパターン全体ストーリー: 高さを出した枠の中でスクロールさせる。
+/* テーマパターン全体ストーリー: 高さを出した枠の中でスクロールさせる。
    LP本体のCSSには入れず、Storybook専用としてここに持つ */
-.sb-lp-overview {
+.sb-pattern-overview {
     border: 1px solid var(--cl-border-default);
     height: min(720px, 80vh);
     overflow-y: auto;
 }
 
 /* DocsのShow codeとSourceブロックは長くなるため、高さに
-   上限を付けて枠内スクロールにする。LPのDocsだけに絞る
+   上限を付けて枠内スクロールにする。テーマのDocsだけに絞る
    全体ストーリーの有無を見る条件は、全体ストーリーのプレビューが
    描画されていない状態では当たらず、公開ページで効かない
    ことがあったため外し、全Docsへ同じ上限を付ける。
@@ -208,7 +208,7 @@
     overflow: auto !important;
 }
 
-/* LPパターンのPC／SP切り替え: レイアウトは画面幅ではなく
+/* テーマパターンのPC／SP切り替え: レイアウトは画面幅ではなく
    ツールバーの選択で決める。枠にレイアウト幅（PCは1248px、
    SPは375px）を与え、狭い画面では枠の内側で横スクロール
    させる。スマホでPCを選んでも、入れ物幅に引っ張られて
@@ -217,17 +217,17 @@
    特徴・料金の3列、実績の4列がそろう。
    sb-layout-pc / sb-layout-sp はHeaderやFooterと同じく
    選択中のレイアウトを示す印で、枠の幅はその内側で決まる */
-.sb-lp-scroll {
+.sb-pattern-scroll {
     max-width: 100%;
     overflow-x: auto;
 }
 
-.sb-layout-pc .sb-lp-frame-pc {
+.sb-layout-pc .sb-pattern-frame-pc {
     margin: 0 auto;
     width: 1248px;
 }
 
-.sb-layout-sp .sb-lp-frame-sp {
+.sb-layout-sp .sb-pattern-frame-sp {
     margin: 0 auto;
     width: 375px;
 }

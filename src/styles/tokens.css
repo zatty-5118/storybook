@@ -145,6 +145,36 @@
   --cl-primary-inverse: var(--cl-on-primary);
   --cl-on-primary-inverse: var(--cl-primary);
 
+  /* Theme primaries（Patternsの4テーマ用。テーマの範囲で
+   * --cl-primary 等へ差し替えて使う。既定のprimaryは変えない。
+   * 白文字とのコントラスト: brand 15.13:1 / accent 5.93:1、
+   * corporate 6.24:1、campaign 5.88:1、admin 7.22:1） */
+  --cl-theme-brand-primary: #262626;
+  --cl-theme-brand-primary-hover: #111111;
+  --cl-theme-brand-primary-active: #000000;
+  --cl-theme-brand-primary-soft: #f2f2f2;
+  --cl-theme-brand-primary-soft-hover: #e8e8e8;
+  --cl-theme-brand-primary-soft-active: #dddddd;
+  --cl-theme-brand-accent: #8a5a00;
+  --cl-theme-corporate-primary: var(--cl-blue-700);
+  --cl-theme-corporate-primary-hover: var(--cl-blue-800);
+  --cl-theme-corporate-primary-active: var(--cl-blue-900);
+  --cl-theme-corporate-primary-soft: var(--cl-blue-100);
+  --cl-theme-corporate-primary-soft-hover: #d7e7f0;
+  --cl-theme-corporate-primary-soft-active: var(--cl-blue-200);
+  --cl-theme-campaign-primary: #c8102e;
+  --cl-theme-campaign-primary-hover: #a50d26;
+  --cl-theme-campaign-primary-active: #8c0b20;
+  --cl-theme-campaign-primary-soft: #fdecec;
+  --cl-theme-campaign-primary-soft-hover: #fadede;
+  --cl-theme-campaign-primary-soft-active: #f5c6c6;
+  --cl-theme-admin-primary: #3d5a73;
+  --cl-theme-admin-primary-hover: #31495c;
+  --cl-theme-admin-primary-active: #263947;
+  --cl-theme-admin-primary-soft: #e8edf1;
+  --cl-theme-admin-primary-soft-hover: #dbe3ea;
+  --cl-theme-admin-primary-soft-active: #c9d5df;
+
   /* Success */
   --cl-success-default: #259d63;
   --cl-success-hover: #197a4b;
