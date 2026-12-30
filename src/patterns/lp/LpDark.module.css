@@ -4,14 +4,19 @@
  * Grids use auto-fit with a min() floor so a 375px parent
  * stacks every column without horizontal overflow.
  * Content face is at most --gr-max-content, reading face
- * --gr-max-reading. */
+ * --gr-max-reading. Each section is its own container, so
+ * the large type scales with the section width (cqw), not
+ * the viewport: a 375px frame inside a wide window must
+ * still fit. */
 
 .c-lp-dark-section,
 .c-lp-dark-hero,
 .c-lp-dark-cta {
   background: var(--cl-gray-900);
   color: var(--cl-text-inverse);
+  container-type: inline-size;
   font-family: var(--ty-font-sans);
+  overflow-x: clip;
   padding: var(--sp-section-lp) var(--sp-page-edge);
 }
 
@@ -48,6 +53,7 @@
   letter-spacing: var(--ty-tracking-eyebrow);
   line-height: var(--ty-leading-min);
   margin: 0;
+  max-width: 100%;
   text-transform: uppercase;
 }
 
@@ -86,11 +92,14 @@
 .c-lp-dark-hero__title {
   color: var(--cl-text-inverse);
   font-family: var(--ty-font-display);
-  font-size: var(--ty-hero);
+  /* Same scale as --ty-hero, but against the section width:
+   * the vw token stays large inside a narrow SP frame. */
+  font-size: clamp(36px, 6cqw, var(--ty-size-72));
   font-weight: var(--ty-weight-regular);
   letter-spacing: var(--ty-tracking-heading);
   line-height: var(--ty-leading-hero);
   margin: 0;
+  max-width: 100%;
 }
 
 /* Keep each phrase on one line so a narrow viewport never
@@ -100,18 +109,22 @@
   white-space: nowrap;
 }
 
+/* Grid children under justify-items: start size to their
+ * max-content, so cap each one at the column width or the
+ * lead, note, and button row spill past the dark field. */
 .c-lp-dark-hero__lead {
   color: var(--cl-gray-300);
   font-size: var(--ty-body-large);
   line-height: var(--ty-leading-body);
   margin: 0;
-  max-width: var(--gr-max-reading);
+  max-width: min(var(--gr-max-reading), 100%);
 }
 
 .c-lp-dark-hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-16);
+  max-width: 100%;
 }
 
 .c-lp-dark-hero__note {
@@ -120,6 +133,7 @@
   letter-spacing: var(--ty-tracking-caption);
   line-height: var(--ty-leading-body);
   margin: 0;
+  max-width: 100%;
 }
 
 .c-lp-dark-hero__visual {
@@ -411,11 +425,19 @@
 .c-lp-dark-cta__title {
   color: var(--cl-text-inverse);
   font-family: var(--ty-font-display);
-  font-size: var(--ty-hero);
+  font-size: clamp(36px, 6cqw, var(--ty-size-72));
   font-weight: var(--ty-weight-regular);
   letter-spacing: var(--ty-tracking-heading);
   line-height: var(--ty-leading-hero);
   margin: 0;
+  max-width: 100%;
+}
+
+/* Keep each phrase on one line so a narrow width breaks
+ * between phrases, never inside a word. */
+.c-lp-dark-cta__title-phrase {
+  display: inline-block;
+  white-space: nowrap;
 }
 
 .c-lp-dark-cta__lead {
@@ -423,11 +445,12 @@
   font-size: var(--ty-body-large);
   line-height: var(--ty-leading-body);
   margin: 0;
-  max-width: var(--gr-max-reading);
+  max-width: min(var(--gr-max-reading), 100%);
 }
 
 .c-lp-dark-cta__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-16);
+  max-width: 100%;
 }

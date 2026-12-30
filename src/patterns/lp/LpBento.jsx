@@ -97,7 +97,19 @@ export const FeaturesSection = () => (
     <div className={styles["c-lp-bento-section__inner"]}>
       <SectionHeading
         badge="Features"
-        title="現場の手間を減らす3つの仕組み"
+        title={
+          <>
+            <span className={styles["c-lp-bento-heading__title-phrase"]}>
+              現場の手間を
+            </span>
+            <span className={styles["c-lp-bento-heading__title-phrase"]}>
+              減らす
+            </span>
+            <span className={styles["c-lp-bento-heading__title-phrase"]}>
+              3つの仕組み
+            </span>
+          </>
+        }
         lead="特徴は3件前後に絞り、機能名ではなく得られる結果で書きます。いちばん伝えたい1件を大きなタイルに置きます。"
       />
       <div className={styles["c-lp-bento-grid"]}>
@@ -160,7 +172,16 @@ export const StepsSection = () => (
     <div className={styles["c-lp-bento-section__inner"]}>
       <SectionHeading
         badge="How It Works"
-        title="始めるまで3ステップ"
+        title={
+          <>
+            <span className={styles["c-lp-bento-heading__title-phrase"]}>
+              始めるまで
+            </span>
+            <span className={styles["c-lp-bento-heading__title-phrase"]}>
+              3ステップ
+            </span>
+          </>
+        }
         lead="申込から利用開始までの手順と、かかる手間を先に見せます。"
       />
       <ol className={styles["c-lp-bento-steps"]}>
@@ -321,9 +342,13 @@ export const CtaSection = () => (
   <section className={styles["c-lp-bento-cta"]}>
     <div className={styles["c-lp-bento-cta__panel"]}>
       <h2 className={styles["c-lp-bento-cta__title"]}>
-        まずは無料で
+        <span className={styles["c-lp-bento-cta__title-phrase"]}>
+          まずは無料で
+        </span>
         <br />
-        試してみませんか
+        <span className={styles["c-lp-bento-cta__title-phrase"]}>
+          試してみませんか
+        </span>
       </h2>
       <p className={styles["c-lp-bento-cta__lead"]}>
         ページの最後では、次に押すボタンを1つに絞って置きます。

@@ -113,11 +113,14 @@
 .c-lp-split-hero__title {
   color: var(--cl-text-primary);
   font-family: var(--ty-font-display);
-  font-size: var(--ty-hero);
+  /* Same scale as --ty-hero, but against the section width:
+   * the vw token stays large inside a narrow SP frame. */
+  font-size: clamp(36px, 6cqw, var(--ty-size-72));
   font-weight: var(--ty-weight-bold);
   letter-spacing: var(--ty-tracking-heading);
   line-height: var(--ty-leading-hero);
   margin: 0;
+  max-width: 100%;
 }
 
 /* Keep each phrase on one line so a narrow viewport never
@@ -127,18 +130,22 @@
   white-space: nowrap;
 }
 
+/* Grid children under justify-items: start size to their
+ * max-content, so cap each one at the column width or the
+ * lead, note, and button row spill past the section. */
 .c-lp-split-hero__lead {
   color: var(--cl-text-secondary);
   font-size: var(--ty-body-large);
   line-height: var(--ty-leading-body);
   margin: 0;
-  max-width: var(--gr-max-reading);
+  max-width: min(var(--gr-max-reading), 100%);
 }
 
 .c-lp-split-hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-16);
+  max-width: 100%;
 }
 
 .c-lp-split-hero__note {
@@ -147,6 +154,7 @@
   letter-spacing: var(--ty-tracking-caption);
   line-height: var(--ty-leading-body);
   margin: 0;
+  max-width: 100%;
 }
 
 .c-lp-split-hero__visual {
@@ -482,16 +490,22 @@
   letter-spacing: var(--ty-tracking-heading);
   line-height: var(--ty-leading-min);
   margin: 0;
+  /* A figure and its unit (1,200店舗) never split. */
+  white-space: nowrap;
 }
 
 .c-lp-split-stats__item--large .c-lp-split-stats__value {
   color: var(--cl-primary);
-  font-size: var(--ty-size-56);
+  /* Scales with the section so the nowrap figure always
+   * fits its column; full size on a wide section. */
+  font-size: clamp(var(--ty-size-40), 6cqw, var(--ty-size-72));
 }
 
-@container (min-width: 560px) {
-  .c-lp-split-stats__item--large .c-lp-split-stats__value {
-    font-size: var(--ty-size-72);
+@container (min-width: 900px) {
+  /* The oversized figure gets the wider share, so 72px
+   * type fits without wrapping its unit. */
+  .c-lp-split-stats {
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
   }
 }
 
@@ -541,11 +555,19 @@
 .c-lp-split-cta__title {
   color: var(--cl-on-primary);
   font-family: var(--ty-font-display);
-  font-size: var(--ty-hero);
+  font-size: clamp(36px, 6cqw, var(--ty-size-72));
   font-weight: var(--ty-weight-bold);
   letter-spacing: var(--ty-tracking-heading);
   line-height: var(--ty-leading-hero);
   margin: 0;
+  max-width: 100%;
+}
+
+/* Keep each phrase on one line so a narrow width breaks
+ * between phrases, never inside a word. */
+.c-lp-split-cta__title-phrase {
+  display: inline-block;
+  white-space: nowrap;
 }
 
 .c-lp-split-cta__lead {
@@ -553,13 +575,14 @@
   font-size: var(--ty-body-large);
   line-height: var(--ty-leading-body);
   margin: 0;
-  max-width: var(--gr-max-reading);
+  max-width: min(var(--gr-max-reading), 100%);
 }
 
 .c-lp-split-cta__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-16);
+  max-width: 100%;
 }
 
 @container (min-width: 760px) {

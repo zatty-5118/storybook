@@ -277,9 +277,13 @@ export const CtaSection = () => (
     <div className={styles["c-lp-split-cta__inner"]}>
       <div className={styles["c-lp-split-cta__body"]}>
         <h2 className={styles["c-lp-split-cta__title"]}>
-          まずは無料で
+          <span className={styles["c-lp-split-cta__title-phrase"]}>
+            まずは無料で
+          </span>
           <br />
-          試してみませんか
+          <span className={styles["c-lp-split-cta__title-phrase"]}>
+            試してみませんか
+          </span>
         </h2>
         <p className={styles["c-lp-split-cta__lead"]}>
           ページの最後では、次に押すボタンを1つに絞って置きます。

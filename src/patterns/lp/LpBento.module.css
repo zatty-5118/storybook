@@ -41,11 +41,20 @@
 .c-lp-bento-heading__title {
   color: var(--cl-text-primary);
   font-family: var(--ty-font-display);
-  font-size: var(--ty-heading-1);
+  /* Capped by the section width so phrase spans fit a
+   * narrow frame; the vw token alone stays at full size. */
+  font-size: min(var(--ty-heading-1), 9cqw);
   font-weight: var(--ty-weight-bold);
   letter-spacing: var(--ty-tracking-heading);
   line-height: var(--ty-leading-heading);
   margin: 0;
+}
+
+/* Keep each phrase on one line so a narrow width breaks
+ * between phrases, never inside a word. */
+.c-lp-bento-heading__title-phrase {
+  display: inline-block;
+  white-space: nowrap;
 }
 
 .c-lp-bento-heading__lead {
@@ -492,11 +501,16 @@
 .c-lp-bento-cta__title {
   color: var(--cl-on-primary);
   font-family: var(--ty-font-display);
-  font-size: var(--ty-heading-1);
+  font-size: min(var(--ty-heading-1), 9cqw);
   font-weight: var(--ty-weight-bold);
   letter-spacing: var(--ty-tracking-heading);
   line-height: var(--ty-leading-heading);
   margin: 0;
+}
+
+.c-lp-bento-cta__title-phrase {
+  display: inline-block;
+  white-space: nowrap;
 }
 
 .c-lp-bento-cta__lead {
