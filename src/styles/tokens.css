@@ -201,6 +201,7 @@
   /* コンポーネント側の参照名（--ty-family-* の別名） */
   --ty-font-sans: var(--ty-family-sans);
   --ty-font-display: var(--ty-family-display);
+  --ty-font-serif: var(--ty-family-serif);
 
   /* Font Size */
   --ty-size-12: 12px;
@@ -229,6 +230,8 @@
   --ty-tracking-heading: -0.02em;
   --ty-tracking-body: 0;
   --ty-tracking-caption: 0.04em;
+  /* LPの英字ラベル（eyebrow）用。広く空けて小見出しらしく見せる */
+  --ty-tracking-eyebrow: 0.18em;
 
   /* Role（文字サイズ。太さ・行間・書体はFoundationsの表を参照） */
   --ty-display: clamp(32px, 8vw, 56px);

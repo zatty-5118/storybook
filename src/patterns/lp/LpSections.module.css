@@ -1,4 +1,7 @@
-/* LP section patterns composed from the existing components.
+/* LP section patterns composed from the existing components,
+ * in an editorial style: left-aligned headings, a small English
+ * eyebrow label with a hairline rule, numbered items divided by
+ * rules instead of cards, and generous whitespace.
  * Widths follow the parent: the content face is at most
  * --gr-max-content and the reading face --gr-max-reading.
  * Grids use auto-fit with a min() floor so a 375px parent
@@ -11,33 +14,71 @@
 
 .c-lp-section__inner {
   display: grid;
-  gap: var(--sp-48);
+  gap: var(--sp-64);
   margin: 0 auto;
   max-width: var(--gr-max-content);
 }
 
 .c-lp-section__inner-narrow {
   display: grid;
-  gap: var(--sp-48);
+  gap: var(--sp-64);
   margin: 0 auto;
   max-width: var(--gr-max-reading);
 }
 
+/* Eyebrow: small tracked-out English label plus a hairline rule
+ * that runs to the edge of the content face. */
+.c-lp-eyebrow {
+  align-items: center;
+  display: flex;
+  gap: var(--sp-16);
+  margin: 0;
+  width: 100%;
+}
+
+.c-lp-eyebrow__label {
+  color: var(--cl-primary);
+  font-family: var(--ty-font-display);
+  font-size: var(--ty-caption);
+  font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-eyebrow);
+  line-height: var(--ty-leading-min);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.c-lp-eyebrow__rule {
+  background: var(--cl-border-default);
+  flex: 1;
+  height: 1px;
+}
+
+.c-lp-eyebrow--inverse .c-lp-eyebrow__label {
+  color: var(--cl-on-primary);
+}
+
+.c-lp-eyebrow--inverse .c-lp-eyebrow__rule {
+  background: var(--cl-on-primary);
+  opacity: 0.4;
+}
+
+/* Section heading: left aligned, type carries the section. */
 .c-lp-heading {
   display: grid;
-  gap: var(--sp-16);
-  justify-items: center;
-  margin: 0 auto;
-  max-width: var(--gr-max-reading);
-  text-align: center;
+  gap: var(--sp-24);
+  justify-items: start;
+  text-align: left;
 }
 
 .c-lp-heading__title {
   color: var(--cl-text-primary);
+  font-family: var(--ty-font-display);
   font-size: var(--ty-heading-1);
   font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-heading);
   line-height: var(--ty-leading-heading);
   margin: 0;
+  max-width: var(--gr-max-reading);
 }
 
 .c-lp-heading__lead {
@@ -45,32 +86,34 @@
   font-size: var(--ty-body);
   line-height: var(--ty-leading-body);
   margin: 0;
+  max-width: var(--gr-max-reading);
 }
 
-.c-lp-grid {
-  display: grid;
-  gap: var(--gr-gap-wide);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-}
-
+/* Hero: eyebrow rule across the top, then an asymmetric
+ * text / figure split. The figure is a sharp rectangle with a
+ * caption, like a plate in a magazine. */
 .c-lp-hero {
-  background: var(--cl-primary-soft);
   font-family: var(--ty-font-sans);
   padding: var(--sp-section-lp) var(--sp-page-edge);
 }
 
 .c-lp-hero__inner {
-  align-items: center;
   display: grid;
-  gap: var(--sp-48);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--sp-64);
   margin: 0 auto;
   max-width: var(--gr-max-content);
 }
 
+.c-lp-hero__grid {
+  align-items: start;
+  display: grid;
+  gap: var(--sp-64);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+
 .c-lp-hero__body {
   display: grid;
-  gap: var(--sp-24);
+  gap: var(--sp-32);
   justify-items: start;
 }
 
@@ -101,63 +144,120 @@
 .c-lp-hero__note {
   color: var(--cl-text-secondary);
   font-size: var(--ty-caption);
+  letter-spacing: var(--ty-tracking-caption);
   line-height: var(--ty-leading-body);
+  margin: 0;
+}
+
+.c-lp-hero__figure {
+  display: grid;
+  gap: var(--sp-12);
   margin: 0;
 }
 
 .c-lp-hero__visual {
   align-items: center;
   aspect-ratio: var(--ar-wide);
-  background: var(--cl-white-50);
-  border: 1px solid var(--cl-border-default);
-  border-radius: var(--rd-card);
+  background: var(--cl-primary-soft);
   color: var(--cl-primary);
   display: grid;
-  gap: var(--sp-12);
-  justify-items: center;
-  padding: var(--sp-24);
   place-content: center;
   width: 100%;
 }
 
-.c-lp-hero__visual-label {
+.c-lp-hero__caption {
+  border-top: 1px solid var(--cl-border-default);
   color: var(--cl-text-secondary);
-  font-size: var(--ty-body-small);
+  font-size: var(--ty-caption);
+  letter-spacing: var(--ty-tracking-caption);
   line-height: var(--ty-leading-body);
+  padding-top: var(--sp-12);
 }
 
-.c-lp-feature-icon {
+/* Features: an index of numbered entries. No card frames;
+ * a hairline above each entry does the dividing. */
+.c-lp-index {
+  display: grid;
+  gap: var(--sp-48) var(--gr-gap-wide);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.c-lp-index__item {
+  border-top: 1px solid var(--cl-border-strong);
+  display: grid;
+  gap: var(--sp-16);
+  justify-items: start;
+  padding-top: var(--sp-24);
+}
+
+.c-lp-index__number {
+  color: var(--cl-primary);
+  font-family: var(--ty-font-display);
+  font-size: var(--ty-size-32);
+  font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-min);
+  margin: 0;
+}
+
+.c-lp-index__title {
+  align-items: center;
+  color: var(--cl-text-primary);
+  display: flex;
+  font-size: var(--ty-heading-4);
+  font-weight: var(--ty-weight-bold);
+  gap: var(--sp-12);
+  line-height: var(--ty-leading-heading);
+  margin: 0;
+}
+
+.c-lp-index__icon {
   color: var(--cl-primary);
   display: inline-flex;
 }
 
+.c-lp-index__description {
+  color: var(--cl-text-secondary);
+  font-size: var(--ty-body);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+}
+
+/* Steps: full-width ruled rows, large numerals in the margin. */
 .c-lp-steps {
-  display: grid;
-  gap: var(--gr-gap-wide);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .c-lp-steps__item {
+  align-items: start;
+  border-top: 1px solid var(--cl-border-default);
   display: grid;
-  gap: var(--sp-12);
-  justify-items: start;
+  gap: var(--sp-24);
+  grid-template-columns: auto 1fr;
+  padding: var(--sp-32) 0;
+}
+
+.c-lp-steps__item:last-child {
+  border-bottom: 1px solid var(--cl-border-default);
 }
 
 .c-lp-steps__number {
-  align-items: center;
-  background: var(--cl-primary);
-  border-radius: var(--rd-pill);
-  color: var(--cl-on-primary);
-  display: inline-flex;
+  color: var(--cl-primary);
   font-family: var(--ty-font-display);
-  font-size: var(--ty-size-20);
+  font-size: var(--ty-size-40);
   font-weight: var(--ty-weight-bold);
-  height: 44px;
-  justify-content: center;
-  width: 44px;
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-min);
+  margin: 0;
+  min-width: 2ch;
+}
+
+.c-lp-steps__body {
+  display: grid;
+  gap: var(--sp-8);
+  justify-items: start;
 }
 
 .c-lp-steps__title {
@@ -173,20 +273,92 @@
   font-size: var(--ty-body);
   line-height: var(--ty-leading-body);
   margin: 0;
+  max-width: var(--gr-max-reading);
 }
 
-.c-lp-price {
+/* Pricing: ruled columns. The recommended plan is marked by a
+ * thick primary rule and the badge, not by a raised card. */
+.c-lp-plans {
+  display: grid;
+  gap: var(--sp-48) var(--gr-gap-wide);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.c-lp-plan {
+  border-top: 1px solid var(--cl-border-strong);
   display: grid;
   gap: var(--sp-16);
+  grid-template-rows: auto auto 1fr auto;
   justify-items: start;
+  padding-top: var(--sp-24);
 }
 
-.c-lp-price__amount {
+.c-lp-plan--recommended {
+  border-top: 3px solid var(--cl-primary);
+}
+
+.c-lp-plan__head {
+  align-items: center;
+  display: flex;
+  gap: var(--sp-12);
+}
+
+.c-lp-plan__name {
+  color: var(--cl-text-primary);
+  font-size: var(--ty-heading-5);
+  font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-caption);
+  line-height: var(--ty-leading-heading);
+  margin: 0;
+}
+
+.c-lp-plan__price {
   color: var(--cl-text-primary);
   font-family: var(--ty-font-display);
   font-size: var(--ty-heading-2);
   font-weight: var(--ty-weight-bold);
+  letter-spacing: var(--ty-tracking-heading);
   line-height: var(--ty-leading-heading);
+  margin: 0;
+}
+
+.c-lp-plan--recommended .c-lp-plan__price {
+  color: var(--cl-primary);
+}
+
+.c-lp-plan__description {
+  color: var(--cl-text-secondary);
+  font-size: var(--ty-body);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+}
+
+.c-lp-plan__action {
+  padding-top: var(--sp-8);
+}
+
+/* Testimonials: serif pull-quotes above a hairline, with the
+ * speaker credited underneath like a magazine caption. */
+.c-lp-voices {
+  display: grid;
+  gap: var(--sp-48) var(--gr-gap-wide);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.c-lp-voice {
+  border-top: 1px solid var(--cl-border-strong);
+  display: grid;
+  gap: var(--sp-24);
+  grid-template-rows: 1fr auto;
+  margin: 0;
+  padding-top: var(--sp-24);
+}
+
+.c-lp-voice__quote {
+  color: var(--cl-text-primary);
+  font-family: var(--ty-font-serif);
+  font-size: var(--ty-heading-5);
+  line-height: var(--ty-leading-body);
   margin: 0;
 }
 
@@ -207,38 +379,46 @@
 .c-lp-person__role {
   color: var(--cl-text-secondary);
   font-size: var(--ty-caption);
+  letter-spacing: var(--ty-tracking-caption);
   line-height: var(--ty-leading-body);
   margin: 0;
 }
 
+/* Stats: oversized numerals on ruled columns, left aligned. */
 .c-lp-stats {
   display: grid;
-  gap: var(--gr-gap-wide);
+  gap: var(--sp-48) var(--gr-gap-wide);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
-  text-align: center;
 }
 
 .c-lp-stats__item {
+  border-top: 1px solid var(--cl-border-strong);
   display: grid;
-  gap: var(--sp-8);
+  gap: var(--sp-12);
+  justify-items: start;
+  padding-top: var(--sp-24);
 }
 
 .c-lp-stats__value {
-  color: var(--cl-primary);
+  color: var(--cl-text-primary);
   font-family: var(--ty-font-display);
   font-size: var(--ty-heading-1);
   font-weight: var(--ty-weight-bold);
-  line-height: var(--ty-leading-heading);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-min);
   margin: 0;
 }
 
 .c-lp-stats__label {
   color: var(--cl-text-secondary);
-  font-size: var(--ty-body-small);
+  font-size: var(--ty-caption);
+  letter-spacing: var(--ty-tracking-caption);
   line-height: var(--ty-leading-body);
   margin: 0;
 }
 
+/* Closing band: primary field, but left aligned with the same
+ * eyebrow rule and oversized type as the rest of the page. */
 .c-lp-cta {
   background: var(--cl-primary);
   font-family: var(--ty-font-sans);
@@ -247,18 +427,20 @@
 
 .c-lp-cta__inner {
   display: grid;
-  gap: var(--sp-24);
-  justify-items: center;
+  gap: var(--sp-32);
+  justify-items: start;
   margin: 0 auto;
-  max-width: var(--gr-max-reading);
-  text-align: center;
+  max-width: var(--gr-max-content);
+  text-align: left;
 }
 
 .c-lp-cta__title {
   color: var(--cl-on-primary);
-  font-size: var(--ty-heading-1);
+  font-family: var(--ty-font-display);
+  font-size: var(--ty-hero);
   font-weight: var(--ty-weight-bold);
-  line-height: var(--ty-leading-heading);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-hero);
   margin: 0;
 }
 
@@ -267,11 +449,11 @@
   font-size: var(--ty-body-large);
   line-height: var(--ty-leading-body);
   margin: 0;
+  max-width: var(--gr-max-reading);
 }
 
 .c-lp-cta__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-16);
-  justify-content: center;
 }

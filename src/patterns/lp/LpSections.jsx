@@ -2,54 +2,79 @@ import { Accordion, AccordionItem } from "../../components/Accordion/Accordion.j
 import { Avatar } from "../../components/Avatar/Avatar.jsx";
 import { Badge } from "../../components/Badge/Badge.jsx";
 import { Button } from "../../components/Button/Button.jsx";
-import { Card } from "../../components/Card/Card.jsx";
 import { Icon } from "../../components/Icon/Icon.jsx";
 import styles from "./LpSections.module.css";
 
 /* LP section examples composed from the existing components.
- * These are patterns, not new components: copy a section and
- * replace the sample copy. Styles live only in
- * LpSections.module.css; this file uses class names only. */
+ * Editorial style: left-aligned headings with a small English
+ * eyebrow label and a hairline rule, numbered items divided by
+ * rules instead of cards, and generous whitespace so the type
+ * itself carries the page. These are patterns, not new
+ * components: copy a section and replace the sample copy.
+ * Styles live only in LpSections.module.css; this file uses
+ * class names only. */
 
-const SectionHeading = ({ eyebrow, title, lead }) => (
+const Eyebrow = ({ index, label, inverse = false }) => (
+  <p
+    className={
+      inverse
+        ? `${styles["c-lp-eyebrow"]} ${styles["c-lp-eyebrow--inverse"]}`
+        : styles["c-lp-eyebrow"]
+    }
+  >
+    <span className={styles["c-lp-eyebrow__label"]}>
+      {index ? `${index} — ` : null}
+      {label}
+    </span>
+    <span className={styles["c-lp-eyebrow__rule"]} aria-hidden="true" />
+  </p>
+);
+
+const SectionHeading = ({ index, eyebrow, title, lead }) => (
   <div className={styles["c-lp-heading"]}>
-    {eyebrow ? <Badge label={eyebrow} variant="info" /> : null}
+    <Eyebrow index={index} label={eyebrow} />
     <h2 className={styles["c-lp-heading__title"]}>{title}</h2>
     {lead ? <p className={styles["c-lp-heading__lead"]}>{lead}</p> : null}
   </div>
 );
 
+const padIndex = (index) => String(index + 1).padStart(2, "0");
+
 export const HeroSection = () => (
   <section className={styles["c-lp-hero"]}>
     <div className={styles["c-lp-hero__inner"]}>
-      <div className={styles["c-lp-hero__body"]}>
-        <Badge label="作例" variant="info" />
-        <h2 className={styles["c-lp-hero__title"]}>
-          毎日の業務を、
-          <br />
-          もっと軽く。
-        </h2>
-        <p className={styles["c-lp-hero__lead"]}>
-          予約・顧客・売上をひとつの画面で管理できるサービスの紹介文を置きます。
-          誰の、どの手間が、どう減るかを最初に伝えます。
-        </p>
-        <div className={styles["c-lp-hero__actions"]}>
-          <Button size="lg" icon="arrow-right">
-            無料で始める
-          </Button>
-          <Button size="lg" variant="outline">
-            資料を見る
-          </Button>
+      <Eyebrow label="Service Introduction（作例）" />
+      <div className={styles["c-lp-hero__grid"]}>
+        <div className={styles["c-lp-hero__body"]}>
+          <h2 className={styles["c-lp-hero__title"]}>
+            毎日の業務を、
+            <br />
+            もっと軽く。
+          </h2>
+          <p className={styles["c-lp-hero__lead"]}>
+            予約・顧客・売上をひとつの画面で管理できるサービスの紹介文を置きます。
+            誰の、どの手間が、どう減るかを最初に伝えます。
+          </p>
+          <div className={styles["c-lp-hero__actions"]}>
+            <Button size="lg" icon="arrow-right">
+              無料で始める
+            </Button>
+            <Button size="lg" variant="outline">
+              資料を見る
+            </Button>
+          </div>
+          <p className={styles["c-lp-hero__note"]}>
+            クレジットカード不要・いつでも解約できます（作例の文言です）
+          </p>
         </div>
-        <p className={styles["c-lp-hero__note"]}>
-          クレジットカード不要・いつでも解約できます（作例の文言です）
-        </p>
-      </div>
-      <div className={styles["c-lp-hero__visual"]} aria-hidden="true">
-        <Icon name="calendar" size={32} />
-        <span className={styles["c-lp-hero__visual-label"]}>
-          画面イメージ（16:9）
-        </span>
+        <figure className={styles["c-lp-hero__figure"]}>
+          <div className={styles["c-lp-hero__visual"]} aria-hidden="true">
+            <Icon name="calendar" size={32} />
+          </div>
+          <figcaption className={styles["c-lp-hero__caption"]}>
+            Fig. 01 — 画面イメージ（16:9、作例）
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -77,21 +102,25 @@ export const FeaturesSection = () => (
   <section className={styles["c-lp-section"]}>
     <div className={styles["c-lp-section__inner"]}>
       <SectionHeading
-        eyebrow="特徴"
+        index="01"
+        eyebrow="Features"
         title="現場の手間を減らす3つの仕組み"
-        lead="特徴は3件前後に絞り、機能名ではなく得られる結果で書きます。"
+        lead="特徴は3件前後に絞り、機能名ではなく得られる結果で書きます。枠で囲わず、番号と罫線だけで区切ります。"
       />
-      <div className={styles["c-lp-grid"]}>
-        {features.map((feature) => (
-          <Card
-            key={feature.title}
-            title={feature.title}
-            description={feature.description}
-          >
-            <span className={styles["c-lp-feature-icon"]}>
-              <Icon name={feature.icon} size={24} />
-            </span>
-          </Card>
+      <div className={styles["c-lp-index"]}>
+        {features.map((feature, index) => (
+          <article key={feature.title} className={styles["c-lp-index__item"]}>
+            <p className={styles["c-lp-index__number"]}>{padIndex(index)}</p>
+            <h3 className={styles["c-lp-index__title"]}>
+              <span className={styles["c-lp-index__icon"]}>
+                <Icon name={feature.icon} size={20} />
+              </span>
+              {feature.title}
+            </h3>
+            <p className={styles["c-lp-index__description"]}>
+              {feature.description}
+            </p>
+          </article>
         ))}
       </div>
     </div>
@@ -117,18 +146,21 @@ export const StepsSection = () => (
   <section className={styles["c-lp-section"]}>
     <div className={styles["c-lp-section__inner"]}>
       <SectionHeading
-        eyebrow="使い方の流れ"
+        index="02"
+        eyebrow="How It Works"
         title="始めるまで3ステップ"
         lead="申込から利用開始までの手順と、かかる手間を先に見せます。"
       />
       <ol className={styles["c-lp-steps"]}>
         {steps.map((step, index) => (
           <li key={step.title} className={styles["c-lp-steps__item"]}>
-            <span className={styles["c-lp-steps__number"]}>{index + 1}</span>
-            <h3 className={styles["c-lp-steps__title"]}>{step.title}</h3>
-            <p className={styles["c-lp-steps__description"]}>
-              {step.description}
-            </p>
+            <p className={styles["c-lp-steps__number"]}>{padIndex(index)}</p>
+            <div className={styles["c-lp-steps__body"]}>
+              <h3 className={styles["c-lp-steps__title"]}>{step.title}</h3>
+              <p className={styles["c-lp-steps__description"]}>
+                {step.description}
+              </p>
+            </div>
           </li>
         ))}
       </ol>
@@ -161,30 +193,37 @@ export const PricingSection = () => (
   <section className={styles["c-lp-section"]}>
     <div className={styles["c-lp-section__inner"]}>
       <SectionHeading
-        eyebrow="料金"
+        index="03"
+        eyebrow="Pricing"
         title="店舗の規模に合わせた料金"
         lead="価格は作例です。税込・税抜の別と、無料期間の条件を必ず添えます。"
       />
-      <div className={styles["c-lp-grid"]}>
+      <div className={styles["c-lp-plans"]}>
         {plans.map((plan) => (
-          <Card
+          <article
             key={plan.name}
-            variant={plan.recommended ? "shadow" : "outline"}
-            title={plan.name}
-            description={plan.description}
+            className={
+              plan.recommended
+                ? `${styles["c-lp-plan"]} ${styles["c-lp-plan--recommended"]}`
+                : styles["c-lp-plan"]
+            }
           >
-            <div className={styles["c-lp-price"]}>
+            <div className={styles["c-lp-plan__head"]}>
+              <h3 className={styles["c-lp-plan__name"]}>{plan.name}</h3>
               {plan.recommended ? (
                 <Badge label="おすすめ" variant="success" />
               ) : null}
-              <p className={styles["c-lp-price__amount"]}>{plan.price}</p>
-              <Button
-                variant={plan.recommended ? "primary" : "outline"}
-              >
+            </div>
+            <p className={styles["c-lp-plan__price"]}>{plan.price}</p>
+            <p className={styles["c-lp-plan__description"]}>
+              {plan.description}
+            </p>
+            <div className={styles["c-lp-plan__action"]}>
+              <Button variant={plan.recommended ? "primary" : "outline"}>
                 このプランで始める
               </Button>
             </div>
-          </Card>
+          </article>
         ))}
       </div>
     </div>
@@ -196,15 +235,13 @@ const testimonials = [
     name: "山田さん",
     role: "美容室オーナー（作例）",
     color: "blue",
-    quote:
-      "予約の電話対応が減って、接客に集中できる時間が増えました。",
+    quote: "予約の電話対応が減って、接客に集中できる時間が増えました。",
   },
   {
     name: "佐藤さん",
     role: "整体院 院長（作例）",
     color: "green",
-    quote:
-      "リマインドのおかげで、無断キャンセルが目に見えて減りました。",
+    quote: "リマインドのおかげで、無断キャンセルが目に見えて減りました。",
   },
   {
     name: "鈴木さん",
@@ -218,21 +255,25 @@ export const TestimonialsSection = () => (
   <section className={styles["c-lp-section"]}>
     <div className={styles["c-lp-section__inner"]}>
       <SectionHeading
-        eyebrow="導入事例"
+        index="04"
+        eyebrow="Voices"
         title="使っている人の声"
         lead="人名と肩書きは作例です。実在の声を載せるときは許可と出典を確認します。"
       />
-      <div className={styles["c-lp-grid"]}>
+      <div className={styles["c-lp-voices"]}>
         {testimonials.map((item) => (
-          <Card key={item.name} description={item.quote}>
-            <div className={styles["c-lp-person"]}>
+          <figure key={item.name} className={styles["c-lp-voice"]}>
+            <blockquote className={styles["c-lp-voice__quote"]}>
+              {item.quote}
+            </blockquote>
+            <figcaption className={styles["c-lp-person"]}>
               <Avatar name={item.name} color={item.color} />
               <div>
                 <p className={styles["c-lp-person__name"]}>{item.name}</p>
                 <p className={styles["c-lp-person__role"]}>{item.role}</p>
               </div>
-            </div>
-          </Card>
+            </figcaption>
+          </figure>
         ))}
       </div>
     </div>
@@ -250,7 +291,8 @@ export const StatsSection = () => (
   <section className={styles["c-lp-section"]}>
     <div className={styles["c-lp-section__inner"]}>
       <SectionHeading
-        eyebrow="数値の実績"
+        index="05"
+        eyebrow="Results"
         title="数字で見る導入の効果"
         lead="数値はすべて作例です。実績を載せるときは集計期間と母数を添えます。"
       />
@@ -270,6 +312,7 @@ export const FaqSection = () => (
   <section className={styles["c-lp-section"]}>
     <div className={styles["c-lp-section__inner-narrow"]}>
       <SectionHeading
+        index="06"
         eyebrow="FAQ"
         title="よくある質問"
         lead="申込前に多い疑問へ先に答え、問い合わせの手間を減らします。"
@@ -292,8 +335,11 @@ export const FaqSection = () => (
 export const CtaSection = () => (
   <section className={styles["c-lp-cta"]}>
     <div className={styles["c-lp-cta__inner"]}>
+      <Eyebrow index="07" label="Get Started" inverse />
       <h2 className={styles["c-lp-cta__title"]}>
-        まずは無料で試してみませんか
+        まずは無料で
+        <br />
+        試してみませんか
       </h2>
       <p className={styles["c-lp-cta__lead"]}>
         ページの最後では、次に押すボタンを1つに絞って置きます。
