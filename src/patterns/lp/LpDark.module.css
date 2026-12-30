@@ -1,0 +1,433 @@
+/* LP section patterns on a dark ground: near-black fields,
+ * thin large type, oversized numerals. No glow, no
+ * gradients; the colour field and whitespace carry it.
+ * Grids use auto-fit with a min() floor so a 375px parent
+ * stacks every column without horizontal overflow.
+ * Content face is at most --gr-max-content, reading face
+ * --gr-max-reading. */
+
+.c-lp-dark-section,
+.c-lp-dark-hero,
+.c-lp-dark-cta {
+  background: var(--cl-gray-900);
+  color: var(--cl-text-inverse);
+  font-family: var(--ty-font-sans);
+  padding: var(--sp-section-lp) var(--sp-page-edge);
+}
+
+.c-lp-dark-section__inner,
+.c-lp-dark-hero__inner,
+.c-lp-dark-cta__inner {
+  display: grid;
+  gap: var(--sp-64);
+  margin: 0 auto;
+  max-width: var(--gr-max-content);
+}
+
+.c-lp-dark-section__inner-narrow {
+  display: grid;
+  gap: var(--sp-64);
+  margin: 0 auto;
+  max-width: var(--gr-max-reading);
+}
+
+/* Heading: a tracked-out label, then thin large type. */
+.c-lp-dark-heading {
+  display: grid;
+  gap: var(--sp-16);
+  justify-items: start;
+}
+
+.c-lp-dark-heading__label,
+.c-lp-dark-hero__label,
+.c-lp-dark-cta__label {
+  color: var(--cl-blue-300);
+  font-family: var(--ty-font-display);
+  font-size: var(--ty-caption);
+  font-weight: var(--ty-weight-medium);
+  letter-spacing: var(--ty-tracking-eyebrow);
+  line-height: var(--ty-leading-min);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.c-lp-dark-heading__title {
+  color: var(--cl-text-inverse);
+  font-family: var(--ty-font-display);
+  font-size: var(--ty-heading-1);
+  font-weight: var(--ty-weight-regular);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-heading);
+  margin: 0;
+  max-width: var(--gr-max-reading);
+}
+
+.c-lp-dark-heading__lead {
+  color: var(--cl-gray-300);
+  font-size: var(--ty-body);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+  max-width: var(--gr-max-reading);
+}
+
+/* Hero: thin oversized type beside a flat dark panel. */
+.c-lp-dark-hero__inner {
+  align-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+
+.c-lp-dark-hero__body {
+  display: grid;
+  gap: var(--sp-24);
+  justify-items: start;
+  min-width: 0;
+}
+
+.c-lp-dark-hero__title {
+  color: var(--cl-text-inverse);
+  font-family: var(--ty-font-display);
+  font-size: var(--ty-hero);
+  font-weight: var(--ty-weight-regular);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-hero);
+  margin: 0;
+}
+
+/* Keep each phrase on one line so a narrow viewport never
+ * drops a trailing character (く。) alone onto the next line. */
+.c-lp-dark-hero__title-phrase {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.c-lp-dark-hero__lead {
+  color: var(--cl-gray-300);
+  font-size: var(--ty-body-large);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+  max-width: var(--gr-max-reading);
+}
+
+.c-lp-dark-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-16);
+}
+
+.c-lp-dark-hero__note {
+  color: var(--cl-gray-400);
+  font-size: var(--ty-caption);
+  letter-spacing: var(--ty-tracking-caption);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+}
+
+.c-lp-dark-hero__visual {
+  align-items: center;
+  aspect-ratio: var(--ar-wide);
+  background: var(--cl-black-500);
+  border: 1px solid var(--cl-gray-800);
+  border-radius: var(--rd-16);
+  color: var(--cl-blue-300);
+  display: grid;
+  gap: var(--sp-12);
+  justify-items: center;
+  min-width: 0;
+  padding: var(--sp-24);
+  place-content: center;
+  width: 100%;
+}
+
+.c-lp-dark-hero__caption {
+  color: var(--cl-gray-400);
+  font-size: var(--ty-caption);
+  letter-spacing: var(--ty-tracking-caption);
+  line-height: var(--ty-leading-body);
+}
+
+/* Features: flat panels separated by tone, not shadow. */
+.c-lp-dark-features {
+  display: grid;
+  gap: var(--gr-gap);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.c-lp-dark-feature {
+  background: var(--cl-black-500);
+  border: 1px solid var(--cl-gray-800);
+  border-radius: var(--rd-16);
+  display: grid;
+  gap: var(--sp-16);
+  justify-items: start;
+  min-width: 0;
+  padding: var(--sp-32);
+}
+
+.c-lp-dark-feature__icon {
+  color: var(--cl-blue-300);
+  display: inline-flex;
+}
+
+.c-lp-dark-feature__title {
+  color: var(--cl-text-inverse);
+  font-size: var(--ty-heading-4);
+  font-weight: var(--ty-weight-medium);
+  line-height: var(--ty-leading-heading);
+  margin: 0;
+}
+
+.c-lp-dark-feature__description {
+  color: var(--cl-gray-300);
+  font-size: var(--ty-body);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+}
+
+/* Steps: ruled rows with thin oversized numerals. */
+.c-lp-dark-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.c-lp-dark-step {
+  align-items: start;
+  border-top: 1px solid var(--cl-gray-800);
+  display: grid;
+  gap: var(--sp-24);
+  grid-template-columns: auto 1fr;
+  padding: var(--sp-32) 0;
+}
+
+.c-lp-dark-step:last-child {
+  border-bottom: 1px solid var(--cl-gray-800);
+}
+
+.c-lp-dark-step__number {
+  color: var(--cl-blue-300);
+  font-family: var(--ty-font-display);
+  font-size: var(--ty-size-56);
+  font-weight: var(--ty-weight-regular);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-min);
+  margin: 0;
+  min-width: 2ch;
+}
+
+.c-lp-dark-step__body {
+  display: grid;
+  gap: var(--sp-8);
+  justify-items: start;
+  min-width: 0;
+}
+
+.c-lp-dark-step__title {
+  color: var(--cl-text-inverse);
+  font-size: var(--ty-heading-4);
+  font-weight: var(--ty-weight-medium);
+  line-height: var(--ty-leading-heading);
+  margin: 0;
+}
+
+.c-lp-dark-step__description {
+  color: var(--cl-gray-300);
+  font-size: var(--ty-body);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+  max-width: var(--gr-max-reading);
+}
+
+/* Pricing: dark panels; the recommended plan inverts to a
+ * white panel so it reads first. */
+.c-lp-dark-plans {
+  display: grid;
+  gap: var(--gr-gap);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.c-lp-dark-plan {
+  background: var(--cl-black-500);
+  border: 1px solid var(--cl-gray-800);
+  border-radius: var(--rd-16);
+  display: grid;
+  gap: var(--sp-16);
+  grid-template-rows: auto auto 1fr auto;
+  justify-items: start;
+  min-width: 0;
+  padding: var(--sp-32);
+}
+
+.c-lp-dark-plan--recommended {
+  background: var(--cl-white-50);
+  border-color: var(--cl-white-50);
+}
+
+.c-lp-dark-plan__head {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-12);
+}
+
+.c-lp-dark-plan__name {
+  color: var(--cl-text-inverse);
+  font-size: var(--ty-heading-5);
+  font-weight: var(--ty-weight-medium);
+  line-height: var(--ty-leading-heading);
+  margin: 0;
+}
+
+.c-lp-dark-plan--recommended .c-lp-dark-plan__name {
+  color: var(--cl-text-primary);
+}
+
+.c-lp-dark-plan__price {
+  color: var(--cl-text-inverse);
+  font-family: var(--ty-font-display);
+  font-size: var(--ty-heading-2);
+  font-weight: var(--ty-weight-regular);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-heading);
+  margin: 0;
+}
+
+.c-lp-dark-plan--recommended .c-lp-dark-plan__price {
+  color: var(--cl-primary);
+}
+
+.c-lp-dark-plan__description {
+  color: var(--cl-gray-300);
+  font-size: var(--ty-body);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+}
+
+.c-lp-dark-plan--recommended .c-lp-dark-plan__description {
+  color: var(--cl-text-secondary);
+}
+
+.c-lp-dark-plan__action {
+  padding-top: var(--sp-8);
+}
+
+/* Testimonials: large thin quotes on flat panels. */
+.c-lp-dark-voices {
+  display: grid;
+  gap: var(--gr-gap);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.c-lp-dark-voice {
+  background: var(--cl-black-500);
+  border: 1px solid var(--cl-gray-800);
+  border-radius: var(--rd-16);
+  display: grid;
+  gap: var(--sp-24);
+  grid-template-rows: 1fr auto;
+  margin: 0;
+  min-width: 0;
+  padding: var(--sp-32);
+}
+
+.c-lp-dark-voice__quote {
+  color: var(--cl-text-inverse);
+  font-size: var(--ty-heading-5);
+  font-weight: var(--ty-weight-regular);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+}
+
+.c-lp-dark-person {
+  align-items: center;
+  display: flex;
+  gap: var(--sp-12);
+}
+
+.c-lp-dark-person__name {
+  color: var(--cl-text-inverse);
+  font-size: var(--ty-body);
+  font-weight: var(--ty-weight-medium);
+  line-height: var(--ty-leading-heading);
+  margin: 0;
+}
+
+.c-lp-dark-person__role {
+  color: var(--cl-gray-400);
+  font-size: var(--ty-caption);
+  letter-spacing: var(--ty-tracking-caption);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+}
+
+/* Stats: the numerals are the design. Thin and oversized,
+ * divided by hairlines. */
+.c-lp-dark-stats {
+  display: grid;
+  gap: var(--sp-48) var(--gr-gap-wide);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.c-lp-dark-stats__item {
+  border-top: 1px solid var(--cl-gray-800);
+  display: grid;
+  gap: var(--sp-12);
+  justify-items: start;
+  min-width: 0;
+  padding-top: var(--sp-24);
+}
+
+.c-lp-dark-stats__value {
+  color: var(--cl-blue-300);
+  font-family: var(--ty-font-display);
+  font-size: var(--ty-size-56);
+  font-weight: var(--ty-weight-regular);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-min);
+  margin: 0;
+}
+
+.c-lp-dark-stats__label {
+  color: var(--cl-gray-400);
+  font-size: var(--ty-caption);
+  letter-spacing: var(--ty-tracking-caption);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+}
+
+/* FAQ: the Accordion keeps its light surface, set into the
+ * dark field as a white panel. */
+.c-lp-dark-faq {
+  background: var(--cl-white-50);
+  border-radius: var(--rd-16);
+  padding: var(--sp-16);
+}
+
+/* Closing band: same dark field, thin oversized type. */
+.c-lp-dark-cta__inner {
+  gap: var(--sp-24);
+  justify-items: start;
+}
+
+.c-lp-dark-cta__title {
+  color: var(--cl-text-inverse);
+  font-family: var(--ty-font-display);
+  font-size: var(--ty-hero);
+  font-weight: var(--ty-weight-regular);
+  letter-spacing: var(--ty-tracking-heading);
+  line-height: var(--ty-leading-hero);
+  margin: 0;
+}
+
+.c-lp-dark-cta__lead {
+  color: var(--cl-gray-300);
+  font-size: var(--ty-body-large);
+  line-height: var(--ty-leading-body);
+  margin: 0;
+  max-width: var(--gr-max-reading);
+}
+
+.c-lp-dark-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-16);
+}

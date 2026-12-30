@@ -1096,52 +1096,66 @@ summary.push(["rebuilt component guards", rebuiltGuards]);
  * usage description. */
 let patternGuards = 0;
 const lpDir = join(patternsDir, "lp");
-const lpFiles = ["LpSections.jsx", "LpSections.module.css", "LpSections.stories.jsx"];
-for (const file of lpFiles) {
-  patternGuards += 1;
-  if (!existsSync(join(lpDir, file))) {
-    fail("15. LP patterns", `${rel(join(lpDir, file))}: missing`);
-  }
+/* The editorial set plus the three comparison candidates.
+ * Every variant carries the same eight sections so they can
+ * be judged side by side. */
+const lpVariants = [
+  ["LpSections", "Patterns/LPセクション"],
+  ["LpBento", "Patterns/LPセクション Bento"],
+  ["LpDark", "Patterns/LPセクション ダーク"],
+  ["LpSplit", "Patterns/LPセクション 非対称"],
+];
+patternGuards += 1;
+if (!existsSync(join(lpDir, "LpContent.js"))) {
+  fail("15. LP patterns", `${rel(join(lpDir, "LpContent.js"))}: missing`);
 }
-const lpJsx = existsSync(join(lpDir, "LpSections.jsx"))
-  ? read(join(lpDir, "LpSections.jsx"))
-  : "";
-const lpCss = existsSync(join(lpDir, "LpSections.module.css"))
-  ? read(join(lpDir, "LpSections.module.css"))
-  : "";
-const lpStories = existsSync(join(lpDir, "LpSections.stories.jsx"))
-  ? read(join(lpDir, "LpSections.stories.jsx"))
-  : "";
+for (const [baseName, expectedTitle] of lpVariants) {
+  for (const file of [`${baseName}.jsx`, `${baseName}.module.css`, `${baseName}.stories.jsx`]) {
+    patternGuards += 1;
+    if (!existsSync(join(lpDir, file))) {
+      fail("15. LP patterns", `${rel(join(lpDir, file))}: missing`);
+    }
+  }
+  const variantJsx = existsSync(join(lpDir, `${baseName}.jsx`))
+    ? read(join(lpDir, `${baseName}.jsx`))
+    : "";
+  const variantCss = existsSync(join(lpDir, `${baseName}.module.css`))
+    ? read(join(lpDir, `${baseName}.module.css`))
+    : "";
+  const variantStories = existsSync(join(lpDir, `${baseName}.stories.jsx`))
+    ? read(join(lpDir, `${baseName}.stories.jsx`))
+    : "";
 
-patternGuards += 1;
-if (!lpStories.includes('title: "Patterns/LPセクション"')) {
-  fail("15. LP patterns", 'LpSections.stories.jsx: title is not "Patterns/LPセクション"');
-}
-for (const section of ["Hero", "Features", "Steps", "Pricing", "Testimonials", "Stats", "Faq", "CtaBand"]) {
   patternGuards += 1;
-  if (!new RegExp(`export const ${section}\\b`).test(lpStories)) {
-    fail("15. LP patterns", `LpSections.stories.jsx: no ${section} story`);
+  if (!variantStories.includes(`title: "${expectedTitle}"`)) {
+    fail("15. LP patterns", `${baseName}.stories.jsx: title is not "${expectedTitle}"`);
   }
-}
-const lpStoryCount = [...lpStories.matchAll(/^export const \w+/gm)].length;
-const lpDescriptionCount = [...lpStories.matchAll(/story\(/g)].length;
-patternGuards += 1;
-if (lpStoryCount === 0 || lpDescriptionCount < lpStoryCount) {
-  fail(
-    "15. LP patterns",
-    `${lpStoryCount} section stories but ${lpDescriptionCount} usage descriptions (every section needs one)`,
-  );
-}
-patternGuards += 1;
-if (/\bstyle\s*=/.test(lpJsx) || /\bstyle\s*=/.test(lpStories)) {
-  fail("15. LP patterns", "LpSections jsx contains style= (class names only)");
-}
-for (const match of lpCss.matchAll(/var\(\s*(--[a-zA-Z0-9-]+)\s*,/g)) {
+  for (const section of ["Hero", "Features", "Steps", "Pricing", "Testimonials", "Stats", "Faq", "CtaBand"]) {
+    patternGuards += 1;
+    if (!new RegExp(`export const ${section}\\b`).test(variantStories)) {
+      fail("15. LP patterns", `${baseName}.stories.jsx: no ${section} story`);
+    }
+  }
+  const variantStoryCount = [...variantStories.matchAll(/^export const \w+/gm)].length;
+  const variantDescriptionCount = [...variantStories.matchAll(/story\(/g)].length;
   patternGuards += 1;
-  fail(
-    "15. LP patterns",
-    `var(${match[1]}, ...) has a fallback value (variable name only)`,
-  );
+  if (variantStoryCount === 0 || variantDescriptionCount < variantStoryCount) {
+    fail(
+      "15. LP patterns",
+      `${baseName}: ${variantStoryCount} section stories but ${variantDescriptionCount} usage descriptions (every section needs one)`,
+    );
+  }
+  patternGuards += 1;
+  if (/\bstyle\s*=/.test(variantJsx) || /\bstyle\s*=/.test(variantStories)) {
+    fail("15. LP patterns", `${baseName} jsx contains style= (class names only)`);
+  }
+  for (const match of variantCss.matchAll(/var\(\s*(--[a-zA-Z0-9-]+)\s*,/g)) {
+    patternGuards += 1;
+    fail(
+      "15. LP patterns",
+      `${baseName}: var(${match[1]}, ...) has a fallback value (variable name only)`,
+    );
+  }
 }
 patternGuards += 1;
 for (const tokenName of ["--ty-hero", "--ty-leading-hero", "--sp-section-lp", "--ar-wide", "--ar-standard", "--ar-square", "--ar-portrait"]) {
