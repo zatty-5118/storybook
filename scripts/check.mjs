@@ -150,10 +150,8 @@ summary.push(["components", componentNames.join(", ") || "none"]);
 /* Shared CSS inventory                                                */
 /* ------------------------------------------------------------------ */
 
-const patternsDir = join(srcDir, "patterns");
 const cssFiles = [
   ...walk(componentsDir, (path) => path.endsWith(".module.css")),
-  ...walk(patternsDir, (path) => path.endsWith(".module.css")),
 ];
 const cssByFile = new Map(cssFiles.map((path) => [path, read(path)]));
 const rulesByFile = new Map(
@@ -1087,179 +1085,29 @@ for (const cssPath of walk(srcDir, (path) => path.endsWith(".css"))) {
 summary.push(["rebuilt component guards", rebuiltGuards]);
 
 /* ------------------------------------------------------------------ */
-/* 15. Theme patterns                                                  */
+/* 15. Docs Show code height cap                                       */
 /* ------------------------------------------------------------------ */
 
-/* Patterns are compositions of existing components, not new
- * components. They follow the same class-only jsx and
- * no-fallback token rules, and every story carries a usage
- * description. Patterns are four site themes — brand,
- * corporate, campaign, admin — each with an overview and
- * its sections or screens, in that order. The themes differ
- * in skeleton, not only in colour: brand drifts without
- * dividers, corporate is a site frame with header and
- * footer, campaign pushes towards applying with a deadline
- * band, coupons and a sticky bar, and admin is dense
- * screens. No CSS story: the
- * user asked for it to be removed, and it must not come back.
- * The former LP pattern was folded into the campaign theme. */
-let patternGuards = 0;
-const themesDir = join(patternsDir, "themes");
-const themeFiles = {
-  Brand: ["Overview", "Hero", "World", "Craft", "Voices", "Cta"],
-  Corporate: ["Overview", "Header", "Business", "Company", "News", "Footer"],
-  Campaign: ["Overview", "Hero", "Benefits", "Steps", "Pricing", "Faq", "Cta"],
-  Admin: ["Overview", "Dashboard", "List", "Detail", "Settings"],
-};
-const themeTitles = {
-  Brand: "Patterns/ブランド",
-  Corporate: "Patterns/コーポレート",
-  Campaign: "Patterns/キャンペーン",
-  Admin: "Patterns/管理画面",
-};
-for (const file of ["shared.jsx", "Themes.module.css"]) {
-  patternGuards += 1;
-  if (!existsSync(join(themesDir, file))) {
-    fail("15. Theme patterns", `${rel(join(themesDir, file))}: missing`);
-  }
-}
-const themeSources = {};
-for (const theme of Object.keys(themeFiles)) {
-  for (const file of [`${theme}.jsx`, `${theme}.stories.jsx`]) {
-    patternGuards += 1;
-    if (!existsSync(join(themesDir, file))) {
-      fail("15. Theme patterns", `${rel(join(themesDir, file))}: missing`);
-    }
-  }
-  themeSources[theme] = {
-    jsx: existsSync(join(themesDir, `${theme}.jsx`))
-      ? read(join(themesDir, `${theme}.jsx`))
-      : "",
-    stories: existsSync(join(themesDir, `${theme}.stories.jsx`))
-      ? read(join(themesDir, `${theme}.stories.jsx`))
-      : "",
-  };
-}
-/* The former LP pattern and its comparison candidates were
- * folded into the four themes; their files must not come back. */
-for (const file of [
-  "lp/LpSections.jsx", "lp/LpSections.module.css", "lp/LpSections.stories.jsx",
-  "lp/LpBento.jsx", "lp/LpDark.jsx", "lp/LpSplit.jsx", "lp/LpContent.js",
-]) {
-  patternGuards += 1;
-  if (existsSync(join(patternsDir, file))) {
-    fail("15. Theme patterns", `${rel(join(patternsDir, file))}: LP file must stay deleted`);
-  }
-}
-const themesCss = existsSync(join(themesDir, "Themes.module.css"))
-  ? read(join(themesDir, "Themes.module.css"))
-  : "";
-for (const [theme, sections] of Object.entries(themeFiles)) {
-  const { jsx, stories } = themeSources[theme];
-  patternGuards += 1;
-  if (!stories.includes(`title: "${themeTitles[theme]}"`)) {
-    fail("15. Theme patterns", `${theme}.stories.jsx: title is not "${themeTitles[theme]}"`);
-  }
-  for (const section of sections) {
-    patternGuards += 1;
-    if (!new RegExp(`export const ${section}\\b`).test(stories)) {
-      fail("15. Theme patterns", `${theme}.stories.jsx: no ${section} story`);
-    }
-  }
-  /* Show code strings contain their own export const lines, so
-   * count the stories by name instead of by pattern. */
-  const descriptionCount = [...stories.matchAll(/story\(/g)].length + 1;
-  patternGuards += 1;
-  if (descriptionCount < sections.length) {
-    fail(
-      "15. Theme patterns",
-      `${theme}: ${sections.length} stories but ${descriptionCount} usage descriptions (every story needs one)`,
-    );
-  }
-  patternGuards += 1;
-  if (/\bstyle\s*=/.test(jsx) || /\bstyle\s*=/.test(stories)) {
-    fail("15. Theme patterns", `${theme} jsx contains style= (class names only)`);
-  }
-  /* The theme primary is swapped in through tokens, so the
-   * existing components follow the theme colour. */
-  patternGuards += 1;
-  if (!themesCss.includes(`.c-theme--${theme.toLowerCase()}`)) {
-    fail("15. Theme patterns", `Themes.module.css: no .c-theme--${theme.toLowerCase()} theme class`);
-  }
-  /* PC/SP follows the toolbar: the stories carry sb-layout-pc /
-   * sb-layout-sp and the frame widths live in storybook-only.css,
-   * so choosing PC on a narrow screen still shows the PC layout. */
-  for (const snippet of ["sb-layout-pc", "sb-layout-sp", "sb-pattern-frame-pc", "sb-pattern-frame-sp", 'className="sb-pattern-overview"']) {
-    patternGuards += 1;
-    if (!stories.includes(snippet)) {
-      fail("15. Theme patterns", `${theme}.stories.jsx: missing ${snippet}`);
-    }
-  }
-  /* The CSS story and the docs CSS block stay removed. */
-  for (const banned of ["export const Css", "cssSource", "<Source", "sb-pattern-css-source"]) {
-    patternGuards += 1;
-    if (stories.includes(banned)) {
-      fail("15. Theme patterns", `${theme}: CSS display must stay removed: found ${banned}`);
-    }
-  }
-}
-for (const match of themesCss.matchAll(/var\(\s*(--[a-zA-Z0-9-]+)\s*,/g)) {
-  patternGuards += 1;
-  fail(
-    "15. Theme patterns",
-    `Themes: var(${match[1]}, ...) has a fallback value (variable name only)`,
-  );
-}
-/* Show code shows the sections in full, with the existing
- * components visible as components, not folded away. */
-const allStories = Object.values(themeSources).map((s) => s.stories).join("\n");
-for (const snippet of ["<Button", "<Accordion", "<Avatar", "<Badge", "<Card", "<Icon", "<Table", "<Text", "<Select", "<Switch", "<Header", "<Footer", "<Breadcrumb"]) {
-  patternGuards += 1;
-  if (!allStories.includes(snippet)) {
-    fail("15. Theme patterns", `theme stories: Show code is missing ${snippet}`);
-  }
-}
-/* The overview scroll frame and the Show code height cap are
- * Storybook-only, so they live in storybook-only.css. The cap
- * selector must not depend on the overview preview being in
- * the DOM (:has), which left it unapplied on the public page. */
+/* Docs Show code and Source blocks grow long, so they get a
+ * height cap with inner scroll in storybook-only.css, applied
+ * to every Docs page. The selector must not depend on some
+ * story preview being in the DOM (:has), which left it
+ * unapplied on the public page. */
+let showCodeGuards = 0;
 const storybookOnlyCss = existsSync(storybookOnlyPath)
   ? read(storybookOnlyPath)
   : "";
-for (const snippet of [".sb-pattern-overview", "overflow-y: auto", '[class*="sbdocs-content"] pre[class*="prismjs"]', "max-height: 480px", ".sb-pattern-scroll", "overflow-x: auto", ".sb-layout-pc .sb-pattern-frame-pc", "width: 1248px", ".sb-layout-sp .sb-pattern-frame-sp", "width: 375px"]) {
-  patternGuards += 1;
+for (const snippet of ['[class*="sbdocs-content"] pre[class*="prismjs"]', "max-height: 480px"]) {
+  showCodeGuards += 1;
   if (!storybookOnlyCss.includes(snippet)) {
-    fail("15. Theme patterns", `storybook-only.css: missing ${snippet}`);
+    fail("15. Docs Show code cap", `storybook-only.css: missing ${snippet}`);
   }
 }
-patternGuards += 1;
-if (storybookOnlyCss.includes(":has(.sb-pattern-overview)")) {
-  fail("15. Theme patterns", "storybook-only.css: Show code cap must not depend on :has(.sb-pattern-overview)");
+showCodeGuards += 1;
+if (/:has\([^)]*\)[^{]*prismjs/.test(storybookOnlyCss)) {
+  fail("15. Docs Show code cap", "storybook-only.css: Show code cap must not depend on :has()");
 }
-/* The skeletons must stay distinct: brand has no numbered
- * eyebrow-and-rule heading and no colour band, corporate
- * carries the site frame, and campaign carries the deadline
- * band, coupons and sticky bar. */
-const skeletonGuards = [
-  ["Brand", ["c-brand-hero__side", "c-brand-craft__row", "c-brand-closing"], ["Eyebrow", "SectionHeading", "c-theme-cta", "c-camp-", "c-corp-"]],
-  ["Corporate", ["<Header", "<Breadcrumb", "<Footer", "<CardGrid", "<Table"], ["Eyebrow", "SectionHeading", "c-brand-", "c-camp-"]],
-  ["Campaign", ["c-camp-deadline-band", "c-camp-coupon", "c-camp-sticky", "c-camp-price__before"], ["Eyebrow", "SectionHeading", "c-brand-", "c-corp-"]],
-];
-for (const [theme, required, banned] of skeletonGuards) {
-  for (const snippet of required) {
-    patternGuards += 1;
-    if (!themeSources[theme].jsx.includes(snippet)) {
-      fail("15. Theme patterns", `${theme}.jsx: skeleton piece missing: ${snippet}`);
-    }
-  }
-  for (const snippet of banned) {
-    patternGuards += 1;
-    if (themeSources[theme].jsx.includes(snippet)) {
-      fail("15. Theme patterns", `${theme}.jsx: shared skeleton piece must stay out: ${snippet}`);
-    }
-  }
-}
-summary.push(["Theme pattern guards", patternGuards]);
+summary.push(["Docs Show code cap guards", showCodeGuards]);
 
 /* ------------------------------------------------------------------ */
 /* Report                                                              */
