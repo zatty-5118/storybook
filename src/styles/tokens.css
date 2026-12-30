@@ -145,6 +145,36 @@
   --cl-primary-inverse: var(--cl-on-primary);
   --cl-on-primary-inverse: var(--cl-primary);
 
+  /* Theme primaries（Patternsの4テーマ用。テーマの範囲で
+   * --cl-primary 等へ差し替えて使う。既定のprimaryは変えない。
+   * 白文字とのコントラスト: brand 15.13:1 / accent 5.93:1、
+   * corporate 6.24:1、campaign 5.88:1、admin 7.22:1） */
+  --cl-theme-brand-primary: #262626;
+  --cl-theme-brand-primary-hover: #111111;
+  --cl-theme-brand-primary-active: #000000;
+  --cl-theme-brand-primary-soft: #f2f2f2;
+  --cl-theme-brand-primary-soft-hover: #e8e8e8;
+  --cl-theme-brand-primary-soft-active: #dddddd;
+  --cl-theme-brand-accent: #8a5a00;
+  --cl-theme-corporate-primary: var(--cl-blue-700);
+  --cl-theme-corporate-primary-hover: var(--cl-blue-800);
+  --cl-theme-corporate-primary-active: var(--cl-blue-900);
+  --cl-theme-corporate-primary-soft: var(--cl-blue-100);
+  --cl-theme-corporate-primary-soft-hover: #d7e7f0;
+  --cl-theme-corporate-primary-soft-active: var(--cl-blue-200);
+  --cl-theme-campaign-primary: #c8102e;
+  --cl-theme-campaign-primary-hover: #a50d26;
+  --cl-theme-campaign-primary-active: #8c0b20;
+  --cl-theme-campaign-primary-soft: #fdecec;
+  --cl-theme-campaign-primary-soft-hover: #fadede;
+  --cl-theme-campaign-primary-soft-active: #f5c6c6;
+  --cl-theme-admin-primary: #3d5a73;
+  --cl-theme-admin-primary-hover: #31495c;
+  --cl-theme-admin-primary-active: #263947;
+  --cl-theme-admin-primary-soft: #e8edf1;
+  --cl-theme-admin-primary-soft-hover: #dbe3ea;
+  --cl-theme-admin-primary-soft-active: #c9d5df;
+
   /* Success */
   --cl-success-default: #259d63;
   --cl-success-hover: #197a4b;
@@ -201,6 +231,7 @@
   /* コンポーネント側の参照名（--ty-family-* の別名） */
   --ty-font-sans: var(--ty-family-sans);
   --ty-font-display: var(--ty-family-display);
+  --ty-font-serif: var(--ty-family-serif);
 
   /* Font Size */
   --ty-size-12: 12px;
@@ -212,8 +243,10 @@
   --ty-size-32: 32px;
   --ty-size-40: 40px;
   --ty-size-56: 56px;
+  --ty-size-72: 72px;
 
   /* Line Height */
+  --ty-leading-hero: 1.15;
   --ty-leading-heading: 1.3;
   --ty-leading-body: 1.7;
   --ty-leading-min: 1.5;
@@ -227,9 +260,13 @@
   --ty-tracking-heading: -0.02em;
   --ty-tracking-body: 0;
   --ty-tracking-caption: 0.04em;
+  /* LPの英字ラベル（eyebrow）用。広く空けて小見出しらしく見せる */
+  --ty-tracking-eyebrow: 0.18em;
 
   /* Role（文字サイズ。太さ・行間・書体はFoundationsの表を参照） */
   --ty-display: clamp(32px, 8vw, 56px);
+  /* LPヒーローの見出し専用。通常の画面見出しには使わない */
+  --ty-hero: clamp(36px, 6vw, 72px);
   --ty-heading-1: clamp(28px, 6vw, 40px);
   --ty-heading-2: clamp(24px, 5vw, 32px);
   --ty-heading-3: var(--ty-size-24);
@@ -255,12 +292,18 @@
   --sp-48: 48px;
   --sp-64: 64px;
   --sp-96: 96px;
+  --sp-128: 128px;
 
   /* Role */
   --sp-inset: clamp(12px, 2vw, 24px);
   --sp-gap-tight: clamp(4px, 1vw, 8px);
   --sp-gap: clamp(16px, 2vw, 24px);
   --sp-section: clamp(48px, 6vw, 64px);
+  /* LPセクション間の余白。操作画面の区切りには --sp-section を使う。
+     入れ物の幅を基準にする（cqw）ため、狭い枠の中でも余白が
+     画面幅に引っ張られて膨らまない。入れ物が無い場所では
+     小さい方の画面幅を基準に同じ尺度で効く */
+  --sp-section-lp: clamp(64px, 10cqw, 128px);
   --sp-page-edge: clamp(16px, 4vw, 24px);
 
   /* ============================================================
@@ -338,6 +381,14 @@
   --gr-max-content: 1200px;
   --gr-margin: 16px;
   --gr-margin-wide: 24px;
+
+  /* ============================================================
+   * Aspect Ratio（画像・映像の面）
+   * ============================================================ */
+  --ar-wide: 16 / 9;
+  --ar-standard: 4 / 3;
+  --ar-square: 1 / 1;
+  --ar-portrait: 3 / 4;
 
   /* ============================================================
    * Z-Index

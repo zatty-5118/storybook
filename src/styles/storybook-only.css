@@ -182,3 +182,20 @@
 .sb-layout-sp [class*="c-footer__links"][class*="is-open"] {
   display: grid;
 }
+
+/* DocsのShow codeとSourceブロックは長くなるため、高さに
+   上限を付けて枠内スクロールにする。全体ストーリーの有無を
+   見る条件は、全体ストーリーのプレビューが描画されていない
+   状態では当たらず、公開ページで効かないことがあったため
+   外し、全Docsへ同じ上限を付ける。
+   Storybook側のクラスは属性セレクタで指し、sb-以外の
+   クラスを書かない。
+   実DOMで確認した構造: Show codeとSourceブロックはどちらも
+   クラスなしのdivの中の pre.prismjs として描かれ、
+   docblock-source クラスはDOMに出てこない。そのため以前の
+   [class*="docblock-source"] を指すセレクタはどこにも当たらず、
+   上限が効いていなかった。pre 自体を指す。 */
+[class*="sbdocs-content"] pre[class*="prismjs"] {
+    max-height: 480px !important;
+    overflow: auto !important;
+}

@@ -1083,6 +1083,31 @@ for (const cssPath of walk(srcDir, (path) => path.endsWith(".css"))) {
 summary.push(["rebuilt component guards", rebuiltGuards]);
 
 /* ------------------------------------------------------------------ */
+/* 15. Docs Show code height cap                                       */
+/* ------------------------------------------------------------------ */
+
+/* Docs Show code and Source blocks grow long, so they get a
+ * height cap with inner scroll in storybook-only.css, applied
+ * to every Docs page. The selector must not depend on some
+ * story preview being in the DOM (:has), which left it
+ * unapplied on the public page. */
+let showCodeGuards = 0;
+const storybookOnlyCss = existsSync(storybookOnlyPath)
+  ? read(storybookOnlyPath)
+  : "";
+for (const snippet of ['[class*="sbdocs-content"] pre[class*="prismjs"]', "max-height: 480px"]) {
+  showCodeGuards += 1;
+  if (!storybookOnlyCss.includes(snippet)) {
+    fail("15. Docs Show code cap", `storybook-only.css: missing ${snippet}`);
+  }
+}
+showCodeGuards += 1;
+if (/:has\([^)]*\)[^{]*prismjs/.test(storybookOnlyCss)) {
+  fail("15. Docs Show code cap", "storybook-only.css: Show code cap must not depend on :has()");
+}
+summary.push(["Docs Show code cap guards", showCodeGuards]);
+
+/* ------------------------------------------------------------------ */
 /* Report                                                              */
 /* ------------------------------------------------------------------ */
 
