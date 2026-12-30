@@ -1166,15 +1166,21 @@ for (const snippet of ["<Button", "<Accordion", "<Avatar", "<Badge", "<Card", "<
   }
 }
 /* The overview scroll frame and the Show code height cap are
- * Storybook-only, so they live in storybook-only.css. */
+ * Storybook-only, so they live in storybook-only.css. The cap
+ * selector must not depend on the overview preview being in
+ * the DOM (:has), which left it unapplied on the public page. */
 const storybookOnlyCss = existsSync(storybookOnlyPath)
   ? read(storybookOnlyPath)
   : "";
-for (const snippet of [".sb-lp-overview", "overflow-y: auto", 'pre[class*="prismjs"]', "max-height: 480px"]) {
+for (const snippet of [".sb-lp-overview", "overflow-y: auto", '[class*="sbdocs-content"] pre[class*="prismjs"]', "max-height: 480px"]) {
   patternGuards += 1;
   if (!storybookOnlyCss.includes(snippet)) {
     fail("15. LP patterns", `storybook-only.css: missing ${snippet}`);
   }
+}
+patternGuards += 1;
+if (storybookOnlyCss.includes(":has(.sb-lp-overview)")) {
+  fail("15. LP patterns", "storybook-only.css: Show code cap must not depend on :has(.sb-lp-overview)");
 }
 patternGuards += 1;
 if (!lpStories.includes('className="sb-lp-overview"')) {
