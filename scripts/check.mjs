@@ -150,9 +150,7 @@ summary.push(["components", componentNames.join(", ") || "none"]);
 /* Shared CSS inventory                                                */
 /* ------------------------------------------------------------------ */
 
-const cssFiles = [
-  ...walk(componentsDir, (path) => path.endsWith(".module.css")),
-];
+const cssFiles = walk(componentsDir, (path) => path.endsWith(".module.css"));
 const cssByFile = new Map(cssFiles.map((path) => [path, read(path)]));
 const rulesByFile = new Map(
   cssFiles.map((path) => [path, parseCssRules(cssByFile.get(path))]),
