@@ -1,0 +1,298 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guidelines/Coding/CSS設計とトークン運用" />
+
+# CSS設計とトークン運用
+
+CSSは、デザインの判断を画面の見た目へ変換する層です。<br />
+色・文字・余白・角丸・動きなどの値をトークンとして一か所で管理し、部品はそのトークンを参照します。<br />
+値を部品ごとに直接書くと、テーマの切り替えや全体の調整のたびに修正箇所が散らばります。
+
+## この基準の位置づけ
+
+このページは土台の層構造における「実装」の層に属します。<br />
+DESIGN.mdやテーマで決めた値は、ここで定めるトークンの形でCSSへ落とし込みます。<br />
+デザイン側の判断基準（色と状態、階層と余白、モーションなど）を、実際のスタイルとしてどう実現するかを示します。
+
+## トークン運用
+
+トークンはCSSカスタムプロパティ（CSS変数）として、`:root` にまとめて定義します。<br />
+名前は値ではなく役割で付けます。<br />
+たとえば青色そのものではなく `--color-primary` のように、どこで使う色かを表す名前にします。<br />
+役割名にしておくと、テーマが変わって色味が変わっても、部品側のコードを書き換えずに済みます。
+
+DESIGN.mdのYAMLトークンとは、名前と値を対応させます。<br />
+DESIGN.mdで `colors.primary` と書かれた値は、CSSでは `--color-primary` に対応する、というように変換の規則を固定します。<br />
+書き出したDESIGN.mdをAIに渡す場合も、同じ対応で実装させることで、設計と実装のずれを防ぎます。
+
+<div style={{ overflowX: "auto" }}>
+  <table>
+    <thead>
+      <tr><th>種類</th><th>トークン名の例</th><th>役割</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>色</td><td>--color-primary / --color-on-primary</td><td>主役の色と、その上に置く文字色。対で決める</td></tr>
+      <tr><td>色</td><td>--color-surface / --color-on-surface</td><td>面の色と、その上に置く文字色</td></tr>
+      <tr><td>色</td><td>--color-error</td><td>エラーや警告に使う色</td></tr>
+      <tr><td>文字</td><td>--font-size-body / --line-height-body</td><td>本文の大きさと行間</td></tr>
+      <tr><td>余白</td><td>--space-1 〜 --space-8</td><td>4px刻みの余白の段階</td></tr>
+      <tr><td>角丸</td><td>--radius-s / --radius-m</td><td>部品の角の丸み</td></tr>
+      <tr><td>動き</td><td>--duration-fast / --easing-standard</td><td>アニメーションの速さと緩急</td></tr>
+    </tbody>
+  </table>
+</div>
+
+トークンの上書きは、テーマの切り替えの単位で行います。<br />
+部品の内部でトークンを個別に書き換えると、どこで値が決まっているか追えなくなります。<br />
+reset.cssとtokens.cssは実物のまま必須で組み込み、読み込み順はreset.css、tokens.css、機能部品のCSS、テーマ層の順です。storybook-only.cssはStorybook表示専用のため、実制作には含めません。<br />
+部品・トークン・パターン・状態は全面的に使い、実物の実装とCSSで適用します。同じ役割は同じ見た目と振る舞いにそろえます。<br />
+合わない部品はプロジェクト層（p-）で作り、逸脱として記録します。<br />
+スマートフォンでページ全体が横スクロールする状態はNGです。`html, body { overflow-x: clip; }` を土台にしつつ、溢れの原因自体も直します。<br />
+部品の見た目の変更は、primary・角丸・影・余白などのトークン上書きとテーマ層で行い、既定から外れた判断は逸脱として記録します。
+
+## 命名規則（FLOCSS）
+
+クラス名の付け方は、FLOCSSのレイヤー分けに従います。<br />
+名前の接頭辞で、そのクラスがどの役割のものかを一目で分かるようにします。<br />
+再利用する部品と、そのページ固有のものが名前で区別できるため、部品を別のサイトへ持ち出す際や、AIに実装を依頼する際にも判断がぶれません。
+
+<div style={{ overflowX: "auto" }}>
+  <table>
+    <thead>
+      <tr><th>レイヤー</th><th>接頭辞</th><th>役割と例</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Foundation</td><td>なし</td><td>リセットと土台。要素セレクタと `:root` のトークン定義</td></tr>
+      <tr><td>Layout</td><td>l-</td><td>ページの大枠。`l-header`、`l-main`、`l-footer`</td></tr>
+      <tr><td>Object / Component</td><td>c-</td><td>再利用する部品。`c-button`、`c-card`、`c-form`</td></tr>
+      <tr><td>Object / Project</td><td>p-</td><td>そのページ固有の組み合わせ。`p-reservation-list`、`p-settings-form`</td></tr>
+      <tr><td>Object / Utility</td><td>u-</td><td>単一目的の微調整。`u-mt-16`、`u-text-center`。最小限にとどめる</td></tr>
+    </tbody>
+  </table>
+</div>
+
+Utilityは、部品やページ固有のクラスで表せない微調整にだけ使います。<br />
+Utilityが増えると、見た目の決まりがHTML側に散らばり、トークン運用と二重管理になります。<br />
+同じUtilityの組み合わせが繰り返し現れたら、ComponentかProjectへ切り出します。
+
+部品の内部要素とバリエーションは、BEM記法を併用します。<br />
+要素はアンダースコア2つ、バリエーションはハイフン2つでつなぎます。
+
+- `c-card`：部品そのもの
+- `c-card__title`：部品の内部要素
+- `c-card__title--large`：内部要素のバリエーション
+- `c-button--primary`：部品のバリエーション
+
+ReactやCSS Modulesで実装する場合も、同じ名前を使います。<br />
+CSS Modulesではクラス名の衝突は仕組みで防げますが、接頭辞による役割の区別はそのまま意味を持ちます。<br />
+素のHTML/CSSのスニペットとReactの実装で名前がそろうため、コードスニペットをそのまま持ち運べます。
+
+## 命名と詳細度
+
+クラス名は、部品や役割が分かる名前にし、見た目そのものを名前にしません。<br />
+`blue-button` ではなく、上記のFLOCSSに従って `c-button--primary` のように、役割で名付けます。
+
+詳細度は低く保ちます。<br />
+セレクタは原則として単一クラスで書き、要素名や親クラスを重ねて詳細度を上げません。<br />
+詳細度が高いと、後からの上書きにさらに高い詳細度が必要になり、やがて `!important` に頼ることになります。
+
+- `!important` は使いません。上書きできない場合は、詳細度の競合そのものを解消します
+- 部品の内部クラスを外から直接指定して見た目を変えません。変更はトークンや、部品が用意したバリエーションで行います
+- IDセレクタでスタイルを付けません
+
+## レイアウト手法
+
+並びの作り方は、一次元の並びか二次元の配置かで使い分けます。
+
+<div style={{ overflowX: "auto" }}>
+  <table>
+    <thead>
+      <tr><th>手法</th><th>向いている場面</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>flex</td><td>横一列・縦一列の並び。ボタン群、ナビゲーション、カード内の要素の配置</td></tr>
+      <tr><td>grid</td><td>行と列の両方をそろえる配置。カードの一覧、ページ全体の骨格</td></tr>
+      <tr><td>通常の流れ（block）</td><td>文章の段落や見出しの縦の積み重ね</td></tr>
+    </tbody>
+  </table>
+</div>
+
+余白は、要素の外側の余白（margin）で積み重ねるより、親要素の `gap` でまとめて管理するほうが、並び替えや追加に強くなります。<br />
+絶対配置（position: absolute）は、重ねることが目的の場合にのみ使い、通常のレイアウトの代わりにしません。
+
+## 画像とdata URI
+
+CSSの `url()` にdata URIを書く場合は、必ず引用符で囲みます。<br />
+引用符のない長いdata URIは、ブラウザによってはCSSの解釈がそこで止まり、それより後ろのスタイルがすべて効かなくなることがあります。
+
+```css
+/* 良い例 */
+background-image: url("data:image/svg+xml,...");
+
+/* 悪い例 */
+background-image: url(data:image/svg+xml,...);
+```
+
+## フォーカスを消さない
+
+フォーカスの輪郭（outline）を消しません。<br />
+既定の輪郭がデザインに合わない場合は、消すのではなく、見える形に置き換えます。<br />
+`:focus-visible` を使い、キーボード操作のときだけ輪郭を示す形が目安です。<br />
+輪郭は2px以上、背景とのコントラスト3:1以上を下限とします。
+
+## 具体例
+
+見た目と、その見た目を作るコードをセットで示します。
+
+### 色はトークンで参照する
+
+<div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <div style={{ padding: "16px", display: "flex", gap: "12px" }}>
+<span style={{ display: "inline-block", background: "#1a56db", color: "#ffffff", borderRadius: "6px", padding: "10px 20px", fontSize: "14px", fontWeight: 700 }}>申し込む</span>
+<span style={{ display: "inline-block", background: "#ffffff", color: "#1a56db", border: "1px solid #1a56db", borderRadius: "6px", padding: "10px 20px", fontSize: "14px", fontWeight: 700 }}>詳しく見る</span>
+      </div>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`:root {
+    --color-primary: #1a56db;
+    --color-on-primary: #ffffff;
+}
+
+.c-button--primary {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+}`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>色は役割名のトークンで参照します。<br />テーマが変わっても、トークンの値を差し替えるだけで全体が切り替わります。<br />プライマリーは一番左に置きます。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <div style={{ padding: "16px", display: "flex", gap: "12px" }}>
+<span style={{ display: "inline-block", background: "#1a56db", color: "#ffffff", borderRadius: "6px", padding: "10px 20px", fontSize: "14px", fontWeight: 700 }}>申し込む</span>
+<span style={{ display: "inline-block", background: "#ffffff", color: "#2563eb", border: "1px solid #2563eb", borderRadius: "6px", padding: "10px 20px", fontSize: "14px", fontWeight: 700 }}>詳しく見る</span>
+      </div>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`.c-button--primary {
+    background: #1a56db;
+}
+
+.c-button--secondary {
+    color: #2563eb;
+    border: 1px solid #2563eb;
+}`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>色の値を部品ごとに直接書くと、似た色が少しずつずれて増え、全体の色を変える際に修正箇所が散らばります。</p>
+  </div>
+</div>
+
+### 詳細度を上げて上書きしない
+
+<div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <div style={{ padding: "16px" }}>
+<p style={{ fontSize: "16px", fontWeight: 700, margin: "0 0 6px" }}>お知らせ</p>
+        <p style={{ fontSize: "14px", lineHeight: 1.7, margin: 0 }}>カードの見出しは、単一クラスで指定します。</p>
+      </div>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`.c-card__title {
+    font-size: 16px;
+    font-weight: 700;
+}`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>単一クラスで書くと詳細度がそろい、バリエーションの追加や上書きが予測どおりに効きます。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <div style={{ padding: "16px" }}>
+<p style={{ fontSize: "16px", fontWeight: 700, margin: "0 0 6px" }}>お知らせ</p>
+        <p style={{ fontSize: "14px", lineHeight: 1.7, margin: 0 }}>カードの見出しは、単一クラスで指定します。</p>
+      </div>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`main .c-card .c-card__title {
+    font-size: 16px !important;
+}`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>親クラスを重ねたり !important を付けたりすると、次に上書きする側がさらに強い指定を必要とし、競合が膨らみます。</p>
+  </div>
+</div>
+
+### フォーカスの輪郭を置き換える
+
+<div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <div style={{ padding: "16px" }}>
+<span style={{ display: "inline-block", background: "#1a56db", color: "#ffffff", borderRadius: "6px", padding: "10px 20px", fontSize: "14px", fontWeight: 700, outline: "2px solid #f59e0b", outlineOffset: "2px" }}>申し込む</span>
+      </div>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`.c-button--primary:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>輪郭をデザインに合わせた形に置き換えます。<br />キーボード操作時の現在位置が分かります。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <div style={{ padding: "16px" }}>
+<span style={{ display: "inline-block", background: "#1a56db", color: "#ffffff", borderRadius: "6px", padding: "10px 20px", fontSize: "14px", fontWeight: 700 }}>申し込む</span>
+      </div>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`.c-button--primary:focus {
+    outline: none;
+}`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>輪郭を消すと、キーボードで操作する利用者が現在位置を見失います。</p>
+  </div>
+</div>
+
+### 接頭辞で役割を表す
+
+<div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <div style={{ padding: "16px" }}>
+<p style={{ fontSize: "18px", fontWeight: 700, margin: "0 0 6px" }}>春の新商品</p>
+        <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 12px" }}>ページ固有の見出しと、再利用するボタンの組み合わせです。</p>
+        <span style={{ display: "inline-block", background: "#1a56db", color: "#ffffff", borderRadius: "6px", padding: "10px 20px", fontSize: "14px", fontWeight: 700 }}>申し込む</span>
+      </div>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`<section class="p-hero">
+    <h2 class="p-hero__title">
+      春の新商品
+    </h2>
+    <a
+      class="c-button c-button--primary"
+      href="/apply"
+    >
+      申し込む
+    </a>
+</section>`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>接頭辞で、このページ固有のもの（p-）と再利用する部品（c-）が名前から区別できます。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <div style={{ padding: "16px" }}>
+<p style={{ fontSize: "18px", fontWeight: 700, margin: "0 0 6px" }}>春の新商品</p>
+        <p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 12px" }}>ページ固有の見出しと、再利用するボタンの組み合わせです。</p>
+        <span style={{ display: "inline-block", background: "#1a56db", color: "#ffffff", borderRadius: "6px", padding: "10px 20px", fontSize: "14px", fontWeight: 700 }}>申し込む</span>
+      </div>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`<section class="hero blue-box">
+    <h2 class="big-title">
+      春の新商品
+    </h2>
+    <a
+      class="btn main-btn mt16"
+      href="/apply"
+    >
+      申し込む
+    </a>
+</section>`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>接頭辞がなく見た目由来の名前が混ざると、どれが再利用できる部品で、どれがこのページだけのものか分からなくなります。</p>
+  </div>
+</div>

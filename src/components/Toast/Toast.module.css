@@ -1,0 +1,176 @@
+.c-toast {
+  box-sizing: border-box;
+  font-family: var(--ty-font-sans);
+  min-width: 0;
+  width: 100%;
+}
+
+/* Notification banner fixed to the top edge and centred, width
+ * 100% up to 1000px: frosted glass (blur 12px, saturate 160%) over
+ * a dark 20% translucent fill with inverse text, rounded bottom
+ * corners only (12px), soft shadow, a 28px round status icon, and a
+ * 2px variant border with no top border. The animation is the
+ * notification-in keyframes (fade in while sliding from -12px, hold,
+ * fade back out); duration stretches the same keyframes. Plain
+ * portable CSS: fixed against the device viewport, with no
+ * host-specific selectors, so it displays the same in any host page. */
+.c-toast__panel {
+  --toast-duration: 3000ms;
+  align-items: center;
+  animation-duration: var(--toast-duration);
+  animation-fill-mode: forwards;
+  animation-name: c-toast-notification-in;
+  animation-timing-function: ease-in-out;
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  background: color-mix(in srgb, var(--cl-gray-900) 20%, transparent);
+  color: var(--cl-text-inverse);
+  border: 2px solid var(--cl-info-default);
+  border-radius: 0 0 12px 12px;
+  border-top: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
+  display: flex;
+  font-family: var(--ty-font-sans);
+  gap: 12px;
+  padding: calc(env(safe-area-inset-top, 0px) + 14px) calc(env(safe-area-inset-right, 0px) + 18px) 14px calc(env(safe-area-inset-left, 0px) + 18px);
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: 100%;
+  max-width: 1000px;
+  z-index: var(--z-toast);
+}
+
+.c-toast__panel strong {
+  font-size: var(--ty-size-16);
+}
+
+.c-toast__panel p {
+  font-size: var(--ty-size-12);
+}
+
+.c-toast__panel.is-persistent {
+  animation-name: c-toast-notification-hold;
+}
+
+.c-toast__panel .c-toast__text {
+  color: var(--cl-text-inverse);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+  min-width: 0;
+}
+
+.c-toast__icon {
+  align-items: center;
+  background-color: var(--cl-info-default);
+  border-radius: 50%;
+  color: #ffffff;
+  display: flex;
+  flex-shrink: 0;
+  font-weight: 700;
+  height: 28px;
+  justify-content: center;
+  width: 28px;
+}
+
+.c-toast__panel--info {
+  border-color: var(--cl-info-default);
+}
+
+.c-toast__panel--info .c-toast__icon {
+  background-color: var(--cl-info-default);
+}
+
+.c-toast__panel--success {
+  border-color: #2e9e5b;
+}
+
+.c-toast__panel--success .c-toast__icon {
+  background-color: #2e9e5b;
+}
+
+.c-toast__panel--warning {
+  border-color: var(--cl-warning-default);
+}
+
+.c-toast__panel--warning .c-toast__icon {
+  background-color: var(--cl-warning-default);
+}
+
+.c-toast__panel--error {
+  border-color: #d64545;
+}
+
+.c-toast__panel--error .c-toast__icon {
+  background-color: #d64545;
+}
+
+@keyframes c-toast-notification-in {
+  0% { opacity: 0; transform: translateY(-12px); }
+  10% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-12px); }
+}
+
+@keyframes c-toast-notification-hold {
+  0% { opacity: 0; transform: translateY(-12px); }
+  10% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-toast__panel {
+    animation: none;
+  }
+}
+
+/* Portal host in the top document: global class, CSS-side only.
+ * The banner references tokens by name only, so the host carries
+ * the token values the panel needs when it is portaled into a
+ * document that does not load tokens.css. */
+:global(.c-toast-host) {
+  --cl-gray-900: #111111;
+  --cl-info-default: #1c6692;
+  --cl-text-inverse: #ffffff;
+  --cl-warning-default: #8a5a00;
+  --ty-font-sans: "Inter", "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  --ty-size-12: 12px;
+  --ty-size-16: 16px;
+  --z-toast: 500;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  transform: none;
+  filter: none;
+  perspective: none;
+  contain: none;
+}
+
+/* Duration steps: class-only, no inline style in jsx. */
+.c-toast__panel.is-duration-500 { --toast-duration: 500ms; }
+.c-toast__panel.is-duration-1000 { --toast-duration: 1000ms; }
+.c-toast__panel.is-duration-1500 { --toast-duration: 1500ms; }
+.c-toast__panel.is-duration-2000 { --toast-duration: 2000ms; }
+.c-toast__panel.is-duration-2500 { --toast-duration: 2500ms; }
+.c-toast__panel.is-duration-3000 { --toast-duration: 3000ms; }
+.c-toast__panel.is-duration-3500 { --toast-duration: 3500ms; }
+.c-toast__panel.is-duration-4000 { --toast-duration: 4000ms; }
+.c-toast__panel.is-duration-4500 { --toast-duration: 4500ms; }
+.c-toast__panel.is-duration-5000 { --toast-duration: 5000ms; }
+.c-toast__panel.is-duration-5500 { --toast-duration: 5500ms; }
+.c-toast__panel.is-duration-6000 { --toast-duration: 6000ms; }
+.c-toast__panel.is-duration-6500 { --toast-duration: 6500ms; }
+.c-toast__panel.is-duration-7000 { --toast-duration: 7000ms; }
+.c-toast__panel.is-duration-7500 { --toast-duration: 7500ms; }
+.c-toast__panel.is-duration-8000 { --toast-duration: 8000ms; }
+.c-toast__panel.is-duration-8500 { --toast-duration: 8500ms; }
+.c-toast__panel.is-duration-9000 { --toast-duration: 9000ms; }
+.c-toast__panel.is-duration-9500 { --toast-duration: 9500ms; }
+.c-toast__panel.is-duration-10000 { --toast-duration: 10000ms; }

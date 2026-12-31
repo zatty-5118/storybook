@@ -1,0 +1,209 @@
+.c-color {
+  box-sizing: border-box;
+  display: grid;
+  font-family: var(--ty-font-sans);
+  gap: var(--sp-8);
+  min-width: 0;
+  width: 100%;
+}
+
+.c-color__label {
+  align-items: center;
+  color: var(--cl-text-primary);
+  display: flex;
+  font-size: 16px;
+  font-weight: 700;
+  gap: var(--sp-8);
+  line-height: 1.5;
+}
+
+.c-color__required {
+  background: var(--cl-error-default);
+  border-radius: var(--rd-4);
+  color: var(--cl-white-50);
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 0 var(--sp-4);
+}
+
+.c-color__hint {
+  color: var(--cl-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.c-color__control {
+  align-items: center;
+  background: var(--cl-white-50);
+  border: 1px solid var(--cl-border-strong);
+  border-radius: var(--rd-control);
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--sp-12);
+  min-height: 56px;
+  padding: var(--sp-4) var(--sp-12);
+  transition:
+    border-color var(--mo-response) var(--mo-ease-standard),
+    box-shadow var(--mo-response) var(--mo-ease-standard);
+  width: 100%;
+}
+
+.c-color__control:hover:not(.is-disabled):not(.is-error),
+.c-color__control.is-hover {
+  border-color: var(--cl-text-secondary);
+}
+
+.c-color__control:focus-within,
+.c-color__control.is-focus {
+  border-color: var(--cl-primary);
+  box-shadow: 0 0 0 3px var(--cl-primary-soft);
+}
+
+.c-color__control.is-error {
+  border-color: var(--cl-error-default);
+}
+
+.c-color__control.is-disabled {
+  background: var(--cl-gray-100);
+  border-color: var(--cl-border-default);
+}
+
+.c-color__swatch {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--cl-border-default);
+  border-radius: var(--rd-control);
+  cursor: pointer;
+  flex-shrink: 0;
+  height: 44px;
+  padding: 0;
+  width: 56px;
+}
+
+.c-color__swatch::-webkit-color-swatch-wrapper {
+  padding: 4px;
+}
+
+.c-color__swatch::-webkit-color-swatch {
+  border: none;
+  border-radius: var(--rd-4);
+}
+
+.c-color__swatch::-moz-color-swatch {
+  border: none;
+  border-radius: var(--rd-4);
+}
+
+.c-color__swatch:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.c-color__hex {
+  background: transparent;
+  border: none;
+  box-sizing: border-box;
+  color: var(--cl-text-primary);
+  flex: 1;
+  font-family: var(--ty-font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  min-width: 0;
+  outline: none;
+  padding: 10px 0;
+  text-transform: uppercase;
+}
+
+.c-color__hex:disabled {
+  color: var(--cl-text-disabled);
+  cursor: not-allowed;
+}
+
+.c-color__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-8);
+}
+
+.c-color__preset {
+  align-items: center;
+  border: 1px solid var(--cl-border-default);
+  border-radius: 50%;
+  color: var(--cl-white-50);
+  cursor: pointer;
+  display: inline-flex;
+  height: 44px;
+  justify-content: center;
+  padding: 0;
+  transition:
+    box-shadow var(--mo-response) var(--mo-ease-standard),
+    transform var(--mo-response) var(--mo-ease-standard);
+  width: 44px;
+}
+
+.c-color__preset:hover:not(:disabled) {
+  transform: scale(1.08);
+}
+
+.c-color__preset:focus-visible {
+  outline: 2px solid var(--cl-focus-ring);
+  outline-offset: 2px;
+}
+
+.c-color__preset.is-selected {
+  box-shadow: 0 0 0 2px var(--cl-white-50), 0 0 0 4px var(--cl-primary);
+}
+
+.c-color__preset:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.c-color__preset.is-blue {
+  background: var(--cl-primary);
+}
+
+.c-color__preset.is-green {
+  background: var(--cl-success-default);
+}
+
+.c-color__preset.is-amber {
+  background: var(--cl-warning-default);
+}
+
+.c-color__preset.is-red {
+  background: var(--cl-error-default);
+}
+
+.c-color__preset.is-purple {
+  background: #7b4ba8;
+}
+
+.c-color__preset.is-black {
+  background: var(--cl-gray-900);
+}
+
+.c-color__error {
+  align-items: center;
+  color: var(--cl-error-default);
+  display: flex;
+  font-size: 14px;
+  gap: var(--sp-4);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.c-color__error-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-color__control,
+  .c-color__preset {
+    transition: none;
+  }
+}

@@ -1,0 +1,192 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guidelines/Coding/パフォーマンスと検証" />
+
+# パフォーマンスと検証
+
+パフォーマンスと検証は、ページを速く表示し、表示された結果を確かめるための実装基準です。<br />
+速さは見た目の品質の一部であり、待ち時間やずれの少なさとして利用者に伝わります。<br />
+検証では、作った側の環境だけでなく、利用者が実際に見る環境で確認します。
+
+## この基準の位置づけ
+
+このページは土台の層構造における「実装」の層に属します。<br />
+デザイン側で決めた見た目や動きを、重さやずれを抑えながらどう届けるかを示します。<br />
+速さのために文字の大きさやコントラストなどの下限を下回ることはしません。
+
+## 画像の最適化
+
+画像は表示される大きさに合わせて用意し、必要以上に大きなファイルを読み込まないようにします。<br />
+形式は、写真にはWebPやAVIFなどの圧縮効率の良い形式を優先し、対応していない環境向けに代替を用意します。<br />
+画面の最初に見える画像は優先して読み込み、画面の外にある画像は遅延読み込みにします。
+
+- 表示幅に合わせた複数のサイズを用意し、`srcset` と `sizes` で選ばせます
+- `width` と `height` を指定して、読み込み前から表示領域と比率を確保します
+- 最初に見える主要な画像には `fetchpriority="high"` を付け、遅延読み込みにしません
+- 画面の外の画像には `loading="lazy"` を付け、表示直前に読み込みます
+- 装飾だけの画像や、文字で伝えられる内容は、画像そのものを減らすことも検討します
+
+## フォント
+
+フォントは使う書体と太さを絞り、読み込む量を小さく保ちます。<br />
+日本語フォントはファイルが大きくなりやすいため、必要な文字だけに絞るサブセット化や、システムフォントとの併用を検討します。<br />
+読み込み中も文字が読める形にし、フォントの切り替えで配置が大きくずれないようにします。
+
+- 書体は本文用と見出し用など、役割ごとに最小限に絞ります
+- 太さは実際に使うものだけを読み込み、使わない太さは含めません
+- `font-display: swap` で、読み込み中は代替フォントで文字を表示します
+- 主要なフォントは `preload` で早めに読み込み、切り替えのずれを抑えます
+- 代替フォントは字幅の近いものを選び、切り替え時の行のずれを小さくします
+
+## JavaScriptとCSSの量
+
+JavaScriptとCSSは、表示に必要な分を先に届け、後から使える分は分けて読み込みます。<br />
+使っていないコードを含めないことが、圧縮や分割よりも先に効きます。<br />
+外部のライブラリやスクリプトは、入れる前に中身と通信先を確認し、必要性に見合う重さかどうかを判断します。
+
+- 最初の表示に必要なCSSは早い段階で読み込み、表示を止める量を小さく保ちます
+- JavaScriptは `defer` や `type="module"` で、HTMLの解析を止めずに読み込みます
+- 画面ごとに必要なコードは分割し、その画面で使わないコードは読み込みません
+- 画像やフォントと同じく、ファイルは圧縮して配信し、キャッシュが効く形にします
+- 追加するたびに合計量を確認し、増えた理由を説明できない追加は見直します
+
+## Core Web Vitalsの目安
+
+速さは感覚ではなく、利用者の体験に近い指標で測ります。<br />
+Core Web Vitalsは、表示の速さと安定さと操作への応答を測る指標です。<br />
+目安は次の値を基準とし、実測で超えている場合は重い要素から順に直します。
+
+<div style={{ overflowX: "auto" }}>
+  <table>
+    <thead>
+      <tr><th>指標</th><th>測るもの</th><th>目安</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>LCP</td><td>主要な内容が表示されるまでの時間</td><td>2.5秒以内</td></tr>
+      <tr><td>CLS</td><td>表示中の配置のずれの大きさ</td><td>0.1以内</td></tr>
+      <tr><td>INP</td><td>操作してから画面が応答するまでの時間</td><td>200ms以内</td></tr>
+    </tbody>
+  </table>
+</div>
+
+LCPは主要な画像や見出しの表示で決まることが多いため、最初に見える要素を優先して読み込みます。<br />
+CLSは画像やフォントの読み込みで配置がずれる時に悪化するため、表示領域を先に確保します。<br />
+INPは操作直後の重い処理で悪化するため、長い処理は分割し、画面の応答を先に返します。
+
+## 検証手順
+
+検証は、コードの正しさと、実際に表示された結果の両方を確認します。<br />
+lintやビルドの成功は、コードが処理できることの確認であり、表示が正しいことの確認ではありません。<br />
+表示の確認は、公開されたページと実機の環境で行います。
+
+- lintとビルドを通し、エラーや警告が残っていないことを確認します
+- 公開URLを開き、デプロイされた内容が最新の変更と一致していることを確認します
+- 実機のブラウザで表示と操作を確認し、狭い画面と広い画面の両方を見ます
+- 画像やフォントが表示されているか、読み込みの途中で配置がずれていないかを確認します
+- 速度は計測ツールと実機の両方で測り、目安を超えた指標は原因の要素を特定します
+- 確認できていない環境や条件は、確認済みとして扱わず、未確認であることを明記します
+
+## 具体例
+
+見た目と、その見た目を作るコードをセットで示します。
+
+### 主要な画像は優先し、それ以外は遅延読み込みにする
+
+<div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <div style={{ padding: "16px" }}>
+<div style={{ background: "#dce8f7", borderRadius: "8px", aspectRatio: "16 / 9", display: "flex", alignItems: "center", justifyContent: "center", color: "#1a56db", fontSize: "14px", fontWeight: 700, marginBottom: "12px" }}>主要な画像（先に表示）</div>
+<p style={{ fontSize: "16px", fontWeight: 700, margin: "0 0 6px" }}>見出し</p>
+<p style={{ fontSize: "14px", lineHeight: 1.7, margin: 0 }}>本文は画像の読み込みを待たずに読めます。</p>
+      </div>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`<img
+    src="hero-1200.webp"
+    srcset="
+      hero-600.webp 600w,
+      hero-1200.webp 1200w
+    "
+    sizes="(min-width: 768px) 1200px, 100vw"
+    width="1200"
+    height="675"
+    fetchpriority="high"
+    alt="店舗の外観"
+/>
+<img
+    src="menu-800.webp"
+    width="800"
+    height="600"
+    loading="lazy"
+    alt="季節のメニュー"
+/>`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>主要な画像は優先して読み込み、画面の外の画像は遅延読み込みにします。<br />幅と高さの指定により、読み込み前から表示領域が確保されます。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <div style={{ padding: "16px" }}>
+<p style={{ fontSize: "16px", fontWeight: 700, margin: "0 0 6px" }}>見出し</p>
+<p style={{ fontSize: "14px", lineHeight: 1.7, margin: "0 0 12px" }}>画像が届くまで領域が無く、届いた瞬間に本文が押し下げられます。</p>
+<div style={{ background: "#f7dcdc", borderRadius: "8px", aspectRatio: "16 / 9", display: "flex", alignItems: "center", justifyContent: "center", color: "#b3261e", fontSize: "14px", fontWeight: 700 }}>大きな画像（後から表示）</div>
+      </div>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`<img
+    src="hero-original.png"
+    alt="店舗の外観"
+/>
+<img
+    src="menu-original.png"
+    alt="季節のメニュー"
+/>`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>原寸のまま全て読み込むと、表示に必要な画像まで遅くなります。<br />大きさの指定が無いため、読み込みのたびに配置がずれます。</p>
+  </div>
+</div>
+
+### フォントは読み込み中も文字を表示する
+
+<div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "16px", margin: "16px 0" }}>
+  <div>
+    <div style={{ color: "#146c2e", fontWeight: 700, marginBottom: "6px" }}>Do</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <div style={{ padding: "16px" }}>
+<p style={{ fontSize: "20px", fontWeight: 700, margin: "0 0 6px" }}>季節のお知らせ</p>
+<p style={{ fontSize: "14px", lineHeight: 1.7, margin: 0 }}>読み込み中は代替フォントで表示され、届いたら切り替わります。</p>
+      </div>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`@font-face {
+    font-family: "Site Sans";
+    src: url("site-sans.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+body {
+    font-family:
+      "Site Sans",
+      "Hiragino Sans",
+      "Noto Sans JP",
+      sans-serif;
+}`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>太さは使う範囲だけを読み込み、読み込み中も代替フォントで文字が読めます。<br />代替フォントを指定しておくことで、切り替え時のずれも小さくなります。</p>
+  </div>
+  <div>
+    <div style={{ color: "#b3261e", fontWeight: 700, marginBottom: "6px" }}>Don't</div>
+    <div style={{ border: "1px solid #d8d8d8", borderRadius: "8px", overflow: "hidden", background: "#ffffff", color: "#222222" }}>
+      <div style={{ padding: "16px" }}>
+<div style={{ background: "#f6f6f6", borderRadius: "8px", padding: "16px", color: "#999999", fontSize: "14px" }}>フォントが届くまで文字が見えません。</div>
+      </div>
+      <pre style={{ margin: 0, padding: "12px 16px", background: "#f6f6f6", borderTop: "1px solid #e5e5e5", fontSize: "12px", lineHeight: 1.6, overflowX: "auto", color: "#222222", whiteSpace: "pre", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", tabSize: 2 }}><code style={{ whiteSpace: "inherit", fontFamily: "inherit" }}>{`@font-face {
+    font-family: "Site Sans";
+    src: url("site-sans-all-weights.ttf");
+    font-display: block;
+}
+
+body {
+    font-family: "Site Sans";
+}`}</code></pre>
+    </div>
+    <p style={{ fontSize: "13px", lineHeight: 1.7, margin: "6px 0 0" }}>全ての太さを大きな形式で読み込むと、表示までの待ち時間が長くなります。<br />代替フォントが無いため、読み込み中は文字そのものが見えません。</p>
+  </div>
+</div>

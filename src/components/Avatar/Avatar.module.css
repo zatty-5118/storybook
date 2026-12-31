@@ -1,0 +1,121 @@
+.c-avatar {
+  align-items: center;
+  border-radius: 50%;
+  box-sizing: border-box;
+  color: var(--cl-text-inverse);
+  display: inline-flex;
+  flex: none;
+  font-family: var(--ty-font-sans);
+  font-weight: 700;
+  justify-content: center;
+  line-height: 1;
+  position: relative;
+}
+
+.c-avatar.is-sm {
+  font-size: 12px;
+  height: 32px;
+  width: 32px;
+}
+
+.c-avatar.is-md {
+  font-size: 16px;
+  height: 44px;
+  width: 44px;
+}
+
+.c-avatar.is-lg {
+  font-size: 20px;
+  height: 56px;
+  width: 56px;
+}
+
+.c-avatar.is-xl {
+  font-size: 28px;
+  height: 80px;
+  width: 80px;
+}
+
+.c-avatar.is-square {
+  border-radius: var(--rd-card);
+}
+
+.c-avatar.is-blue {
+  background: var(--cl-primary);
+}
+
+.c-avatar.is-green {
+  background: var(--cl-success-default);
+}
+
+.c-avatar.is-amber {
+  background: var(--cl-warning-default);
+}
+
+.c-avatar.is-red {
+  background: var(--cl-error-default);
+}
+
+.c-avatar.is-purple {
+  background: #7b4ba8;
+}
+
+.c-avatar__status {
+  border: 2px solid var(--cl-white-50);
+  border-radius: 50%;
+  bottom: 0;
+  box-sizing: border-box;
+  height: 12px;
+  position: absolute;
+  right: 0;
+  width: 12px;
+}
+
+.c-avatar.is-lg .c-avatar__status,
+.c-avatar.is-xl .c-avatar__status {
+  height: 16px;
+  width: 16px;
+}
+
+.c-avatar__status.is-online {
+  background: var(--cl-success-default);
+}
+
+.c-avatar__status.is-away {
+  background: var(--cl-warning-default);
+}
+
+.c-avatar__status.is-offline {
+  background: var(--cl-border-strong);
+}
+
+.c-avatar-group {
+  align-items: center;
+  display: inline-flex;
+}
+
+.c-avatar-group .c-avatar {
+  border: 2px solid var(--cl-white-50);
+  margin-left: -10px;
+}
+
+.c-avatar-group .c-avatar:first-child {
+  margin-left: 0;
+}
+
+.c-avatar-group__more {
+  align-items: center;
+  background: var(--cl-primary-soft);
+  border: 2px solid var(--cl-white-50);
+  border-radius: 50%;
+  box-sizing: border-box;
+  color: var(--cl-primary);
+  display: inline-flex;
+  font-family: var(--ty-font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  height: 44px;
+  justify-content: center;
+  margin-left: -10px;
+  width: 44px;
+}

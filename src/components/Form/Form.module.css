@@ -1,0 +1,71 @@
+.c-form {
+  box-sizing: border-box;
+  container-type: inline-size;
+  display: grid;
+  font-family: var(--ty-font-sans);
+  gap: var(--sp-24);
+  min-width: 0;
+  width: 100%;
+}
+
+.c-form__grid {
+  display: grid;
+  gap: var(--sp-24) var(--sp-16);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.c-form__item {
+  min-width: 0;
+}
+
+@container (min-width: 560px) {
+  .c-form__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .c-form__item:not(.is-half) {
+    grid-column: 1 / -1;
+  }
+}
+
+.c-form__section {
+  border: none;
+  display: grid;
+  gap: var(--sp-16);
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.c-form__section + .c-form__section {
+  border-top: 1px solid var(--cl-border-default);
+  padding-top: var(--sp-24);
+}
+
+.c-form__section-title {
+  color: var(--cl-text-primary);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 0;
+}
+
+.c-form__section-description {
+  color: var(--cl-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.c-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-12);
+  justify-content: center;
+}
+
+@container (max-width: 559px) {
+  .c-form__actions > * {
+    flex: 1;
+  }
+}

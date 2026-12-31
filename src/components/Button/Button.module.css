@@ -1,0 +1,205 @@
+.c-button {
+  -webkit-appearance: none;
+  appearance: none;
+  align-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--rd-control);
+  box-sizing: border-box;
+  color: var(--cl-text-primary);
+  position: relative;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--ty-font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  gap: var(--sp-8);
+  justify-content: center;
+  line-height: 1.5;
+  margin: 0;
+  min-height: 48px;
+  padding: 10px var(--sp-24);
+  text-decoration: none;
+  transition:
+    background-color var(--mo-response) var(--mo-ease-standard),
+    border-color var(--mo-response) var(--mo-ease-standard),
+    color var(--mo-response) var(--mo-ease-standard),
+    transform var(--mo-response) var(--mo-ease-standard);
+}
+
+/* バリエーション */
+.c-button--primary {
+  background: var(--cl-primary);
+  color: var(--cl-on-primary);
+}
+
+.c-button--secondary {
+  background: var(--cl-primary-soft);
+  color: var(--cl-primary-active);
+}
+
+.c-button--outline {
+  background: var(--cl-white-50);
+  border-color: var(--cl-border-strong);
+  color: var(--cl-text-primary);
+}
+
+.c-button--ghost {
+  background: transparent;
+  color: var(--cl-primary-active);
+}
+
+.c-button--danger {
+  background: var(--cl-error-default);
+  color: var(--cl-text-inverse);
+}
+
+/* 濃い面・primary面の上で使う反転primary */
+.c-button--inverse {
+  background: var(--cl-primary-inverse);
+  color: var(--cl-on-primary-inverse);
+}
+
+/* ステータス */
+.c-button--primary:hover:not(:disabled),
+.c-button--primary.is-hover {
+  background: var(--cl-primary-hover);
+}
+
+.c-button--danger:hover:not(:disabled),
+.c-button--danger.is-hover {
+  background: var(--cl-error-hover);
+}
+
+.c-button--inverse:hover:not(:disabled),
+.c-button--inverse.is-hover {
+  background: var(--cl-primary-soft);
+}
+
+.c-button--secondary:hover:not(:disabled),
+.c-button--secondary.is-hover,
+.c-button--outline:hover:not(:disabled),
+.c-button--outline.is-hover,
+.c-button--ghost:hover:not(:disabled),
+.c-button--ghost.is-hover {
+  background: var(--cl-primary-soft-hover);
+}
+
+.c-button--primary:active:not(:disabled),
+.c-button--primary.is-active {
+  background: var(--cl-primary-active);
+  transform: translateY(1px);
+}
+
+.c-button--danger:active:not(:disabled),
+.c-button--danger.is-active {
+  background: var(--cl-error-active);
+  transform: translateY(1px);
+}
+
+.c-button--inverse:active:not(:disabled),
+.c-button--inverse.is-active {
+  background: var(--cl-primary-soft-active);
+  transform: translateY(1px);
+}
+
+.c-button--secondary:active:not(:disabled),
+.c-button--secondary.is-active,
+.c-button--outline:active:not(:disabled),
+.c-button--outline.is-active,
+.c-button--ghost:active:not(:disabled),
+.c-button--ghost.is-active {
+  background: var(--cl-primary-soft-active);
+  transform: translateY(1px);
+}
+
+.c-button:focus-visible,
+.c-button.is-focus {
+  outline: 2px solid var(--cl-focus-ring);
+  outline-offset: 2px;
+}
+
+.c-button:disabled:not(.c-button--loading) {
+  background: var(--cl-gray-100);
+  border-color: var(--cl-border-default);
+  color: var(--cl-text-disabled);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.c-button.c-button--loading {
+  cursor: not-allowed;
+}
+
+/* サイズ */
+.c-button--sm {
+  font-size: 14px;
+  min-height: 44px;
+  padding: var(--sp-8) var(--sp-16);
+}
+
+.c-button--md {
+  font-size: 16px;
+  min-height: 48px;
+}
+
+.c-button--lg {
+  font-size: 18px;
+  min-height: 56px;
+  padding: 12px var(--sp-32);
+}
+
+/* アイコン */
+.c-button__icon {
+  align-items: center;
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
+}
+
+.c-button--icon-only {
+  padding: 0;
+}
+
+.c-button--sm.c-button--icon-only {
+  min-width: 44px;
+  width: 44px;
+}
+
+.c-button--md.c-button--icon-only {
+  min-width: 48px;
+  width: 48px;
+}
+
+.c-button--lg.c-button--icon-only {
+  min-width: 56px;
+  width: 56px;
+}
+
+.c-button__spinner {
+  animation: c-button-spin 800ms linear infinite;
+  border: 2px solid rgb(255 255 255 / 0.45);
+  border-radius: 50%;
+  border-top-color: currentColor;
+  box-sizing: border-box;
+  display: inline-block;
+  flex: none;
+  height: 20px;
+  width: 20px;
+}
+
+@keyframes c-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-button {
+    transition: none;
+  }
+
+  .c-button__spinner {
+    animation-duration: 1600ms;
+  }
+}
