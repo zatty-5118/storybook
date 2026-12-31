@@ -47,8 +47,6 @@ const preview = {
         order: [
           "Documents",
           ["はじめに"],
-          "Catalog",
-          ["Composer", "Types", "*"],
           "Guidelines",
           [
             "Design",

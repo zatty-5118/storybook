@@ -13,10 +13,7 @@
  * parent-following widths, class-only jsx, and the three-paragraph
  * component descriptions.
  *
- * v5 layout: src/{catalog,components,documents,foundations,guidelines,
- * styles}. The catalog is still a placeholder (src/catalog/null.mdx), so
- * there is no catalog composition check yet; when catalog code returns,
- * add its checks here instead of reviving the v4 ones wholesale.
+ * v5 layout: src/{components,documents,foundations,guidelines,styles}.
  * Visual regression and axe-in-browser checks need new packages
  * (Playwright / @storybook/test-runner) and are intentionally not here.
  */
@@ -285,9 +282,9 @@ function checkContrast(label, foreground, background, minimum = 4.5) {
 const token = (name) => resolveToken(name);
 const white = "#ffffff";
 
-/* Documented semantic pairs. Text and solid fills use the darker step
- * (success-hover / error-hover / info-hover); success-default is a
- * border/icon color, so it is held to the 3:1 UI-component floor. */
+/* Documented semantic pairs. Text and solid fills are held to the
+ * 4.5:1 text floor, including success-default, which Badge uses as a
+ * solid fill behind white text. */
 checkContrast("text-primary on white", token("--cl-text-primary"), white);
 checkContrast("text-secondary on white", token("--cl-text-secondary"), white);
 for (const step of ["--cl-primary", "--cl-primary-hover", "--cl-primary-active"]) {
@@ -295,7 +292,8 @@ for (const step of ["--cl-primary", "--cl-primary-hover", "--cl-primary-active"]
 }
 checkContrast("success-hover text on white", token("--cl-success-hover"), white);
 checkContrast("white on success-hover", white, token("--cl-success-hover"));
-checkContrast("success-default UI on white", token("--cl-success-default"), white, 3);
+checkContrast("success-default text on white", token("--cl-success-default"), white);
+checkContrast("white on success-default", white, token("--cl-success-default"));
 checkContrast("error-default text on white", token("--cl-error-default"), white);
 checkContrast("white on error-hover", white, token("--cl-error-hover"));
 checkContrast("warning-default text on white", token("--cl-warning-default"), white);
@@ -312,18 +310,10 @@ summary.push(["contrast pairs", contrastPairs]);
 /* 5. Documents, direction, and relative imports                       */
 /* ------------------------------------------------------------------ */
 
-/* Every MDX page carries a unique Meta title. The catalog placeholder
- * is the one explicit exception while the catalog is being remade;
- * remove it from this list when the real catalog page lands. */
-const placeholderMdx = new Set(["src/catalog/null.mdx"]);
+/* Every MDX page carries a unique Meta title. */
 const mdxFiles = walk(srcDir, (path) => path.endsWith(".mdx"));
 const mdxTitles = new Map();
-let placeholderCount = 0;
 for (const path of mdxFiles) {
-  if (placeholderMdx.has(rel(path))) {
-    placeholderCount += 1;
-    continue;
-  }
   const match = read(path).match(/<Meta\s+title="([^"]+)"/);
   if (!match) {
     fail("5. Documents", `${rel(path)}: missing <Meta title="...">`);
@@ -336,7 +326,7 @@ for (const path of mdxFiles) {
     mdxTitles.set(match[1], rel(path));
   }
 }
-summary.push(["MDX pages", `${mdxFiles.length} (${placeholderCount} placeholder)`]);
+summary.push(["MDX pages", mdxFiles.length]);
 summary.push(["MDX titles", mdxTitles.size]);
 
 /* The system targets operation screens only: representative-screen
