@@ -3,7 +3,7 @@
   "private": true,
   "version": "3.0.0-alpha.0",
   "type": "module",
-  "description": "zatty Design System — a design catalog for AI to design sites. Pick types, compose one DESIGN.md.",
+  "description": "zatty Design System — components, tokens and guidelines for AI and designers to build product UI.",
   "scripts": {
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build --output-dir storybook-static",

@@ -107,8 +107,8 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 入力欄やボタンなどのネイティブ部品は、デバイス・OS・ブラウザごとに既定の見た目が違います。<br />
 そのまま使うと、寸法・文字の寄せ方・影や角丸が環境ごとにずれ、特にiOS Safariの日付入力は文字が中央寄せになって固有の最小幅ではみ出します。<br />
-差分は `src/common.css` の正規化レイヤーで共通に消し、部品ごとに場当たりな対策を書かないようにします。<br />
-読み込み順は `tokens.css`、`common.css`、コンポーネントのCSSの順です。
+差分は `src/styles/vendor/reset.css` の正規化で共通に消し、部品ごとに場当たりな対策を書かないようにします。<br />
+読み込み順は `reset.css`、`tokens.css`、コンポーネントのCSSの順です。
 
 - 全要素に `box-sizing: border-box` を付け、寸法の数え方をそろえます
 - `html` に `-webkit-text-size-adjust: 100%` を付け、iOS Safariで横向きにした時の文字の勝手な拡大を防ぎます
@@ -122,7 +122,7 @@ import { Meta } from "@storybook/addon-docs/blocks";
 - img / svg は `display: block` と `max-width: 100%` で、行内の余白と親からののはみ出しを防ぎます
 
 属性セレクタは `:where()` で詳細度を0にし、コンポーネントのクラス指定が常に勝つようにします。<br />
-common.cssは下地であって、部品の見た目を上書きするものではありません。<br />
+reset.cssは下地であって、部品の見た目を上書きするものではありません。<br />
 部品を単体で使う場合に備え、各コンポーネントのCSSにも同じ正規化の要点（`appearance: none`、`margin: 0`、`min-width: 0` など）を持たせます。
 
 そろえられないものもあります。<br />

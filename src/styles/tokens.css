@@ -146,8 +146,8 @@
   --cl-on-primary-inverse: var(--cl-primary);
 
   /* Success */
-  --cl-success-default: #259d63;
-  --cl-success-hover: #197a4b;
+  --cl-success-default: #1a7f4b;
+  --cl-success-hover: #146c43;
 
   /* Error */
   --cl-error-default: #ec0000;

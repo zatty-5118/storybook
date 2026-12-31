@@ -73,6 +73,7 @@
 .c-tabs.is-pill .c-tabs__tab {
   border-bottom-color: transparent;
   flex: 1;
+  min-width: 0;
   justify-content: center;
 }
 
